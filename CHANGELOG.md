@@ -4,6 +4,16 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Script setup MySQL native cho Windows (2027-01-01)
+
+- Thêm `scripts/setup-local-mysql.ps1`: cài Oracle.MySQL 8.4 qua winget nếu chưa có (UAC do người dùng duyệt), khởi tạo data dir trong `.local/mysql` (đã gitignore) bằng `--initialize-insecure`, chạy mysqld nền bind `127.0.0.1:3306`, tạo database `aether`/`aether_test` và user `aether/aether` khớp `.env.example`. Script idempotent (chạy lại không init lại data dir cũ), dừng mysqld bằng `-Stop` theo pid file, và không tự tạo `.env`. Đã kiểm chứng end-to-end trên máy dev: cài 8.4.9 qua winget, chạy script, `pnpm db:migrate` + `pnpm db:seed` thành công (bảng `users` có 3 tài khoản seed).
+
+### Fixed — Dockerfile runtime, compose tự migrate, CI thêm smoke test Docker (2027-01-01)
+
+- **Dockerfile**: bỏ hai dòng copy `tooling/tsconfig/package.json` không tồn tại (gây lỗi `failed to calculate checksum ... not found`). Thêm stage `prod-deps` cài `pnpm install --prod --frozen-lockfile --filter @aether/api...` để image runtime chỉ chứa dependency production của API và các package nó phụ thuộc (trước đây runtime thiếu `node_modules` theo từng package nên container sẽ crash `ERR_MODULE_NOT_FOUND`, đồng thời kéo cả devDependencies vào image). Runtime chuyển sang image node trơn (không corepack), chạy `USER node` với thư mục storage thuộc user `node`, thêm `HEALTHCHECK` `/health/live`.
+- **Compose**: thêm service `migrate` chạy `packages/db/dist/cli-migrate.js` một lần bằng cùng image `aether:local`; app phụ thuộc `service_completed_successfully` nên `docker compose up` chạy được ngay sau khi pull mà không cần migrate tay. Healthcheck của app chuyển sang `/health/ready`.
+- **CI**: job `docker` đổi tên thành "Docker build + smoke test" — build bằng Buildx (`load: true`, tag `aether:local`, cache GHA), rồi `docker compose up` đúng stack của người dùng và kiểm tra `/health/ready`, `/health/live`, trang web `/`; in log compose khi fail và teardown bằng `down -v`.
+
 ### Added — Phase 1E: Docker, log JSON, CI chuyên nghiệp (2026-12-31)
 
 - **Docker**: thêm `Dockerfile` multi-stage (build packages + web + API), `.dockerignore`, và `infra/compose.yaml` có service `app` + `mysql` (healthcheck). API phục vụ SPA từ `WEB_DIST_DIR` cùng origin, có fallback `index.html` cho route SPA (không nuốt `/api/*`, `/health/*`).

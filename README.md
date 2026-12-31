@@ -43,7 +43,8 @@ docker compose -f infra/compose.yaml up --build
 - App: http://localhost:3001 (API + web static cùng origin)
 - MySQL: localhost:3306 (user/password/db: `aether`/`aether`/`aether`, root password: `root`)
 - Compose local mặc định chạy `APP_ENV=development`, bật dev login/debug cho thuận tiện local; không dùng cấu hình này cho production.
-- Sau lần đầu có thể chạy migrate/seed từ host (trỏ `DATABASE_URL` tới `mysql://aether:aether@127.0.0.1:3306/aether`) hoặc chạy lệnh trong container app.
+- Service `migrate` tự chạy migration mỗi lần `up` (idempotent, bằng chính image của app) và app chỉ khởi động sau khi migration thành công — không cần migrate tay. Seed vẫn chạy từ host khi cần (trỏ `DATABASE_URL` tới `mysql://aether:aether@127.0.0.1:3306/aether`).
+- Không muốn dùng Docker ở local: trên Windows chạy `powershell -ExecutionPolicy Bypass -File scripts/setup-local-mysql.ps1` — script cài MySQL 8.4 qua winget nếu chưa có, khởi tạo data dir trong `.local/mysql` (đã gitignore), chạy mysqld nền ở `127.0.0.1:3306` và tạo sẵn database `aether`/`aether_test` cùng user `aether/aether` khớp `.env.example` (root không mật khẩu, chỉ bind loopback — chỉ cho máy dev cá nhân); dừng mysqld bằng cách chạy lại script kèm `-Stop`. Sau đó làm theo mục [Chạy local](#chạy-local) ở trên (bỏ qua `pnpm db:up` vì lệnh đó dùng Docker).
 
 Provision Admin thật (chạy sau migrate, không ghi đè email đã tồn tại):
 
@@ -75,7 +76,7 @@ pnpm build   # build toàn bộ app/package
   `TEST_DATABASE_URL="mysql://root@127.0.0.1:3306/aether_test" pnpm test`. Nếu thiếu biến này, nhóm test DB tự skip.
 - `pnpm boundaries`: chặn deep import `@aether/<pkg>/src/...` và import file nội bộ của feature/module khác.
 - Không dùng Playwright/E2E browser; giao diện kiểm tra thủ công theo checklist từng phase.
-- CI GitHub Actions: chạy trên `push` vào `master/main`, trên mọi `pull_request`, và `workflow_dispatch`. Job `check` chạy format/lint/boundaries/typecheck/test/build + kiểm tra OpenAPI drift (MySQL 8.4 service). Job `docker` build Docker image. Không có `continue-on-error`; lỗi là fail.
+- CI GitHub Actions: chạy trên `push` vào `master/main`, trên mọi `pull_request`, và `workflow_dispatch`. Job `check` chạy format/lint/boundaries/typecheck/test/build + kiểm tra OpenAPI drift (MySQL 8.4 service). Job `docker` build Docker image bằng Buildx (cache GHA, `load` về máy runner) rồi smoke test đúng stack compose của người dùng: MySQL + migrate + app phải lên, `/health/ready` và `/health/live` trả 200, web ở `/` phục vụ được HTML; log compose được in ra khi fail. Không có `continue-on-error`; lỗi là fail.
 
 ## Cấu trúc
 
