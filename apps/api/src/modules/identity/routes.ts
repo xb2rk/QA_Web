@@ -1,5 +1,11 @@
 import type { ApiEnv } from '@aether/config';
+import {
+  apiErrorSchema,
+  googleCallbackQuerySchema,
+  googleStartQuerySchema,
+} from '@aether/contracts';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
+import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { AppError, authError } from '../../lib/errors.js';
 import type { FixedWindowRateLimiter } from '../../lib/rate-limit.js';
 import {
@@ -19,15 +25,27 @@ export interface IdentityRouteDeps {
 }
 
 export function registerIdentityRoutes(app: FastifyInstance, deps: IdentityRouteDeps): void {
+  const typedApp = app.withTypeProvider<ZodTypeProvider>();
+
   const authRateLimit = async (request: FastifyRequest) => {
     if (!deps.rateLimiter.check(`auth:${request.ip}`)) {
       throw authError('RATE_LIMITED', 429);
     }
   };
 
-  app.get<{ Querystring: { returnTo?: string } }>(
+  typedApp.get(
     '/api/v1/auth/google/start',
-    { preHandler: authRateLimit },
+    {
+      preHandler: authRateLimit,
+      schema: {
+        tags: ['auth'],
+        summary: 'Start Google OIDC login',
+        querystring: googleStartQuerySchema,
+        response: {
+          429: apiErrorSchema,
+        },
+      },
+    },
     async (request, reply) => {
       try {
         const result = await deps.service.startGoogleLogin({
@@ -44,9 +62,19 @@ export function registerIdentityRoutes(app: FastifyInstance, deps: IdentityRoute
     },
   );
 
-  app.get<{ Querystring: { code?: string; state?: string } }>(
+  typedApp.get(
     '/api/v1/auth/google/callback',
-    { preHandler: authRateLimit },
+    {
+      preHandler: authRateLimit,
+      schema: {
+        tags: ['auth'],
+        summary: 'Handle Google OIDC callback',
+        querystring: googleCallbackQuerySchema,
+        response: {
+          429: apiErrorSchema,
+        },
+      },
+    },
     async (request, reply) => {
       try {
         const result = await deps.service.handleGoogleCallback({
@@ -70,14 +98,18 @@ export function registerIdentityRoutes(app: FastifyInstance, deps: IdentityRoute
     },
   );
 
-  app.post('/api/v1/auth/logout', async (request, reply) => {
-    await deps.service.logout(request.cookies[SESSION_COOKIE], request.id);
-    clearSessionCookie(reply, deps.env);
-    return reply.status(204).send();
-  });
-
-  app.get('/api/v1/me', async (request) => {
-    const user = await deps.service.authenticateSession(request.cookies[SESSION_COOKIE]);
-    return { user };
-  });
+  typedApp.post(
+    '/api/v1/auth/logout',
+    {
+      schema: {
+        tags: ['auth'],
+        summary: 'Revoke the current session and clear the cookie',
+      },
+    },
+    async (request, reply) => {
+      await deps.service.logout(request.cookies[SESSION_COOKIE], request.id);
+      clearSessionCookie(reply, deps.env);
+      return reply.status(204).send();
+    },
+  );
 }

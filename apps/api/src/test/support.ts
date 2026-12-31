@@ -108,7 +108,7 @@ export async function createTestApp(options: TestAppOptions = {}): Promise<TestA
 
   const connection = createDatabase(testDatabaseUrl);
   const provider = options.provider === undefined ? new FakeIdentityProvider() : options.provider;
-  const app = buildServer({
+  const app = await buildServer({
     env,
     db: connection.db,
     identityProvider: provider,

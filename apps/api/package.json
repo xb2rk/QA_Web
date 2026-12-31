@@ -7,15 +7,20 @@
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",
     "admin:create": "tsx src/cli/admin-create.ts",
+    "openapi:export": "tsx src/cli/export-openapi.ts",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@aether/access": "workspace:*",
     "@aether/config": "workspace:*",
+    "@aether/contracts": "workspace:*",
     "@aether/db": "workspace:*",
     "@fastify/cookie": "catalog:",
+    "@fastify/swagger": "catalog:",
     "drizzle-orm": "catalog:",
     "fastify": "catalog:",
+    "fastify-type-provider-zod": "catalog:",
     "openid-client": "catalog:",
     "zod": "catalog:"
   },

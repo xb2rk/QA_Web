@@ -5,7 +5,13 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '**/.local/**'],
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      '**/coverage/**',
+      '**/.local/**',
+      'apps/web/src/lib/api/generated.ts',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

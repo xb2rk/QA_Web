@@ -1,7 +1,7 @@
 # Kế hoạch kỹ thuật Phase 1 — Nền tảng
 
 - **Phiên bản:** 1.0
-- **Trạng thái:** Batch 1A đã dựng; 1B–1E chưa triển khai
+- **Trạng thái:** Batch 1A–1C đã dựng; 1D–1E chưa triển khai
 - **Liên quan:** [SAD](../architecture/sad.md), [Xác thực và phiên](auth-and-sessions.md), [Nền tảng giao diện](ui-foundation.md), [Roadmap](../roadmap.md)
 
 ## 1. Mục tiêu và cách chia batch
@@ -77,6 +77,7 @@ Quy tắc phụ thuộc:
 | `pnpm typecheck` | Typecheck toàn workspace |
 | `pnpm lint` | ESLint |
 | `pnpm boundaries` | Kiểm tra import xuyên feature/module/package |
+| `pnpm openapi:generate` | Sinh lại `apps/web/src/lib/api/openapi.json` và `generated.ts` từ API contract |
 
 1A chưa có script DB, seed hay docker; các script đó thêm ở 1B/1E. Root scripts được giữ ổn định khi thêm.
 
@@ -108,8 +109,9 @@ Quy tắc phụ thuộc:
 
 - Fastify 5 + Zod; schema nằm trong `packages/contracts`; route dùng lại schema, không viết kiểu tay.
 - Envelope lỗi theo SAD; `requestId` trong header response và log.
-- OpenAPI chỉ bật khi `OPENAPI_ENABLED=true` và `APP_ENV !== production`.
-- Client web sinh bằng `openapi-typescript` + `openapi-fetch` vào `apps/web/src/lib/api/generated.ts`; CI chạy sinh lại và fail nếu file khác bản commit (`git diff --exit-code`).
+- OpenAPI chỉ bật khi `OPENAPI_ENABLED=true` và `APP_ENV !== production`; JSON ở `GET /api/v1/openapi.json` (servers `/api/v1`, path đã bỏ tiền tố `/api/v1`).
+- Client web sinh bằng `openapi-typescript` + `openapi-fetch` vào `apps/web/src/lib/api/generated.ts` từ `apps/web/src/lib/api/openapi.json`; lệnh `pnpm openapi:generate` sinh lại cả hai file, CI chạy sinh lại và fail nếu file khác bản commit (`git diff --exit-code`).
+- `/api/v1/me` trả `user`, `permissions` hiệu lực và `projects` theo membership; `packages/access` là nguồn duy nhất của capability, role bundle và `can()`.
 - Quy ước danh sách: `page` từ 1, `pageSize` mặc định 20, tối đa 100; trả `items`, `page`, `pageSize`, `total`.
 
 ## 8. Web foundation (1D)

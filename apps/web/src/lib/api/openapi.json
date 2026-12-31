@@ -1,0 +1,757 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Aether API",
+    "version": "0.1.0",
+    "description": "API nội bộ Aether theo hợp đồng Zod dùng chung FE/BE."
+  },
+  "components": {
+    "schemas": {}
+  },
+  "paths": {
+    "/auth/google/start": {
+      "get": {
+        "summary": "Start Google OIDC login",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "returnTo",
+            "required": false
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/google/callback": {
+      "get": {
+        "summary": "Handle Google OIDC callback",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "code",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "state",
+            "required": false
+          }
+        ],
+        "responses": {
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Revoke the current session and clear the cookie",
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "Current user and effective permissions",
+        "tags": [
+          "identity"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "systemRole": {
+                          "type": "string",
+                          "enum": [
+                            "admin",
+                            "qa",
+                            "member"
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "active",
+                            "locked"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName",
+                        "systemRole",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "permissions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "project:read",
+                          "project:create",
+                          "project:update",
+                          "project:link:manage",
+                          "project:member:manage",
+                          "project:archive",
+                          "request:read",
+                          "request:create",
+                          "request:update",
+                          "request:cancel",
+                          "request:accept",
+                          "schedule:read",
+                          "schedule:manage",
+                          "server_queue:read",
+                          "server_queue:manage",
+                          "member:read",
+                          "user:manage",
+                          "audit:read",
+                          "settings:manage"
+                        ]
+                      }
+                    },
+                    "projects": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "manager",
+                              "member",
+                              "viewer"
+                            ]
+                          },
+                          "grants": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "schedule:read"
+                              ]
+                            }
+                          },
+                          "permissions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "project:read",
+                                "project:create",
+                                "project:update",
+                                "project:link:manage",
+                                "project:member:manage",
+                                "project:archive",
+                                "request:read",
+                                "request:create",
+                                "request:update",
+                                "request:cancel",
+                                "request:accept",
+                                "schedule:read",
+                                "schedule:manage",
+                                "server_queue:read",
+                                "server_queue:manage",
+                                "member:read",
+                                "user:manage",
+                                "audit:read",
+                                "settings:manage"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "role",
+                          "grants",
+                          "permissions"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "user",
+                    "permissions",
+                    "projects"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/debug/auth/login": {
+      "post": {
+        "summary": "Sign in as a provisioned user in dev/test",
+        "tags": [
+          "debug"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "systemRole": {
+                          "type": "string",
+                          "enum": [
+                            "admin",
+                            "qa",
+                            "member"
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "active",
+                            "locked"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName",
+                        "systemRole",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "user"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "tags": [
+    {
+      "name": "auth",
+      "description": "Đăng nhập, đăng xuất và phiên"
+    },
+    {
+      "name": "identity",
+      "description": "Người dùng hiện tại và quyền hiệu lực"
+    },
+    {
+      "name": "debug",
+      "description": "Công cụ phát triển ngoài production"
+    }
+  ]
+}

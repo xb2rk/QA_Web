@@ -19,6 +19,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "boundaries": "node scripts/check-boundaries.mjs",
+    "openapi:generate": "pnpm build:packages && pnpm --filter @aether/api openapi:export && pnpm --filter @aether/web openapi:generate",
     "test": "pnpm build:packages && vitest run",
     "check": "pnpm format:check && pnpm lint && pnpm boundaries && pnpm typecheck && pnpm test",
     "db:up": "docker compose -f infra/compose.yaml up -d --wait",

@@ -4,6 +4,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 1C (2026-12-31)
+
+- `packages/access`: registry capability, role bundle hệ thống (`admin`, `qa`, `member`), vai trò dự án (`manager`, `member`, `viewer`), grant `schedule:read`, hàm thuần `can(actor, capability, target)` theo phạm vi global/project/record và quyền sửa/hủy yêu cầu của thành viên; helper quyền hiệu lực cho `/me`.
+- `packages/contracts`: Zod schema dùng chung cho user, `/me`, dự án theo quyền, dev login, query auth, health, error envelope và bảng mã lỗi/thông điệp tiếng Việt.
+- `apps/api`: module `access` với `/api/v1/me` trả `permissions` hiệu lực và `projects`; chuyển toàn bộ route sang contract Zod + `fastify-type-provider-zod`, chuẩn hoá lỗi validation trong envelope; OpenAPI 3.0 tại `GET /api/v1/openapi.json` (chỉ ngoài production khi bật cờ), `openapi:export` CLI.
+- `apps/web`: client sinh tự động `apps/web/src/lib/api/generated.ts` từ `openapi.json` bằng `openapi-typescript`, wrapper `openapi-fetch` với `VITE_API_BASE_URL`; script root `pnpm openapi:generate`.
+- CI: kiểm tra OpenAPI/client không lệch contract (`pnpm openapi:generate && git diff --exit-code`); test access matrix, contracts, OpenAPI và `/me` integration.
+
 ### Added — Phase 1B (2026-12-31)
 
 - `packages/db`: Drizzle schema + migration `0000_identity_foundation.sql` cho `users`, `user_identities`, `sessions`, `auth_transactions`, `audit_events`; client MySQL, migrate/reset/seed an toàn (chặn production ở reset/seed), CLI `db:migrate`, `db:reset`, `db:seed`.

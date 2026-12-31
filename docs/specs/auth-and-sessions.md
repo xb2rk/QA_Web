@@ -156,10 +156,38 @@ Giao dịch đăng nhập thất bại ghi audit `auth.login_failed` với `reas
 | `GET /api/v1/auth/google/start` | Không | `302` tới Google; đặt cookie state |
 | `GET /api/v1/auth/google/callback` | State + PKCE | `302` về app và đặt cookie phiên, hoặc `302` về `/login?error=CODE` |
 | `POST /api/v1/auth/logout` | Cookie (nếu có) | `204`; thu hồi phiên và xoá cookie |
-| `GET /api/v1/me` | Cookie | `200` user + quyền hiệu lực; payload chi tiết chốt ở Phase 1C |
+| `GET /api/v1/me` | Cookie | `200` user + quyền hiệu lực + danh sách dự án theo quyền (Phase 1C, xem mục 5.1) |
 | `POST /api/v1/debug/auth/login` | Chỉ dev/test | `200` + cookie phiên; ngoài điều kiện debug trả `404` |
 
 `POST /api/v1/debug/auth/login` nhận `{ "email": "..." }`, chỉ đăng nhập được user đã provision và đang `active`, và chỉ được đăng ký khi `APP_ENV !== "production"` đồng thời `DEV_AUTH_ENABLED=true` và `DEBUG_TOOLS_ENABLED=true`.
+
+### 5.1. Payload `/api/v1/me`
+
+```json
+{
+  "user": {
+    "id": "uuid",
+    "email": "qa@garena.vn",
+    "displayName": "QA Aether",
+    "systemRole": "qa",
+    "status": "active"
+  },
+  "permissions": ["project:read", "request:read", "request:accept", "schedule:read"],
+  "projects": [
+    {
+      "id": "uuid",
+      "name": "Dự án A",
+      "role": "viewer",
+      "grants": ["schedule:read"],
+      "permissions": ["project:read", "request:read", "schedule:read", "member:read"]
+    }
+  ]
+}
+```
+
+- `permissions` là danh sách capability hiệu lực của tài khoản (hợp của vai trò hệ thống, vai trò dự án và grant), dùng cho menu/route; không phải quyết định cuối cùng theo từng bản ghi.
+- `projects` là các dự án người dùng tham gia theo membership, kèm quyền hiệu lực trên từng dự án. Ở Phase 1C chưa có bảng dự án/membership nên trả `[]`; Phase 2 nạp từ `project_members`/`project_member_grants`.
+- Mọi kiểm tra theo bản ghi/phạm vi dùng `can(actor, capability, target)` trong `packages/access`; API không tự suy diễn từ tên vai trò.
 
 ## 6. Mã lỗi ổn định
 

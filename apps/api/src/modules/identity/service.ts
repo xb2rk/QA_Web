@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { ApiEnv } from '@aether/config';
+import type { ApiErrorCode } from '@aether/contracts';
 import type { Database, SystemRole, User, UserStatus } from '@aether/db';
 import { writeAuditEvent } from '../../lib/audit.js';
 import { createOpaqueToken, generateAuthSecrets, sha256Hex } from '../../lib/auth-crypto.js';
@@ -376,7 +377,7 @@ export class IdentityService {
   }
 
   private async failLogin(
-    code: string,
+    code: ApiErrorCode,
     options: {
       requestId: string;
       statusCode?: number;

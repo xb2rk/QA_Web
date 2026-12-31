@@ -5,3 +5,5 @@ coverage
 pnpm-lock.yaml
 docs
 .env.example
+apps/web/src/lib/api/generated.ts
+apps/web/src/lib/api/openapi.json

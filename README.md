@@ -7,7 +7,8 @@ Aether là nền tảng vận hành QA nội bộ, viết lại hoàn toàn từ
 - **Phase 0:** đã chốt thiết kế và chính sách hàng đợi Server v1 (2026-12-31).
 - **Phase 1A:** đã dựng monorepo, tooling, CI nhẹ và ba đặc tả nền.
 - **Phase 1B:** MySQL + Drizzle migration, đăng nhập Google OIDC + dev login, session cookie `qa_session`, logout, khóa tài khoản, `admin:create`, test API với MySQL thật.
-- **Phase 1C–1E:** chưa triển khai; xem [roadmap](docs/roadmap.md) và [kế hoạch kỹ thuật Phase 1](docs/specs/phase-1-technical-plan.md).
+- **Phase 1C:** access engine + ma trận quyền có test, `/api/v1/me` trả quyền hiệu lực, contract Zod dùng chung, OpenAPI và client web sinh tự động (`openapi-fetch`).
+- **Phase 1D–1E:** chưa triển khai; xem [roadmap](docs/roadmap.md) và [kế hoạch kỹ thuật Phase 1](docs/specs/phase-1-technical-plan.md).
 
 ## Yêu cầu
 
@@ -41,7 +42,15 @@ pnpm --filter @aether/api admin:create -- \
   --role admin
 ```
 
-Chi tiết endpoint, cookie và mã lỗi xem [đặc tả xác thực & phiên](docs/specs/auth-and-sessions.md). Web ở 1B vẫn là màn hình khung; UI đăng nhập và AppShell được làm ở 1D. Chỉ chạy một lệnh dev tại một thời điểm (`pnpm dev`, hoặc tách `pnpm dev:web` / `pnpm dev:api` khi cần).
+Chi tiết endpoint, cookie và mã lỗi xem [đặc tả xác thực & phiên](docs/specs/auth-and-sessions.md). `/api/v1/me` trả `user`, danh sách `permissions` hiệu lực và `projects` (theo membership; hiện rỗng cho tới Phase 2). OpenAPI JSON ở `GET /api/v1/openapi.json` chỉ bật khi `OPENAPI_ENABLED=true` và ngoài production.
+
+Sinh lại OpenAPI và client web sau khi đổi contract API:
+
+```bash
+pnpm openapi:generate   # ghi apps/web/src/lib/api/{openapi.json,generated.ts}
+```
+
+Web ở 1C vẫn là màn hình khung; UI đăng nhập và AppShell được làm ở 1D. Chỉ chạy một lệnh dev tại một thời điểm (`pnpm dev`, hoặc tách `pnpm dev:web` / `pnpm dev:api` khi cần).
 
 ## Kiểm tra
 

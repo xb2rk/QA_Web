@@ -10,7 +10,7 @@ const dbConnection = createDatabase(env.DATABASE_URL);
 const identityProvider =
   env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? new GoogleIdentityProvider(env) : null;
 
-const app = buildServer({
+const app = await buildServer({
   env,
   db: dbConnection.db,
   identityProvider,
