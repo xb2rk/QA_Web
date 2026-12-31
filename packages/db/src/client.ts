@@ -18,6 +18,10 @@ export function createDatabase(databaseUrl: string): DatabaseConnection {
     waitForConnections: true,
     timezone: 'Z',
     supportBigNumbers: true,
+    // MySQL 8 caching_sha2_password cần RSA public key ở lần đăng nhập đầu
+    // qua kết nối không TLS. Chỉ bật trên mạng tin cậy (localhost/Docker network);
+    // production đi qua mạng không tin cậy phải dùng TLS (ssl) thay thế.
+    allowPublicKeyRetrieval: true,
   });
   const db = drizzle(pool, { schema, mode: 'default' });
 

@@ -4,6 +4,10 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Fixed — MySQL 8.4 caching_sha2_password làm migrate trong Docker exit 1 (2027-01-01)
+
+- **DB client**: thêm `allowPublicKeyRetrieval: true` vào cấu hình mysql2 pool (`packages/db/src/client.ts`). Trên MySQL 8.4 Docker mới khởi tạo, cache `caching_sha2_password` trống nên lần đăng nhập đầu của user `aether` cần RSA public key; mysql2 mặc định từ chối lấy key qua kết nối không TLS khiến service `migrate` (và API) chết ở query đầu tiên — đây là lỗi CI job docker gặp phải, còn local native thì không vì MySQL CLI đã đăng nhập trước làm nóng cache. Đã tái hiện bằng user/database mới trên MySQL native (cùng thông điệp lỗi) và kiểm chứng `packages/db/dist/cli-migrate.js` chạy thành công sau khi sửa. Chỉ bật trên mạng tin cậy (loopback/Docker network); production qua mạng không tin cậy phải dùng TLS.
+
 ### Added — Script setup MySQL native cho Windows (2027-01-01)
 
 - Thêm `scripts/setup-local-mysql.ps1`: cài Oracle.MySQL 8.4 qua winget nếu chưa có (UAC do người dùng duyệt), khởi tạo data dir trong `.local/mysql` (đã gitignore) bằng `--initialize-insecure`, chạy mysqld nền bind `127.0.0.1:3306`, tạo database `aether`/`aether_test` và user `aether/aether` khớp `.env.example`. Script idempotent (chạy lại không init lại data dir cũ), dừng mysqld bằng `-Stop` theo pid file, và không tự tạo `.env`. Đã kiểm chứng end-to-end trên máy dev: cài 8.4.9 qua winget, chạy script, `pnpm db:migrate` + `pnpm db:seed` thành công (bảng `users` có 3 tài khoản seed).
