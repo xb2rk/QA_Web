@@ -38,6 +38,7 @@ export const apiEnvSchema = z
     OPENAPI_ENABLED: booleanString,
     STORAGE_DRIVER: z.enum(['local']).default('local'),
     STORAGE_LOCAL_DIR: z.string().min(1).default('.local/storage'),
+    WEB_DIST_DIR: optionalString,
   })
   .superRefine((env, ctx) => {
     const addIssue = (path: string, message: string) => {

@@ -1,7 +1,7 @@
 # Kế hoạch kỹ thuật Phase 1 — Nền tảng
 
 - **Phiên bản:** 1.1
-- **Trạng thái:** 1A–1C xong; 1D đã xong Batch 0–3 (chờ commit/nghiệm thu); 1E còn Docker local/log/CI hoàn chỉnh (Debug hub + proxy `/health` đã làm trong 1D)
+- **Trạng thái:** 1A–1D đã commit; 1E đã triển khai (Dockerfile multi-stage, compose app+mysql, SPA served by API, log JSON, CI check+docker). Còn nghiệm thu thủ công 360/768/1440px và xác nhận flow Docker local.
 - **Liên quan:** [SAD](../architecture/sad.md), [Xác thực và phiên](auth-and-sessions.md), [Nền tảng giao diện](ui-foundation.md), [Roadmap](../roadmap.md)
 
 ## 1. Mục tiêu và cách chia batch
@@ -159,6 +159,6 @@ Quy tắc phụ thuộc:
 4. **1D — Batch 1:** brand/token/font, file-based routes, guard `beforeLoad`, sửa interaction states, cắt component/dependency chưa dùng; test router thật.
 5. **1D — Batch 2:** login, AppShell, Home/403/404; kiểm tra thủ công 360/768/1440 + bàn phím + hover/focus.
 6. **1D — Batch 3:** Debug hub + UI Kit gọn, proxy `/health`, production gating, dọn cuối, chạy `pnpm check`/`pnpm build`/OpenAPI và nghiệm thu.
-7. **1E:** Docker local, log, CI hoàn chỉnh, rà checklist Phase 1, chạy local một lệnh.
+7. **1E:** Docker local, log, CI hoàn chỉnh, rà checklist Phase 1, chạy local một lệnh. (đã triển khai 2026-12-31)
 
 Sau mỗi batch: cập nhật roadmap/CHANGELOG nếu cần, chạy `pnpm check` + `pnpm build`, dừng cho người dùng xem.

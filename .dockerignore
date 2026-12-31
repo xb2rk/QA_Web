@@ -1,0 +1,16 @@
+.git
+.github
+.local
+.vscode
+**/node_modules
+**/dist
+**/coverage
+**/.turbo
+**/*.log
+.env
+.env.*
+!.env.example
+apps/web/src/lib/api/generated.ts.bak
+docs
+Dockerfile
+infra/compose.yaml

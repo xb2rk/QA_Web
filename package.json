@@ -22,12 +22,14 @@
     "openapi:generate": "pnpm build:packages && pnpm --filter @aether/api openapi:export && pnpm --filter @aether/web openapi:generate",
     "test": "pnpm build:packages && vitest run",
     "check": "pnpm format:check && pnpm lint && pnpm boundaries && pnpm typecheck && pnpm test",
-    "db:up": "docker compose -f infra/compose.yaml up -d --wait",
+    "db:up": "docker compose -f infra/compose.yaml up -d --wait mysql",
     "db:down": "docker compose -f infra/compose.yaml down",
     "db:generate": "pnpm --filter @aether/db generate",
     "db:migrate": "pnpm build:packages && pnpm --filter @aether/db migrate",
     "db:reset": "pnpm build:packages && pnpm --filter @aether/db reset",
-    "db:seed": "pnpm build:packages && pnpm --filter @aether/db seed"
+    "db:seed": "pnpm build:packages && pnpm --filter @aether/db seed",
+    "docker:up": "docker compose -f infra/compose.yaml up --build",
+    "docker:down": "docker compose -f infra/compose.yaml down"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

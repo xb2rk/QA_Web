@@ -1,8 +1,11 @@
 import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { ApiEnv } from '@aether/config';
 import { apiErrorMessages, healthResponseSchema } from '@aether/contracts';
 import { checkDatabase, type Database } from '@aether/db';
 import cookie from '@fastify/cookie';
+import fastifyStatic from '@fastify/static';
 import fastifySwagger from '@fastify/swagger';
 import Fastify, { type FastifyError, type FastifyInstance } from 'fastify';
 import {
@@ -27,11 +30,29 @@ export interface BuildServerDeps {
   identityProvider: IdentityProvider | null;
   now?: () => Date;
   loadProjects?: ConstructorParameters<typeof AccessService>[0];
+  logger?: boolean;
 }
 
-export function createBaseServer(): FastifyInstance {
+export function createBaseServer(options?: { logger?: boolean }): FastifyInstance {
+  const logger = options?.logger
+    ? {
+        level: process.env.LOG_LEVEL ?? 'info',
+        redact: {
+          paths: [
+            'req.headers.authorization',
+            'req.headers.cookie',
+            'req.headers["set-cookie"]',
+            'req.body.password',
+            'req.body.token',
+            'req.body.secret',
+          ],
+          censor: '[REDACTED]',
+        },
+      }
+    : false;
+
   const app = Fastify({
-    logger: false,
+    logger,
     genReqId: () => randomUUID(),
   });
 
@@ -68,9 +89,16 @@ export function createBaseServer(): FastifyInstance {
   return app;
 }
 
+function resolveWebDistDir(env: ApiEnv): string | null {
+  if (!env.WEB_DIST_DIR) return null;
+  const dir = resolve(env.WEB_DIST_DIR);
+  return existsSync(resolve(dir, 'index.html')) ? dir : null;
+}
+
 export async function buildServer(deps: BuildServerDeps): Promise<FastifyInstance> {
-  const app = createBaseServer();
+  const app = createBaseServer({ logger: deps.logger ?? false });
   const now = deps.now ?? (() => new Date());
+  const webDistDir = resolveWebDistDir(deps.env);
 
   await app.register(cookie);
   registerOriginGuard(app, deps.env);
@@ -149,6 +177,33 @@ export async function buildServer(deps: BuildServerDeps): Promise<FastifyInstanc
     service: identityService,
     rateLimiter,
   });
+
+  if (webDistDir) {
+    await app.register(fastifyStatic, { root: webDistDir, wildcard: false });
+
+    app.setNotFoundHandler((request, reply) => {
+      const path = request.url.split('?')[0] ?? '/';
+      const isApiOrHealth =
+        path === '/api' ||
+        path.startsWith('/api/') ||
+        path === '/health' ||
+        path.startsWith('/health/');
+      const acceptsHtml = (request.headers.accept ?? '').includes('text/html');
+      const looksLikeAsset = /\.[a-zA-Z0-9]+$/.test(path);
+
+      if (
+        (request.method === 'GET' || request.method === 'HEAD') &&
+        !isApiOrHealth &&
+        !looksLikeAsset &&
+        acceptsHtml
+      ) {
+        return reply.type('text/html; charset=utf-8').sendFile('index.html');
+      }
+
+      const error = new AppError('NOT_FOUND', apiErrorMessages.NOT_FOUND, 404);
+      return reply.status(404).send(toErrorEnvelope(error, request.id));
+    });
+  }
 
   return app;
 }

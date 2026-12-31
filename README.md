@@ -9,7 +9,7 @@ Aether là nền tảng vận hành QA nội bộ, viết lại hoàn toàn từ
 - **Phase 1B:** MySQL + Drizzle migration, đăng nhập Google OIDC + dev login, session cookie `qa_session`, logout, khóa tài khoản, `admin:create`, test API với MySQL thật.
 - **Phase 1C:** access engine + ma trận quyền có test, `/api/v1/me` trả quyền hiệu lực, contract Zod dùng chung, OpenAPI và client web sinh tự động (`openapi-fetch`).
 - **Phase 1D:** đã hoàn tất làm lại theo hướng Aether Heritage sau audit (Batch 0–3), chờ commit/nghiệm thu người dùng: nhận diện AetherMark + lockup + phong cảnh login, system UI/Segoe UI, file-based routes + guard `beforeLoad`, AppShell/sidebar/header/footer, Home/403/404, Debug hub + UI Kit gọn, header search + hồ sơ; xem [đặc tả giao diện](docs/specs/ui-foundation.md) và [plan audit/làm lại](docs/superpowers/plans/2026-12-31-phase-1d-ui-foundation-rebuild.md).
-- **Phase 1E:** chưa triển khai phần còn lại (Docker local, log/CI hoàn chỉnh); Debug hub + Vite proxy `/health` đã làm trong 1D; xem [roadmap](docs/roadmap.md) và [kế hoạch kỹ thuật Phase 1](docs/specs/phase-1-technical-plan.md).
+- **Phase 1E:** có Dockerfile multi-stage (API phục vụ `apps/web/dist` cùng origin), Docker Compose local (`mysql` + `app`), log JSON Fastify/Pino có request id và redaction, CI GitHub Actions chuyên nghiệp (check + Docker build). Xem [roadmap](docs/roadmap.md) và [kế hoạch kỹ thuật Phase 1](docs/specs/phase-1-technical-plan.md).
 
 ## Yêu cầu
 
@@ -22,7 +22,7 @@ Aether là nền tảng vận hành QA nội bộ, viết lại hoàn toàn từ
 ```bash
 pnpm install
 cp .env.example .env
-pnpm db:up          # Docker Compose MySQL 8.4; bỏ qua nếu dùng MySQL native
+pnpm db:up          # chỉ khởi động MySQL 8.4 từ infra/compose.yaml
 pnpm db:migrate
 pnpm db:seed        # tài khoản mẫu để dùng dev login (chỉ local/test)
 pnpm dev
@@ -33,6 +33,17 @@ pnpm dev
 - Vite proxy `/api` sang API local.
 
 Nếu dùng MySQL native thay Docker: tạo database `aether`, trỏ `DATABASE_URL` trong `.env` tới MySQL đó rồi chạy `pnpm db:migrate`. `pnpm db:reset` xoá sạch dữ liệu và migrate lại, chỉ dùng ở local/test. Ở local có thể để trống `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` và dùng dev login (`POST /api/v1/debug/auth/login` với `Origin: http://localhost:3000` và body `{ "email": "admin@garena.vn" }`); tài khoản seed gồm `admin@garena.vn`, `qa@garena.vn`, `member@garena.vn`.
+
+### Docker local (SPA + API cùng origin)
+
+```bash
+docker compose -f infra/compose.yaml up --build
+```
+
+- App: http://localhost:3001 (API + web static cùng origin)
+- MySQL: localhost:3306 (user/password/db: `aether`/`aether`/`aether`, root password: `root`)
+- Compose local mặc định chạy `APP_ENV=development`, bật dev login/debug cho thuận tiện local; không dùng cấu hình này cho production.
+- Sau lần đầu có thể chạy migrate/seed từ host (trỏ `DATABASE_URL` tới `mysql://aether:aether@127.0.0.1:3306/aether`) hoặc chạy lệnh trong container app.
 
 Provision Admin thật (chạy sau migrate, không ghi đè email đã tồn tại):
 
@@ -64,7 +75,7 @@ pnpm build   # build toàn bộ app/package
   `TEST_DATABASE_URL="mysql://root@127.0.0.1:3306/aether_test" pnpm test`. Nếu thiếu biến này, nhóm test DB tự skip.
 - `pnpm boundaries`: chặn deep import `@aether/<pkg>/src/...` và import file nội bộ của feature/module khác.
 - Không dùng Playwright/E2E browser; giao diện kiểm tra thủ công theo checklist từng phase.
-- CI nhẹ chạy `pnpm check` và `pnpm build` kèm service MySQL 8.4.
+- CI GitHub Actions: chạy trên `push` vào `master/main`, trên mọi `pull_request`, và `workflow_dispatch`. Job `check` chạy format/lint/boundaries/typecheck/test/build + kiểm tra OpenAPI drift (MySQL 8.4 service). Job `docker` build Docker image. Không có `continue-on-error`; lỗi là fail.
 
 ## Cấu trúc
 

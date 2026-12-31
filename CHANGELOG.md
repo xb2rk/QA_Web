@@ -4,6 +4,13 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 1E: Docker, log JSON, CI chuyên nghiệp (2026-12-31)
+
+- **Docker**: thêm `Dockerfile` multi-stage (build packages + web + API), `.dockerignore`, và `infra/compose.yaml` có service `app` + `mysql` (healthcheck). API phục vụ SPA từ `WEB_DIST_DIR` cùng origin, có fallback `index.html` cho route SPA (không nuốt `/api/*`, `/health/*`).
+- **Config/API**: thêm `WEB_DIST_DIR` (optional) vào `@aether/config`; Fastify bật log JSON/Pino (redact header cookie/authorization và body nhạy cảm), tắt logger trong test.
+- **CI**: viết lại `.github/workflows/ci.yml` theo hướng rõ ràng — trigger `push` (`master/main`), `pull_request`, `workflow_dispatch`; `permissions: contents: read`; `concurrency` cancel-in-progress; không `continue-on-error`. Job `check` (MySQL 8.4 service) chạy format/lint/boundaries/typecheck/test/build + OpenAPI drift; job `docker` build image bằng Buildx.
+- **Script/Docs**: `db:up` chỉ bật MySQL; thêm `docker:up`/`docker:down`; cập nhật `.env.example`, README, plan Phase 1.
+
 ### Changed — UI Kit gallery đầy đủ (2026-12-31)
 
 - Mở rộng `/debug/ui-kit` thành gallery debug-only theo yêu cầu chủ sở hữu: thêm demo cho Input/Search/Textarea, Select, Dropdown, Checkbox, RadioGroup, Switch, Slider, Progress, Toggle, Dialog/Sheet/AlertDialog, Popover, Tooltip, Button/Badge, Toast/Empty/Error/Skeleton, Avatar/Breadcrumb/Pagination, Table mẫu và token thương hiệu.

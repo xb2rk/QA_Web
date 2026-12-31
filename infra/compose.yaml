@@ -16,5 +16,44 @@ services:
       timeout: 5s
       retries: 20
 
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      APP_ENV: development
+      PORT: 3001
+      HOST: 0.0.0.0
+      PUBLIC_APP_URL: http://localhost:3001
+      DATABASE_URL: mysql://aether:aether@mysql:3306/aether
+      GOOGLE_CLIENT_ID: ''
+      GOOGLE_CLIENT_SECRET: ''
+      ALLOWED_EMAIL_DOMAIN: garena.vn
+      SESSION_TTL_HOURS: 168
+      AUTH_COOKIE_SECURE: 'false'
+      DEV_AUTH_ENABLED: 'true'
+      DEBUG_TOOLS_ENABLED: 'true'
+      OPENAPI_ENABLED: 'false'
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_DIR: /app/.local/storage
+      WEB_DIST_DIR: /app/apps/web/dist
+    ports:
+      - '3001:3001'
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3001/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
 volumes:
   aether_mysql:
