@@ -6,11 +6,18 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",
+    "admin:create": "tsx src/cli/admin-create.ts",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "fastify": "catalog:"
+    "@aether/config": "workspace:*",
+    "@aether/db": "workspace:*",
+    "@fastify/cookie": "catalog:",
+    "drizzle-orm": "catalog:",
+    "fastify": "catalog:",
+    "openid-client": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",

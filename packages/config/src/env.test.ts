@@ -35,6 +35,17 @@ describe('loadApiEnv', () => {
     expect(env.DEV_AUTH_ENABLED).toBe(true);
   });
 
+  it('treats blank Google credentials in .env.example as unset locally', () => {
+    const env = loadApiEnv({
+      ...baseEnv,
+      GOOGLE_CLIENT_ID: '',
+      GOOGLE_CLIENT_SECRET: '',
+    });
+
+    expect(env.GOOGLE_CLIENT_ID).toBeUndefined();
+    expect(env.GOOGLE_CLIENT_SECRET).toBeUndefined();
+  });
+
   it('normalizes the allowed email domain', () => {
     const env = loadApiEnv({ ...baseEnv, ALLOWED_EMAIL_DOMAIN: ' @Garena.VN ' });
 

@@ -98,11 +98,11 @@ Quy tắc phụ thuộc:
 ## 6. Database Phase 1 (1B)
 
 - MySQL 8.4, InnoDB, `utf8mb4`, thời gian UTC.
-- Migration đánh số liền tiếp `0001_identity_foundation.sql`; dùng Drizzle Kit sinh SQL và `drizzle-orm/mysql2/migrator` để chạy. Không sửa migration đã áp dụng.
+- Migration đánh số liền tiếp từ `0000` theo Drizzle Kit; migration đầu tiên là `0000_identity_foundation.sql`, dùng Drizzle Kit sinh SQL và `drizzle-orm/mysql2/migrator` để chạy. Không sửa migration đã áp dụng.
 - Bảng 1B: `users`, `user_identities`, `sessions`, `auth_transactions`, `audit_events`.
 - Chi tiết cột: [auth-and-sessions](auth-and-sessions.md) mục 3. `audit_events` tối thiểu: `id`, `actor_user_id` (nullable), `action`, `target_type`, `target_id`, `metadata_json`, `request_id`, `created_at`; chỉ ghi thêm, không chứa secret/token/nội dung tệp.
-- Lệnh 1B: `pnpm db:up` (Docker Compose MySQL), `pnpm db:down`, `pnpm db:migrate`, `pnpm db:seed`, `pnpm db:reset` (chỉ local/test), `pnpm --filter @aether/api admin:create -- ...`.
-- Test DB: dùng MySQL 8.4 thật qua Docker/service CI; mỗi lần chạy dùng database test riêng, migrate từ DB trống, dọn giữa các test. Không dùng SQLite giả.
+- Lệnh 1B: `pnpm db:up` / `pnpm db:down` (Docker Compose MySQL, tuỳ chọn nếu đã có MySQL 8.4 native đặt `DATABASE_URL` trong `.env`), `pnpm db:migrate`, `pnpm db:seed`, `pnpm db:reset` (chỉ local/test), `pnpm --filter @aether/api admin:create -- ...`.
+- Test DB: dùng MySQL 8.4 thật qua Docker/service CI hoặc MySQL native; truyền `TEST_DATABASE_URL` cho database test riêng, migrate từ DB trống, dọn giữa các test. Không dùng SQLite giả; test DB tự skip khi thiếu biến nhưng CI luôn bật MySQL.
 
 ## 7. API contract và client (1C)
 
@@ -135,11 +135,11 @@ Quy tắc phụ thuộc:
 - Component test Testing Library chỉ cho pattern/form có logic; không snapshot tràn lan.
 - Không Playwright, không axe tự động, không coverage gate toàn repo ở Phase 1.
 - UI kiểm tra thủ công theo checklist từng batch; ghi kết quả vào PR/ghi chú UAT.
-- CI: `pnpm check`, `pnpm build`. Khi có test DB (từ 1B), thêm một job/service MySQL chạy `pnpm test:integration`; không chạy browser.
+- CI: `pnpm check`, `pnpm build`; từ 1B có service MySQL 8.4 và `TEST_DATABASE_URL` để chạy toàn bộ test integration; không chạy browser.
 
 ## 11. Chạy local và triển khai
 
-- Local: `pnpm install` → copy `.env.example` thành `.env` → (1B) `pnpm db:up && pnpm db:migrate && pnpm db:seed` → `pnpm dev`.
+- Local: `pnpm install` → copy `.env.example` thành `.env` → chuẩn bị MySQL 8.4 (Docker: `pnpm db:up`, hoặc MySQL native và sửa `DATABASE_URL`) → `pnpm db:migrate && pnpm db:seed` (hoặc `pnpm db:reset` cho DB local trống) → `pnpm dev`.
 - Web local: `http://localhost:3000`; API local: `http://127.0.0.1:3001` (Vite proxy `/api`).
 - Chạy một lệnh dev duy nhất mỗi lần; không chạy thêm watcher trùng cổng.
 - 1E: Dockerfile multi-stage, API phục vụ `apps/web/dist` cùng origin, `/health/live`, `/health/ready`, log JSON.

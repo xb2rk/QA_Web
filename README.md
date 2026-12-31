@@ -6,37 +6,55 @@ Aether là nền tảng vận hành QA nội bộ, viết lại hoàn toàn từ
 
 - **Phase 0:** đã chốt thiết kế và chính sách hàng đợi Server v1 (2026-12-31).
 - **Phase 1A:** đã dựng monorepo, tooling, CI nhẹ và ba đặc tả nền.
-- **Phase 1B–1E:** chưa triển khai; xem [roadmap](docs/roadmap.md) và [kế hoạch kỹ thuật Phase 1](docs/specs/phase-1-technical-plan.md).
+- **Phase 1B:** MySQL + Drizzle migration, đăng nhập Google OIDC + dev login, session cookie `qa_session`, logout, khóa tài khoản, `admin:create`, test API với MySQL thật.
+- **Phase 1C–1E:** chưa triển khai; xem [roadmap](docs/roadmap.md) và [kế hoạch kỹ thuật Phase 1](docs/specs/phase-1-technical-plan.md).
 
 ## Yêu cầu
 
 - Node 22 trở lên (`.nvmrc` ghim 22)
 - pnpm 12
+- MySQL 8.4 (dùng Docker Compose có sẵn, hoặc MySQL native)
 
 ## Chạy local
 
 ```bash
 pnpm install
 cp .env.example .env
+pnpm db:up          # Docker Compose MySQL 8.4; bỏ qua nếu dùng MySQL native
+pnpm db:migrate
+pnpm db:seed        # tài khoản mẫu để dùng dev login (chỉ local/test)
 pnpm dev
 ```
 
 - Web: http://localhost:3000
-- API: http://127.0.0.1:3001 (`GET /health/live`)
+- API: http://127.0.0.1:3001 (`GET /health/live`, `GET /health/ready`)
 - Vite proxy `/api` sang API local.
 
-Ở Batch 1A, web mới là màn hình khung và API mới có health check; DB, đăng nhập và giao diện thật được thêm ở 1B–1D. Chỉ chạy một lệnh dev tại một thời điểm (`pnpm dev`, hoặc tách `pnpm dev:web` / `pnpm dev:api` khi cần).
+Nếu dùng MySQL native thay Docker: tạo database `aether`, trỏ `DATABASE_URL` trong `.env` tới MySQL đó rồi chạy `pnpm db:migrate`. `pnpm db:reset` xoá sạch dữ liệu và migrate lại, chỉ dùng ở local/test. Ở local có thể để trống `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` và dùng dev login (`POST /api/v1/debug/auth/login` với `Origin: http://localhost:3000` và body `{ "email": "admin@garena.vn" }`); tài khoản seed gồm `admin@garena.vn`, `qa@garena.vn`, `member@garena.vn`.
+
+Provision Admin thật (chạy sau migrate, không ghi đè email đã tồn tại):
+
+```bash
+pnpm --filter @aether/api admin:create -- \
+  --email admin@garena.vn \
+  --name "Quản trị Aether" \
+  --role admin
+```
+
+Chi tiết endpoint, cookie và mã lỗi xem [đặc tả xác thực & phiên](docs/specs/auth-and-sessions.md). Web ở 1B vẫn là màn hình khung; UI đăng nhập và AppShell được làm ở 1D. Chỉ chạy một lệnh dev tại một thời điểm (`pnpm dev`, hoặc tách `pnpm dev:web` / `pnpm dev:api` khi cần).
 
 ## Kiểm tra
 
 ```bash
-pnpm check   # format check, lint, boundary, typecheck, unit test
+pnpm check   # format check, lint, boundary, typecheck, unit + integration test
 pnpm build   # build toàn bộ app/package
 ```
 
+- Test integration DB/API cần MySQL 8.4 thật và biến `TEST_DATABASE_URL`, ví dụ:
+  `TEST_DATABASE_URL="mysql://root@127.0.0.1:3306/aether_test" pnpm test`. Nếu thiếu biến này, nhóm test DB tự skip.
 - `pnpm boundaries`: chặn deep import `@aether/<pkg>/src/...` và import file nội bộ của feature/module khác.
 - Không dùng Playwright/E2E browser; giao diện kiểm tra thủ công theo checklist từng phase.
-- CI nhẹ chạy `pnpm check` và `pnpm build`.
+- CI nhẹ chạy `pnpm check` và `pnpm build` kèm service MySQL 8.4.
 
 ## Cấu trúc
 

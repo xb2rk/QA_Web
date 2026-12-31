@@ -39,8 +39,12 @@ function featureKey(file, base) {
 }
 
 function isPublicIndex(target, base, owner) {
-  const rel = toPosix(relative(root, target));
-  return rel === `${base}/${owner}/index.ts` || rel === `${base}/${owner}/index.tsx`;
+  const rel = toPosix(relative(root, target)).replace(/\.(?:js|jsx)$/, '');
+  return (
+    rel === `${base}/${owner}/index` ||
+    rel === `${base}/${owner}/index.ts` ||
+    rel === `${base}/${owner}/index.tsx`
+  );
 }
 
 const importPatterns = [

@@ -136,7 +136,7 @@ Giao dịch đăng nhập thất bại ghi audit `auth.login_failed` với `reas
 
 - Tên: `qa_session`.
 - Thuộc tính: `HttpOnly; SameSite=Lax; Path=/`; `Secure` khi `AUTH_COOKIE_SECURE=true`; **không** đặt `Domain`.
-- `Max-Age` bằng `SESSION_TTL_HOURS`.
+- `Max-Age` bằng `SESSION_TTL_HOURS × 3600` giây.
 - Thời hạn tuyệt đối, không trượt theo hoạt động, không xoay token trong MVP.
 - Đăng xuất: `POST /api/v1/auth/logout` đánh dấu `revoked_at` và xoá cookie. Idempotent: không có phiên hợp lệ vẫn trả `204`.
 - API trả `401` khi cookie thiếu, hết hạn hoặc đã thu hồi (`AUTH_REQUIRED`); tài khoản bị khóa trả `401` `AUTH_ACCOUNT_LOCKED`. Tài khoản bị khóa phải bị thu hồi toàn bộ session trong cùng transaction với thao tác khóa.

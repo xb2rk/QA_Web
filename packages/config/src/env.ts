@@ -11,15 +11,25 @@ export const appEnvSchema = z.enum(['development', 'test', 'production']);
 
 export type AppEnv = z.infer<typeof appEnvSchema>;
 
+const optionalString = z.preprocess(
+  (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+  z.string().min(1).optional(),
+);
+
+const optionalUrl = z.preprocess(
+  (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+  z.url().optional(),
+);
+
 export const apiEnvSchema = z
   .object({
     APP_ENV: appEnvSchema.default('development'),
     PORT: z.coerce.number().int().min(1).max(65535).default(3001),
     PUBLIC_APP_URL: z.url(),
     DATABASE_URL: z.string().min(1).startsWith('mysql://'),
-    GOOGLE_CLIENT_ID: z.string().min(1).optional(),
-    GOOGLE_CLIENT_SECRET: z.string().min(1).optional(),
-    GOOGLE_REDIRECT_URI: z.url().optional(),
+    GOOGLE_CLIENT_ID: optionalString,
+    GOOGLE_CLIENT_SECRET: optionalString,
+    GOOGLE_REDIRECT_URI: optionalUrl,
     ALLOWED_EMAIL_DOMAIN: z.string().min(1).default('garena.vn'),
     SESSION_TTL_HOURS: z.coerce.number().int().min(1).max(720).default(168),
     AUTH_COOKIE_SECURE: booleanString,

@@ -4,6 +4,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 1B (2026-12-31)
+
+- `packages/db`: Drizzle schema + migration `0000_identity_foundation.sql` cho `users`, `user_identities`, `sessions`, `auth_transactions`, `audit_events`; client MySQL, migrate/reset/seed an toàn (chặn production ở reset/seed), CLI `db:migrate`, `db:reset`, `db:seed`.
+- `apps/api`: module `identity` với Google OIDC Authorization Code + PKCE (server-side, `openid-client`), đăng nhập chỉ cho tài khoản đã provision, session cookie `qa_session` (`HttpOnly; SameSite=Lax; Path=/`, TTL tuyệt đối, không xoay token), `/api/v1/me`, logout thu hồi phiên, audit `auth.login_succeeded`/`auth.login_failed`/`auth.logout`, rate limit 30 request/5 phút/IP, kiểm tra `Origin` cho request ghi, envelope lỗi + `x-request-id`, `/health/ready`.
+- Module `debug`: dev login ngoài production khi bật `DEV_AUTH_ENABLED` + `DEBUG_TOOLS_ENABLED`; trả 404 ngoài điều kiện cho phép.
+- CLI `pnpm --filter @aether/api admin:create -- --email ... --name ... --role ...` (mặc định `admin`, chuẩn hoá email, chống trùng); `packages/config` nạp `.env` root và cho phép để trống credential Google ở local.
+- Test: unit cho config/validation/auth-crypto/provisioning; integration với MySQL 8.4 thật + fake IdP cho toàn bộ luồng auth/session; `infra/compose.yaml` MySQL 8.4; CI có service MySQL và `TEST_DATABASE_URL`.
+
 ### Added — Phase 1A (2026-12-31)
 
 - Dựng monorepo pnpm cho Aether: `apps/web`, `apps/api`, `packages/{config,contracts,domain,access,db}`.

@@ -1,0 +1,400 @@
+import { randomUUID } from 'node:crypto';
+import type { ApiEnv } from '@aether/config';
+import type { Database, SystemRole, User, UserStatus } from '@aether/db';
+import { writeAuditEvent } from '../../lib/audit.js';
+import { createOpaqueToken, generateAuthSecrets, sha256Hex } from '../../lib/auth-crypto.js';
+import { authError } from '../../lib/errors.js';
+import {
+  isEmailAllowed,
+  isValidEmail,
+  normalizeEmail,
+  sanitizeReturnTo,
+} from '../../lib/validation.js';
+import type { IdentityProvider } from './provider.js';
+import * as repository from './repository.js';
+
+const AUTH_TRANSACTION_TTL_MS = 10 * 60 * 1000;
+const SESSION_TOUCH_INTERVAL_MS = 5 * 60 * 1000;
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  displayName: string;
+  systemRole: SystemRole;
+  status: UserStatus;
+}
+
+export interface IdentityServiceOptions {
+  db: Database;
+  env: ApiEnv;
+  identityProvider: IdentityProvider | null;
+  now?: () => Date;
+}
+
+function toAuthUser(user: User): AuthUser {
+  return {
+    id: user.id,
+    email: user.email,
+    displayName: user.displayName,
+    systemRole: user.systemRole,
+    status: user.status,
+  };
+}
+
+export class IdentityService {
+  private readonly db: Database;
+  private readonly env: ApiEnv;
+  private readonly provider: IdentityProvider | null;
+  private readonly now: () => Date;
+
+  constructor(options: IdentityServiceOptions) {
+    this.db = options.db;
+    this.env = options.env;
+    this.provider = options.identityProvider;
+    this.now = options.now ?? (() => new Date());
+  }
+
+  isGoogleConfigured(): boolean {
+    return this.provider !== null;
+  }
+
+  async startGoogleLogin(input: {
+    returnTo: string | undefined;
+  }): Promise<{ url: string; state: string }> {
+    if (!this.provider) {
+      throw authError('AUTH_NOT_CONFIGURED', 503);
+    }
+
+    const now = this.now();
+    const secrets = generateAuthSecrets();
+
+    await repository.insertAuthTransaction(this.db, {
+      id: randomUUID(),
+      stateHash: sha256Hex(secrets.state),
+      nonce: secrets.nonce,
+      codeVerifier: secrets.codeVerifier,
+      returnTo: sanitizeReturnTo(input.returnTo),
+      createdAt: now,
+      expiresAt: new Date(now.getTime() + AUTH_TRANSACTION_TTL_MS),
+      consumedAt: null,
+    });
+
+    try {
+      const url = await this.provider.buildAuthorizationUrl({
+        redirectUri: this.env.GOOGLE_REDIRECT_URI,
+        state: secrets.state,
+        nonce: secrets.nonce,
+        codeChallenge: secrets.codeChallenge,
+      });
+      return { url, state: secrets.state };
+    } catch {
+      throw authError('AUTH_CALLBACK_FAILED', 502);
+    }
+  }
+
+  async handleGoogleCallback(input: {
+    code: string | undefined;
+    state: string | undefined;
+    stateCookie: string | undefined;
+    currentUrl: URL;
+    userAgent: string | undefined;
+    requestId: string;
+  }): Promise<{ returnTo: string; sessionToken: string }> {
+    const now = this.now();
+
+    if (!this.provider) {
+      return this.failLogin('AUTH_NOT_CONFIGURED', {
+        requestId: input.requestId,
+        statusCode: 503,
+      });
+    }
+
+    if (!input.state || !input.stateCookie || input.state !== input.stateCookie) {
+      return this.failLogin('AUTH_STATE_INVALID', {
+        requestId: input.requestId,
+        statusCode: 400,
+      });
+    }
+
+    const transaction = await repository.consumeAuthTransaction(
+      this.db,
+      sha256Hex(input.state),
+      now,
+    );
+    if (!transaction) {
+      return this.failLogin('AUTH_STATE_INVALID', {
+        requestId: input.requestId,
+        statusCode: 400,
+      });
+    }
+
+    if (!input.code) {
+      return this.failLogin('AUTH_CALLBACK_FAILED', {
+        requestId: input.requestId,
+        statusCode: 502,
+      });
+    }
+
+    let claims;
+    try {
+      claims = await this.provider.exchangeCode({
+        code: input.code,
+        state: input.state,
+        nonce: transaction.nonce,
+        codeVerifier: transaction.codeVerifier,
+        redirectUri: this.env.GOOGLE_REDIRECT_URI,
+        currentUrl: input.currentUrl,
+      });
+    } catch {
+      return this.failLogin('AUTH_CALLBACK_FAILED', {
+        requestId: input.requestId,
+        statusCode: 502,
+      });
+    }
+
+    if (!claims.emailVerified) {
+      return this.failLogin('AUTH_EMAIL_NOT_VERIFIED', {
+        requestId: input.requestId,
+        statusCode: 403,
+      });
+    }
+
+    const email = normalizeEmail(claims.email);
+    if (!isValidEmail(email) || !isEmailAllowed(email, this.env.ALLOWED_EMAIL_DOMAIN)) {
+      return this.failLogin('AUTH_EMAIL_DOMAIN_NOT_ALLOWED', {
+        requestId: input.requestId,
+        statusCode: 403,
+      });
+    }
+
+    if (!claims.issuer || !claims.subject) {
+      return this.failLogin('AUTH_CALLBACK_FAILED', {
+        requestId: input.requestId,
+        statusCode: 502,
+      });
+    }
+
+    let user: User;
+    const identity = await repository.findIdentity(
+      this.db,
+      'google',
+      claims.issuer,
+      claims.subject,
+    );
+
+    if (identity) {
+      const foundUser = await repository.findUserById(this.db, identity.userId);
+      if (!foundUser) {
+        return this.failLogin('AUTH_CALLBACK_FAILED', {
+          requestId: input.requestId,
+          statusCode: 502,
+        });
+      }
+      if (foundUser.status !== 'active') {
+        return this.failLogin('AUTH_ACCOUNT_LOCKED', {
+          requestId: input.requestId,
+          actorUserId: foundUser.id,
+        });
+      }
+      user = foundUser;
+    } else {
+      const foundUser = await repository.findUserByEmail(this.db, email);
+      if (!foundUser) {
+        return this.failLogin('AUTH_ACCOUNT_NOT_PROVISIONED', {
+          requestId: input.requestId,
+        });
+      }
+
+      const existingIdentity = await repository.findIdentityByUserAndProvider(
+        this.db,
+        foundUser.id,
+        'google',
+      );
+      if (existingIdentity) {
+        return this.failLogin('AUTH_IDENTITY_MISMATCH', {
+          requestId: input.requestId,
+          actorUserId: foundUser.id,
+        });
+      }
+
+      if (foundUser.status !== 'active') {
+        return this.failLogin('AUTH_ACCOUNT_LOCKED', {
+          requestId: input.requestId,
+          actorUserId: foundUser.id,
+        });
+      }
+
+      await repository.insertIdentity(this.db, {
+        id: randomUUID(),
+        userId: foundUser.id,
+        provider: 'google',
+        issuer: claims.issuer,
+        subject: claims.subject,
+        emailAtLink: email,
+        createdAt: now,
+      });
+      user = foundUser;
+    }
+
+    const session = await this.createSession(user, {
+      userAgent: input.userAgent,
+      requestId: input.requestId,
+      now,
+      method: 'google',
+    });
+
+    return {
+      returnTo: sanitizeReturnTo(transaction.returnTo),
+      sessionToken: session.token,
+    };
+  }
+
+  async authenticateSession(token: string | undefined): Promise<AuthUser> {
+    if (!token) {
+      throw authError('AUTH_REQUIRED', 401);
+    }
+
+    const now = this.now();
+    const row = await repository.findSessionWithUserByTokenHash(this.db, sha256Hex(token));
+
+    if (!row || row.session.revokedAt || row.session.expiresAt.getTime() <= now.getTime()) {
+      throw authError('AUTH_REQUIRED', 401);
+    }
+
+    if (row.user.status !== 'active') {
+      throw authError('AUTH_ACCOUNT_LOCKED', 401);
+    }
+
+    if (
+      !row.session.lastSeenAt ||
+      now.getTime() - row.session.lastSeenAt.getTime() > SESSION_TOUCH_INTERVAL_MS
+    ) {
+      await repository.touchSession(this.db, row.session.id, now);
+    }
+
+    return toAuthUser(row.user);
+  }
+
+  async logout(token: string | undefined, requestId: string): Promise<void> {
+    if (!token) {
+      return;
+    }
+
+    const session = await repository.findSessionByTokenHash(this.db, sha256Hex(token));
+    if (!session) {
+      return;
+    }
+
+    const now = this.now();
+    if (!session.revokedAt) {
+      await repository.revokeSession(this.db, session.id, now);
+    }
+
+    await writeAuditEvent(
+      this.db,
+      {
+        actorUserId: session.userId,
+        action: 'auth.logout',
+        targetType: 'session',
+        targetId: session.id,
+        requestId,
+      },
+      now,
+    );
+  }
+
+  async loginWithDev(input: {
+    email: string;
+    userAgent: string | undefined;
+    requestId: string;
+  }): Promise<{ user: AuthUser; sessionToken: string }> {
+    const email = normalizeEmail(input.email);
+    if (!isValidEmail(email)) {
+      throw authError('VALIDATION_ERROR', 400);
+    }
+    if (!isEmailAllowed(email, this.env.ALLOWED_EMAIL_DOMAIN)) {
+      throw authError('AUTH_EMAIL_DOMAIN_NOT_ALLOWED', 403);
+    }
+
+    const user = await repository.findUserByEmail(this.db, email);
+    if (!user) {
+      throw authError('AUTH_ACCOUNT_NOT_PROVISIONED', 403);
+    }
+    if (user.status !== 'active') {
+      throw authError('AUTH_ACCOUNT_LOCKED', 403);
+    }
+
+    const now = this.now();
+    const session = await this.createSession(user, {
+      userAgent: input.userAgent,
+      requestId: input.requestId,
+      now,
+      method: 'dev',
+    });
+
+    return { user: toAuthUser(user), sessionToken: session.token };
+  }
+
+  private async createSession(
+    user: User,
+    input: {
+      userAgent: string | undefined;
+      requestId: string;
+      now: Date;
+      method: 'google' | 'dev';
+    },
+  ): Promise<{ token: string; sessionId: string }> {
+    const token = createOpaqueToken(32);
+    const sessionId = randomUUID();
+
+    await repository.insertSession(this.db, {
+      id: sessionId,
+      userId: user.id,
+      tokenHash: sha256Hex(token),
+      createdAt: input.now,
+      expiresAt: new Date(input.now.getTime() + this.env.SESSION_TTL_HOURS * 60 * 60 * 1000),
+      revokedAt: null,
+      lastSeenAt: null,
+      userAgent: input.userAgent ? input.userAgent.slice(0, 512) : null,
+    });
+
+    await repository.updateLastLogin(this.db, user.id, input.now);
+    await writeAuditEvent(
+      this.db,
+      {
+        actorUserId: user.id,
+        action: 'auth.login_succeeded',
+        targetType: 'session',
+        targetId: sessionId,
+        metadata: { method: input.method },
+        requestId: input.requestId,
+      },
+      input.now,
+    );
+
+    return { token, sessionId };
+  }
+
+  private async failLogin(
+    code: string,
+    options: {
+      requestId: string;
+      statusCode?: number;
+      actorUserId?: string | null;
+    },
+  ): Promise<never> {
+    await writeAuditEvent(
+      this.db,
+      {
+        actorUserId: options.actorUserId ?? null,
+        action: 'auth.login_failed',
+        targetType: 'auth',
+        targetId: 'google_callback',
+        metadata: { reasonCode: code },
+        requestId: options.requestId,
+      },
+      this.now(),
+    );
+    throw authError(code, options.statusCode ?? 403);
+  }
+}
