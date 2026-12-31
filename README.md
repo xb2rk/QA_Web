@@ -8,7 +8,8 @@ Aether là nền tảng vận hành QA nội bộ, viết lại hoàn toàn từ
 - **Phase 1A:** đã dựng monorepo, tooling, CI nhẹ và ba đặc tả nền.
 - **Phase 1B:** MySQL + Drizzle migration, đăng nhập Google OIDC + dev login, session cookie `qa_session`, logout, khóa tài khoản, `admin:create`, test API với MySQL thật.
 - **Phase 1C:** access engine + ma trận quyền có test, `/api/v1/me` trả quyền hiệu lực, contract Zod dùng chung, OpenAPI và client web sinh tự động (`openapi-fetch`).
-- **Phase 1D–1E:** chưa triển khai; xem [roadmap](docs/roadmap.md) và [kế hoạch kỹ thuật Phase 1](docs/specs/phase-1-technical-plan.md).
+- **Phase 1D:** đã hoàn tất làm lại theo hướng Aether Heritage sau audit (Batch 0–3), chờ commit/nghiệm thu người dùng: nhận diện AetherMark + lockup + phong cảnh login, system UI/Segoe UI, file-based routes + guard `beforeLoad`, AppShell/sidebar/header/footer, Home/403/404, Debug hub + UI Kit gọn, header search + hồ sơ; xem [đặc tả giao diện](docs/specs/ui-foundation.md) và [plan audit/làm lại](docs/superpowers/plans/2026-12-31-phase-1d-ui-foundation-rebuild.md).
+- **Phase 1E:** chưa triển khai phần còn lại (Docker local, log/CI hoàn chỉnh); Debug hub + Vite proxy `/health` đã làm trong 1D; xem [roadmap](docs/roadmap.md) và [kế hoạch kỹ thuật Phase 1](docs/specs/phase-1-technical-plan.md).
 
 ## Yêu cầu
 
@@ -50,7 +51,7 @@ Sinh lại OpenAPI và client web sau khi đổi contract API:
 pnpm openapi:generate   # ghi apps/web/src/lib/api/{openapi.json,generated.ts}
 ```
 
-Web ở 1C vẫn là màn hình khung; UI đăng nhập và AppShell được làm ở 1D. Chỉ chạy một lệnh dev tại một thời điểm (`pnpm dev`, hoặc tách `pnpm dev:web` / `pnpm dev:api` khi cần).
+Sau khi hoàn tất làm lại Phase 1D, web mở tại `http://localhost:3000` với màn hình đăng nhập (Google hoặc khối “Công cụ phát triển” khi local/test bật dev login). Sau khi đăng nhập, AppShell hiển thị menu theo metadata route và quyền từ `/me`. Khi `VITE_ENABLE_DEBUG=true` ngoài production có `/debug` (Debug hub: phiên/quyền, health, tài khoản dev) và `/debug/ui-kit` lồng trong đó; production trả 404 cho `/debug*`. Chỉ chạy một lệnh dev tại một thời điểm (`pnpm dev`, hoặc tách `pnpm dev:web` / `pnpm dev:api` khi cần).
 
 ## Kiểm tra
 

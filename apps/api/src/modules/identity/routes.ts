@@ -1,6 +1,7 @@
 import type { ApiEnv } from '@aether/config';
 import {
   apiErrorSchema,
+  authConfigResponseSchema,
   googleCallbackQuerySchema,
   googleStartQuerySchema,
 } from '@aether/contracts';
@@ -32,6 +33,20 @@ export function registerIdentityRoutes(app: FastifyInstance, deps: IdentityRoute
       throw authError('RATE_LIMITED', 429);
     }
   };
+
+  typedApp.get(
+    '/api/v1/auth/config',
+    {
+      schema: {
+        tags: ['auth'],
+        summary: 'Public auth capability flags',
+        response: {
+          200: authConfigResponseSchema,
+        },
+      },
+    },
+    async () => deps.service.getAuthConfig(),
+  );
 
   typedApp.get(
     '/api/v1/auth/google/start',

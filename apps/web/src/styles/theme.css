@@ -1,0 +1,108 @@
+/*
+ * Design tokens Aether Heritage (Tailwind v4 `@theme`).
+ * Toàn bộ màu là token ngữ nghĩa; khi có dark theme chỉ cần override các biến này
+ * trong `[data-theme='dark']` (chưa làm vì Phase 1 chỉ có giao diện sáng).
+ */
+@theme {
+  /* Aether Heritage: chữ system UI / Segoe UI như bản QA_Web gốc, không self-host font. */
+  --font-sans:
+    'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Thương hiệu + nền + chữ */
+  --color-brand: #08756e;
+  --color-brand-pressed: #075f59;
+  --color-brand-tint: #e1f3ef;
+  --color-brand-selected: #c9eae4;
+  --color-page: #f3f6f7;
+  --color-surface: #ffffff;
+  --color-soft: #f6f9fa;
+  --color-hover: #eaf1f3;
+  --color-line: #dce5e8;
+  --color-control-border: #b4c8ce;
+  --color-edge: #718890;
+  --color-ink: #182d3b;
+  --color-body: #324d59;
+  --color-muted: #4b6470;
+  --color-subtle: #546d78;
+
+  /* Trạng thái */
+  --color-success: #146847;
+  --color-success-soft: #e3f5ea;
+  --color-warning: #834a08;
+  --color-warning-soft: #fff2d9;
+  --color-danger: #aa302c;
+  --color-danger-soft: #fdebea;
+  --color-info: #305d93;
+  --color-info-soft: #eaf1fc;
+  --color-cal-weekend: #e9f0f3;
+  --color-cal-holiday: #fdecec;
+  --color-cal-holiday-border: #e5a0a0;
+
+  /* Trang đăng nhập */
+  --color-cover-1: #ceedeb;
+  --color-cover-2: #fbf8e9;
+  --color-cover-3: #f5e9cc;
+
+  /* Sidebar navy */
+  --color-nav: #102532;
+  --color-nav-hover: #1b3946;
+  --color-nav-active: #24515b;
+  --color-nav-text: #c0d4da;
+  --color-mint: #76dfcf;
+
+  /* Debug (accent nâu) */
+  --color-debug: #d9a066;
+  --color-debug-bright: #f2d4b1;
+  --color-debug-strong: #7a4a1f;
+  --color-debug-soft: #f8ecdf;
+  --color-debug-nav-hover: #35271d;
+  --color-debug-nav-active: #4a3424;
+
+  /* Bo góc, bóng, chuyển động */
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --shadow-panel: 0 8px 28px rgb(24 45 59 / 0.08);
+  --animate-fade-in: fade-in 150ms ease-out;
+  --animate-page-in: page-in 250ms ease-out both;
+  --animate-login-fade-up: page-in 250ms ease-out 60ms both;
+  --animate-slide-in-left: slide-in-left 220ms ease-out;
+  --animate-slide-in-right: slide-in-right 220ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # Kế hoạch kỹ thuật Phase 1 — Nền tảng
 
-- **Phiên bản:** 1.0
-- **Trạng thái:** Batch 1A–1C đã dựng; 1D–1E chưa triển khai
+- **Phiên bản:** 1.1
+- **Trạng thái:** 1A–1C xong; 1D đã xong Batch 0–3 (chờ commit/nghiệm thu); 1E còn Docker local/log/CI hoàn chỉnh (Debug hub + proxy `/health` đã làm trong 1D)
 - **Liên quan:** [SAD](../architecture/sad.md), [Xác thực và phiên](auth-and-sessions.md), [Nền tảng giao diện](ui-foundation.md), [Roadmap](../roadmap.md)
 
 ## 1. Mục tiêu và cách chia batch
@@ -13,7 +13,7 @@ Phase 1 tạo nền tảng chạy được, chưa làm nghiệp vụ dự án/y�
 | 1A | Repo, tooling, CI nhẹ, tài liệu nền | P1-01, P1-02, một phần P1-10 | Clone sạch cài được; `pnpm check`, `pnpm build` xanh; ba đặc tả nền đã viết |
 | 1B | MySQL, migration, auth, session, admin CLI | P1-03, P1-04 | Đăng nhập/đăng xuất/khóa tài khoản chạy; test API auth với DB thật |
 | 1C | Access engine, `/me`, API contract, OpenAPI, client sinh tự động | P1-05, P1-06 | Ma trận quyền có test; client web không lệch OpenAPI |
-| 1D | Design system, login page, AppShell, router, menu theo quyền | P1-07, P1-08 | UI nền dùng được ở 360/768/1440; menu đúng quyền |
+| 1D | Design system Aether Heritage, login, AppShell, file-based routes, guard `beforeLoad`, menu theo quyền (làm lại sau audit) | P1-07, P1-08 | UI nền dùng được ở 360/768/1440 có kiểm chứng thủ công; không còn code/pattern chưa dùng; guard không loop |
 | 1E | Debug nền, health/ready, Docker local, log, rà phase | P1-09, P1-10 | Bản production không có debug; chạy local một lệnh; checklist Phase 1 đạt |
 
 Không làm trước nghiệp vụ của Phase 2–5.
@@ -57,8 +57,8 @@ Quy tắc phụ thuộc:
 | API | Fastify 5 | Zod validate, OpenAPI ở 1C |
 | Auth | `openid-client` | Authorization Code + PKCE, session opaque |
 | Database | MySQL 8.4, Drizzle ORM + mysql2 | Migration SQL; MySQL thật khi test integration |
-| Web | React 19, Vite 8, TanStack Router, TanStack Query, TanStack Table, React Hook Form + Zod | Không dùng React Router cũ |
-| UI | Tailwind CSS v4, shadcn/ui (Radix), Lucide, Motion, Inter self-host | shadcn thật, không viết tay bản rút gọn |
+| Web | React 19, Vite 8, TanStack Router (file-based), TanStack Query, React Hook Form + Zod | Không dùng React Router cũ; TanStack Table chỉ thêm khi DataTable được dùng thật |
+| UI | Tailwind CSS v4, shadcn/ui (Radix), Lucide, system UI/Segoe UI | shadcn thật, không viết tay bản rút gọn; không self-host Inter |
 | Test | Vitest, Testing Library | Không Playwright/E2E browser; không snapshot tràn lan |
 | Chất lượng | ESLint 10 flat + Prettier 3 + boundary script | Không Biome |
 | CI | GitHub Actions (hoặc CI tương đương) | Lint/format/typecheck/unit/build; DB integration job khi có 1B |
@@ -116,19 +116,23 @@ Quy tắc phụ thuộc:
 
 ## 8. Web foundation (1D)
 
-- Tailwind v4 CSS-first; token trong `apps/web/src/styles/tokens.css` (hoặc tương đương), không hardcode mã màu.
-- shadcn/Radix component đặt ở `apps/web/src/components/ui`; pattern ở `components/patterns`; layout ở `app/layouts`.
-- TanStack Router: route metadata có title/icon/capability/navGroup; menu sinh tự động. Search params có kiểu cho bộ lọc/tab/ngày.
-- TanStack Query: server state; không copy vào store toàn cục. React Hook Form + Zod cho form.
-- `AppShell`: sidebar thu gọn/mở rộng + drawer mobile, topbar, footer gọn. Không ProjectSwitcher toàn cục; dự án trên URL.
+- Hướng giao diện **Aether Heritage**: khôi phục AetherMark, lockup, phong cảnh trang đăng nhập, hệ màu teal/navy và chữ system UI/Segoe UI từ bản cũ; dựng lại bằng Tailwind v4 + shadcn/Radix, không copy mã cũ.
+- Tailwind v4 CSS-first: token ngữ nghĩa + animation trong `apps/web/src/styles/theme.css`, base/focus/smooth-scroll/reduced-motion trong `apps/web/src/styles/base.css` (`@layer base`), `styles/index.css` chỉ import; không hardcode mã màu. Mọi control click được có `cursor-pointer`, hover, active, `focus-visible`, disabled rõ ràng.
+- shadcn/Radix primitive đặt ở `apps/web/src/components/ui`; pattern ở `components/patterns`; layout ở `components/layout`. Chỉ giữ thành phần có màn hình Phase 1 dùng thật; `DataTable`, `FilterBar`, `SearchInput`, `ConfirmDialog`, `DetailDrawer`, `StatusBadge`, `ProjectHeader` và các primitive chưa dùng được defer tới phase dùng đầu tiên (xem [ui-foundation](ui-foundation.md) mục 6).
+- TanStack Router dùng file-based routing chính thức (`@tanstack/router-plugin`) dưới `apps/web/src/routes/`: `__root.tsx`, `login.tsx`, `_app.tsx`, `_app/index.tsx`, `_app/forbidden.tsx`, `_app/debug.tsx`, `_app/debug/index.tsx`, `_app/debug/ui-kit.tsx`. Phase sau thêm folder module với `$projectId`.
+- Route khai báo metadata `staticData` (title/icon/capability/navGroup); menu sinh từ route tree và quyền. Search params có kiểu cho bộ lọc/tab/ngày.
+- Guard đăng nhập/quyền nằm ở `beforeLoad` của `_app.tsx`: `queryClient.ensureQueryData(sessionQueryOptions)` → `redirect` về `/login` kèm `redirect`; thiếu quyền chuyển `/forbidden`; không dùng `useEffect`/`<Navigate>` trong component guard. Có pending/error/notFound component; test bằng router thật với memory history (không mock hook).
+- TanStack Query dùng chung `QueryClient` giữa router và app; không copy server state vào store toàn cục. React Hook Form + Zod cho form.
+- `AppShell`: sidebar navy brand lockup + thu gọn/mở rộng + drawer mobile; topbar 60px không lặp tiêu đề trang; footer 3 phần wrap mobile. Không ProjectSwitcher toàn cục; dự án trên URL.
 - Chi tiết token/layout/component/checklist: [ui-foundation](ui-foundation.md).
 
 ## 9. Debug và production (1E)
 
-- Web: `VITE_ENABLE_DEBUG=false` trong production ⇒ không đăng ký route `/debug*`, không nạp chunk debug.
+- Web: `VITE_ENABLE_DEBUG=false` trong production ⇒ route `/debug*` trả 404, không render/nạp chunk debug. `/debug` là Debug hub (Tổng quan, Hệ thống, Tài khoản dev, UI Kit) dùng dữ liệu thật; `/debug/ui-kit` là tab con gọn, chỉ trưng thành phần thật dùng ở Phase 1. Không làm preview role giả phía client.
+- Web dev proxy thêm `/health` sang API để Debug hub gọi `/health/live`, `/health/ready` cùng origin; production API phục vụ cùng origin.
 - API: chỉ đăng ký module debug khi `APP_ENV !== production` và `DEBUG_TOOLS_ENABLED=true`; production trả `404` cho `/api/v1/debug/*`.
 - Dev login nằm trong module debug; production không có.
-- Test API khẳng định production config trả `404` cho debug; không cần browser E2E.
+- Test API khẳng định production config trả `404` cho debug; có kiểm tra web production trả 404 cho `/debug*`; không cần browser E2E.
 
 ## 10. Kiểm thử nhẹ
 
@@ -142,16 +146,19 @@ Quy tắc phụ thuộc:
 ## 11. Chạy local và triển khai
 
 - Local: `pnpm install` → copy `.env.example` thành `.env` → chuẩn bị MySQL 8.4 (Docker: `pnpm db:up`, hoặc MySQL native và sửa `DATABASE_URL`) → `pnpm db:migrate && pnpm db:seed` (hoặc `pnpm db:reset` cho DB local trống) → `pnpm dev`.
-- Web local: `http://localhost:3000`; API local: `http://127.0.0.1:3001` (Vite proxy `/api`).
+- Web local: `http://localhost:3000`; API local: `http://127.0.0.1:3001` (Vite proxy `/api` và `/health` cho Debug hub).
 - Chạy một lệnh dev duy nhất mỗi lần; không chạy thêm watcher trùng cổng.
 - 1E: Dockerfile multi-stage, API phục vụ `apps/web/dist` cùng origin, `/health/live`, `/health/ready`, log JSON.
 - Môi trường đích: web nội bộ; local trước, staging không bắt buộc. HTTPS và reverse proxy do hạ tầng cung cấp khi triển khai thật.
 
 ## 12. Thứ tự làm tiếp
 
-1. **1B:** config loader dùng trong API, MySQL + migration, identity/auth/session, dev login, admin CLI, test auth.
-2. **1C:** access registry/policy, `/me`, contracts, OpenAPI, generated client, 403/404.
-3. **1D:** token, shadcn primitives, patterns, login page, AppShell, router/menu, responsive.
-4. **1E:** debug, health/ready, Docker local, log, CI hoàn chỉnh, rà checklist Phase 1.
+1. **1B:** config loader dùng trong API, MySQL + migration, identity/auth/session, dev login, admin CLI, test auth. (xong)
+2. **1C:** access registry/policy, `/me`, contracts, OpenAPI, generated client, 403/404. (xong)
+3. **1D — Batch 0:** audit, chốt tài liệu/hướng Aether Heritage, phạm vi component, cấu trúc route. (xong)
+4. **1D — Batch 1:** brand/token/font, file-based routes, guard `beforeLoad`, sửa interaction states, cắt component/dependency chưa dùng; test router thật.
+5. **1D — Batch 2:** login, AppShell, Home/403/404; kiểm tra thủ công 360/768/1440 + bàn phím + hover/focus.
+6. **1D — Batch 3:** Debug hub + UI Kit gọn, proxy `/health`, production gating, dọn cuối, chạy `pnpm check`/`pnpm build`/OpenAPI và nghiệm thu.
+7. **1E:** Docker local, log, CI hoàn chỉnh, rà checklist Phase 1, chạy local một lệnh.
 
 Sau mỗi batch: cập nhật roadmap/CHANGELOG nếu cần, chạy `pnpm check` + `pnpm build`, dừng cho người dùng xem.

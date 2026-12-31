@@ -191,44 +191,47 @@ Không bắt buộc mọi module phải có đủ các file trên. Chỉ tạo k
 ### 7.1. Stack
 
 - React + Vite + TypeScript strict.
-- TanStack Router: route có kiểu, search params có kiểu.
+- TanStack Router (file-based routing chính thức qua `@tanstack/router-plugin`): route có kiểu, search params có kiểu.
 - TanStack Query: server state, cache, invalidation.
 - React Hook Form + Zod: form.
-- Tailwind CSS v4 + shadcn/ui (Radix) + Lucide + Motion.
+- Tailwind CSS v4 + shadcn/ui (Radix) + Lucide; chữ system UI/Segoe UI. Motion chỉ dùng khi thật sự cần, tôn trọng reduced-motion.
 - Zustand chỉ khi thật sự cần state UI toàn cục; không mặc định thêm.
 - Vitest + Testing Library; không dùng Playwright/E2E browser tự động trong MVP.
-- `@tanstack/react-table` cho pattern `DataTable`; chi tiết ở [nền tảng giao diện](../specs/ui-foundation.md).
+- `@tanstack/react-table` chỉ thêm khi pattern `DataTable` có màn hình nghiệp vụ dùng thật (Phase 2/3); chi tiết ở [nền tảng giao diện](../specs/ui-foundation.md).
 
 ### 7.2. Cấu trúc
 
 ```text
 apps/web/src/
+  routes/           file-based routes, vỏ mỏng + metadata + guard
+    __root.tsx      root layout, pending/error/notFound
+    login.tsx       /login
+    _app.tsx        layout yêu cầu đăng nhập; beforeLoad + AppShell
+    _app/index.tsx  /
+    _app/forbidden.tsx
+    _app/debug.tsx
+    _app/debug/index.tsx
+    _app/debug/ui-kit.tsx
   app/
-    router.tsx
     providers.tsx
-    guards.tsx
-    layouts/
+    query-client.ts dùng chung router + app
   components/
-    ui/             shadcn primitives
-    layout/         AppShell, AppSidebar, AppHeader, PageHeader, AppFooter
-    patterns/       DataTable, FilterBar, EmptyState, ErrorState, ConfirmDialog, DetailDrawer
+    ui/             shadcn/Radix primitives đang thực sự dùng
+    layout/         AppShell, AppSidebar, AppHeader, AppFooter, AuthLayout, BrandLockup
+    patterns/       pattern đang thực sự dùng (Phase 1: FormField, PageHeader, EmptyState, ErrorState)
   features/
     home/
-    requests/
-    qa-schedule/
-    projects/
-    members/
-    admin/
-    debug/          chỉ build khi bật cờ
+    auth/
+    forbidden/
+    debug/          chỉ build/nạp khi bật cờ
   lib/
     api/            client sinh từ OpenAPI + wrapper
     auth/           session hook, permission hook
-    dates/          format Asia/Ho_Chi_Minh
-  styles/
+  styles/           theme.css (token), base.css (@layer base), index.css
   main.tsx
 ```
 
-Mỗi feature có thể có `api/`, `components/`, `routes/`, `index.ts`. Chỉ export qua `index.ts`.
+Mỗi feature có thể có `api/`, `components/`, `index.ts`; chỉ export qua `index.ts`. Route file trong `routes/` là vỏ mỏng import trang từ feature. Phase 2+ thêm folder module (`_app/projects/index.tsx`, `_app/projects/$projectId.tsx`, …).
 
 ### 7.3. Phân loại state
 
@@ -240,25 +243,31 @@ Mỗi feature có thể có `api/`, `components/`, `routes/`, `index.ts`. Chỉ 
 
 ### 7.4. Route, menu và quyền
 
-Mỗi route khai báo metadata:
+Mỗi route file khai báo metadata `staticData` và vỏ mỏng; ví dụ phase sau:
 
 ```ts
-{
-  path: "/requests",
-  title: "Yêu cầu QA",
-  icon: RequestsIcon,
-  capability: { anyOf: ["request:read"] },
-  scope: "global",
-  component: lazy(() => import("@/features/requests/routes/RequestListRoute")),
-}
+// apps/web/src/routes/_app/projects/$projectId.tsx
+export const Route = createFileRoute('/_app/projects/$projectId')({
+  staticData: {
+    title: 'Dự án',
+    icon: FolderKanban,
+    capability: { anyOf: ['project:read'] },
+    navGroup: 'Tổ chức',
+  },
+  component: ProjectDetailRoute,
+})
 ```
 
-- Menu chính sinh từ danh sách route hợp lệ với quyền hiện tại.
-- Guard chuyển người không có quyền sang trang giải thích; API vẫn kiểm tra lại.
+- Layout `_app.tsx` kiểm tra phiên/quyền ở `beforeLoad`: `queryClient.ensureQueryData(sessionQueryOptions)` → `throw redirect(...)` khi chưa đăng nhập; thiếu capability theo `staticData` → `/forbidden`. Không dùng `useEffect`/`<Navigate>` trong component guard; API vẫn kiểm tra lại.
+- Menu chính sinh từ route tree/staticData và quyền hiệu lực; không viết mảng menu tay riêng.
 - Trang không tự biết “tôi là trang của QA hay PM”; component nhận dữ liệu đã được lọc theo quyền.
+- Route debug khai báo `beforeLoad` chặn ngoài production + lazy component; production trả 404, không nạp chunk debug.
 
 ### 7.5. Design system
 
+- Hướng **Aether Heritage** (AetherMark, lockup, phong cảnh login, teal/navy, chữ system UI); chi tiết ở [nền tảng giao diện](../specs/ui-foundation.md).
+- Chỉ giữ primitive/pattern có màn hình thật dùng; không thêm component cho đủ danh sách hoặc chuẩn bị trước phase.
+- Mọi control click được có `cursor-pointer`, hover, active, `focus-visible`, disabled rõ ràng.
 - Token màu, typography, spacing, radius, shadow trong CSS variables/Tailwind theme.
 - Component nền tảng chỉ nằm ở `components/ui`; pattern nghiệp vụ ở `components/patterns`; feature không copy component dùng chung.
 - Mỗi màn hình hình thành từ `PageHeader`, `FilterBar`, nội dung, trạng thái rỗng/lỗi/loading.

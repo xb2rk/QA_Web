@@ -95,6 +95,8 @@ Quản lý dự án và thành viên dự án không thấy mục **Yêu cầu Q
 /debug/permissions
 ```
 
+Phase 1 chỉ đăng ký `/debug` (hub chẩn đoán: phiên/quyền thật, health, tài khoản dev, UI Kit) và `/debug/ui-kit` (tab con gọn). Các route `/debug/fixtures`, `/debug/personas`, `/debug/permissions` để phase sau khi có dữ liệu/công cụ thật dùng; không dựng route giả. Production trả 404 cho toàn bộ `/debug*`.
+
 Tên route là tiếng Anh, nội dung giao diện là tiếng Việt. Route có thể đổi trước khi triển khai Phase 1 nhưng không giữ song song route cũ.
 
 ### Quy tắc điều hướng

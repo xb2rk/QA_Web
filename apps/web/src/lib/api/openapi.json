@@ -9,6 +9,39 @@
     "schemas": {}
   },
   "paths": {
+    "/auth/config": {
+      "get": {
+        "summary": "Public auth capability flags",
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "googleLoginEnabled": {
+                      "type": "boolean"
+                    },
+                    "devLoginEnabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "googleLoginEnabled",
+                    "devLoginEnabled"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auth/google/start": {
       "get": {
         "summary": "Start Google OIDC login",

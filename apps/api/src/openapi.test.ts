@@ -49,6 +49,7 @@ describe('OpenAPI contract', () => {
       expect(Object.keys(enabled.json().paths)).toEqual(
         expect.arrayContaining([
           '/me',
+          '/auth/config',
           '/auth/google/start',
           '/auth/google/callback',
           '/auth/logout',

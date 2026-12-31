@@ -390,4 +390,28 @@ describe.skipIf(!hasTestDb)('identity auth integration', () => {
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({ status: 'ok' });
   });
+
+  it('reports public auth config flags according to the environment', async () => {
+    const configured = await useApp();
+    const first = await configured.app.inject({ method: 'GET', url: '/api/v1/auth/config' });
+    expect(first.statusCode).toBe(200);
+    expect(first.json()).toEqual({ googleLoginEnabled: true, devLoginEnabled: true });
+
+    const noGoogle = await useApp({ provider: null });
+    const second = await noGoogle.app.inject({ method: 'GET', url: '/api/v1/auth/config' });
+    expect(second.statusCode).toBe(200);
+    expect(second.json()).toEqual({ googleLoginEnabled: false, devLoginEnabled: true });
+
+    const noDev = await useApp({
+      envOverrides: { DEV_AUTH_ENABLED: 'false', DEBUG_TOOLS_ENABLED: 'false' },
+    });
+    const third = await noDev.app.inject({ method: 'GET', url: '/api/v1/auth/config' });
+    expect(third.statusCode).toBe(200);
+    expect(third.json()).toEqual({ googleLoginEnabled: true, devLoginEnabled: false });
+
+    const prod = await useApp({ env: makeProductionEnv(), resetDb: false, seed: false });
+    const fourth = await prod.app.inject({ method: 'GET', url: '/api/v1/auth/config' });
+    expect(fourth.statusCode).toBe(200);
+    expect(fourth.json()).toEqual({ googleLoginEnabled: true, devLoginEnabled: false });
+  });
 });

@@ -1,18 +1,26 @@
+import './styles/index.css';
+import { RouterProvider, createRouter } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './styles.css';
+import { AppProviders, createAppQueryClient } from '@/app/providers';
+import { routeTree } from '@/routeTree.gen';
 
-function BootstrapScreen() {
-  return (
-    <main className="bootstrap">
-      <p className="bootstrap__eyebrow">Nền tảng vận hành QA nội bộ</p>
-      <h1 className="bootstrap__title">Aether</h1>
-      <p className="bootstrap__body">
-        Batch 1A đã dựng xong khung repo. Giao diện đăng nhập và AppShell sẽ được triển khai ở Phase
-        1D.
-      </p>
-    </main>
-  );
+const queryClient = createAppQueryClient();
+
+const router = createRouter({
+  routeTree,
+  context: { queryClient },
+  defaultPreload: 'intent',
+  defaultPreloadStaleTime: 30_000,
+  defaultPreloadDelay: 50,
+  defaultPendingMs: 150,
+  defaultPendingMinMs: 150,
+});
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
 }
 
 const rootElement = document.getElementById('root');
@@ -23,6 +31,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <BootstrapScreen />
+    <AppProviders queryClient={queryClient}>
+      <RouterProvider router={router} />
+    </AppProviders>
   </StrictMode>,
 );

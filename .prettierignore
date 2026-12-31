@@ -7,3 +7,4 @@ docs
 .env.example
 apps/web/src/lib/api/generated.ts
 apps/web/src/lib/api/openapi.json
+apps/web/src/routeTree.gen.ts

@@ -44,7 +44,7 @@ Sau MVP: adapter extension, thông báo ngoài, các module Release/Performance/
 
 ## 4. Phase 1 — Nền tảng
 
-Batch triển khai: **1A** repo/tooling/CI + tài liệu nền → **1B** DB/auth/session → **1C** access/`/me`/contract/client → **1D** design system/AppShell/login → **1E** debug/health/local run/CI hoàn chỉnh. Chi tiết ở [kế hoạch kỹ thuật Phase 1](specs/phase-1-technical-plan.md).
+Batch triển khai: **1A** repo/tooling/CI + tài liệu nền → **1B** DB/auth/session → **1C** access/`/me`/contract/client → **1D** design system Aether Heritage/AppShell/login/file-based routes/guard `beforeLoad` + Debug hub/UI Kit (đã xong Batch 0–3, chờ commit/nghiệm thu) → **1E** Docker local/log/CI hoàn chỉnh. Chi tiết ở [kế hoạch kỹ thuật Phase 1](specs/phase-1-technical-plan.md).
 
 | ID | Size | Story | Tiêu chí chấp nhận |
 |---|---|---|---|
@@ -54,9 +54,9 @@ Batch triển khai: **1A** repo/tooling/CI + tài liệu nền → **1B** DB/aut
 | P1-04 | L | Đăng nhập Google OIDC và session cookie | Người được provision đăng nhập được; reload giữ phiên; cookie HttpOnly/Secure/SameSite; logout thu hồi session; tài khoản bị khóa mất quyền ngay; test dùng IdP giả lập được |
 | P1-05 | L | Access engine và `/me` | Danh sách capability được sinh từ registry; `can()` kiểm tra đúng vai trò + phạm vi; `/me` trả quyền hiệu lực; test ma trận tối thiểu cho vai trò và quyền bổ sung |
 | P1-06 | M | Quy ước API và client sinh tự động | Mọi lỗi theo envelope chuẩn; OpenAPI được sinh; client web sinh lại được; CI phát hiện client lệch contract; request id có trong log/response |
-| P1-07 | L | App shell, router và menu theo quyền | Route có metadata title/icon/capability; menu sinh theo quyền; deep link hoạt động; trang 403/404/không có quyền rõ ràng; không có file `App.tsx` chứa nghiệp vụ |
-| P1-08 | M | Design system và pattern nền | Có token màu/typography/spacing; có PageHeader, FilterBar, DataTable, EmptyState, ErrorState, ConfirmDialog, DetailDrawer, StatusBadge, FormField; trạng thái loading/empty/error/disabled có mẫu |
-| P1-09 | M | Debug nền tảng ngoài production | Route/API debug chỉ bật trong dev/test; production build trả 404 cho `/debug` và `/api/v1/debug/*`; có trang xem persona/quyền với dữ liệu mẫu; có test khẳng định production không lộ |
+| P1-07 | L | App shell, router và menu theo quyền | Route file-based dưới `src/routes` có metadata `staticData` title/icon/capability/navGroup; menu sinh theo quyền; guard đăng nhập/quyền ở `beforeLoad` (không redirect kiểu render/useEffect); deep link hoạt động; trang 403/404/không có quyền rõ ràng; không có file `App.tsx` chứa nghiệp vụ |
+| P1-08 | M | Design system và pattern nền | Có token màu/typography/spacing và trạng thái tương tác (cursor-pointer, hover, active, focus-visible, disabled); có pattern được màn hình Phase 1 dùng thật (PageHeader, FormField, EmptyState, ErrorState); pattern bảng/lọc/confirm/drawer/status chuyển sang phase dùng đầu tiên; không viết component chỉ để đủ danh sách |
+| P1-09 | M | Debug nền tảng ngoài production | Route/API debug chỉ bật trong dev/test; production trả 404 cho `/debug`, `/debug/ui-kit` và `/api/v1/debug/*`; `/debug` xem phiên/quyền thật, health và đổi tài khoản dev khi được phép (không preview role giả); UI Kit chỉ trưng thành phần thật dùng ở Phase 1; có test/kiểm tra production không lộ |
 | P1-10 | M | Local, health, log và CI | Pipeline chạy lint/format/typecheck/unit/integration (khi có DB)/build; chạy local một lệnh; `/health/live`, `/health/ready` hoạt động; log JSON có request id và không chứa secret; Docker build phục vụ SPA + API cùng origin; staging không bắt buộc |
 
 **Exit gate Phase 1:**

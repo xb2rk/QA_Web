@@ -60,6 +60,12 @@ export const meResponseSchema = z.object({
 });
 export type MeResponse = z.infer<typeof meResponseSchema>;
 
+export const authConfigResponseSchema = z.object({
+  googleLoginEnabled: z.boolean(),
+  devLoginEnabled: z.boolean(),
+});
+export type AuthConfigResponse = z.infer<typeof authConfigResponseSchema>;
+
 export const googleStartQuerySchema = z.object({
   returnTo: z.string().optional(),
 });
@@ -74,6 +80,7 @@ export const devLoginRequestSchema = z
     email: z.string().trim().min(1),
   })
   .strict();
+export type DevLoginRequest = z.infer<typeof devLoginRequestSchema>;
 
 export const devLoginResponseSchema = z.object({
   user: userSchema,

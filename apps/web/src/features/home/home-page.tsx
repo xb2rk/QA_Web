@@ -1,0 +1,100 @@
+import { FolderKanban, ShieldCheck } from 'lucide-react';
+import { PageHeader } from '@/components/patterns/page-header';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { PROJECT_ROLE_LABELS, SYSTEM_ROLE_LABELS } from '@/lib/auth/labels';
+import { useSession } from '@/lib/auth/session';
+import { getInitials } from '@/lib/utils';
+
+export function HomePage() {
+  const { me } = useSession();
+
+  if (!me) {
+    return null;
+  }
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Tổng quan"
+        description={`Xin chào, ${me.user.displayName}. Đây là không gian làm việc QA nội bộ của bạn.`}
+      />
+
+      <div className="grid gap-4 lg:grid-cols-5">
+        <Card className="lg:col-span-3">
+          <CardHeader>
+            <CardTitle>Tài khoản của bạn</CardTitle>
+            <CardDescription>Thông tin từ phiên đăng nhập hiện tại.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap items-center gap-4">
+              <Avatar className="size-12">
+                <AvatarFallback className="text-sm">
+                  {getInitials(me.user.displayName)}
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <p className="truncate font-semibold text-ink">{me.user.displayName}</p>
+                <p className="truncate text-sm text-muted">{me.user.email}</p>
+              </div>
+              <Badge>{SYSTEM_ROLE_LABELS[me.user.systemRole]}</Badge>
+            </div>
+
+            <Separator className="my-4" />
+
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+              <span>
+                Quyền hiệu lực:{' '}
+                <strong className="font-semibold text-ink">{me.permissions.length}</strong>
+              </span>
+              <span>
+                Dự án được giao:{' '}
+                <strong className="font-semibold text-ink">{me.projects.length}</strong>
+              </span>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Dự án của bạn</CardTitle>
+            <CardDescription>Dự án mà tài khoản hiện tại được cấp quyền.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {me.projects.length === 0 ? (
+              <div className="flex items-start gap-3 rounded-panel border border-dashed border-line bg-soft p-4 text-sm leading-relaxed text-muted">
+                <FolderKanban className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+                <p>
+                  Bạn chưa được cấp quyền vào dự án nào. Khi được thêm vào dự án, thông tin sẽ xuất
+                  hiện tại đây.
+                </p>
+              </div>
+            ) : (
+              <ul className="space-y-2">
+                {me.projects.map((project) => (
+                  <li
+                    key={project.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-soft px-3 py-2 text-sm"
+                  >
+                    <span className="min-w-0 font-medium text-ink">{project.name}</span>
+                    <Badge variant="secondary">{PROJECT_ROLE_LABELS[project.role]}</Badge>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="flex items-start gap-3 rounded-panel border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-muted">
+        <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+        <p>
+          Các phân hệ Yêu cầu QA, Lịch QA, Dự án và Quản trị sẽ được mở theo từng giai đoạn triển
+          khai.
+        </p>
+      </div>
+    </div>
+  );
+}

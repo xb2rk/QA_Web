@@ -59,6 +59,19 @@ export class IdentityService {
     return this.provider !== null;
   }
 
+  isDevLoginEnabled(): boolean {
+    return (
+      this.env.APP_ENV !== 'production' && this.env.DEBUG_TOOLS_ENABLED && this.env.DEV_AUTH_ENABLED
+    );
+  }
+
+  getAuthConfig(): { googleLoginEnabled: boolean; devLoginEnabled: boolean } {
+    return {
+      googleLoginEnabled: this.isGoogleConfigured(),
+      devLoginEnabled: this.isDevLoginEnabled(),
+    };
+  }
+
   async startGoogleLogin(input: {
     returnTo: string | undefined;
   }): Promise<{ url: string; state: string }> {

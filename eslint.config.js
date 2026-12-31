@@ -11,6 +11,7 @@ export default tseslint.config(
       '**/coverage/**',
       '**/.local/**',
       'apps/web/src/lib/api/generated.ts',
+      'apps/web/src/routeTree.gen.ts',
     ],
   },
   js.configs.recommended,
