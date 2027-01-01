@@ -21,11 +21,37 @@ const optionalUrl = z.preprocess(
   z.url().optional(),
 );
 
+const allowedOrigins = z
+  .preprocess(
+    (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+    z.string().optional(),
+  )
+  .transform((value) =>
+    value
+      ? [
+          ...new Set(
+            value
+              .split(',')
+              .map((entry) => entry.trim())
+              .filter(Boolean)
+              .map((entry) => {
+                try {
+                  return new URL(entry).origin;
+                } catch {
+                  return entry;
+                }
+              }),
+          ),
+        ]
+      : [],
+  );
+
 export const apiEnvSchema = z
   .object({
     APP_ENV: appEnvSchema.default('development'),
     PORT: z.coerce.number().int().min(1).max(65535).default(3001),
     PUBLIC_APP_URL: z.url(),
+    ALLOWED_ORIGINS: allowedOrigins,
     DATABASE_URL: z.string().min(1).startsWith('mysql://'),
     GOOGLE_CLIENT_ID: optionalString,
     GOOGLE_CLIENT_SECRET: optionalString,
@@ -69,6 +95,20 @@ export const apiEnvSchema = z
       }
       if (env.GOOGLE_REDIRECT_URI && !env.GOOGLE_REDIRECT_URI.startsWith('https://')) {
         addIssue('GOOGLE_REDIRECT_URI', 'Production bắt buộc HTTPS.');
+      }
+    }
+
+    for (const origin of env.ALLOWED_ORIGINS) {
+      let parsed: URL | null;
+      try {
+        parsed = new URL(origin);
+      } catch {
+        parsed = null;
+      }
+      if (!parsed || (parsed.protocol !== 'http:' && parsed.protocol !== 'https:')) {
+        addIssue('ALLOWED_ORIGINS', `Origin không hợp lệ trong ALLOWED_ORIGINS: ${origin}`);
+      } else if (env.APP_ENV === 'production' && parsed.protocol !== 'https:') {
+        addIssue('ALLOWED_ORIGINS', 'Production bắt buộc mọi ALLOWED_ORIGINS dùng HTTPS.');
       }
     }
 

@@ -19,6 +19,7 @@ Các biến dưới đây thuộc `packages/config`, được validate khi API k
 |---|---|---|---|
 | `APP_ENV` | Có | `development` | `development`, `test`, `production` |
 | `PUBLIC_APP_URL` | Có | — | Origin của web/API sau proxy, ví dụ `http://localhost:3000` |
+| `ALLOWED_ORIGINS` | Không | `[]` | Danh sách origin bổ sung (phân cách dấu phẩy) được chấp nhận cho request ghi; production từng mục bắt buộc HTTPS |
 | `PORT` | Không | `3001` | Cổng API local |
 | `DATABASE_URL` | Có | — | MySQL 8.4, ví dụ `mysql://aether:aether@127.0.0.1:3306/aether` |
 | `GOOGLE_CLIENT_ID` | Production | — | Bắt buộc ở production; local có thể để trống nếu chỉ dùng dev login |
@@ -144,7 +145,7 @@ Giao dịch đăng nhập thất bại ghi audit `auth.login_failed` với `reas
 ### 4.4. Kiểm tra request và CSRF
 
 - Mọi request xác thực đọc lại `users.status`; không cache trạng thái tài khoản.
-- Các request ghi (`POST`, `PATCH`, `PUT`, `DELETE`) phải có header `Origin` đúng bằng `PUBLIC_APP_URL`; thiếu/sai trả `403` `AUTH_ORIGIN_INVALID`.
+- Các request ghi (`POST`, `PATCH`, `PUT`, `DELETE`) phải có header `Origin` đúng bằng origin của `PUBLIC_APP_URL` hoặc nằm trong `ALLOWED_ORIGINS`; thiếu/sai trả `403` `AUTH_ORIGIN_INVALID`. Ngoài production, origin thuộc loopback/mạng riêng (localhost, `10/8`, `172.16/12`, `192.168/16`, `100.64/10`, `::1`) có cùng giao thức và cổng với `PUBLIC_APP_URL` cũng được chấp nhận để test trên điện thoại qua LAN (`vite --host`) hoặc Tailscale; production không áp dụng ngoại lệ này. Lưu ý đăng nhập Google vẫn quay về `PUBLIC_APP_URL` nên trên điện thoại qua LAN dùng dev login.
 - Callback OIDC là `GET` top-level từ Google nên không áp dụng kiểm tra `Origin`; được bảo vệ bằng `state` + cookie `qa_oidc_state` + PKCE + nonce.
 - Giới hạn tần suất: `GET /auth/google/start`, callback và dev login tối đa 30 request/5 phút/IP; vượt trả `429` `RATE_LIMITED`.
 - Không có CSRF token riêng trong MVP.

@@ -75,6 +75,26 @@ describe('loadApiEnv', () => {
     );
   });
 
+  it('parses ALLOWED_ORIGINS as a trimmed, deduplicated origin list', () => {
+    const env = loadApiEnv({
+      ...baseEnv,
+      ALLOWED_ORIGINS:
+        ' http://192.168.1.20:3000, https://phone.example.com ,http://192.168.1.20:3000 ',
+    });
+
+    expect(env.ALLOWED_ORIGINS).toEqual(['http://192.168.1.20:3000', 'https://phone.example.com']);
+    expect(loadApiEnv(baseEnv).ALLOWED_ORIGINS).toEqual([]);
+  });
+
+  it('rejects malformed allowed origins and http origins in production', () => {
+    expect(() => loadApiEnv({ ...baseEnv, ALLOWED_ORIGINS: 'không-phải-url' })).toThrow(
+      /ALLOWED_ORIGINS/,
+    );
+    expect(() =>
+      loadApiEnv({ ...productionEnv, ALLOWED_ORIGINS: 'http://app.example.com' }),
+    ).toThrow(/ALLOWED_ORIGINS/);
+  });
+
   it('rejects a non-MySQL database URL', () => {
     expect(() => loadApiEnv({ ...baseEnv, DATABASE_URL: 'postgres://localhost/aether' })).toThrow(
       /DATABASE_URL/,

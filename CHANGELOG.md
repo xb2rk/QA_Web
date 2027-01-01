@@ -8,6 +8,10 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 - **Compose/migrate**: healthcheck MySQL chuyển từ socket (`-h localhost`) sang TCP (`-h 127.0.0.1 -P 3306`) kèm `start_period: 30s` — trước đây healthcheck xanh giả nhờ trả lời được từ temporary server lúc init trong khi server thật chưa listen ở 3306, khiến service `migrate` chết `ECONNREFUSED` dù đã qua lỗi `caching_sha2_password`. `migrateDatabase` nay retry tối đa 30 lần (giãn 2 giây) chỉ với lỗi kết nối tạm thời (`ECONNREFUSED`/`ENOTFOUND`/`ETIMEDOUT`/… kể cả khi nằm trong `cause` của Drizzle), lỗi auth/SQL vẫn throw ngay; kèm unit test cho classifier trong `packages/db/src/migrate.test.ts`. Đã kiểm chứng end-to-end: tắt mysqld local, chạy `packages/db/dist/cli-migrate.js` tự retry tới khi DB lên và hoàn tất migration.
 
+### Fixed — Test trên điện thoại qua LAN bị chặn bởi Origin guard (2027-01-01)
+
+- **Origin guard**: khi chạy Vite với `--host` và mở từ điện thoại trong cùng mạng LAN, `Origin` là IP riêng (ví dụ `http://192.168.x.x:3000`) khác `PUBLIC_APP_URL=http://localhost:3000` nên mọi request ghi trả `403 AUTH_ORIGIN_INVALID` (“Yêu cầu không đến từ ứng dụng hợp lệ”). Nay ở `development`/`test`, origin thuộc loopback/mạng riêng (gồm `100.64/10` cho Tailscale) có cùng giao thức và cổng với `PUBLIC_APP_URL` được chấp nhận; origin công khai, sai cổng/giao thức vẫn bị chặn, và production giữ nguyên một origin cấu hình. Bổ sung biến tùy chọn `ALLOWED_ORIGINS` (phân cách dấu phẩy, production bắt buộc HTTPS) cho các origin tường minh ngoài `PUBLIC_APP_URL`. Đăng nhập Google trên điện thoại vẫn quay về `PUBLIC_APP_URL` nên luồng test qua LAN dùng dev login như trước.
+
 ### Changed — Increment 2F: tinh gọn điều hướng, danh sách và hồ sơ (2027-01-01)
 
 - **Điều hướng**: sidebar tách nhóm `QUẢN TRỊ` riêng (chỉ Admin thấy); layout Quản trị chuyển sang tab kiểu Debug hub (tiêu đề nhỏ + pill tabs Người dùng/Nhật ký kiểm toán) thay sub-navigation dọc.
