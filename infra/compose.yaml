@@ -11,10 +11,13 @@ services:
     volumes:
       - aether_mysql:/var/lib/mysql
     healthcheck:
-      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-uroot', '-proot']
+      # Ping qua TCP thay vì socket: temporary server lúc init chỉ nghe socket
+      # nên healthcheck không thể xanh giả trước khi server thật listen ở 3306.
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-P', '3306', '-uroot', '-proot']
       interval: 5s
       timeout: 5s
       retries: 20
+      start_period: 30s
 
   migrate:
     image: aether:local
