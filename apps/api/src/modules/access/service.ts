@@ -5,7 +5,7 @@ import {
   type ProjectGrant,
   type ProjectRole,
 } from '@aether/access';
-import type { MeResponse, ProjectStatus } from '@aether/contracts';
+import type { MeResponse, ProjectQaPosition, ProjectStatus } from '@aether/contracts';
 import type { AuthUser } from '../identity/index.js';
 
 export interface AccessibleProject {
@@ -15,6 +15,8 @@ export interface AccessibleProject {
   status: ProjectStatus;
   role: ProjectRole;
   grants: readonly ProjectGrant[];
+  isPic: boolean;
+  qaPosition: ProjectQaPosition | null;
 }
 
 export type AccessibleProjectLoader = (userId: string) => Promise<AccessibleProject[]>;
@@ -50,6 +52,8 @@ export class AccessService {
         status: project.status,
         role: project.role,
         grants: [...project.grants],
+        isPic: project.isPic,
+        qaPosition: project.qaPosition,
         permissions: getProjectCapabilities(actor, project.id),
       })),
     };

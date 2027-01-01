@@ -6,7 +6,7 @@ export const Route = createFileRoute('/_app/admin')({
   staticData: {
     title: 'Quản trị',
     icon: ShieldCheck,
-    navGroup: 'Tổ chức',
+    navGroup: 'Quản trị',
     capability: { anyOf: ['user:manage'] },
   },
   component: AdminLayout,

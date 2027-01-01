@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import { systemRoleSchema, userSchema } from './identity.js';
+import {
+  projectQaPositionSchema,
+  projectRoleSchema,
+  systemRoleSchema,
+  userSchema,
+  userStatusSchema,
+} from './identity.js';
 
 export const adminUserSchema = userSchema.extend({
   createdAt: z.iso.datetime(),
@@ -38,3 +44,19 @@ export const memberDirectoryEntrySchema = z.object({
   systemRole: systemRoleSchema,
 });
 export type MemberDirectoryEntry = z.infer<typeof memberDirectoryEntrySchema>;
+
+export const memberProjectSummarySchema = z.object({
+  id: z.string().min(1),
+  code: z.string().min(1),
+  name: z.string().min(1),
+  role: projectRoleSchema,
+  isPic: z.boolean(),
+  qaPosition: projectQaPositionSchema.nullable(),
+});
+export type MemberProjectSummary = z.infer<typeof memberProjectSummarySchema>;
+
+export const memberDirectoryDetailSchema = memberDirectoryEntrySchema.extend({
+  status: userStatusSchema,
+  projects: z.array(memberProjectSummarySchema),
+});
+export type MemberDirectoryDetail = z.infer<typeof memberDirectoryDetailSchema>;

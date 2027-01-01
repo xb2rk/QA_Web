@@ -12,6 +12,9 @@ export type ProjectRole = z.infer<typeof projectRoleSchema>;
 export const projectStatusSchema = z.enum(['active', 'archived']);
 export type ProjectStatus = z.infer<typeof projectStatusSchema>;
 
+export const projectQaPositionSchema = z.enum(['primary', 'secondary']);
+export type ProjectQaPosition = z.infer<typeof projectQaPositionSchema>;
+
 export const grantCapabilitySchema = z.enum(['schedule:read']);
 export type GrantCapability = z.infer<typeof grantCapabilitySchema>;
 
@@ -54,6 +57,8 @@ export const projectAccessSchema = z.object({
   status: projectStatusSchema,
   role: projectRoleSchema,
   grants: z.array(grantCapabilitySchema),
+  isPic: z.boolean(),
+  qaPosition: projectQaPositionSchema.nullable(),
   permissions: z.array(capabilitySchema),
 });
 export type ProjectAccess = z.infer<typeof projectAccessSchema>;

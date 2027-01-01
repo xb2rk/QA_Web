@@ -1,32 +1,89 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import type { ColumnDef } from '@tanstack/react-table';
-import { Users } from 'lucide-react';
+import { MoreHorizontal, Plus, ShieldCheck, UserPlus, UserRoundSearch } from 'lucide-react';
 import * as React from 'react';
+import { toast } from 'sonner';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { DataTable } from '@/components/patterns/data-table';
 import { FilterBar } from '@/components/patterns/filter-bar';
 import { PageHeader } from '@/components/patterns/page-header';
 import { Pagination } from '@/components/patterns/pagination';
 import { SearchInput } from '@/components/patterns/search-input';
-import type { MemberDirectoryEntry, PaginationQuery } from '@aether/contracts';
+import type { MemberDirectoryEntry, PaginationQuery, ProjectRole } from '@aether/contracts';
 import { SYSTEM_ROLE_LABELS } from '@/lib/auth/labels';
-import { hasPermission } from '@/lib/auth/permissions';
-import { ApiRequestError, useSession } from '@/lib/auth/session';
+import { hasPermission, hasProjectPermission } from '@/lib/auth/permissions';
+import { ApiRequestError, sessionQueryKey, useSession } from '@/lib/auth/session';
 import { getInitials } from '@/lib/utils';
+import { addMember, projectsQueryOptions } from '@/features/projects';
 import { memberDirectoryQueryOptions } from './api';
+import {
+  AddMemberToProjectDialog,
+  MemberProfileDialog,
+  type ProjectOption,
+} from './member-dialogs';
 
 export interface MembersPageProps {
   params: PaginationQuery;
   onParamsChange: (params: PaginationQuery) => void;
 }
 
+function mutationMessage(error: unknown, fallback: string): string {
+  return error instanceof ApiRequestError ? error.message : fallback;
+}
+
 export function MembersPage({ params, onParamsChange }: MembersPageProps) {
   const { me } = useSession();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [viewing, setViewing] = React.useState<MemberDirectoryEntry | null>(null);
+  const [addTarget, setAddTarget] = React.useState<MemberDirectoryEntry | null>(null);
+  const [addError, setAddError] = React.useState<string | null>(null);
+
   const query = useQuery(memberDirectoryQueryOptions(params));
-  const canAdminister = hasPermission(me, 'user:manage');
+  const isAdmin = hasPermission(me, 'user:manage');
+
+  const adminProjectsQuery = useQuery({
+    ...projectsQueryOptions({ page: 1, pageSize: 100 }),
+    enabled: isAdmin && addTarget !== null,
+  });
+
+  const manageableProjects: ProjectOption[] = React.useMemo(() => {
+    if (!me) return [];
+    if (isAdmin) {
+      return (adminProjectsQuery.data?.items ?? []).map((project) => ({
+        id: project.id,
+        code: project.code,
+        name: project.name,
+      }));
+    }
+    return me.projects
+      .filter((project) => hasProjectPermission(me, project.id, 'project:member:manage'))
+      .map((project) => ({ id: project.id, code: project.code, name: project.name }));
+  }, [adminProjectsQuery.data, isAdmin, me]);
+
+  const addMutation = useMutation({
+    mutationFn: (input: { projectId: string; role: ProjectRole }) =>
+      addMember(input.projectId, { email: addTarget!.email, role: input.role }),
+    onSuccess: () => {
+      setAddTarget(null);
+      setAddError(null);
+      void queryClient.invalidateQueries({ queryKey: ['projects'] });
+      void queryClient.invalidateQueries({ queryKey: ['project'] });
+      void queryClient.invalidateQueries({ queryKey: sessionQueryKey });
+      toast.success('Đã thêm thành viên vào dự án.');
+    },
+    onError: (error) => setAddError(mutationMessage(error, 'Không thể thêm vào dự án.')),
+  });
 
   const columns = React.useMemo<ColumnDef<MemberDirectoryEntry>[]>(
     () => [
@@ -56,8 +113,63 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
           </Badge>
         ),
       },
+      {
+        id: 'actions',
+        header: '',
+        cell: ({ row }) => {
+          const member = row.original;
+          return (
+            <div className="flex justify-end">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Thao tác với ${member.displayName}`}
+                  >
+                    <MoreHorizontal aria-hidden="true" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuItem onSelect={() => setViewing(member)}>
+                    <UserRoundSearch aria-hidden="true" />
+                    Xem hồ sơ
+                  </DropdownMenuItem>
+                  {manageableProjects.length > 0 ? (
+                    <DropdownMenuItem
+                      onSelect={() => {
+                        setAddTarget(member);
+                        setAddError(null);
+                      }}
+                    >
+                      <UserPlus aria-hidden="true" />
+                      Thêm vào dự án…
+                    </DropdownMenuItem>
+                  ) : null}
+                  {isAdmin ? (
+                    <>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        onSelect={() =>
+                          void navigate({
+                            to: '/admin/users',
+                            search: { search: member.email, page: 1, pageSize: 20 },
+                          })
+                        }
+                      >
+                        <ShieldCheck aria-hidden="true" />
+                        Mở trong Quản trị
+                      </DropdownMenuItem>
+                    </>
+                  ) : null}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          );
+        },
+      },
     ],
-    [],
+    [isAdmin, manageableProjects.length, navigate],
   );
 
   return (
@@ -65,6 +177,21 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
       <PageHeader
         title="Thành viên"
         description="Danh bạ workspace. Chỉ tài khoản đang hoạt động mới xuất hiện tại đây."
+        actions={
+          isAdmin ? (
+            <Button
+              onClick={() =>
+                void navigate({
+                  to: '/admin/users',
+                  search: { page: 1, pageSize: 20, create: '1' },
+                })
+              }
+            >
+              <Plus aria-hidden="true" />
+              Cấp tài khoản
+            </Button>
+          ) : undefined
+        }
       />
 
       <FilterBar>
@@ -81,35 +208,12 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
         data={query.data?.items ?? []}
         isLoading={query.isPending}
         errorMessage={
-          query.isError
-            ? query.error instanceof ApiRequestError
-              ? query.error.message
-              : 'Không thể tải danh bạ thành viên.'
-            : null
+          query.isError ? mutationMessage(query.error, 'Không thể tải danh bạ thành viên.') : null
         }
         onRetry={() => void query.refetch()}
         emptyTitle="Không tìm thấy thành viên phù hợp"
         emptyDescription="Thử từ khóa khác hoặc liên hệ Quản trị viên để cấp tài khoản."
       />
-
-      {canAdminister ? (
-        <p className="flex items-center gap-2 text-sm text-muted">
-          <Users className="size-4" aria-hidden="true" />
-          Bạn là Quản trị viên — mở trang Người dùng tại đây để quản lý tài khoản này.
-          <button
-            type="button"
-            className="cursor-pointer font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-brand"
-            onClick={() =>
-              void navigate({
-                to: '/admin/users',
-                search: { search: params.search, page: 1, pageSize: 20 },
-              })
-            }
-          >
-            Mở trang quản trị
-          </button>
-        </p>
-      ) : null}
 
       {query.data ? (
         <Pagination
@@ -119,6 +223,27 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
           onPageChange={(page) => onParamsChange({ ...params, page })}
         />
       ) : null}
+
+      <MemberProfileDialog
+        user={viewing}
+        onOpenChange={(open) => {
+          if (!open) setViewing(null);
+        }}
+      />
+
+      <AddMemberToProjectDialog
+        user={addTarget}
+        projects={manageableProjects}
+        pending={addMutation.isPending}
+        errorMessage={addError}
+        onOpenChange={(open) => {
+          if (!open) {
+            setAddTarget(null);
+            setAddError(null);
+          }
+        }}
+        onSubmit={(projectId, role) => addMutation.mutate({ projectId, role })}
+      />
     </div>
   );
 }

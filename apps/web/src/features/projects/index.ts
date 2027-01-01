@@ -1,3 +1,4 @@
+export { addMember, projectsQueryOptions } from './api';
 export { ProjectDetailLayout } from './project-detail-layout';
 export { ProjectListPage } from './project-list-page';
 export { ProjectOverviewTab } from './project-overview-tab';

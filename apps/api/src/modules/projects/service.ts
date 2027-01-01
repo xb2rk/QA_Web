@@ -72,12 +72,17 @@ export class ProjectsService {
       this.db,
       items.flatMap((project) => (project.picUserId ? [project.picUserId] : [])),
     );
+    const qaPrimaries = await queries.listQaPrimariesForProjects(
+      this.db,
+      items.map((project) => project.id),
+    );
     return {
       items: items.map((project) =>
         this.toProjectSummary(
           project,
           counts.get(project.id) ?? 0,
           project.picUserId ? (picSummaries.get(project.picUserId) ?? null) : null,
+          qaPrimaries.get(project.id) ?? null,
         ),
       ),
       total,
@@ -890,6 +895,7 @@ export class ProjectsService {
     project: Project,
     memberCount: number,
     pic: ProjectManagerSummary | null,
+    qaPrimary: ProjectManagerSummary | null,
   ): ProjectSummary {
     return {
       id: project.id,
@@ -898,6 +904,7 @@ export class ProjectsService {
       status: project.status,
       memberCount,
       pic,
+      qaPrimary,
       updatedAt: project.updatedAt.toISOString(),
     };
   }

@@ -8,6 +8,15 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 - **Compose/migrate**: healthcheck MySQL chuyển từ socket (`-h localhost`) sang TCP (`-h 127.0.0.1 -P 3306`) kèm `start_period: 30s` — trước đây healthcheck xanh giả nhờ trả lời được từ temporary server lúc init trong khi server thật chưa listen ở 3306, khiến service `migrate` chết `ECONNREFUSED` dù đã qua lỗi `caching_sha2_password`. `migrateDatabase` nay retry tối đa 30 lần (giãn 2 giây) chỉ với lỗi kết nối tạm thời (`ECONNREFUSED`/`ENOTFOUND`/`ETIMEDOUT`/… kể cả khi nằm trong `cause` của Drizzle), lỗi auth/SQL vẫn throw ngay; kèm unit test cho classifier trong `packages/db/src/migrate.test.ts`. Đã kiểm chứng end-to-end: tắt mysqld local, chạy `packages/db/dist/cli-migrate.js` tự retry tới khi DB lên và hoàn tất migration.
 
+### Changed — Increment 2F: tinh gọn điều hướng, danh sách và hồ sơ (2027-01-01)
+
+- **Điều hướng**: sidebar tách nhóm `QUẢN TRỊ` riêng (chỉ Admin thấy); layout Quản trị chuyển sang tab kiểu Debug hub (tiêu đề nhỏ + pill tabs Người dùng/Nhật ký kiểm toán) thay sub-navigation dọc.
+- **Danh sách dự án**: gộp mã + tên thành một cột hai hàng; hiện chip PIC và QA chính (avatar + tên) thay cho việc chỉ giấu số lượng; bỏ nút mũi tên thừa; menu 3 chấm (chỉ Admin) gồm Mở dự án và Lưu trữ/Khôi phục.
+- **Trang Thành viên**: menu 3 chấm từng hàng (Xem hồ sơ, Thêm vào dự án… khi có quyền quản lý thành viên ở dự án nào đó, Mở trong Quản trị với Admin); nút **Cấp tài khoản** ở header cho Admin mở sẵn dialog cấp ở trang Quản trị (`?create=1`); endpoint mới `GET /members/:userId` trả chi tiết theo phạm vi người xem.
+- **Hồ sơ cá nhân**: thay dialog bằng trang `/profile` riêng (tài khoản, quyền hiệu lực theo nhóm, dự án kèm vai trò/chip PIC-QA/quyền xem lịch); `/me` trả thêm cờ `isPic`/`qaPosition` cho từng dự án.
+- **API**: `ProjectSummary` thêm `qaPrimary` (tải theo lô); sửa vòng lặp re-render trong dialog thêm-vào-dự-án (đã có test route Thành viên hồi quy).
+- **Kiểm chứng**: chụp kiểm tra trực quan bằng Edge thật ở 1440px (danh sách dự án, Quản trị, Thành viên, Hồ sơ) và 360px (danh sách dự án không tràn ngang).
+
 ### Added — Increment 2E: giao diện web Phase 2 (2027-01-01)
 
 - **Patterns dùng thật đầu tiên**: `DataTable` (TanStack Table, skeleton/empty/error), `FilterBar` + `SearchInput` debounce, `Pagination`, `StatusBadge` (trạng thái dự án/tài khoản), `ConfirmDialog`, `ProjectHeader` (mã + trạng thái + dải phân công PIC/QA chính/phụ + tab + chuyển dự án giữ tab), thêm primitive `Table` và export `DialogFooter`.

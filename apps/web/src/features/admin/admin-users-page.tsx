@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ColumnDef } from '@tanstack/react-table';
-import { Lock, LockOpen, Pencil, Plus } from 'lucide-react';
+import { Lock, LockOpen, MoreHorizontal, Pencil, Plus } from 'lucide-react';
 import * as React from 'react';
 import { toast } from 'sonner';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -52,12 +52,17 @@ function mutationMessage(error: unknown, fallback: string): string {
 export interface AdminUsersPageProps {
   params: AdminUserListParams;
   onParamsChange: (params: AdminUserListParams) => void;
+  autoOpenCreate?: boolean;
 }
 
-export function AdminUsersPage({ params, onParamsChange }: AdminUsersPageProps) {
+export function AdminUsersPage({
+  params,
+  onParamsChange,
+  autoOpenCreate = false,
+}: AdminUsersPageProps) {
   const { me } = useSession();
   const queryClient = useQueryClient();
-  const [createOpen, setCreateOpen] = React.useState(false);
+  const [createOpen, setCreateOpen] = React.useState(autoOpenCreate);
   const [createError, setCreateError] = React.useState<string | null>(null);
   const [editing, setEditing] = React.useState<AdminUserDto | null>(null);
   const [editError, setEditError] = React.useState<string | null>(null);
@@ -165,8 +170,12 @@ export function AdminUsersPage({ params, onParamsChange }: AdminUsersPageProps) 
           <div className="flex justify-end">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm">
-                  Thao tác
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Thao tác với tài khoản ${user.displayName}`}
+                >
+                  <MoreHorizontal aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-52">

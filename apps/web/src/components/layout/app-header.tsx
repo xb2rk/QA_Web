@@ -1,5 +1,5 @@
 import type { MeResponse } from '@aether/contracts';
-import { useMatches } from '@tanstack/react-router';
+import { useMatches, useNavigate } from '@tanstack/react-router';
 import { ChevronDown, LogOut, Menu, Search, UserRound } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { getHeaderLocation } from '@/app/navigation';
@@ -17,7 +17,6 @@ import {
 import { useLogout } from '@/lib/auth/use-logout';
 import { getInitials } from '@/lib/utils';
 import { CommandPalette } from './command-palette';
-import { ProfileDialog } from './profile-dialog';
 
 export interface AppHeaderProps {
   me: MeResponse;
@@ -27,8 +26,8 @@ export interface AppHeaderProps {
 export function AppHeader({ me, onOpenMobileNav }: AppHeaderProps) {
   const matches = useMatches();
   const { logout, loggingOut } = useLogout();
+  const navigate = useNavigate();
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
   const locationLabel = getHeaderLocation(matches);
 
   useEffect(() => {
@@ -131,7 +130,7 @@ export function AppHeader({ me, onOpenMobileNav }: AppHeaderProps) {
               <span className="block truncate text-xs font-normal text-muted">{me.user.email}</span>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => setProfileOpen(true)}>
+            <DropdownMenuItem onSelect={() => void navigate({ to: '/profile' })}>
               <UserRound aria-hidden="true" />
               Hồ sơ của bạn
             </DropdownMenuItem>
@@ -149,7 +148,6 @@ export function AppHeader({ me, onOpenMobileNav }: AppHeaderProps) {
       </div>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} me={me} />
-      <ProfileDialog me={me} open={profileOpen} onOpenChange={setProfileOpen} />
     </header>
   );
 }

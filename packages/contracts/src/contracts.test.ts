@@ -28,6 +28,8 @@ describe('contracts', () => {
           status: 'active',
           role: 'viewer',
           grants: ['schedule:read'],
+          isPic: false,
+          qaPosition: null,
           permissions: ['project:read', 'request:read', 'schedule:read'],
         },
       ],
@@ -60,6 +62,8 @@ describe('contracts', () => {
         status: 'active',
         role: 'owner',
         grants: [],
+        isPic: false,
+        qaPosition: null,
         permissions: [],
       }).success,
     ).toBe(false);

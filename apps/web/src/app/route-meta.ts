@@ -1,7 +1,7 @@
 import type { Capability, MeResponse } from '@aether/contracts';
 import type { LucideIcon } from 'lucide-react';
 
-export type NavGroup = 'Công việc' | 'Tổ chức' | 'Phát triển';
+export type NavGroup = 'Công việc' | 'Tổ chức' | 'Quản trị' | 'Phát triển';
 
 export interface RouteStaticData {
   title?: string;

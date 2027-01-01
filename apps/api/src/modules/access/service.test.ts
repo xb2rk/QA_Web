@@ -19,8 +19,19 @@ describe('AccessService.getMe', () => {
         status: 'active',
         role: 'viewer',
         grants: ['schedule:read'],
+        isPic: true,
+        qaPosition: 'primary',
       },
-      { id: 'p2', code: 'DB', name: 'Dự án B', status: 'archived', role: 'manager', grants: [] },
+      {
+        id: 'p2',
+        code: 'DB',
+        name: 'Dự án B',
+        status: 'archived',
+        role: 'manager',
+        grants: [],
+        isPic: false,
+        qaPosition: null,
+      },
     ]);
 
     const me = await service.getMe(memberUser);
@@ -49,6 +60,8 @@ describe('AccessService.getMe', () => {
       status: 'active',
       role: 'viewer',
       grants: ['schedule:read'],
+      isPic: true,
+      qaPosition: 'primary',
       permissions: expect.arrayContaining([
         'member:read',
         'project:read',

@@ -4,6 +4,7 @@ import {
   apiErrorMessages,
   type AdminUserDto,
   type ApiErrorCode,
+  type MemberDirectoryDetail,
   type MemberDirectoryEntry,
   type PaginationQuery,
   type ProvisionUserRequest,
@@ -14,7 +15,11 @@ import {
 import type { Database, User } from '@aether/db';
 import { writeAuditEvent } from '../../lib/audit.js';
 import { AppError, isUniqueViolation } from '../../lib/errors.js';
-import { findAssignmentConflicts } from '../projects/index.js';
+import {
+  findAssignmentConflicts,
+  listVisibleProjectsForMember,
+  loadAccessibleProjects,
+} from '../projects/index.js';
 import { createProvisionedUser } from './provisioning.js';
 import * as repository from './repository.js';
 import type { AuthUser } from './service.js';
@@ -262,6 +267,37 @@ export class UserAdminService {
       total,
       page: query.page,
       pageSize: query.pageSize,
+    };
+  }
+
+  async getMemberDetail(actorUser: AuthUser, targetUserId: string): Promise<MemberDirectoryDetail> {
+    this.requireGlobal(actorUser, 'member:read');
+
+    const target = await repository.findUserById(this.db, targetUserId);
+    if (!target) throw apiError('NOT_FOUND', 404);
+    if (target.status !== 'active' && actorUser.systemRole !== 'admin') {
+      throw apiError('NOT_FOUND', 404);
+    }
+
+    const actor: AccessActor = {
+      userId: actorUser.id,
+      systemRole: actorUser.systemRole,
+      memberships: [],
+    };
+    const globalReader = can(actor, 'project:read', { scope: 'global' });
+    const viewerProjectIds = globalReader
+      ? null
+      : (await loadAccessibleProjects(this.db, actorUser.id)).map((project) => project.id);
+
+    const projects = await listVisibleProjectsForMember(this.db, targetUserId, viewerProjectIds);
+
+    return {
+      id: target.id,
+      email: target.email,
+      displayName: target.displayName,
+      systemRole: target.systemRole,
+      status: target.status,
+      projects,
     };
   }
 

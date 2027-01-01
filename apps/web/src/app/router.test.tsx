@@ -230,6 +230,8 @@ describe('Aether router guard', () => {
           status: 'active',
           role: 'viewer',
           grants: [],
+          isPic: false,
+          qaPosition: null,
           permissions: ['project:read'],
         },
       ],

@@ -18,7 +18,7 @@ export interface MenuSection {
   items: NavItem[];
 }
 
-const NAV_GROUP_ORDER: readonly NavGroup[] = ['Công việc', 'Tổ chức', 'Phát triển'];
+const NAV_GROUP_ORDER: readonly NavGroup[] = ['Công việc', 'Tổ chức', 'Quản trị', 'Phát triển'];
 
 type RouterWithRoutes = Pick<AnyRouter, 'routesById'>;
 

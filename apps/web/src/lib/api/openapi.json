@@ -354,6 +354,31 @@
                             ],
                             "additionalProperties": false
                           },
+                          "qaPrimary": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "userId": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                              },
+                              "displayName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "userId",
+                              "email",
+                              "displayName"
+                            ],
+                            "additionalProperties": false
+                          },
                           "updatedAt": {
                             "type": "string",
                             "format": "date-time",
@@ -367,6 +392,7 @@
                           "status",
                           "memberCount",
                           "pic",
+                          "qaPrimary",
                           "updatedAt"
                         ],
                         "additionalProperties": false
@@ -7925,6 +7951,262 @@
         }
       }
     },
+    "/members/{userId}": {
+      "get": {
+        "summary": "Get a member profile visible to the current user",
+        "tags": [
+          "users"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "userId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "systemRole": {
+                      "type": "string",
+                      "enum": [
+                        "admin",
+                        "qa",
+                        "member"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "active",
+                        "locked"
+                      ]
+                    },
+                    "projects": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "code": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "manager",
+                              "member",
+                              "viewer"
+                            ]
+                          },
+                          "isPic": {
+                            "type": "boolean"
+                          },
+                          "qaPosition": {
+                            "nullable": true,
+                            "type": "string",
+                            "enum": [
+                              "primary",
+                              "secondary"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "name",
+                          "role",
+                          "isPic",
+                          "qaPosition"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "email",
+                    "displayName",
+                    "systemRole",
+                    "status",
+                    "projects"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/users": {
       "post": {
         "summary": "Provision a user account by email (Admin only)",
@@ -10189,6 +10471,17 @@
                               ]
                             }
                           },
+                          "isPic": {
+                            "type": "boolean"
+                          },
+                          "qaPosition": {
+                            "nullable": true,
+                            "type": "string",
+                            "enum": [
+                              "primary",
+                              "secondary"
+                            ]
+                          },
                           "permissions": {
                             "type": "array",
                             "items": {
@@ -10224,6 +10517,8 @@
                           "status",
                           "role",
                           "grants",
+                          "isPic",
+                          "qaPosition",
                           "permissions"
                         ],
                         "additionalProperties": false

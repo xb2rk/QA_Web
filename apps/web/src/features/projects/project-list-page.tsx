@@ -1,14 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link } from '@tanstack/react-router';
-import {
-  Archive,
-  ArrowUpRight,
-  FolderKanban,
-  MoreHorizontal,
-  Plus,
-  RotateCcw,
-  Users,
-} from 'lucide-react';
+import { Link, useNavigate } from '@tanstack/react-router';
+import { Archive, FolderKanban, MoreHorizontal, Plus, RotateCcw, Users } from 'lucide-react';
 import * as React from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -66,6 +58,7 @@ function mutationMessage(error: unknown, fallback: string): string {
 
 export function ProjectListPage({ params, onParamsChange }: ProjectListPageProps) {
   const { me } = useSession();
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [createOpen, setCreateOpen] = React.useState(false);
   const [createError, setCreateError] = React.useState<string | null>(null);
@@ -193,51 +186,58 @@ export function ProjectListPage({ params, onParamsChange }: ProjectListPageProps
                     <Link
                       to="/projects/$projectId"
                       params={{ projectId: project.id }}
-                      className="flex min-w-0 flex-1 items-center gap-3 rounded-control focus-visible:outline-2 focus-visible:outline-brand"
+                      className="min-w-0 flex-1 rounded-control focus-visible:outline-2 focus-visible:outline-brand"
                     >
-                      <span className="hidden w-16 shrink-0 rounded-control bg-soft px-2 py-1 text-center text-xs font-semibold tracking-wide text-brand sm:block">
+                      <span className="block text-[11px] font-semibold tracking-[0.08em] text-muted">
                         {project.code}
                       </span>
-                      <span className="min-w-0">
-                        <span className="block truncate font-medium text-ink">{project.name}</span>
-                        <span className="block text-xs text-muted sm:hidden">{project.code}</span>
+                      <span className="block truncate font-medium text-ink">{project.name}</span>
+                      <span className="mt-0.5 block truncate text-xs text-muted md:hidden">
+                        {project.pic ? `PIC: ${project.pic.displayName}` : 'Chưa gán PIC'}
+                        {project.qaPrimary ? ` · QA chính: ${project.qaPrimary.displayName}` : ''}
                       </span>
                     </Link>
 
-                    <span className="hidden items-center gap-1.5 text-sm text-muted md:flex">
-                      <Users className="size-4" aria-hidden="true" />
-                      {project.memberCount}
+                    <span className="hidden items-center gap-4 md:flex">
+                      {project.pic ? (
+                        <span className="flex items-center gap-2">
+                          <Avatar className="size-6">
+                            <AvatarFallback className="text-[10px]">
+                              {getInitials(project.pic.displayName)}
+                            </AvatarFallback>
+                          </Avatar>
+                          <span className="max-w-36 truncate text-sm text-body">
+                            PIC: {project.pic.displayName}
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="text-sm text-subtle">Chưa gán PIC</span>
+                      )}
+                      {project.qaPrimary ? (
+                        <span className="hidden items-center gap-2 xl:flex">
+                          <Avatar className="size-6">
+                            <AvatarFallback className="text-[10px]">
+                              {getInitials(project.qaPrimary.displayName)}
+                            </AvatarFallback>
+                          </Avatar>
+                          <span className="max-w-36 truncate text-sm text-body">
+                            QA chính: {project.qaPrimary.displayName}
+                          </span>
+                        </span>
+                      ) : null}
                     </span>
 
-                    {project.pic ? (
-                      <span className="hidden items-center gap-2 lg:flex">
-                        <Avatar className="size-6">
-                          <AvatarFallback className="text-[10px]">
-                            {getInitials(project.pic.displayName)}
-                          </AvatarFallback>
-                        </Avatar>
-                        <span className="max-w-36 truncate text-sm text-body">
-                          PIC: {project.pic.displayName}
-                        </span>
-                      </span>
-                    ) : (
-                      <span className="hidden text-sm text-subtle lg:block">Chưa gán PIC</span>
-                    )}
+                    <span className="hidden items-center gap-1.5 text-sm text-muted lg:flex">
+                      <Users className="size-4" aria-hidden="true" />
+                      {project.memberCount} thành viên
+                    </span>
 
-                    <span className="hidden text-sm whitespace-nowrap text-muted sm:block">
+                    <span className="hidden text-sm whitespace-nowrap text-muted xl:block">
                       {formatDateTime(project.updatedAt)}
                     </span>
                     <ProjectStatusBadge status={project.status} />
 
                     <span className="flex items-center gap-1">
-                      <Link
-                        to="/projects/$projectId"
-                        params={{ projectId: project.id }}
-                        aria-label={`Mở dự án ${project.name}`}
-                        className="flex size-9 cursor-pointer items-center justify-center rounded-control text-muted transition-colors hover:bg-hover hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
-                      >
-                        <ArrowUpRight className="size-4" aria-hidden="true" />
-                      </Link>
                       {canArchiveGlobally ? (
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
@@ -250,6 +250,16 @@ export function ProjectListPage({ params, onParamsChange }: ProjectListPageProps
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
+                            <DropdownMenuItem
+                              onSelect={() =>
+                                void navigate({
+                                  to: '/projects/$projectId',
+                                  params: { projectId: project.id },
+                                })
+                              }
+                            >
+                              Mở dự án
+                            </DropdownMenuItem>
                             {project.status === 'active' ? (
                               <DropdownMenuItem
                                 onSelect={() =>

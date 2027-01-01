@@ -2,6 +2,7 @@ import {
   adminUserSchema,
   apiErrorSchema,
   listResponseSchema,
+  memberDirectoryDetailSchema,
   memberDirectoryEntrySchema,
   paginationQuerySchema,
   provisionUserRequestSchema,
@@ -50,6 +51,26 @@ export function registerUserAdminRoutes(app: FastifyInstance, deps: UserAdminRou
     async (request) => {
       const user = await requireUser(request);
       return deps.service.listDirectory(user, request.query);
+    },
+  );
+
+  typedApp.get(
+    '/api/v1/members/:userId',
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Get a member profile visible to the current user',
+        params: userIdParamsSchema,
+        response: {
+          200: memberDirectoryDetailSchema,
+          401: apiErrorSchema,
+          404: apiErrorSchema,
+        },
+      },
+    },
+    async (request) => {
+      const user = await requireUser(request);
+      return deps.service.getMemberDetail(user, request.params.userId);
     },
   );
 

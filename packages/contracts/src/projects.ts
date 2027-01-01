@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   grantCapabilitySchema,
+  projectQaPositionSchema,
   projectRoleSchema,
   projectStatusSchema,
   systemRoleSchema,
@@ -34,9 +35,6 @@ export const projectManagerSummarySchema = z.object({
 });
 export type ProjectManagerSummary = z.infer<typeof projectManagerSummarySchema>;
 
-export const projectQaPositionSchema = z.enum(['primary', 'secondary']);
-export type ProjectQaPosition = z.infer<typeof projectQaPositionSchema>;
-
 export const projectQaPositionsSchema = z.object({
   primary: projectManagerSummarySchema.nullable(),
   secondary: projectManagerSummarySchema.nullable(),
@@ -67,6 +65,7 @@ export const projectSummarySchema = z.object({
   status: projectStatusSchema,
   memberCount: z.number().int().min(0),
   pic: projectManagerSummarySchema.nullable(),
+  qaPrimary: projectManagerSummarySchema.nullable(),
   updatedAt: z.iso.datetime(),
 });
 export type ProjectSummary = z.infer<typeof projectSummarySchema>;

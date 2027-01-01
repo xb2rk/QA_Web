@@ -1,6 +1,7 @@
 export {
   findAssignmentConflicts,
   findUserSummariesByIds,
+  listVisibleProjectsForMember,
   loadAccessibleProjects,
 } from './queries.js';
 export { registerProjectsRoutes } from './routes.js';

@@ -4,7 +4,11 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { PROJECT_ROLE_LABELS, SYSTEM_ROLE_LABELS } from '@/lib/auth/labels';
+import {
+  PROJECT_QA_POSITION_LABELS,
+  PROJECT_ROLE_LABELS,
+  SYSTEM_ROLE_LABELS,
+} from '@/lib/auth/labels';
 import { useSession } from '@/lib/auth/session';
 import { getInitials } from '@/lib/utils';
 
@@ -78,8 +82,21 @@ export function HomePage() {
                     key={project.id}
                     className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-soft px-3 py-2 text-sm"
                   >
-                    <span className="min-w-0 font-medium text-ink">{project.name}</span>
-                    <Badge variant="secondary">{PROJECT_ROLE_LABELS[project.role]}</Badge>
+                    <span className="min-w-0">
+                      <span className="block text-[11px] font-semibold tracking-[0.08em] text-muted">
+                        {project.code}
+                      </span>
+                      <span className="block truncate font-medium text-ink">{project.name}</span>
+                    </span>
+                    <span className="flex flex-wrap justify-end gap-1.5">
+                      {project.isPic ? <Badge variant="info">PIC</Badge> : null}
+                      {project.qaPosition ? (
+                        <Badge variant="outline">
+                          {PROJECT_QA_POSITION_LABELS[project.qaPosition]}
+                        </Badge>
+                      ) : null}
+                      <Badge variant="secondary">{PROJECT_ROLE_LABELS[project.role]}</Badge>
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -90,10 +107,7 @@ export function HomePage() {
 
       <div className="flex items-start gap-3 rounded-panel border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-muted">
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-        <p>
-          Các phân hệ Yêu cầu QA, Lịch QA, Dự án và Quản trị sẽ được mở theo từng giai đoạn triển
-          khai.
-        </p>
+        <p>Hàng đợi yêu cầu QA toàn workspace sẽ mở ở giai đoạn tiếp theo.</p>
       </div>
     </div>
   );

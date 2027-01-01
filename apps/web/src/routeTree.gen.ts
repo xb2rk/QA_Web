@@ -16,6 +16,7 @@ import { Route as AppAdminRouteImport } from './routes/_app/admin'
 import { Route as AppDebugRouteImport } from './routes/_app/debug'
 import { Route as AppForbiddenRouteImport } from './routes/_app/forbidden'
 import { Route as AppMembersRouteImport } from './routes/_app/members'
+import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
 import { Route as AppAdminAuditRouteImport } from './routes/_app/admin/audit'
 import { Route as AppAdminUsersRouteImport } from './routes/_app/admin/users'
@@ -59,6 +60,11 @@ const AppForbiddenRoute = AppForbiddenRouteImport.update({
 const AppMembersRoute = AppMembersRouteImport.update({
   id: '/members',
   path: '/members',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/debug': typeof AppDebugRouteWithChildren
   '/forbidden': typeof AppForbiddenRoute
   '/members': typeof AppMembersRoute
+  '/profile': typeof AppProfileRoute
   '/admin/audit': typeof AppAdminAuditRoute
   '/admin/users': typeof AppAdminUsersRoute
   '/debug/ui-kit': typeof AppDebugUiKitRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/forbidden': typeof AppForbiddenRoute
   '/members': typeof AppMembersRoute
+  '/profile': typeof AppProfileRoute
   '/': typeof AppIndexRoute
   '/admin/audit': typeof AppAdminAuditRoute
   '/admin/users': typeof AppAdminUsersRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/_app/debug': typeof AppDebugRouteWithChildren
   '/_app/forbidden': typeof AppForbiddenRoute
   '/_app/members': typeof AppMembersRoute
+  '/_app/profile': typeof AppProfileRoute
   '/_app/': typeof AppIndexRoute
   '/_app/admin/audit': typeof AppAdminAuditRoute
   '/_app/admin/users': typeof AppAdminUsersRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/debug'
     | '/forbidden'
     | '/members'
+    | '/profile'
     | '/admin/audit'
     | '/admin/users'
     | '/debug/ui-kit'
@@ -192,6 +202,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/forbidden'
     | '/members'
+    | '/profile'
     | '/'
     | '/admin/audit'
     | '/admin/users'
@@ -210,6 +221,7 @@ export interface FileRouteTypes {
     | '/_app/debug'
     | '/_app/forbidden'
     | '/_app/members'
+    | '/_app/profile'
     | '/_app/'
     | '/_app/admin/audit'
     | '/_app/admin/users'
@@ -277,6 +289,13 @@ declare module '@tanstack/react-router' {
       path: '/members'
       fullPath: '/members'
       preLoaderRoute: typeof AppMembersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/profile': {
+      id: '/_app/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/admin/': {
@@ -402,6 +421,7 @@ interface AppRouteChildren {
   AppDebugRoute: typeof AppDebugRouteWithChildren
   AppForbiddenRoute: typeof AppForbiddenRoute
   AppMembersRoute: typeof AppMembersRoute
+  AppProfileRoute: typeof AppProfileRoute
   AppIndexRoute: typeof AppIndexRoute
   AppProjectsProjectIdRoute: typeof AppProjectsProjectIdRouteWithChildren
   AppProjectsIndexRoute: typeof AppProjectsIndexRoute
@@ -412,6 +432,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDebugRoute: AppDebugRouteWithChildren,
   AppForbiddenRoute: AppForbiddenRoute,
   AppMembersRoute: AppMembersRoute,
+  AppProfileRoute: AppProfileRoute,
   AppIndexRoute: AppIndexRoute,
   AppProjectsProjectIdRoute: AppProjectsProjectIdRouteWithChildren,
   AppProjectsIndexRoute: AppProjectsIndexRoute,

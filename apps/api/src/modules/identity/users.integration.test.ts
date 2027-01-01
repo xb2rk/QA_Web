@@ -4,6 +4,7 @@ import {
   auditLogEntrySchema,
   listResponseSchema,
   meResponseSchema,
+  memberDirectoryDetailSchema,
   memberDirectoryEntrySchema,
   projectSchema,
 } from '@aether/contracts';
@@ -306,5 +307,49 @@ describe.skipIf(!hasTestDb)('user administration API integration', () => {
     const member = await devLogin(app, 'member@garena.vn');
     const forbidden = await call(app, member, 'GET', '/api/v1/admin/audit');
     expect(forbidden.statusCode).toBe(403);
+  });
+
+  it('returns member details scoped to projects the viewer can see', async () => {
+    const { app } = await useApp();
+    const admin = await devLogin(app, 'admin@garena.vn');
+
+    const createdResponse = await call(app, admin, 'POST', '/api/v1/admin/users', {
+      email: 'detail@garena.vn',
+      displayName: 'Người Chi Tiết',
+    });
+    const created = adminUserSchema.parse(createdResponse.json());
+
+    const projectResponse = await call(app, admin, 'POST', '/api/v1/projects', {
+      name: 'Dự án Chi tiết',
+      code: 'DET1',
+    });
+    const project = projectSchema.parse(projectResponse.json());
+
+    const added = await call(app, admin, 'POST', `/api/v1/projects/${project.id}/members`, {
+      email: 'detail@garena.vn',
+      role: 'manager',
+    });
+    expect(added.statusCode).toBe(201);
+
+    const assigned = await call(app, admin, 'PUT', `/api/v1/projects/${project.id}/pic`, {
+      userId: created.id,
+    });
+    expect(assigned.statusCode).toBe(200);
+
+    const adminView = memberDirectoryDetailSchema.parse(
+      (await call(app, admin, 'GET', `/api/v1/members/${created.id}`)).json(),
+    );
+    expect(adminView.projects).toEqual([
+      expect.objectContaining({ id: project.id, role: 'manager', isPic: true, qaPosition: null }),
+    ]);
+
+    const outsider = await devLogin(app, 'viewer@garena.vn');
+    const outsiderView = memberDirectoryDetailSchema.parse(
+      (await call(app, outsider, 'GET', `/api/v1/members/${created.id}`)).json(),
+    );
+    expect(outsiderView.projects).toEqual([]);
+
+    const missing = await call(app, admin, 'GET', '/api/v1/members/does-not-exist');
+    expect(missing.statusCode).toBe(404);
   });
 });

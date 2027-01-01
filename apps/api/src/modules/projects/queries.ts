@@ -37,6 +37,7 @@ export async function loadAccessibleProjects(
       code: projects.code,
       name: projects.name,
       status: projects.status,
+      picUserId: projects.picUserId,
       role: projectMembers.role,
     })
     .from(projectMembers)
@@ -45,6 +46,15 @@ export async function loadAccessibleProjects(
     .orderBy(asc(projects.name));
 
   if (memberships.length === 0) return [];
+
+  const qaRows = await db
+    .select({
+      projectId: projectQaPositionAssignments.projectId,
+      position: projectQaPositionAssignments.position,
+    })
+    .from(projectQaPositionAssignments)
+    .where(eq(projectQaPositionAssignments.userId, userId));
+  const qaPositionByProject = new Map(qaRows.map((row) => [row.projectId, row.position]));
 
   const grantRows = await db
     .select({
@@ -69,6 +79,8 @@ export async function loadAccessibleProjects(
     status: membership.status,
     role: membership.role,
     grants: grantsByMember.get(membership.memberId) ?? [],
+    isPic: membership.picUserId === userId,
+    qaPosition: qaPositionByProject.get(membership.id) ?? null,
   }));
 }
 
@@ -603,6 +615,103 @@ export async function replaceQaPositions(
   if (assignments.length > 0) {
     await db.insert(projectQaPositionAssignments).values([...assignments]);
   }
+}
+
+/** QA chính của nhiều dự án trong một truy vấn (cho danh sách dự án). */
+export async function listQaPrimariesForProjects(
+  db: DatabaseExecutor,
+  projectIds: readonly string[],
+): Promise<Map<string, UserSummary>> {
+  const primaries = new Map<string, UserSummary>();
+  if (projectIds.length === 0) return primaries;
+  const rows = await db
+    .select({
+      projectId: projectQaPositionAssignments.projectId,
+      userId: users.id,
+      email: users.email,
+      displayName: users.displayName,
+    })
+    .from(projectQaPositionAssignments)
+    .innerJoin(users, eq(users.id, projectQaPositionAssignments.userId))
+    .where(
+      and(
+        inArray(projectQaPositionAssignments.projectId, [...projectIds]),
+        eq(projectQaPositionAssignments.position, 'primary'),
+      ),
+    );
+  for (const row of rows) {
+    primaries.set(row.projectId, {
+      userId: row.userId,
+      email: row.email,
+      displayName: row.displayName,
+    });
+  }
+  return primaries;
+}
+
+export interface MemberDetailProjectRow {
+  id: string;
+  code: string;
+  name: string;
+  role: ProjectMember['role'];
+  isPic: boolean;
+  qaPosition: ProjectQaPosition | null;
+}
+
+/**
+ * Các dự án mà người xem được thấy của một thành viên đích.
+ * `viewerProjectIds = null` nghĩa là người xem toàn cục (Admin/QA).
+ */
+export async function listVisibleProjectsForMember(
+  db: DatabaseExecutor,
+  targetUserId: string,
+  viewerProjectIds: readonly string[] | null,
+): Promise<MemberDetailProjectRow[]> {
+  if (viewerProjectIds !== null && viewerProjectIds.length === 0) return [];
+  const conditions = [eq(projectMembers.userId, targetUserId), eq(projectMembers.status, 'active')];
+  if (viewerProjectIds !== null) {
+    conditions.push(inArray(projectMembers.projectId, [...viewerProjectIds]));
+  }
+  const rows = await db
+    .select({
+      id: projects.id,
+      code: projects.code,
+      name: projects.name,
+      picUserId: projects.picUserId,
+      role: projectMembers.role,
+    })
+    .from(projectMembers)
+    .innerJoin(projects, eq(projects.id, projectMembers.projectId))
+    .where(and(...conditions))
+    .orderBy(asc(projects.name));
+
+  if (rows.length === 0) return [];
+
+  const qaRows = await db
+    .select({
+      projectId: projectQaPositionAssignments.projectId,
+      position: projectQaPositionAssignments.position,
+    })
+    .from(projectQaPositionAssignments)
+    .where(
+      and(
+        eq(projectQaPositionAssignments.userId, targetUserId),
+        inArray(
+          projectQaPositionAssignments.projectId,
+          rows.map((row) => row.id),
+        ),
+      ),
+    );
+  const qaByProject = new Map(qaRows.map((row) => [row.projectId, row.position]));
+
+  return rows.map((row) => ({
+    id: row.id,
+    code: row.code,
+    name: row.name,
+    role: row.role,
+    isPic: row.picUserId === targetUserId,
+    qaPosition: qaByProject.get(row.id) ?? null,
+  }));
 }
 
 /**
