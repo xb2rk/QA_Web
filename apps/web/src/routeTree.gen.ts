@@ -12,10 +12,20 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppAdminRouteImport } from './routes/_app/admin'
 import { Route as AppDebugRouteImport } from './routes/_app/debug'
 import { Route as AppForbiddenRouteImport } from './routes/_app/forbidden'
+import { Route as AppMembersRouteImport } from './routes/_app/members'
+import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
+import { Route as AppAdminAuditRouteImport } from './routes/_app/admin/audit'
+import { Route as AppAdminUsersRouteImport } from './routes/_app/admin/users'
 import { Route as AppDebugIndexRouteImport } from './routes/_app/debug/index'
 import { Route as AppDebugUiKitRouteImport } from './routes/_app/debug/ui-kit'
+import { Route as AppProjectsIndexRouteImport } from './routes/_app/projects/index'
+import { Route as AppProjectsProjectIdRouteImport } from './routes/_app/projects/$projectId'
+import { Route as AppProjectsProjectIdIndexRouteImport } from './routes/_app/projects/$projectId/index'
+import { Route as AppProjectsProjectIdRequestsRouteImport } from './routes/_app/projects/$projectId/requests'
+import { Route as AppProjectsProjectIdTeamRouteImport } from './routes/_app/projects/$projectId/team'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -31,6 +41,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminRoute = AppAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDebugRoute = AppDebugRouteImport.update({
   id: '/debug',
   path: '/debug',
@@ -40,6 +55,26 @@ const AppForbiddenRoute = AppForbiddenRouteImport.update({
   id: '/forbidden',
   path: '/forbidden',
   getParentRoute: () => AppRoute,
+} as any)
+const AppMembersRoute = AppMembersRouteImport.update({
+  id: '/members',
+  path: '/members',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminAuditRoute = AppAdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminUsersRoute = AppAdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AppAdminRoute,
 } as any)
 const AppDebugIndexRoute = AppDebugIndexRouteImport.update({
   id: '/',
@@ -51,47 +86,141 @@ const AppDebugUiKitRoute = AppDebugUiKitRouteImport.update({
   path: '/ui-kit',
   getParentRoute: () => AppDebugRoute,
 } as any)
+const AppProjectsIndexRoute = AppProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProjectsProjectIdRoute = AppProjectsProjectIdRouteImport.update({
+  id: '/projects/$projectId',
+  path: '/projects/$projectId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProjectsProjectIdIndexRoute =
+  AppProjectsProjectIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppProjectsProjectIdRoute,
+  } as any)
+const AppProjectsProjectIdRequestsRoute =
+  AppProjectsProjectIdRequestsRouteImport.update({
+    id: '/requests',
+    path: '/requests',
+    getParentRoute: () => AppProjectsProjectIdRoute,
+  } as any)
+const AppProjectsProjectIdTeamRoute =
+  AppProjectsProjectIdTeamRouteImport.update({
+    id: '/team',
+    path: '/team',
+    getParentRoute: () => AppProjectsProjectIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/login': typeof LoginRoute
+  '/admin': typeof AppAdminRouteWithChildren
   '/debug': typeof AppDebugRouteWithChildren
   '/forbidden': typeof AppForbiddenRoute
+  '/members': typeof AppMembersRoute
+  '/admin/audit': typeof AppAdminAuditRoute
+  '/admin/users': typeof AppAdminUsersRoute
   '/debug/ui-kit': typeof AppDebugUiKitRoute
+  '/projects/$projectId': typeof AppProjectsProjectIdRouteWithChildren
+  '/admin/': typeof AppAdminIndexRoute
   '/debug/': typeof AppDebugIndexRoute
+  '/projects/': typeof AppProjectsIndexRoute
+  '/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRoute
+  '/projects/$projectId/team': typeof AppProjectsProjectIdTeamRoute
+  '/projects/$projectId/': typeof AppProjectsProjectIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/forbidden': typeof AppForbiddenRoute
+  '/members': typeof AppMembersRoute
   '/': typeof AppIndexRoute
+  '/admin/audit': typeof AppAdminAuditRoute
+  '/admin/users': typeof AppAdminUsersRoute
   '/debug/ui-kit': typeof AppDebugUiKitRoute
+  '/admin': typeof AppAdminIndexRoute
   '/debug': typeof AppDebugIndexRoute
+  '/projects': typeof AppProjectsIndexRoute
+  '/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRoute
+  '/projects/$projectId/team': typeof AppProjectsProjectIdTeamRoute
+  '/projects/$projectId': typeof AppProjectsProjectIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/_app/admin': typeof AppAdminRouteWithChildren
   '/_app/debug': typeof AppDebugRouteWithChildren
   '/_app/forbidden': typeof AppForbiddenRoute
+  '/_app/members': typeof AppMembersRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/admin/audit': typeof AppAdminAuditRoute
+  '/_app/admin/users': typeof AppAdminUsersRoute
   '/_app/debug/ui-kit': typeof AppDebugUiKitRoute
+  '/_app/projects/$projectId': typeof AppProjectsProjectIdRouteWithChildren
+  '/_app/admin/': typeof AppAdminIndexRoute
   '/_app/debug/': typeof AppDebugIndexRoute
+  '/_app/projects/': typeof AppProjectsIndexRoute
+  '/_app/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRoute
+  '/_app/projects/$projectId/team': typeof AppProjectsProjectIdTeamRoute
+  '/_app/projects/$projectId/': typeof AppProjectsProjectIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/login' | '/debug' | '/forbidden' | '/debug/ui-kit' | '/debug/'
+    | '/'
+    | '/login'
+    | '/admin'
+    | '/debug'
+    | '/forbidden'
+    | '/members'
+    | '/admin/audit'
+    | '/admin/users'
+    | '/debug/ui-kit'
+    | '/projects/$projectId'
+    | '/admin/'
+    | '/debug/'
+    | '/projects/'
+    | '/projects/$projectId/requests'
+    | '/projects/$projectId/team'
+    | '/projects/$projectId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/forbidden' | '/' | '/debug/ui-kit' | '/debug'
+  to:
+    | '/login'
+    | '/forbidden'
+    | '/members'
+    | '/'
+    | '/admin/audit'
+    | '/admin/users'
+    | '/debug/ui-kit'
+    | '/admin'
+    | '/debug'
+    | '/projects'
+    | '/projects/$projectId/requests'
+    | '/projects/$projectId/team'
+    | '/projects/$projectId'
   id:
     | '__root__'
     | '/_app'
     | '/login'
+    | '/_app/admin'
     | '/_app/debug'
     | '/_app/forbidden'
+    | '/_app/members'
     | '/_app/'
+    | '/_app/admin/audit'
+    | '/_app/admin/users'
     | '/_app/debug/ui-kit'
+    | '/_app/projects/$projectId'
+    | '/_app/admin/'
     | '/_app/debug/'
+    | '/_app/projects/'
+    | '/_app/projects/$projectId/requests'
+    | '/_app/projects/$projectId/team'
+    | '/_app/projects/$projectId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -122,6 +251,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/admin': {
+      id: '/_app/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AppAdminRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/debug': {
       id: '/_app/debug'
       path: '/debug'
@@ -135,6 +271,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/forbidden'
       preLoaderRoute: typeof AppForbiddenRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/_app/members': {
+      id: '/_app/members'
+      path: '/members'
+      fullPath: '/members'
+      preLoaderRoute: typeof AppMembersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin/': {
+      id: '/_app/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AppAdminIndexRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/audit': {
+      id: '/_app/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AppAdminAuditRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/users': {
+      id: '/_app/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AppAdminUsersRouteImport
+      parentRoute: typeof AppAdminRoute
     }
     '/_app/debug/': {
       id: '/_app/debug/'
@@ -150,8 +314,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDebugUiKitRouteImport
       parentRoute: typeof AppDebugRoute
     }
+    '/_app/projects/': {
+      id: '/_app/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof AppProjectsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/projects/$projectId': {
+      id: '/_app/projects/$projectId'
+      path: '/projects/$projectId'
+      fullPath: '/projects/$projectId'
+      preLoaderRoute: typeof AppProjectsProjectIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/projects/$projectId/': {
+      id: '/_app/projects/$projectId/'
+      path: '/'
+      fullPath: '/projects/$projectId/'
+      preLoaderRoute: typeof AppProjectsProjectIdIndexRouteImport
+      parentRoute: typeof AppProjectsProjectIdRoute
+    }
+    '/_app/projects/$projectId/requests': {
+      id: '/_app/projects/$projectId/requests'
+      path: '/requests'
+      fullPath: '/projects/$projectId/requests'
+      preLoaderRoute: typeof AppProjectsProjectIdRequestsRouteImport
+      parentRoute: typeof AppProjectsProjectIdRoute
+    }
+    '/_app/projects/$projectId/team': {
+      id: '/_app/projects/$projectId/team'
+      path: '/team'
+      fullPath: '/projects/$projectId/team'
+      preLoaderRoute: typeof AppProjectsProjectIdTeamRouteImport
+      parentRoute: typeof AppProjectsProjectIdRoute
+    }
   }
 }
+
+interface AppAdminRouteChildren {
+  AppAdminAuditRoute: typeof AppAdminAuditRoute
+  AppAdminUsersRoute: typeof AppAdminUsersRoute
+  AppAdminIndexRoute: typeof AppAdminIndexRoute
+}
+
+const AppAdminRouteChildren: AppAdminRouteChildren = {
+  AppAdminAuditRoute: AppAdminAuditRoute,
+  AppAdminUsersRoute: AppAdminUsersRoute,
+  AppAdminIndexRoute: AppAdminIndexRoute,
+}
+
+const AppAdminRouteWithChildren = AppAdminRoute._addFileChildren(
+  AppAdminRouteChildren,
+)
 
 interface AppDebugRouteChildren {
   AppDebugUiKitRoute: typeof AppDebugUiKitRoute
@@ -167,16 +382,39 @@ const AppDebugRouteWithChildren = AppDebugRoute._addFileChildren(
   AppDebugRouteChildren,
 )
 
+interface AppProjectsProjectIdRouteChildren {
+  AppProjectsProjectIdRequestsRoute: typeof AppProjectsProjectIdRequestsRoute
+  AppProjectsProjectIdTeamRoute: typeof AppProjectsProjectIdTeamRoute
+  AppProjectsProjectIdIndexRoute: typeof AppProjectsProjectIdIndexRoute
+}
+
+const AppProjectsProjectIdRouteChildren: AppProjectsProjectIdRouteChildren = {
+  AppProjectsProjectIdRequestsRoute: AppProjectsProjectIdRequestsRoute,
+  AppProjectsProjectIdTeamRoute: AppProjectsProjectIdTeamRoute,
+  AppProjectsProjectIdIndexRoute: AppProjectsProjectIdIndexRoute,
+}
+
+const AppProjectsProjectIdRouteWithChildren =
+  AppProjectsProjectIdRoute._addFileChildren(AppProjectsProjectIdRouteChildren)
+
 interface AppRouteChildren {
+  AppAdminRoute: typeof AppAdminRouteWithChildren
   AppDebugRoute: typeof AppDebugRouteWithChildren
   AppForbiddenRoute: typeof AppForbiddenRoute
+  AppMembersRoute: typeof AppMembersRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppProjectsProjectIdRoute: typeof AppProjectsProjectIdRouteWithChildren
+  AppProjectsIndexRoute: typeof AppProjectsIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAdminRoute: AppAdminRouteWithChildren,
   AppDebugRoute: AppDebugRouteWithChildren,
   AppForbiddenRoute: AppForbiddenRoute,
+  AppMembersRoute: AppMembersRoute,
   AppIndexRoute: AppIndexRoute,
+  AppProjectsProjectIdRoute: AppProjectsProjectIdRouteWithChildren,
+  AppProjectsIndexRoute: AppProjectsIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

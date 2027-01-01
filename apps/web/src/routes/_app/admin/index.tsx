@@ -1,0 +1,11 @@
+import { createFileRoute, redirect } from '@tanstack/react-router';
+
+export const Route = createFileRoute('/_app/admin/')({
+  beforeLoad: () => {
+    throw redirect({
+      to: '/admin/users',
+      search: { page: 1, pageSize: 20 },
+      replace: true,
+    });
+  },
+});

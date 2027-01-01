@@ -15,7 +15,7 @@ export default defineConfig(({ command }) => ({
   },
   plugins: [
     // File-based routing: sinh src/routeTree.gen.ts từ src/routes.
-    tanstackRouter({ target: 'react', autoCodeSplitting: false }),
+    tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     react(),
     tailwindcss(),
   ],

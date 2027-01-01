@@ -38,7 +38,7 @@ export function buildMenuSections(
     if (data.debugOnly && !debugEnabled) continue;
     if (!canAccessRoute(data, permissions)) continue;
     const to = route.fullPath;
-    if (!to || !to.startsWith('/')) continue;
+    if (!to || !to.startsWith('/') || to.includes('$')) continue;
     items.push({
       id: route.id,
       to: to as RoutePath,

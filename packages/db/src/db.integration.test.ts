@@ -189,8 +189,13 @@ describe.skipIf(!hasTestDb)('database foundation', () => {
     const connection = createDatabase(testUrl);
     try {
       const storedUsers = await connection.db.select().from(users);
-      expect(storedUsers).toHaveLength(3);
-      expect(storedUsers.map((user) => user.systemRole).sort()).toEqual(['admin', 'member', 'qa']);
+      expect(storedUsers).toHaveLength(4);
+      expect(storedUsers.map((user) => user.systemRole).sort()).toEqual([
+        'admin',
+        'member',
+        'member',
+        'qa',
+      ]);
     } finally {
       await connection.close();
     }

@@ -2,7 +2,7 @@ import type { MeResponse } from '@aether/contracts';
 import type { QueryClient } from '@tanstack/react-query';
 import { redirect } from '@tanstack/react-router';
 import { sessionQueryOptions } from '@/lib/auth/session';
-import { canAccessRoute, type RouteStaticData } from './route-meta';
+import { canAccessProjectRoute, type RouteStaticData } from './route-meta';
 
 export interface GuardLocation {
   href: string;
@@ -11,6 +11,7 @@ export interface GuardLocation {
 
 export interface GuardMatch {
   staticData?: RouteStaticData;
+  params?: Record<string, string>;
 }
 
 export interface ProtectedRouteArgs {
@@ -39,7 +40,7 @@ export async function guardProtectedRoute({
   }
 
   for (const match of matches) {
-    if (!canAccessRoute(match.staticData, me.permissions)) {
+    if (!canAccessProjectRoute(me, match.staticData, match.params)) {
       if (location.pathname === '/forbidden') continue;
       throw redirect({ to: '/forbidden', replace: true });
     }

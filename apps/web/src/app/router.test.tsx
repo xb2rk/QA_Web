@@ -219,6 +219,80 @@ describe('Aether router guard', () => {
     expect(router.state.location.pathname).toBe('/forbidden');
   });
 
+  it('scopes project route access to membership in that project', async () => {
+    const memberOfA: MeResponse = {
+      ...memberMe,
+      projects: [
+        {
+          id: 'project-a',
+          code: 'PA',
+          name: 'Dự án A',
+          status: 'active',
+          role: 'viewer',
+          grants: [],
+          permissions: ['project:read'],
+        },
+      ],
+    };
+
+    function renderProjectTree(initialPath: string) {
+      const rootRoute = createRootRouteWithContext<RouterContext>()({
+        component: () => <Outlet />,
+      });
+      const protectedRoute = createRoute({
+        getParentRoute: () => rootRoute,
+        id: 'protected',
+        beforeLoad: ({ context, location, matches }) =>
+          guardProtectedRoute({ queryClient: context.queryClient, location, matches }),
+        component: () => <Outlet />,
+      });
+      const teamRoute = createRoute({
+        getParentRoute: () => protectedRoute,
+        path: '/projects/$projectId/team',
+        staticData: {
+          title: 'Thành viên',
+          capability: { anyOf: ['project:read'], projectParam: 'projectId' },
+        },
+        component: () => <h1>Trang thành viên</h1>,
+      });
+      const forbiddenRoute = createRoute({
+        getParentRoute: () => protectedRoute,
+        path: '/forbidden',
+        component: () => <h1>Không có quyền</h1>,
+      });
+      const testRouteTree = rootRoute.addChildren([
+        protectedRoute.addChildren([teamRoute, forbiddenRoute]),
+      ]);
+
+      currentMe = memberOfA;
+      const queryClient = createAppQueryClient();
+      const router = createRouter({
+        routeTree: testRouteTree,
+        context: { queryClient },
+        history: createMemoryHistory({ initialEntries: [initialPath] }),
+      });
+      render(
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} />
+        </QueryClientProvider>,
+      );
+      return router;
+    }
+
+    const allowed = renderProjectTree('/projects/project-a/team');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Trang thành viên' }),
+    ).toBeInTheDocument();
+    expect(allowed.state.location.pathname).toBe('/projects/project-a/team');
+    cleanup();
+
+    const denied = renderProjectTree('/projects/project-b/team');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Không có quyền' }),
+    ).toBeInTheDocument();
+    expect(denied.state.location.pathname).toBe('/forbidden');
+  });
+
   it('returns 404 for /debug when the debug build flag is off', async () => {
     envState.debug = false;
     const { router } = renderApp('/debug', adminMe);

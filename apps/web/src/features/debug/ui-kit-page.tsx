@@ -1,13 +1,10 @@
 import {
   Bell,
-  Bold,
-  Calendar,
   Check,
   ChevronDown,
   ChevronRight,
   Copy,
   Info,
-  Italic,
   Mail,
   Plus,
   Search,
@@ -57,8 +54,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Progress } from '@/components/ui/progress';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import {
   Select,
   SelectContent,
@@ -69,11 +64,9 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
-import { Toggle } from '@/components/ui/toggle';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 function Section({
@@ -117,10 +110,6 @@ export function DebugUiKitPage() {
   const [notifyDesktop, setNotifyDesktop] = useState(false);
   const [priority, setPriority] = useState('normal');
   const [env, setEnv] = useState<string | undefined>();
-  const [sliderValue, setSliderValue] = useState([40]);
-  const [progress, setProgress] = useState(62);
-  const [bold, setBold] = useState(false);
-  const [italic, setItalic] = useState(true);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -352,28 +341,6 @@ export function DebugUiKitPage() {
               </div>
 
               <div className="space-y-3">
-                <p className="text-sm font-medium text-ink">RadioGroup</p>
-                <RadioGroup value={priority} onValueChange={setPriority} aria-label="Mức ưu tiên">
-                  <label className="flex cursor-pointer items-center gap-2 text-sm text-body">
-                    <RadioGroupItem value="low" />
-                    Thấp
-                  </label>
-                  <label className="flex cursor-pointer items-center gap-2 text-sm text-body">
-                    <RadioGroupItem value="normal" />
-                    Bình thường
-                  </label>
-                  <label className="flex cursor-pointer items-center gap-2 text-sm text-body">
-                    <RadioGroupItem value="high" />
-                    Cao
-                  </label>
-                  <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
-                    <RadioGroupItem value="locked" disabled />
-                    Bị khóa
-                  </label>
-                </RadioGroup>
-              </div>
-
-              <div className="space-y-3">
                 <p className="text-sm font-medium text-ink">Switch</p>
                 <label className="flex cursor-pointer items-center justify-between gap-3 rounded-control border border-line bg-soft px-3 py-2 text-sm">
                   <span className="text-body">Bật thông báo email</span>
@@ -395,79 +362,6 @@ export function DebugUiKitPage() {
                   <span>Bị khóa</span>
                   <Switch disabled aria-label="Switch bị khóa" />
                 </label>
-              </div>
-            </div>
-          </Section>
-
-          <Section
-            title="Slider, Progress, Toggle"
-            description="Điều khiển giá trị và trạng thái bật/tắt."
-          >
-            <div className="grid gap-6 md:grid-cols-2">
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <Label>Slider</Label>
-                    <span className="text-muted">{sliderValue[0]}%</span>
-                  </div>
-                  <Slider
-                    value={sliderValue}
-                    onValueChange={setSliderValue}
-                    max={100}
-                    step={1}
-                    aria-label="Mức độ"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <Label>Progress</Label>
-                    <span className="text-muted">{progress}%</span>
-                  </div>
-                  <Progress value={progress} aria-label="Tiến độ" />
-                  <div className="flex gap-2">
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => setProgress((v) => Math.max(0, v - 10))}
-                    >
-                      -10%
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => setProgress((v) => Math.min(100, v + 10))}
-                    >
-                      +10%
-                    </Button>
-                  </div>
-                </div>
-              </div>
-              <div className="space-y-3">
-                <p className="text-sm font-medium text-ink">Toggle</p>
-                <div className="flex flex-wrap gap-2">
-                  <Toggle pressed={bold} onPressedChange={setBold} aria-label="In đậm">
-                    <Bold aria-hidden="true" />
-                    Đậm
-                  </Toggle>
-                  <Toggle pressed={italic} onPressedChange={setItalic} aria-label="In nghiêng">
-                    <Italic aria-hidden="true" />
-                    Nghiêng
-                  </Toggle>
-                  <Toggle aria-label="Đính kèm lịch">
-                    <Calendar aria-hidden="true" />
-                    Lịch
-                  </Toggle>
-                  <Toggle disabled aria-label="Bị khóa">
-                    Bị khóa
-                  </Toggle>
-                </div>
-                <p className="text-xs text-muted">
-                  Trạng thái:{' '}
-                  {[bold ? 'đậm' : null, italic ? 'nghiêng' : null].filter(Boolean).join(', ') ||
-                    'không có'}
-                </p>
               </div>
             </div>
           </Section>

@@ -24,6 +24,7 @@ const SEED_ACCOUNTS: readonly SeedAccount[] = [
   { email: 'admin@garena.vn', displayName: 'Quản trị Aether', systemRole: 'admin' },
   { email: 'qa@garena.vn', displayName: 'QA Aether', systemRole: 'qa' },
   { email: 'member@garena.vn', displayName: 'Thành viên Aether', systemRole: 'member' },
+  { email: 'viewer@garena.vn', displayName: 'Người xem Aether', systemRole: 'member' },
 ];
 
 export function DebugDevTab() {

@@ -1,4 +1,11 @@
-import type { Capability, ProjectRole, SystemRole, UserStatus } from '@aether/contracts';
+import type {
+  Capability,
+  ProjectQaPosition,
+  ProjectRole,
+  ProjectStatus,
+  SystemRole,
+  UserStatus,
+} from '@aether/contracts';
 
 export const SYSTEM_ROLE_LABELS: Record<SystemRole, string> = {
   admin: 'Quản trị',
@@ -15,6 +22,16 @@ export const PROJECT_ROLE_LABELS: Record<ProjectRole, string> = {
 export const USER_STATUS_LABELS: Record<UserStatus, string> = {
   active: 'Đang hoạt động',
   locked: 'Đã khóa',
+};
+
+export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
+  active: 'Đang hoạt động',
+  archived: 'Đã lưu trữ',
+};
+
+export const PROJECT_QA_POSITION_LABELS: Record<ProjectQaPosition, string> = {
+  primary: 'QA chính',
+  secondary: 'QA phụ',
 };
 
 export interface CapabilityGroup {
