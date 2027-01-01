@@ -1,12 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   createProjectLinkRequestSchema,
+  projectLinkKindSchema,
   type CreateProjectLinkRequest,
   type ProjectLinkDto,
+  type ProjectLinkKind,
   type UpdateProjectLinkRequest,
 } from '@aether/contracts';
 import * as React from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -17,11 +19,20 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { FormField } from '@/components/patterns/form-field';
+import { PROJECT_LINK_KIND_LABELS } from '@/lib/auth/labels';
 
 export interface LinkFormValues {
   title: string;
   url: string;
+  kind: ProjectLinkKind;
   sortOrder: string;
 }
 
@@ -44,7 +55,7 @@ export function LinkFormDialog({
 }: LinkFormDialogProps) {
   const form = useForm<LinkFormValues>({
     resolver: zodResolver(createProjectLinkRequestSchema) as never,
-    defaultValues: { title: '', url: '', sortOrder: '0' },
+    defaultValues: { title: '', url: '', kind: 'other', sortOrder: '0' },
   });
 
   React.useEffect(() => {
@@ -52,12 +63,14 @@ export function LinkFormDialog({
     form.reset({
       title: initial?.title ?? '',
       url: initial?.url ?? '',
+      kind: initial?.kind ?? 'other',
       sortOrder: String(initial?.sortOrder ?? 0),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, initial]);
 
   const { errors } = form.formState;
+  const kindValue = useWatch({ control: form.control, name: 'kind' });
   const handleSubmit = form.handleSubmit((values) => onSubmit(values));
 
   return (
@@ -75,6 +88,27 @@ export function LinkFormDialog({
               placeholder="Ví dụ: Tài liệu thiết kế"
               {...form.register('title')}
             />
+          </FormField>
+          <FormField label="Loại liên kết" htmlFor="link-kind" error={errors.kind?.message}>
+            <Select
+              value={kindValue}
+              onValueChange={(value) =>
+                form.setValue('kind', projectLinkKindSchema.parse(value), {
+                  shouldValidate: true,
+                })
+              }
+            >
+              <SelectTrigger id="link-kind" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {projectLinkKindSchema.options.map((kind) => (
+                  <SelectItem key={kind} value={kind}>
+                    {PROJECT_LINK_KIND_LABELS[kind]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </FormField>
           <FormField label="Địa chỉ" htmlFor="link-url" required error={errors.url?.message}>
             <Input
@@ -133,6 +167,7 @@ export function toCreateLinkPayload(values: LinkFormValues): CreateProjectLinkRe
   return {
     title: values.title.trim(),
     url: values.url.trim(),
+    kind: values.kind,
     sortOrder: parseSortOrder(values.sortOrder),
   };
 }
@@ -141,6 +176,7 @@ export function toUpdateLinkPayload(values: LinkFormValues): UpdateProjectLinkRe
   return {
     title: values.title.trim(),
     url: values.url.trim(),
+    kind: values.kind,
     sortOrder: parseSortOrder(values.sortOrder),
   };
 }

@@ -8,6 +8,7 @@ import {
   rejectAccessRequestRequestSchema,
   memberDirectoryDetailSchema,
   memberDirectoryEntrySchema,
+  memberDirectoryListQuerySchema,
   paginationQuerySchema,
   provisionUserRequestSchema,
   systemRoleSchema,
@@ -46,7 +47,7 @@ export function registerUserAdminRoutes(app: FastifyInstance, deps: UserAdminRou
       schema: {
         tags: ['users'],
         summary: 'List active workspace members (directory)',
-        querystring: paginationQuerySchema,
+        querystring: memberDirectoryListQuerySchema,
         response: {
           200: listResponseSchema(memberDirectoryEntrySchema),
           401: apiErrorSchema,

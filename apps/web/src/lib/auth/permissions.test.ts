@@ -42,6 +42,7 @@ describe('auth permission helpers', () => {
           code: 'PA',
           name: 'Dự án A',
           status: 'active' as const,
+          title: null,
           role: 'manager' as const,
           grants: [] as never[],
           isPic: false,

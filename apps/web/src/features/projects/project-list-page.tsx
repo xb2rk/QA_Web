@@ -133,13 +133,20 @@ export function ProjectListPage({
         }
       />
 
-      <FilterBar>
-        <SearchInput
-          value={params.search ?? ''}
-          placeholder="Tìm theo tên hoặc mã dự án…"
-          className="w-full sm:w-80"
-          onSearch={(search) => onParamsChange({ ...params, search: search || undefined, page: 1 })}
-        />
+      <FilterBar
+        search={
+          <SearchInput
+            value={params.search ?? ''}
+            placeholder="Tìm theo tên hoặc mã dự án…"
+            className="w-full sm:w-80"
+            onSearch={(search) =>
+              onParamsChange({ ...params, search: search || undefined, page: 1 })
+            }
+          />
+        }
+        activeFilterCount={params.includeArchived ? 1 : 0}
+        onResetFilters={() => onParamsChange({ ...params, includeArchived: false, page: 1 })}
+      >
         {showArchivedFilter ? (
           <Select
             value={params.includeArchived ? 'all' : 'active'}
@@ -147,7 +154,7 @@ export function ProjectListPage({
               onParamsChange({ ...params, includeArchived: value === 'all', page: 1 })
             }
           >
-            <SelectTrigger className="w-48" aria-label="Trạng thái dự án">
+            <SelectTrigger className="w-full sm:w-48" aria-label="Trạng thái dự án">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -289,6 +296,12 @@ export function ProjectListPage({
                           </Avatar>
                           <span className="min-w-0 truncate text-sm font-medium text-body">
                             {assignment.person.displayName}
+                            {assignment.person.title ? (
+                              <span className="font-normal text-muted">
+                                {' '}
+                                · {assignment.person.title}
+                              </span>
+                            ) : null}
                           </span>
                         </>
                       ) : (

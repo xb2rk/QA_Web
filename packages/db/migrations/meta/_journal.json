@@ -36,6 +36,13 @@
       "when": 1798824156340,
       "tag": "0004_glossy_siren",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1798825566132,
+      "tag": "0005_aromatic_millenium_guard",
+      "breakpoints": true
     }
   ]
 }

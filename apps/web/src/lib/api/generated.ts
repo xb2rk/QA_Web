@@ -304,18 +304,21 @@ export interface paths {
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                                 qaPrimary: {
                                     userId: string;
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                                 qaSecondary: {
                                     userId: string;
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                                 /** Format: date-time */
                                 updatedAt: string;
@@ -386,12 +389,14 @@ export interface paths {
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             }[];
                             pic: {
                                 userId: string;
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             } | null;
                             qaPositions: {
                                 primary: {
@@ -399,12 +404,14 @@ export interface paths {
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                                 secondary: {
                                     userId: string;
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                             };
                             /** Format: date-time */
@@ -539,12 +546,14 @@ export interface paths {
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             }[];
                             pic: {
                                 userId: string;
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             } | null;
                             qaPositions: {
                                 primary: {
@@ -552,12 +561,14 @@ export interface paths {
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                                 secondary: {
                                     userId: string;
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                             };
                             /** Format: date-time */
@@ -654,12 +665,14 @@ export interface paths {
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             }[];
                             pic: {
                                 userId: string;
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             } | null;
                             qaPositions: {
                                 primary: {
@@ -667,12 +680,14 @@ export interface paths {
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                                 secondary: {
                                     userId: string;
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                             };
                             /** Format: date-time */
@@ -824,12 +839,14 @@ export interface paths {
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             }[];
                             pic: {
                                 userId: string;
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             } | null;
                             qaPositions: {
                                 primary: {
@@ -837,12 +854,14 @@ export interface paths {
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                                 secondary: {
                                     userId: string;
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                             };
                             /** Format: date-time */
@@ -979,12 +998,14 @@ export interface paths {
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             }[];
                             pic: {
                                 userId: string;
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             } | null;
                             qaPositions: {
                                 primary: {
@@ -992,12 +1013,14 @@ export interface paths {
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                                 secondary: {
                                     userId: string;
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                             };
                             /** Format: date-time */
@@ -1128,6 +1151,8 @@ export interface paths {
                                 projectId: string;
                                 title: string;
                                 url: string;
+                                /** @enum {string} */
+                                kind: "repo" | "spreadsheet" | "wiki" | "other";
                                 sortOrder: number;
                                 /** Format: date-time */
                                 createdAt: string;
@@ -1196,6 +1221,8 @@ export interface paths {
                     "application/json": {
                         title: string;
                         url: string;
+                        /** @enum {string} */
+                        kind?: "repo" | "spreadsheet" | "wiki" | "other";
                         sortOrder?: number;
                     };
                 };
@@ -1212,6 +1239,8 @@ export interface paths {
                             projectId: string;
                             title: string;
                             url: string;
+                            /** @enum {string} */
+                            kind: "repo" | "spreadsheet" | "wiki" | "other";
                             sortOrder: number;
                             /** Format: date-time */
                             createdAt: string;
@@ -1470,6 +1499,8 @@ export interface paths {
                     "application/json": {
                         title?: string;
                         url?: string;
+                        /** @enum {string} */
+                        kind?: "repo" | "spreadsheet" | "wiki" | "other";
                         sortOrder?: number;
                     };
                 };
@@ -1486,6 +1517,8 @@ export interface paths {
                             projectId: string;
                             title: string;
                             url: string;
+                            /** @enum {string} */
+                            kind: "repo" | "spreadsheet" | "wiki" | "other";
                             sortOrder: number;
                             /** Format: date-time */
                             createdAt: string;
@@ -2324,12 +2357,14 @@ export interface paths {
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             }[];
                             pic: {
                                 userId: string;
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             } | null;
                             qaPositions: {
                                 primary: {
@@ -2337,12 +2372,14 @@ export interface paths {
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                                 secondary: {
                                     userId: string;
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                             };
                             /** Format: date-time */
@@ -2505,12 +2542,14 @@ export interface paths {
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             }[];
                             pic: {
                                 userId: string;
                                 /** Format: email */
                                 email: string;
                                 displayName: string;
+                                title: string | null;
                             } | null;
                             qaPositions: {
                                 primary: {
@@ -2518,12 +2557,14 @@ export interface paths {
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                                 secondary: {
                                     userId: string;
                                     /** Format: email */
                                     email: string;
                                     displayName: string;
+                                    title: string | null;
                                 } | null;
                             };
                             /** Format: date-time */
@@ -2653,6 +2694,7 @@ export interface paths {
                     page?: number;
                     pageSize?: number;
                     search?: string;
+                    systemRole?: "admin" | "qa" | "member";
                 };
                 header?: never;
                 path?: never;
@@ -3981,6 +4023,7 @@ export interface paths {
                                 name: string;
                                 /** @enum {string} */
                                 status: "active" | "archived";
+                                title: string | null;
                                 /** @enum {string} */
                                 role: "manager" | "member" | "viewer";
                                 grants: "schedule:read"[];

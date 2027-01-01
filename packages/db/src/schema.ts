@@ -170,6 +170,9 @@ export const projects = mysqlTable(
   ],
 );
 
+export const projectLinkKinds = ['repo', 'spreadsheet', 'wiki', 'other'] as const;
+export type ProjectLinkKind = (typeof projectLinkKinds)[number];
+
 export const projectLinks = mysqlTable(
   'project_links',
   {
@@ -179,6 +182,7 @@ export const projectLinks = mysqlTable(
       .references(() => projects.id),
     title: varchar('title', { length: 160 }).notNull(),
     url: varchar('url', { length: 1024 }).notNull(),
+    kind: mysqlEnum('kind', projectLinkKinds).notNull().default('other'),
     sortOrder: int('sort_order').notNull().default(0),
     createdBy: char('created_by', { length: 36 }).notNull(),
     deletedAt: datetime('deleted_at', { mode: 'date', fsp: 3 }),

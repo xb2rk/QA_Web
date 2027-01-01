@@ -53,6 +53,11 @@ export const memberDirectoryEntrySchema = z.object({
 });
 export type MemberDirectoryEntry = z.infer<typeof memberDirectoryEntrySchema>;
 
+export const memberDirectoryListQuerySchema = paginationQuerySchema.extend({
+  systemRole: systemRoleSchema.optional(),
+});
+export type MemberDirectoryListQuery = z.infer<typeof memberDirectoryListQuerySchema>;
+
 export const memberProjectSummarySchema = z.object({
   id: z.string().min(1),
   code: z.string().min(1),

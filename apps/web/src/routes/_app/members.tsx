@@ -1,4 +1,4 @@
-import { paginationQuerySchema } from '@aether/contracts';
+import { memberDirectoryListQuerySchema } from '@aether/contracts';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { Users } from 'lucide-react';
 import { MembersPage } from '@/features/members';
@@ -20,6 +20,6 @@ export const Route = createFileRoute('/_app/members')({
     icon: Users,
     navGroup: 'Tổ chức',
   },
-  validateSearch: (search: Record<string, unknown>) => paginationQuerySchema.parse(search),
+  validateSearch: (search: Record<string, unknown>) => memberDirectoryListQuerySchema.parse(search),
   component: MembersRoute,
 });

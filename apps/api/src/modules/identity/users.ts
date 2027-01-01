@@ -254,12 +254,13 @@ export class UserAdminService {
 
   async listDirectory(
     actorUser: AuthUser,
-    query: PaginationQuery,
+    query: PaginationQuery & { systemRole?: SystemRole | undefined },
   ): Promise<{ items: MemberDirectoryEntry[]; total: number; page: number; pageSize: number }> {
     this.requireGlobal(actorUser, 'member:read');
     const { items, total } = await repository.listUsers(this.db, {
       search: query.search,
       status: 'active',
+      systemRole: query.systemRole,
       page: query.page,
       pageSize: query.pageSize,
     });

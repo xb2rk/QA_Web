@@ -38,6 +38,7 @@ export async function loadAccessibleProjects(
       name: projects.name,
       status: projects.status,
       picUserId: projects.picUserId,
+      title: projectMembers.title,
       role: projectMembers.role,
     })
     .from(projectMembers)
@@ -77,6 +78,7 @@ export async function loadAccessibleProjects(
     code: membership.code,
     name: membership.name,
     status: membership.status,
+    title: membership.title,
     role: membership.role,
     grants: grantsByMember.get(membership.memberId) ?? [],
     isPic: membership.picUserId === userId,
@@ -204,9 +206,14 @@ export async function countActiveManagers(
 export async function listProjectManagers(
   db: DatabaseExecutor,
   projectId: string,
-): Promise<{ userId: string; email: string; displayName: string }[]> {
+): Promise<{ userId: string; email: string; displayName: string; title: string | null }[]> {
   return db
-    .select({ userId: users.id, email: users.email, displayName: users.displayName })
+    .select({
+      userId: users.id,
+      email: users.email,
+      displayName: users.displayName,
+      title: projectMembers.title,
+    })
     .from(projectMembers)
     .innerJoin(users, eq(users.id, projectMembers.userId))
     .where(
@@ -317,6 +324,7 @@ export async function updateLink(
   values: {
     title?: string | undefined;
     url?: string | undefined;
+    kind?: ProjectLink['kind'] | undefined;
     sortOrder?: number | undefined;
     now: Date;
   },
@@ -540,6 +548,7 @@ export interface UserSummary {
   userId: string;
   email: string;
   displayName: string;
+  title: string | null;
 }
 
 export async function findUserSummariesByIds(
@@ -553,7 +562,69 @@ export async function findUserSummariesByIds(
     .from(users)
     .where(inArray(users.id, [...userIds]));
   for (const row of rows) {
+    summaries.set(row.userId, { ...row, title: null });
+  }
+  return summaries;
+}
+
+/** Tóm tắt kèm chức danh trong một dự án cụ thể (cho PIC/QA được phân công). */
+export async function findProjectUserSummaries(
+  db: DatabaseExecutor,
+  projectId: string,
+  userIds: readonly string[],
+): Promise<Map<string, UserSummary>> {
+  const summaries = new Map<string, UserSummary>();
+  if (userIds.length === 0) return summaries;
+  const rows = await db
+    .select({
+      userId: users.id,
+      email: users.email,
+      displayName: users.displayName,
+      title: projectMembers.title,
+    })
+    .from(projectMembers)
+    .innerJoin(users, eq(users.id, projectMembers.userId))
+    .where(
+      and(eq(projectMembers.projectId, projectId), inArray(projectMembers.userId, [...userIds])),
+    );
+  for (const row of rows) {
     summaries.set(row.userId, row);
+  }
+  return summaries;
+}
+
+/** PIC của nhiều dự án kèm chức danh trong dự án (cho danh sách dự án). */
+export async function listPicSummariesForProjects(
+  db: DatabaseExecutor,
+  projectIds: readonly string[],
+  picUserIds: readonly string[],
+): Promise<Map<string, UserSummary>> {
+  const summaries = new Map<string, UserSummary>();
+  if (projectIds.length === 0 || picUserIds.length === 0) return summaries;
+  const rows = await db
+    .select({
+      projectId: projectMembers.projectId,
+      userId: users.id,
+      email: users.email,
+      displayName: users.displayName,
+      title: projectMembers.title,
+    })
+    .from(projectMembers)
+    .innerJoin(users, eq(users.id, projectMembers.userId))
+    .where(
+      and(
+        inArray(projectMembers.projectId, [...projectIds]),
+        inArray(projectMembers.userId, [...picUserIds]),
+        eq(projectMembers.status, 'active'),
+      ),
+    );
+  for (const row of rows) {
+    summaries.set(row.projectId, {
+      userId: row.userId,
+      email: row.email,
+      displayName: row.displayName,
+      title: row.title,
+    });
   }
   return summaries;
 }
@@ -581,9 +652,17 @@ export async function listQaPositionSummaries(
       userId: users.id,
       email: users.email,
       displayName: users.displayName,
+      title: projectMembers.title,
     })
     .from(projectQaPositionAssignments)
     .innerJoin(users, eq(users.id, projectQaPositionAssignments.userId))
+    .leftJoin(
+      projectMembers,
+      and(
+        eq(projectMembers.projectId, projectQaPositionAssignments.projectId),
+        eq(projectMembers.userId, projectQaPositionAssignments.userId),
+      ),
+    )
     .where(eq(projectQaPositionAssignments.projectId, projectId));
 }
 
@@ -635,13 +714,26 @@ export async function listQaPositionsForProjects(
       userId: users.id,
       email: users.email,
       displayName: users.displayName,
+      title: projectMembers.title,
     })
     .from(projectQaPositionAssignments)
     .innerJoin(users, eq(users.id, projectQaPositionAssignments.userId))
+    .leftJoin(
+      projectMembers,
+      and(
+        eq(projectMembers.projectId, projectQaPositionAssignments.projectId),
+        eq(projectMembers.userId, projectQaPositionAssignments.userId),
+      ),
+    )
     .where(inArray(projectQaPositionAssignments.projectId, [...projectIds]));
   for (const row of rows) {
     const entry = positions.get(row.projectId) ?? { primary: null, secondary: null };
-    entry[row.position] = { userId: row.userId, email: row.email, displayName: row.displayName };
+    entry[row.position] = {
+      userId: row.userId,
+      email: row.email,
+      displayName: row.displayName,
+      title: row.title,
+    };
     positions.set(row.projectId, entry);
   }
   return positions;

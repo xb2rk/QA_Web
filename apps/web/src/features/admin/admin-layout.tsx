@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, Outlet, useLocation } from '@tanstack/react-router';
-import { MailPlus, ScrollText, Users, type LucideIcon } from 'lucide-react';
+import { Activity, MailPlus, ScrollText, Users, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { hasPermission } from '@/lib/auth/permissions';
 import { useSession } from '@/lib/auth/session';
 import { accessRequestsQueryOptions } from './api';
 
-type AdminNavTarget = '/admin/users' | '/admin/access-requests' | '/admin/audit';
+type AdminNavTarget = '/admin/users' | '/admin/access-requests' | '/admin/audit' | '/admin/system';
 
 interface AdminNavItem {
   to: AdminNavTarget;
@@ -18,6 +18,7 @@ const ITEMS: readonly AdminNavItem[] = [
   { to: '/admin/users', label: 'Tài khoản', icon: Users },
   { to: '/admin/access-requests', label: 'Yêu cầu truy cập', icon: MailPlus },
   { to: '/admin/audit', label: 'Nhật ký kiểm toán', icon: ScrollText },
+  { to: '/admin/system', label: 'Hệ thống', icon: Activity },
 ];
 
 function AdminNavLink({
@@ -57,6 +58,14 @@ function AdminNavLink({
         aria-current={active ? 'page' : undefined}
         className={className}
       >
+        {content}
+      </Link>
+    );
+  }
+
+  if (item.to === '/admin/system') {
+    return (
+      <Link to="/admin/system" aria-current={active ? 'page' : undefined} className={className}>
         {content}
       </Link>
     );

@@ -11,7 +11,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn, getInitials } from '@/lib/utils';
 import { ProjectStatusBadge } from './status-badge';
 
-export type ProjectTab = 'overview' | 'requests' | 'team';
+export type ProjectTab = 'overview' | 'requests' | 'links' | 'team';
 
 export interface ProjectHeaderProject {
   id: string;
@@ -31,6 +31,7 @@ export interface ProjectHeaderProps {
 const TABS: readonly { id: ProjectTab; label: string }[] = [
   { id: 'overview', label: 'Tổng quan' },
   { id: 'requests', label: 'Yêu cầu' },
+  { id: 'links', label: 'Liên kết' },
   { id: 'team', label: 'Thành viên' },
 ];
 
@@ -65,6 +66,9 @@ function AssignmentChip({
           </Avatar>
           <span className="max-w-44 truncate text-[13px] font-medium text-ink">
             {person.displayName}
+            {person.title ? (
+              <span className="font-normal text-muted"> · {person.title}</span>
+            ) : null}
           </span>
         </>
       ) : (
@@ -100,14 +104,14 @@ export function ProjectHeader({ project, activeTab, actions }: ProjectHeaderProp
             </span>
             <ProjectStatusBadge status={project.status} />
           </div>
-          <div className="flex flex-wrap items-center gap-2" aria-label="Phân công dự án">
+          <p className="text-sm text-muted sm:hidden">
+            PIC: {project.pic ? project.pic.displayName : 'Chưa gán'} · QA chính:{' '}
+            {project.qaPositions.primary ? project.qaPositions.primary.displayName : 'Chưa gán'}
+          </p>
+          <div className="hidden flex-wrap items-center gap-2 sm:flex" aria-label="Phân công dự án">
             <AssignmentChip label="PIC" person={project.pic} />
             <AssignmentChip label="QA chính" person={project.qaPositions.primary} />
-            <AssignmentChip
-              label="QA phụ"
-              person={project.qaPositions.secondary}
-              className="hidden sm:inline-flex"
-            />
+            <AssignmentChip label="QA phụ" person={project.qaPositions.secondary} />
           </div>
         </div>
 
@@ -118,7 +122,7 @@ export function ProjectHeader({ project, activeTab, actions }: ProjectHeaderProp
 
       <nav
         aria-label="Mục trong dự án"
-        className="-mb-px flex gap-1 overflow-x-auto border-b border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mb-px flex flex-wrap gap-1 border-b border-line"
       >
         {TABS.map((tab) => {
           const active = tab.id === activeTab;

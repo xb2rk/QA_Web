@@ -1,5 +1,6 @@
 import type {
   Capability,
+  ProjectLinkKind,
   ProjectQaPosition,
   ProjectRole,
   ProjectStatus,
@@ -17,6 +18,13 @@ export const PROJECT_ROLE_LABELS: Record<ProjectRole, string> = {
   manager: 'Quản lý dự án',
   member: 'Thành viên',
   viewer: 'Chỉ xem',
+};
+
+export const PROJECT_LINK_KIND_LABELS: Record<ProjectLinkKind, string> = {
+  repo: 'Repo',
+  spreadsheet: 'Bảng tính',
+  wiki: 'Wiki / Tài liệu',
+  other: 'Liên kết khác',
 };
 
 export const USER_STATUS_LABELS: Record<UserStatus, string> = {

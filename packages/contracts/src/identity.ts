@@ -55,6 +55,7 @@ export const projectAccessSchema = z.object({
   code: z.string().min(1),
   name: z.string().min(1),
   status: projectStatusSchema,
+  title: z.string().nullable(),
   role: projectRoleSchema,
   grants: z.array(grantCapabilitySchema),
   isPic: z.boolean(),

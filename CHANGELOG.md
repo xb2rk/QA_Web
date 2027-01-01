@@ -8,6 +8,15 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 - **Compose/migrate**: healthcheck MySQL chuyển từ socket (`-h localhost`) sang TCP (`-h 127.0.0.1 -P 3306`) kèm `start_period: 30s` — trước đây healthcheck xanh giả nhờ trả lời được từ temporary server lúc init trong khi server thật chưa listen ở 3306, khiến service `migrate` chết `ECONNREFUSED` dù đã qua lỗi `caching_sha2_password`. `migrateDatabase` nay retry tối đa 30 lần (giãn 2 giây) chỉ với lỗi kết nối tạm thời (`ECONNREFUSED`/`ENOTFOUND`/`ETIMEDOUT`/… kể cả khi nằm trong `cause` của Drizzle), lỗi auth/SQL vẫn throw ngay; kèm unit test cho classifier trong `packages/db/src/migrate.test.ts`. Đã kiểm chứng end-to-end: tắt mysqld local, chạy `packages/db/dist/cli-migrate.js` tự retry tới khi DB lên và hoàn tất migration.
 
+### Changed — Increment 2J: header dự án gọn + tab Liên kết + filter mobile dialog (2027-01-02)
+
+- **Header chi tiết dự án**: thêm tab Liên kết (tổng 4 tab, xuống hàng thay vì cuộn ngang), mobile hiện phân công dạng một dòng chữ thay pill, nút Lưu trữ/Khôi phục chuyển lên header (chỉ Admin); bỏ badge trạng thái trùng và khối Quản lý dự án ở tab Tổng quan, card Phân công ở Tổng quan thành bản tóm tắt chỉ-đọc dẫn sang tab Thành viên (nơi thao tác duy nhất).
+- **Liên kết theo loại**: migration `0005` thêm `project_links.kind` (`repo`/`spreadsheet`/`wiki`/`other`); tab Liên kết riêng với lọc theo loại, icon + nhãn từng loại, thêm/sửa/xóa ngay tại tab.
+- **Chức danh trong phân công**: summary PIC/QA ở header, card dự án và `/me` kèm `title` của người được phân công trong dự án đó, hiển thị cạnh tên (ví dụ PIC: A · GD).
+- **Filter mobile kiểu dialog**: pattern `FilterBar` dùng chung — desktop search + select cùng hàng, mobile chỉ còn search + nút “Bộ lọc” (badge đếm số bộ lọc đang áp dụng) mở dialog xếp dọc các control kèm Xóa bộ lọc/Áp dụng; áp dụng cho Dự án, Tài khoản, Audit Log và Danh bạ (thêm lọc theo vai trò hệ thống cho `GET /members`).
+- **Tab Hệ thống trong Quản trị**: trang chỉ-đọc gồm kiểm tra `/health/live` + `/health/ready` kèm thời gian phản hồi, phiên bản/môi trường build và số lượng tài khoản, dự án, bản ghi nhật ký (bản production-sạch của tab Hệ thống trong Debug).
+- **Kiểm chứng**: chụp kiểm tra 360/1440 cho dialog Bộ lọc Audit, toolbar Danh bạ và card dự án bằng Edge thật; `pnpm check` + `pnpm build` xanh.
+
 ### Added — Increment 2I: yêu cầu cấp tài khoản tự phục vụ (2027-01-02)
 
 - **Luồng đăng nhập**: email Google thuộc miền Garena đã xác minh nhưng chưa được provision nay tự tạo/cập nhật yêu cầu truy cập `pending` (migration `0004_access_requests`, mỗi email một hàng, đếm số lần gửi) và quay về trang đăng nhập với card thông báo “Đã gửi yêu cầu… chờ Quản trị viên duyệt” thay vì lỗi từ chối thẳng; yêu cầu bị từ chối chờ 7 ngày mới gửi lại được (`ACCESS_REQUEST_REJECTED`). Người ngoài miền Garena vẫn bị từ chối ngay.

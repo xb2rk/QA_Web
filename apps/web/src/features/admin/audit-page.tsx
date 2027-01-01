@@ -153,7 +153,25 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
         Mọi thao tác quản trị và thay đổi dự án đều được ghi lại tại đây.
       </p>
 
-      <FilterBar>
+      <FilterBar
+        activeFilterCount={
+          (params.actorUserId ? 1 : 0) +
+          (params.action ? 1 : 0) +
+          (params.targetType ? 1 : 0) +
+          (params.from || params.to ? 1 : 0)
+        }
+        onResetFilters={() =>
+          onParamsChange({
+            ...params,
+            actorUserId: undefined,
+            action: undefined,
+            targetType: undefined,
+            from: undefined,
+            to: undefined,
+            page: 1,
+          })
+        }
+      >
         <Select
           value={params.actorUserId ?? ALL_ACTORS}
           onValueChange={(value) =>
@@ -164,7 +182,10 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
             })
           }
         >
-          <SelectTrigger className="w-56" aria-label="Lọc theo người thực hiện">
+          <SelectTrigger
+            className="w-full flex-1 sm:w-56 sm:flex-none"
+            aria-label="Lọc theo người thực hiện"
+          >
             <SelectValue placeholder="Mọi người thực hiện" />
           </SelectTrigger>
           <SelectContent>
@@ -187,7 +208,10 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
             })
           }
         >
-          <SelectTrigger className="w-56" aria-label="Lọc theo hành động">
+          <SelectTrigger
+            className="w-full flex-1 sm:w-56 sm:flex-none"
+            aria-label="Lọc theo hành động"
+          >
             <SelectValue placeholder="Mọi hành động" />
           </SelectTrigger>
           <SelectContent>
@@ -210,7 +234,10 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
             })
           }
         >
-          <SelectTrigger className="w-52" aria-label="Lọc theo loại đối tượng">
+          <SelectTrigger
+            className="w-full flex-1 sm:w-52 sm:flex-none"
+            aria-label="Lọc theo loại đối tượng"
+          >
             <SelectValue placeholder="Mọi loại đối tượng" />
           </SelectTrigger>
           <SelectContent>
@@ -223,11 +250,11 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
           </SelectContent>
         </Select>
 
-        <label className="flex items-center gap-2 text-sm text-muted">
+        <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm text-muted sm:flex-none sm:flex-row sm:items-center sm:gap-2">
           Từ
           <Input
             type="datetime-local"
-            className="w-48"
+            className="w-full sm:w-48"
             value={params.from ? params.from.slice(0, 16) : ''}
             onChange={(event) =>
               onParamsChange({
@@ -238,11 +265,11 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
             }
           />
         </label>
-        <label className="flex items-center gap-2 text-sm text-muted">
+        <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm text-muted sm:flex-none sm:flex-row sm:items-center sm:gap-2">
           Đến
           <Input
             type="datetime-local"
-            className="w-48"
+            className="w-full sm:w-48"
             value={params.to ? params.to.slice(0, 16) : ''}
             onChange={(event) =>
               onParamsChange({

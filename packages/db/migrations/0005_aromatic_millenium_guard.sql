@@ -1,0 +1,1 @@
+ALTER TABLE `project_links` ADD `kind` enum('repo','spreadsheet','wiki','other') DEFAULT 'other' NOT NULL;

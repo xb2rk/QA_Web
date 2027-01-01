@@ -13,6 +13,7 @@ export interface AccessibleProject {
   code: string;
   name: string;
   status: ProjectStatus;
+  title: string | null;
   role: ProjectRole;
   grants: readonly ProjectGrant[];
   isPic: boolean;
@@ -50,6 +51,7 @@ export class AccessService {
         code: project.code,
         name: project.name,
         status: project.status,
+        title: project.title,
         role: project.role,
         grants: [...project.grants],
         isPic: project.isPic,

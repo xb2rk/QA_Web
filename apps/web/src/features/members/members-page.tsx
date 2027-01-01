@@ -14,12 +14,25 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { DataTable } from '@/components/patterns/data-table';
 import { FilterBar } from '@/components/patterns/filter-bar';
 import { PageHeader } from '@/components/patterns/page-header';
 import { Pagination } from '@/components/patterns/pagination';
 import { SearchInput } from '@/components/patterns/search-input';
-import type { MemberDirectoryEntry, PaginationQuery, ProjectRole } from '@aether/contracts';
+import {
+  systemRoleSchema,
+  type MemberDirectoryEntry,
+  type MemberDirectoryListQuery,
+  type ProjectRole,
+  type SystemRole,
+} from '@aether/contracts';
 import { SYSTEM_ROLE_LABELS } from '@/lib/auth/labels';
 import { hasPermission, hasProjectPermission } from '@/lib/auth/permissions';
 import { ApiRequestError, sessionQueryKey, useSession } from '@/lib/auth/session';
@@ -33,8 +46,8 @@ import {
 } from './member-dialogs';
 
 export interface MembersPageProps {
-  params: PaginationQuery;
-  onParamsChange: (params: PaginationQuery) => void;
+  params: MemberDirectoryListQuery;
+  onParamsChange: (params: MemberDirectoryListQuery) => void;
 }
 
 function mutationMessage(error: unknown, fallback: string): string {
@@ -196,13 +209,42 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
         }
       />
 
-      <FilterBar>
-        <SearchInput
-          value={params.search ?? ''}
-          placeholder="Tìm theo tên hoặc email…"
-          className="w-full sm:w-80"
-          onSearch={(search) => onParamsChange({ ...params, search: search || undefined, page: 1 })}
-        />
+      <FilterBar
+        search={
+          <SearchInput
+            value={params.search ?? ''}
+            placeholder="Tìm theo tên hoặc email…"
+            className="w-full sm:w-80"
+            onSearch={(search) =>
+              onParamsChange({ ...params, search: search || undefined, page: 1 })
+            }
+          />
+        }
+        activeFilterCount={params.systemRole ? 1 : 0}
+        onResetFilters={() => onParamsChange({ ...params, systemRole: undefined, page: 1 })}
+      >
+        <Select
+          value={params.systemRole ?? 'all'}
+          onValueChange={(value) =>
+            onParamsChange({
+              ...params,
+              systemRole: value === 'all' ? undefined : (value as SystemRole),
+              page: 1,
+            })
+          }
+        >
+          <SelectTrigger className="w-full sm:w-48" aria-label="Lọc theo vai trò hệ thống">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Mọi vai trò hệ thống</SelectItem>
+            {systemRoleSchema.options.map((role) => (
+              <SelectItem key={role} value={role}>
+                {SYSTEM_ROLE_LABELS[role]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </FilterBar>
 
       <DataTable

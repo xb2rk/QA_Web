@@ -26,6 +26,7 @@ const me: MeResponse = {
       code: 'DEMO',
       name: 'Dự án mẫu Aether',
       status: 'active',
+      title: null,
       role: 'manager',
       grants: ['schedule:read'],
       isPic: true,

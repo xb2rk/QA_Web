@@ -72,8 +72,9 @@ export class ProjectsService {
       this.db,
       items.map((project) => project.id),
     );
-    const picSummaries = await queries.findUserSummariesByIds(
+    const picSummaries = await queries.listPicSummariesForProjects(
       this.db,
+      items.map((project) => project.id),
       items.flatMap((project) => (project.picUserId ? [project.picUserId] : [])),
     );
     const qaPositions = await queries.listQaPositionsForProjects(
@@ -85,7 +86,7 @@ export class ProjectsService {
         this.toProjectSummary(
           project,
           counts.get(project.id) ?? 0,
-          project.picUserId ? (picSummaries.get(project.picUserId) ?? null) : null,
+          picSummaries.get(project.id) ?? null,
           qaPositions.get(project.id)?.primary ?? null,
           qaPositions.get(project.id)?.secondary ?? null,
         ),
@@ -272,6 +273,7 @@ export class ProjectsService {
         projectId,
         title: input.title,
         url: input.url,
+        kind: input.kind ?? 'other',
         sortOrder,
         createdBy: user.id,
         deletedAt: null,
@@ -318,6 +320,7 @@ export class ProjectsService {
       await queries.updateLink(tx, linkId, {
         title: input.title,
         url: input.url,
+        kind: input.kind,
         sortOrder: input.sortOrder,
         now,
       });
@@ -906,7 +909,9 @@ export class ProjectsService {
 
   private async getPicSummary(project: Project): Promise<ProjectManagerSummary | null> {
     if (!project.picUserId) return null;
-    const summaries = await queries.findUserSummariesByIds(this.db, [project.picUserId]);
+    const summaries = await queries.findProjectUserSummaries(this.db, project.id, [
+      project.picUserId,
+    ]);
     return summaries.get(project.picUserId) ?? null;
   }
 
@@ -914,7 +919,14 @@ export class ProjectsService {
     const rows = await queries.listQaPositionSummaries(this.db, projectId);
     const toSummary = (position: ProjectQaPosition) => {
       const row = rows.find((item) => item.position === position);
-      return row ? { userId: row.userId, email: row.email, displayName: row.displayName } : null;
+      return row
+        ? {
+            userId: row.userId,
+            email: row.email,
+            displayName: row.displayName,
+            title: row.title,
+          }
+        : null;
     };
     return { primary: toSummary('primary'), secondary: toSummary('secondary') };
   }
@@ -945,6 +957,7 @@ export class ProjectsService {
       projectId: link.projectId,
       title: link.title,
       url: link.url,
+      kind: link.kind,
       sortOrder: link.sortOrder,
       createdAt: link.createdAt.toISOString(),
       updatedAt: link.updatedAt.toISOString(),

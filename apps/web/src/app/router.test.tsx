@@ -228,6 +228,7 @@ describe('Aether router guard', () => {
           code: 'PA',
           name: 'Dự án A',
           status: 'active',
+          title: null,
           role: 'viewer',
           grants: [],
           isPic: false,

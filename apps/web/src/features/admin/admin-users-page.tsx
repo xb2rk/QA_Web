@@ -227,13 +227,22 @@ export function AdminUsersPage({
         </Button>
       </div>
 
-      <FilterBar>
-        <SearchInput
-          value={params.search ?? ''}
-          placeholder="Tìm theo tên hoặc email…"
-          className="w-full sm:w-80"
-          onSearch={(search) => onParamsChange({ ...params, search: search || undefined, page: 1 })}
-        />
+      <FilterBar
+        search={
+          <SearchInput
+            value={params.search ?? ''}
+            placeholder="Tìm theo tên hoặc email…"
+            className="w-full sm:w-80"
+            onSearch={(search) =>
+              onParamsChange({ ...params, search: search || undefined, page: 1 })
+            }
+          />
+        }
+        activeFilterCount={(params.status ? 1 : 0) + (params.systemRole ? 1 : 0)}
+        onResetFilters={() =>
+          onParamsChange({ ...params, status: undefined, systemRole: undefined, page: 1 })
+        }
+      >
         <Select
           value={params.status ?? 'all'}
           onValueChange={(value) =>
@@ -244,7 +253,10 @@ export function AdminUsersPage({
             })
           }
         >
-          <SelectTrigger className="w-44" aria-label="Lọc theo trạng thái">
+          <SelectTrigger
+            className="w-full flex-1 sm:w-44 sm:flex-none"
+            aria-label="Lọc theo trạng thái"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -263,7 +275,10 @@ export function AdminUsersPage({
             })
           }
         >
-          <SelectTrigger className="w-48" aria-label="Lọc theo vai trò hệ thống">
+          <SelectTrigger
+            className="w-full flex-1 sm:w-48 sm:flex-none"
+            aria-label="Lọc theo vai trò hệ thống"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

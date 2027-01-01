@@ -32,6 +32,7 @@ export const projectManagerSummarySchema = z.object({
   userId: z.string().min(1),
   email: z.email(),
   displayName: z.string().min(1),
+  title: z.string().nullable(),
 });
 export type ProjectManagerSummary = z.infer<typeof projectManagerSummarySchema>;
 
@@ -101,11 +102,15 @@ export const projectLinkUrlSchema = z
     message: 'URL phải bắt đầu bằng http:// hoặc https://.',
   });
 
+export const projectLinkKindSchema = z.enum(['repo', 'spreadsheet', 'wiki', 'other']);
+export type ProjectLinkKind = z.infer<typeof projectLinkKindSchema>;
+
 export const projectLinkSchema = z.object({
   id: z.string().min(1),
   projectId: z.string().min(1),
   title: z.string().min(1),
   url: z.string().min(1),
+  kind: projectLinkKindSchema,
   sortOrder: z.number().int(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
@@ -116,6 +121,7 @@ export const createProjectLinkRequestSchema = z
   .object({
     title: z.string().trim().min(1, 'Vui lòng nhập tiêu đề link.').max(160),
     url: projectLinkUrlSchema,
+    kind: projectLinkKindSchema.optional(),
     sortOrder: z.number().int().min(0).max(9999).optional(),
   })
   .strict();
@@ -125,6 +131,7 @@ export const updateProjectLinkRequestSchema = z
   .object({
     title: z.string().trim().min(1).max(160).optional(),
     url: projectLinkUrlSchema.optional(),
+    kind: projectLinkKindSchema.optional(),
     sortOrder: z.number().int().min(0).max(9999).optional(),
   })
   .strict()

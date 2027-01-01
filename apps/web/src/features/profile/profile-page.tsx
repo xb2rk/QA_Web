@@ -196,6 +196,9 @@ export function ProfilePageContent({ me, onEditName }: ProfilePageContentProps) 
                         {project.code}
                       </span>
                       <span className="block font-medium break-words text-ink">{project.name}</span>
+                      {project.title ? (
+                        <span className="block text-xs text-muted">{project.title}</span>
+                      ) : null}
                     </span>
                     <span className="flex flex-wrap gap-1.5">
                       {project.isPic ? <Badge variant="info">PIC</Badge> : null}
