@@ -16,6 +16,15 @@ export const API_ERROR_CODES = [
   'NOT_FOUND',
   'INTERNAL_ERROR',
   'USER_EMAIL_EXISTS',
+  'FORBIDDEN',
+  'PROJECT_CODE_EXISTS',
+  'PROJECT_ARCHIVED',
+  'PROJECT_NOT_ARCHIVED',
+  'PROJECT_REVISION_CONFLICT',
+  'LAST_MANAGER_REQUIRED',
+  'LAST_ADMIN_REQUIRED',
+  'MEMBER_ALREADY_EXISTS',
+  'USER_NOT_ACTIVE',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
@@ -38,6 +47,16 @@ export const apiErrorMessages: Record<ApiErrorCode, string> = {
   NOT_FOUND: 'Không tìm thấy tài nguyên yêu cầu.',
   INTERNAL_ERROR: 'Có lỗi hệ thống. Vui lòng thử lại sau.',
   USER_EMAIL_EXISTS: 'Email này đã có tài khoản.',
+  FORBIDDEN: 'Bạn không có quyền thực hiện thao tác này.',
+  PROJECT_CODE_EXISTS: 'Mã dự án đã tồn tại.',
+  PROJECT_ARCHIVED: 'Dự án đã được lưu trữ nên không thể thay đổi.',
+  PROJECT_NOT_ARCHIVED: 'Dự án chưa được lưu trữ.',
+  PROJECT_REVISION_CONFLICT:
+    'Dự án đã được cập nhật bởi người khác. Vui lòng tải lại thông tin mới nhất.',
+  LAST_MANAGER_REQUIRED: 'Không thể gỡ bỏ quản lý cuối cùng của dự án.',
+  LAST_ADMIN_REQUIRED: 'Không thể thay đổi tài khoản Admin cuối cùng đang hoạt động.',
+  MEMBER_ALREADY_EXISTS: 'Tài khoản đã là thành viên của dự án này.',
+  USER_NOT_ACTIVE: 'Tài khoản này đang bị khóa nên chưa thể thêm vào dự án.',
 };
 
 export const apiErrorSchema = z.object({

@@ -16,5 +16,5 @@ export const Route = createFileRoute('/_app/debug')({
       throw notFound();
     }
   },
-  component: lazyRouteComponent(() => import('@/features/debug/debug-layout'), 'DebugLayout'),
+  component: lazyRouteComponent(() => import('@/features/debug'), 'DebugLayout'),
 });

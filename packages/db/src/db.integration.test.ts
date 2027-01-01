@@ -87,6 +87,51 @@ describe.skipIf(!hasTestDb)('database foundation', () => {
     }
   });
 
+  it('rolls back transaction inserts when the callback throws and commits otherwise', async () => {
+    await resetDatabase(testUrl);
+    await migrateDatabase(testUrl);
+    const connection = createDatabase(testUrl);
+
+    try {
+      const now = new Date();
+      const txUser = {
+        id: 'tx-user-1',
+        email: 'tx-rollback@garena.vn',
+        displayName: 'Tx User',
+        systemRole: 'member' as const,
+        status: 'active' as const,
+        createdAt: now,
+        updatedAt: now,
+        lastLoginAt: null,
+      };
+
+      await expect(
+        connection.db.transaction(async (tx) => {
+          await tx.insert(users).values(txUser);
+          throw new Error('force rollback');
+        }),
+      ).rejects.toThrow('force rollback');
+
+      const afterRollback = await connection.db
+        .select()
+        .from(users)
+        .where(eq(users.email, 'tx-rollback@garena.vn'));
+      expect(afterRollback).toHaveLength(0);
+
+      await connection.db.transaction(async (tx) => {
+        await tx.insert(users).values(txUser);
+      });
+
+      const afterCommit = await connection.db
+        .select()
+        .from(users)
+        .where(eq(users.email, 'tx-rollback@garena.vn'));
+      expect(afterCommit).toHaveLength(1);
+    } finally {
+      await connection.close();
+    }
+  });
+
   it('seeds provisioned development accounts idempotently', async () => {
     await resetDatabase(testUrl);
     await migrateDatabase(testUrl);

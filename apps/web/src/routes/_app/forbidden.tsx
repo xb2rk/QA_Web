@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ForbiddenPage } from '@/features/forbidden/forbidden-page';
+import { ForbiddenPage } from '@/features/forbidden';
 
 export const Route = createFileRoute('/_app/forbidden')({
   staticData: {

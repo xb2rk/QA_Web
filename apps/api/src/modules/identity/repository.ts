@@ -5,7 +5,7 @@ import {
   userIdentities,
   users,
   type AuthTransaction,
-  type Database,
+  type DatabaseExecutor,
   type Session,
   type User,
   type UserIdentity,
@@ -16,14 +16,14 @@ type NewSession = typeof sessions.$inferInsert;
 type NewUserIdentity = typeof userIdentities.$inferInsert;
 
 export async function insertAuthTransaction(
-  db: Database,
+  db: DatabaseExecutor,
   values: NewAuthTransaction,
 ): Promise<void> {
   await db.insert(authTransactions).values(values);
 }
 
 export async function consumeAuthTransaction(
-  db: Database,
+  db: DatabaseExecutor,
   stateHash: string,
   now: Date,
 ): Promise<AuthTransaction | null> {
@@ -51,18 +51,18 @@ export async function consumeAuthTransaction(
   return transaction ?? null;
 }
 
-export async function findUserByEmail(db: Database, email: string): Promise<User | null> {
+export async function findUserByEmail(db: DatabaseExecutor, email: string): Promise<User | null> {
   const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
   return user ?? null;
 }
 
-export async function findUserById(db: Database, userId: string): Promise<User | null> {
+export async function findUserById(db: DatabaseExecutor, userId: string): Promise<User | null> {
   const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
   return user ?? null;
 }
 
 export async function findIdentity(
-  db: Database,
+  db: DatabaseExecutor,
   provider: string,
   issuer: string,
   subject: string,
@@ -82,7 +82,7 @@ export async function findIdentity(
 }
 
 export async function findIdentityByUserAndProvider(
-  db: Database,
+  db: DatabaseExecutor,
   userId: string,
   provider: string,
 ): Promise<UserIdentity | null> {
@@ -94,16 +94,16 @@ export async function findIdentityByUserAndProvider(
   return identity ?? null;
 }
 
-export async function insertIdentity(db: Database, values: NewUserIdentity): Promise<void> {
+export async function insertIdentity(db: DatabaseExecutor, values: NewUserIdentity): Promise<void> {
   await db.insert(userIdentities).values(values);
 }
 
-export async function insertSession(db: Database, values: NewSession): Promise<void> {
+export async function insertSession(db: DatabaseExecutor, values: NewSession): Promise<void> {
   await db.insert(sessions).values(values);
 }
 
 export async function findSessionByTokenHash(
-  db: Database,
+  db: DatabaseExecutor,
   tokenHash: string,
 ): Promise<Session | null> {
   const [session] = await db
@@ -115,7 +115,7 @@ export async function findSessionByTokenHash(
 }
 
 export async function findSessionWithUserByTokenHash(
-  db: Database,
+  db: DatabaseExecutor,
   tokenHash: string,
 ): Promise<{ session: Session; user: User } | null> {
   const [row] = await db
@@ -127,15 +127,27 @@ export async function findSessionWithUserByTokenHash(
   return row ?? null;
 }
 
-export async function updateLastLogin(db: Database, userId: string, now: Date): Promise<void> {
+export async function updateLastLogin(
+  db: DatabaseExecutor,
+  userId: string,
+  now: Date,
+): Promise<void> {
   await db.update(users).set({ lastLoginAt: now, updatedAt: now }).where(eq(users.id, userId));
 }
 
-export async function touchSession(db: Database, sessionId: string, now: Date): Promise<void> {
+export async function touchSession(
+  db: DatabaseExecutor,
+  sessionId: string,
+  now: Date,
+): Promise<void> {
   await db.update(sessions).set({ lastSeenAt: now }).where(eq(sessions.id, sessionId));
 }
 
-export async function revokeSession(db: Database, sessionId: string, now: Date): Promise<void> {
+export async function revokeSession(
+  db: DatabaseExecutor,
+  sessionId: string,
+  now: Date,
+): Promise<void> {
   await db
     .update(sessions)
     .set({ revokedAt: now })

@@ -12,8 +12,5 @@ export const Route = createFileRoute('/_app/debug/')({
   staticData: {
     title: 'Debug',
   },
-  component: lazyRouteComponent(
-    () => import('@/features/debug/debug-overview-page'),
-    'DebugOverviewPage',
-  ),
+  component: lazyRouteComponent(() => import('@/features/debug'), 'DebugOverviewPage'),
 });

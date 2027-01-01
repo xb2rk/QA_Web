@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { auditEvents, type Database } from '@aether/db';
+import { auditEvents, type DatabaseExecutor } from '@aether/db';
 
 export interface AuditEventInput {
   actorUserId?: string | null;
@@ -11,7 +11,7 @@ export interface AuditEventInput {
 }
 
 export async function writeAuditEvent(
-  db: Database,
+  db: DatabaseExecutor,
   input: AuditEventInput,
   now: Date,
 ): Promise<void> {

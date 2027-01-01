@@ -11,7 +11,6 @@ import { AppError, authError } from '../../lib/errors.js';
 import type { FixedWindowRateLimiter } from '../../lib/rate-limit.js';
 import {
   OIDC_STATE_COOKIE,
-  SESSION_COOKIE,
   clearOidcStateCookie,
   clearSessionCookie,
   setOidcStateCookie,
@@ -122,7 +121,7 @@ export function registerIdentityRoutes(app: FastifyInstance, deps: IdentityRoute
       },
     },
     async (request, reply) => {
-      await deps.service.logout(request.cookies[SESSION_COOKIE], request.id);
+      await deps.service.logoutFromCookieHeader(request.headers.cookie, request.id);
       clearSessionCookie(reply, deps.env);
       return reply.status(204).send();
     },

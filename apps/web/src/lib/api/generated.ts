@@ -71,7 +71,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS";
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -120,7 +120,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS";
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -229,7 +229,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS";
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -303,7 +303,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS";
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -322,7 +322,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS";
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -341,7 +341,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS";
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
                                 message: string;
                                 requestId: string;
                                 details?: {
@@ -360,7 +360,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS";
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
                                 message: string;
                                 requestId: string;
                                 details?: {

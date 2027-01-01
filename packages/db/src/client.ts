@@ -1,9 +1,17 @@
-import { sql } from 'drizzle-orm';
-import { drizzle, type MySql2Database } from 'drizzle-orm/mysql2';
+import { sql, type ExtractTablesWithRelations } from 'drizzle-orm';
+import { drizzle, type MySql2Database, type MySql2Transaction } from 'drizzle-orm/mysql2';
 import mysql, { type Pool } from 'mysql2/promise';
 import * as schema from './schema.js';
 
 export type Database = MySql2Database<typeof schema>;
+
+export type DatabaseTransaction = MySql2Transaction<
+  typeof schema,
+  ExtractTablesWithRelations<typeof schema>
+>;
+
+/** Mọi hàm truy vấn trong module API nhận executor này để chạy được cả ngoài lẫn trong transaction. */
+export type DatabaseExecutor = Database | DatabaseTransaction;
 
 export interface DatabaseConnection {
   db: Database;

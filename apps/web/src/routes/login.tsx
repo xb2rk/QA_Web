@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { z } from 'zod';
-import { LoginPage } from '@/features/auth/login-page';
+import { LoginPage } from '@/features/auth';
 import { sessionQueryOptions } from '@/lib/auth/session';
 
 const loginSearchSchema = z.object({

@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { LayoutDashboard } from 'lucide-react';
-import { HomePage } from '@/features/home/home-page';
+import { HomePage } from '@/features/home';
 
 export const Route = createFileRoute('/_app/')({
   staticData: {

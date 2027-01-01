@@ -9,7 +9,7 @@ import {
 import type { RouterContext } from '@/app/router-context';
 import { FullPageLoading } from '@/components/layout/full-page-loading';
 import { ErrorState } from '@/components/patterns/error-state';
-import { NotFoundPage } from '@/features/not-found/not-found-page';
+import { NotFoundPage } from '@/features/not-found';
 import { ApiRequestError } from '@/lib/auth/session';
 
 const DEFAULT_DOCUMENT_TITLE = 'Aether — Nền tảng vận hành QA nội bộ';

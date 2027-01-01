@@ -4,6 +4,31 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Fixed — Race khởi động MySQL làm migrate trong Docker nhận ECONNREFUSED (2027-01-01)
+
+- **Compose/migrate**: healthcheck MySQL chuyển từ socket (`-h localhost`) sang TCP (`-h 127.0.0.1 -P 3306`) kèm `start_period: 30s` — trước đây healthcheck xanh giả nhờ trả lời được từ temporary server lúc init trong khi server thật chưa listen ở 3306, khiến service `migrate` chết `ECONNREFUSED` dù đã qua lỗi `caching_sha2_password`. `migrateDatabase` nay retry tối đa 30 lần (giãn 2 giây) chỉ với lỗi kết nối tạm thời (`ECONNREFUSED`/`ENOTFOUND`/`ETIMEDOUT`/… kể cả khi nằm trong `cause` của Drizzle), lỗi auth/SQL vẫn throw ngay; kèm unit test cho classifier trong `packages/db/src/migrate.test.ts`. Đã kiểm chứng end-to-end: tắt mysqld local, chạy `packages/db/dist/cli-migrate.js` tự retry tới khi DB lên và hoàn tất migration.
+
+### Changed — Increment 2A: nền cho Phase 2 (2027-01-01)
+
+- **Contracts**: thêm `common.ts` (pagination dùng chung `page`/`pageSize`/`search` và hàm sinh list response `{items,page,pageSize,total}`), `audit.ts` (registry 17 audit action của Phase 2) và 9 mã lỗi mới (`FORBIDDEN`, `PROJECT_CODE_EXISTS`, `PROJECT_ARCHIVED`, `PROJECT_NOT_ARCHIVED`, `PROJECT_REVISION_CONFLICT`, `LAST_MANAGER_REQUIRED`, `LAST_ADMIN_REQUIRED`, `MEMBER_ALREADY_EXISTS`, `USER_NOT_ACTIVE`) kèm thông điệp tiếng Việt; OpenAPI/client sinh lại chỉ khác ở enum mã lỗi mở rộng.
+- **Database executor**: `@aether/db` xuất type `DatabaseExecutor` (`Database | DatabaseTransaction`); repository/provisioning/`writeAuditEvent` nhận executor để chạy trong transaction. Thêm integration test rollback/commit trên MySQL thật (chạy ở CI).
+- **Auth đa-cookie**: endpoint `/me` thử mọi giá trị `qa_session` trong header Cookie thay vì chỉ giá trị đầu tiên parser giữ lại, và logout thu hồi mọi phiên được gửi lên — phiên V2 đã cấp trước Increment 0 vẫn dùng được ngay cả khi cookie cũ của QA_Web chưa bị xóa. Test support `getCookieValue` bỏ qua các header xóa-cookie rỗng.
+- **Web session freshness**: session query dùng `staleTime` 5 giây + `refetchOnWindowFocus` riêng (mặc định toàn cục giữ nguyên), để thay đổi quyền phản ánh lên UI ở lần điều hướng/quay lại cửa sổ kế tiếp.
+- **Test equivalence**: bổ sung đối chiếu enum vai trò hệ thống/dự án giữa `packages/access`, `packages/contracts` và `packages/db` (đối chiếu capability đã có từ trước, đều chạy không cần DB).
+- **Dev/docs**: `.env.example` ghi chú `TEST_DATABASE_URL` cho integration test ở local. Baseline bundle trước đợt code-splitting 2E (đo bằng `pnpm build`): JS chính 710.772 B, chunk debug 113.968 B, CSS 41.193 B.
+
+### Fixed — Vòng lặp đăng nhập do cookie cũ của QA_Web che phiên mới (2027-01-01)
+
+- **Auth cookie**: bản QA_Web gốc từng đặt cookie `qa_session` ở path `/api` và `/v1` trên cùng host localhost. Trình duyệt gửi cookie path dài hơn trước và parser của Fastify giữ giá trị đầu tiên, nên token cũ che token V2 (path `/`) khiến đăng nhập lặp vô hạn (đã tái hiện: cookie cũ đứng trước → `/me` 401, cookie mới đứng trước → 200). Từ nay `setSessionCookie`/`clearSessionCookie` xóa luôn các cookie ở path `/api`, `/v1`, `/api/v1` mỗi lần phát hành/thu hồi phiên; đăng nhập lại một lần sẽ tự dọn cookie cũ, không cần xóa tay.
+
+### Changed — Increment 0 Phase 2: hardening nền trước nghiệp vụ (2027-01-01)
+
+- **API composition**: tách `apps/api/src/server.ts` thành `app/openapi.ts` (đăng ký Swagger/OpenAPI), `app/modules.ts` (khởi tạo service + đăng ký module identity/access/debug) và `app/spa.ts` (static SPA + not-found). `buildServer`/`createBaseServer` giữ nguyên chữ ký; OpenAPI sinh lại không khác bản đã commit.
+- **Bảo mật**: thêm `@fastify/helmet` — mọi response có `x-content-type-options: nosniff`, `X-Frame-Options: DENY`, CSP `default-src 'self'` (nới `style-src 'unsafe-inline'`, ảnh/font `data:`/`blob:`), `Referrer-Policy: same-origin`.
+- **Sửa lỗi tiềm ẩn từ Phase 1E**: not-found handler trước đây được đặt hai lần (ở `createBaseServer` và ở fallback SPA) khiến API không khởi động được khi cấu hình `WEB_DIST_DIR` — nay đặt đúng một lần trong `app/spa.ts`, kèm regression test phục vụ SPA và envelope 404 cho API.
+- **Web/boundary**: các feature `auth`, `home`, `forbidden`, `not-found`, `debug` có `index.ts` export page mức route; route import qua index thay vì đường dẫn sâu. `scripts/check-boundaries.mjs` nhận diện alias `@/`, thực thi allowlist package cho web (chỉ `@aether/contracts`, `@aether/domain`) và cấm import sâu vào feature/module khác kể cả từ route file.
+- **Trang đăng nhập**: khôi phục tranh phong cảnh canvas của bản QA_Web gốc trong component `CoverLandscape` mới (8 lớp đồi lượn sóng, rừng thông dày dần, đàn chim, grain) thay cho SVG zigzag phẳng trước đây; màu qua token `--color-cover-*`, vẽ lại có rAF-throttle khi resize, grain dạng tile thay vì duyệt từng pixel, thêm quầng sáng mặt trời; lockup ở 28% (desktop) / 32% (mobile) như bản gốc.
+
 ### Fixed — MySQL 8.4 caching_sha2_password làm migrate trong Docker exit 1 (2027-01-01)
 
 - **DB client**: thêm `allowPublicKeyRetrieval: true` vào cấu hình mysql2 pool (`packages/db/src/client.ts`). Trên MySQL 8.4 Docker mới khởi tạo, cache `caching_sha2_password` trống nên lần đăng nhập đầu của user `aether` cần RSA public key; mysql2 mặc định từ chối lấy key qua kết nối không TLS khiến service `migrate` (và API) chết ở query đầu tiên — đây là lỗi CI job docker gặp phải, còn local native thì không vì MySQL CLI đã đăng nhập trước làm nóng cache. Đã tái hiện bằng user/database mới trên MySQL native (cùng thông điệp lỗi) và kiểm chứng `packages/db/dist/cli-migrate.js` chạy thành công sau khi sửa. Chỉ bật trên mạng tin cậy (loopback/Docker network); production qua mạng không tin cậy phải dùng TLS.

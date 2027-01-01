@@ -17,6 +17,7 @@
     "@aether/contracts": "workspace:*",
     "@aether/db": "workspace:*",
     "@fastify/cookie": "catalog:",
+    "@fastify/helmet": "catalog:",
     "@fastify/static": "catalog:",
     "@fastify/swagger": "catalog:",
     "drizzle-orm": "catalog:",

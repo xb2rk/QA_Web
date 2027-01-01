@@ -86,7 +86,16 @@
                             "VALIDATION_ERROR",
                             "NOT_FOUND",
                             "INTERNAL_ERROR",
-                            "USER_EMAIL_EXISTS"
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE"
                           ]
                         },
                         "message": {
@@ -173,7 +182,16 @@
                             "VALIDATION_ERROR",
                             "NOT_FOUND",
                             "INTERNAL_ERROR",
-                            "USER_EMAIL_EXISTS"
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE"
                           ]
                         },
                         "message": {
@@ -409,7 +427,16 @@
                             "VALIDATION_ERROR",
                             "NOT_FOUND",
                             "INTERNAL_ERROR",
-                            "USER_EMAIL_EXISTS"
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE"
                           ]
                         },
                         "message": {
@@ -555,7 +582,16 @@
                             "VALIDATION_ERROR",
                             "NOT_FOUND",
                             "INTERNAL_ERROR",
-                            "USER_EMAIL_EXISTS"
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE"
                           ]
                         },
                         "message": {
@@ -614,7 +650,16 @@
                             "VALIDATION_ERROR",
                             "NOT_FOUND",
                             "INTERNAL_ERROR",
-                            "USER_EMAIL_EXISTS"
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE"
                           ]
                         },
                         "message": {
@@ -673,7 +718,16 @@
                             "VALIDATION_ERROR",
                             "NOT_FOUND",
                             "INTERNAL_ERROR",
-                            "USER_EMAIL_EXISTS"
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE"
                           ]
                         },
                         "message": {
@@ -732,7 +786,16 @@
                             "VALIDATION_ERROR",
                             "NOT_FOUND",
                             "INTERNAL_ERROR",
-                            "USER_EMAIL_EXISTS"
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE"
                           ]
                         },
                         "message": {

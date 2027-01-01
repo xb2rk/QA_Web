@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { systemRoles, users, type Database, type SystemRole, type User } from '@aether/db';
+import { systemRoles, users, type DatabaseExecutor, type SystemRole, type User } from '@aether/db';
 import { AppError } from '../../lib/errors.js';
 import { isEmailAllowed, isValidEmail, normalizeEmail } from '../../lib/validation.js';
 import { findUserByEmail } from './repository.js';
@@ -72,7 +72,7 @@ export function parseAdminCreateArgs(argv: string[]): AdminCreateArgs {
 }
 
 export async function createProvisionedUser(
-  db: Database,
+  db: DatabaseExecutor,
   input: CreateProvisionedUserInput,
 ): Promise<User> {
   const email = normalizeEmail(input.email);

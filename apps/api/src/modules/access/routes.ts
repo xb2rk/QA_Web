@@ -1,7 +1,7 @@
 import { apiErrorSchema, meResponseSchema } from '@aether/contracts';
 import type { FastifyInstance } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
-import { SESSION_COOKIE, type IdentityService } from '../identity/index.js';
+import type { IdentityService } from '../identity/index.js';
 import type { AccessService } from './service.js';
 
 export interface AccessRouteDeps {
@@ -25,7 +25,9 @@ export function registerAccessRoutes(app: FastifyInstance, deps: AccessRouteDeps
       },
     },
     async (request) => {
-      const user = await deps.identityService.authenticateSession(request.cookies[SESSION_COOKIE]);
+      const user = await deps.identityService.authenticateSessionFromCookieHeader(
+        request.headers.cookie,
+      );
       return deps.accessService.getMe(user);
     },
   );

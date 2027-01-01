@@ -11,6 +11,7 @@ import {
   normalizeEmail,
   sanitizeReturnTo,
 } from '../../lib/validation.js';
+import { getSessionTokens } from './cookies.js';
 import type { IdentityProvider } from './provider.js';
 import * as repository from './repository.js';
 
@@ -289,6 +290,27 @@ export class IdentityService {
     return toAuthUser(row.user);
   }
 
+  /**
+   * Thử mọi token `qa_session` trình duyệt gửi (có thể trùng tên ở
+   * nhiều path khi chuyển đổi từ bản cũ) cho tới khi gặp phiên hợp lệ.
+   */
+  async authenticateSessionFromCookieHeader(cookieHeader: string | undefined): Promise<AuthUser> {
+    const tokens = getSessionTokens(cookieHeader);
+    if (tokens.length === 0) {
+      throw authError('AUTH_REQUIRED', 401);
+    }
+
+    let lastError: unknown = null;
+    for (const token of tokens) {
+      try {
+        return await this.authenticateSession(token);
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError instanceof Error ? lastError : authError('AUTH_REQUIRED', 401);
+  }
+
   async logout(token: string | undefined, requestId: string): Promise<void> {
     if (!token) {
       return;
@@ -315,6 +337,12 @@ export class IdentityService {
       },
       now,
     );
+  }
+
+  async logoutFromCookieHeader(cookieHeader: string | undefined, requestId: string): Promise<void> {
+    for (const token of getSessionTokens(cookieHeader)) {
+      await this.logout(token, requestId);
+    }
   }
 
   async loginWithDev(input: {

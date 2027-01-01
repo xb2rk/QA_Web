@@ -135,10 +135,18 @@ export function getSetCookies(headers: Record<string, unknown>): string[] {
 }
 
 export function getCookieValue(headers: Record<string, unknown>, name: string): string | null {
-  const line = getSetCookies(headers).find((cookie) => cookie.startsWith(`${name}=`));
-  if (!line) return null;
-  const value = line.slice(name.length + 1).split(';')[0];
-  return value ? decodeURIComponent(value) : '';
+  for (const line of getSetCookies(headers)) {
+    const pair = line.split(';')[0] ?? '';
+    if (!pair.startsWith(`${name}=`)) continue;
+    const value = pair.slice(name.length + 1);
+    if (!value) continue;
+    try {
+      return decodeURIComponent(value);
+    } catch {
+      return value;
+    }
+  }
+  return null;
 }
 
 export function getCookieLine(headers: Record<string, unknown>, name: string): string | undefined {

@@ -41,6 +41,7 @@ function featureKey(file, base) {
 function isPublicIndex(target, base, owner) {
   const rel = toPosix(relative(root, target)).replace(/\.(?:js|jsx)$/, '');
   return (
+    rel === `${base}/${owner}` ||
     rel === `${base}/${owner}/index` ||
     rel === `${base}/${owner}/index.ts` ||
     rel === `${base}/${owner}/index.tsx`
@@ -66,12 +67,32 @@ for (const file of files) {
         const rest = specifier.slice('@aether/'.length);
         if (rest.includes('/')) {
           violations.push(`${toPosix(relative(root, file))}: deep package import "${specifier}"`);
+          continue;
+        }
+        if (owner === 'apps/web/src' && rest !== 'contracts' && rest !== 'domain') {
+          violations.push(
+            `${toPosix(relative(root, file))}: web may only import @aether/contracts and @aether/domain, got "${specifier}"`,
+          );
+        } else if (owner === 'packages/contracts/src') {
+          violations.push(
+            `${toPosix(relative(root, file))}: contracts must not import internal packages, got "${specifier}"`,
+          );
+        } else if (
+          owner === 'packages/config/src' &&
+          (rest === 'db' || rest === 'domain' || rest === 'access')
+        ) {
+          violations.push(
+            `${toPosix(relative(root, file))}: config must not import @aether/${rest}`,
+          );
         }
         continue;
       }
 
-      if (!specifier.startsWith('.')) continue;
-      const target = resolve(dirname(file), specifier);
+      const isAlias = specifier.startsWith('@/');
+      if (!isAlias && !specifier.startsWith('.')) continue;
+      const target = isAlias
+        ? resolve(root, 'apps/web/src', specifier.slice('@/'.length))
+        : resolve(dirname(file), specifier);
 
       if (owner) {
         const targetOwner = ownerRoot(target);
@@ -90,7 +111,7 @@ for (const file of files) {
       ]) {
         const fromKey = featureKey(file, base);
         const toKey = featureKey(target, base);
-        if (fromKey && toKey && fromKey !== toKey && !isPublicIndex(target, base, toKey)) {
+        if (toKey && fromKey !== toKey && !isPublicIndex(target, base, toKey)) {
           violations.push(
             `${toPosix(relative(root, file))}: cross-${label} deep import "${specifier}" (use ${toKey}/index.ts)`,
           );

@@ -8,6 +8,7 @@ allowBuilds:
 catalog:
   '@eslint/js': 10.0.1
   '@fastify/cookie': 11.1.6
+  '@fastify/helmet': ^13.2.1
   '@fastify/static': ^11.0.0
   '@fastify/swagger': 9.10.0
   '@hookform/resolvers': 7.1.2

@@ -1,11 +1,14 @@
-import { CAPABILITIES } from '@aether/access';
+import { CAPABILITIES, PROJECT_ROLES, SYSTEM_ROLES } from '@aether/access';
 import {
   API_ERROR_CODES,
   apiErrorMessages,
   apiErrorSchema,
   capabilitySchema,
   meResponseSchema,
+  projectRoleSchema,
+  systemRoleSchema,
 } from '@aether/contracts';
+import { systemRoles } from '@aether/db';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   createTestApp,
@@ -19,6 +22,12 @@ const APP_ORIGIN = 'http://localhost:3000';
 describe('access registry and contracts', () => {
   it('keeps the contracts capability enum in sync with the access registry', () => {
     expect(capabilitySchema.options).toEqual([...CAPABILITIES]);
+  });
+
+  it('keeps role enums in sync across access, contracts, and db', () => {
+    expect(systemRoleSchema.options).toEqual([...SYSTEM_ROLES]);
+    expect(systemRoleSchema.options).toEqual([...systemRoles]);
+    expect(projectRoleSchema.options).toEqual([...PROJECT_ROLES]);
   });
 
   it('accepts every stable API error code in the shared error envelope', () => {
@@ -125,6 +134,20 @@ describe.skipIf(!hasTestDb)('access /me integration', () => {
     expect(memberMe.user.systemRole).toBe('member');
     expect(memberMe.permissions).toEqual(['member:read']);
     expect(memberMe.projects).toEqual([]);
+  });
+
+  it('authenticates /me when a stale qa_session cookie precedes the valid one', async () => {
+    const { app } = await useApp();
+    const session = await devLogin(app, 'admin@garena.vn');
+
+    const response = await app.inject({
+      method: 'GET',
+      url: '/api/v1/me',
+      headers: { cookie: `qa_session=stale-token-value; qa_session=${session}` },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(meResponseSchema.parse(response.json()).user.email).toBe('admin@garena.vn');
   });
 
   it('returns validation, origin, and not-found errors in the standard envelope', async () => {
