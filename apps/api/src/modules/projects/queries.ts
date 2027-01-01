@@ -453,12 +453,12 @@ export async function insertMember(db: DatabaseExecutor, values: NewProjectMembe
 export async function updateMemberRole(
   db: DatabaseExecutor,
   memberId: string,
-  role: ProjectMember['role'],
+  values: { role: ProjectMember['role']; title: string | null },
   now: Date,
 ): Promise<void> {
   await db
     .update(projectMembers)
-    .set({ role, updatedAt: now })
+    .set({ role: values.role, title: values.title, updatedAt: now })
     .where(eq(projectMembers.id, memberId));
 }
 
@@ -466,11 +466,12 @@ export async function reactivateMember(
   db: DatabaseExecutor,
   memberId: string,
   role: ProjectMember['role'],
+  title: string | null,
   now: Date,
 ): Promise<void> {
   await db
     .update(projectMembers)
-    .set({ role, status: 'active', updatedAt: now })
+    .set({ role, title, status: 'active', updatedAt: now })
     .where(eq(projectMembers.id, memberId));
 }
 
@@ -617,42 +618,40 @@ export async function replaceQaPositions(
   }
 }
 
-/** QA chính của nhiều dự án trong một truy vấn (cho danh sách dự án). */
-export async function listQaPrimariesForProjects(
+/** QA chính/phụ của nhiều dự án trong một truy vấn (cho danh sách dự án). */
+export async function listQaPositionsForProjects(
   db: DatabaseExecutor,
   projectIds: readonly string[],
-): Promise<Map<string, UserSummary>> {
-  const primaries = new Map<string, UserSummary>();
-  if (projectIds.length === 0) return primaries;
+): Promise<Map<string, { primary: UserSummary | null; secondary: UserSummary | null }>> {
+  const positions = new Map<
+    string,
+    { primary: UserSummary | null; secondary: UserSummary | null }
+  >();
+  if (projectIds.length === 0) return positions;
   const rows = await db
     .select({
       projectId: projectQaPositionAssignments.projectId,
+      position: projectQaPositionAssignments.position,
       userId: users.id,
       email: users.email,
       displayName: users.displayName,
     })
     .from(projectQaPositionAssignments)
     .innerJoin(users, eq(users.id, projectQaPositionAssignments.userId))
-    .where(
-      and(
-        inArray(projectQaPositionAssignments.projectId, [...projectIds]),
-        eq(projectQaPositionAssignments.position, 'primary'),
-      ),
-    );
+    .where(inArray(projectQaPositionAssignments.projectId, [...projectIds]));
   for (const row of rows) {
-    primaries.set(row.projectId, {
-      userId: row.userId,
-      email: row.email,
-      displayName: row.displayName,
-    });
+    const entry = positions.get(row.projectId) ?? { primary: null, secondary: null };
+    entry[row.position] = { userId: row.userId, email: row.email, displayName: row.displayName };
+    positions.set(row.projectId, entry);
   }
-  return primaries;
+  return positions;
 }
 
 export interface MemberDetailProjectRow {
   id: string;
   code: string;
   name: string;
+  title: string | null;
   role: ProjectMember['role'];
   isPic: boolean;
   qaPosition: ProjectQaPosition | null;
@@ -678,6 +677,7 @@ export async function listVisibleProjectsForMember(
       code: projects.code,
       name: projects.name,
       picUserId: projects.picUserId,
+      title: projectMembers.title,
       role: projectMembers.role,
     })
     .from(projectMembers)
@@ -708,6 +708,7 @@ export async function listVisibleProjectsForMember(
     id: row.id,
     code: row.code,
     name: row.name,
+    title: row.title,
     role: row.role,
     isPic: row.picUserId === targetUserId,
     qaPosition: qaByProject.get(row.id) ?? null,

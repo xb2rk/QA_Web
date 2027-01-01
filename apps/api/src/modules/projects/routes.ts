@@ -371,7 +371,7 @@ export function registerProjectsRoutes(app: FastifyInstance, deps: ProjectsRoute
         user,
         request.params.projectId,
         request.params.userId,
-        request.body.role,
+        request.body,
         request.id,
       );
     },

@@ -37,6 +37,13 @@ export const updateAdminUserRequestSchema = z
   });
 export type UpdateAdminUserRequest = z.infer<typeof updateAdminUserRequestSchema>;
 
+export const updateProfileRequestSchema = z
+  .object({
+    displayName: z.string().trim().min(1, 'Vui lòng nhập tên hiển thị.').max(120),
+  })
+  .strict();
+export type UpdateProfileRequest = z.infer<typeof updateProfileRequestSchema>;
+
 export const memberDirectoryEntrySchema = z.object({
   id: z.string().min(1),
   email: z.email(),
@@ -49,6 +56,7 @@ export const memberProjectSummarySchema = z.object({
   id: z.string().min(1),
   code: z.string().min(1),
   name: z.string().min(1),
+  title: z.string().nullable(),
   role: projectRoleSchema,
   isPic: z.boolean(),
   qaPosition: projectQaPositionSchema.nullable(),

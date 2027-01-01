@@ -34,6 +34,28 @@ export const PROJECT_QA_POSITION_LABELS: Record<ProjectQaPosition, string> = {
   secondary: 'QA phụ',
 };
 
+export const CAPABILITY_LABELS: Record<Capability, string> = {
+  'project:read': 'Xem dự án',
+  'project:create': 'Tạo dự án',
+  'project:update': 'Sửa thông tin dự án',
+  'project:link:manage': 'Quản lý liên kết dự án',
+  'project:member:manage': 'Quản lý thành viên dự án',
+  'project:archive': 'Lưu trữ và khôi phục dự án',
+  'request:read': 'Xem yêu cầu QA',
+  'request:create': 'Tạo yêu cầu',
+  'request:update': 'Sửa yêu cầu',
+  'request:cancel': 'Hủy yêu cầu',
+  'request:accept': 'Tiếp nhận yêu cầu',
+  'schedule:read': 'Xem lịch QA',
+  'schedule:manage': 'Quản lý lịch QA',
+  'server_queue:read': 'Xem hàng đợi Server',
+  'server_queue:manage': 'Quản lý hàng đợi Server',
+  'member:read': 'Xem danh bạ thành viên',
+  'user:manage': 'Quản lý tài khoản hệ thống',
+  'audit:read': 'Xem nhật ký kiểm toán',
+  'settings:manage': 'Quản lý cấu hình hệ thống',
+};
+
 export interface CapabilityGroup {
   label: string;
   prefix: string;

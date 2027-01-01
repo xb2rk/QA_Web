@@ -1,6 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { Archive, FolderKanban, MoreHorizontal, Plus, RotateCcw, Users } from 'lucide-react';
+import {
+  Archive,
+  FolderKanban,
+  FolderOpen,
+  MoreHorizontal,
+  Plus,
+  RotateCcw,
+  Users,
+} from 'lucide-react';
 import * as React from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -26,7 +34,6 @@ import { PageHeader } from '@/components/patterns/page-header';
 import { Pagination } from '@/components/patterns/pagination';
 import { SearchInput } from '@/components/patterns/search-input';
 import { ProjectStatusBadge } from '@/components/patterns/status-badge';
-import { PROJECT_STATUS_LABELS } from '@/lib/auth/labels';
 import { hasPermission } from '@/lib/auth/permissions';
 import { ApiRequestError, sessionQueryKey, useSession } from '@/lib/auth/session';
 import { formatDateTime, getInitials } from '@/lib/utils';
@@ -108,7 +115,8 @@ export function ProjectListPage({
     onError: (error) => setStatusError(mutationMessage(error, 'Không thể đổi trạng thái dự án.')),
   });
 
-  const showArchivedFilter = canArchiveGlobally;
+  // Mọi người dùng xem được lịch sử dự án đã lưu trữ của chính mình; Admin/QA xem toàn bộ.
+  const showArchivedFilter = true;
 
   return (
     <div className="space-y-5">
@@ -184,128 +192,122 @@ export function ProjectListPage({
         />
       ) : (
         <div className="space-y-4">
-          <div className="overflow-hidden rounded-panel border border-line bg-surface">
-            <ul className="divide-y divide-line">
-              {query.data.items.map((project) => (
-                <li key={project.id} className="transition-colors hover:bg-soft">
-                  <div className="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5">
-                    <Link
-                      to="/projects/$projectId"
-                      params={{ projectId: project.id }}
-                      className="min-w-0 flex-1 rounded-control focus-visible:outline-2 focus-visible:outline-brand"
-                    >
-                      <span className="block text-[11px] font-semibold tracking-[0.08em] text-muted">
-                        {project.code}
-                      </span>
-                      <span className="block truncate font-medium text-ink">{project.name}</span>
-                      <span className="mt-0.5 block truncate text-xs text-muted md:hidden">
-                        {PROJECT_STATUS_LABELS[project.status]}
-                        {' · '}
-                        {project.pic ? `PIC: ${project.pic.displayName}` : 'Chưa gán PIC'}
-                        {project.qaPrimary ? ` · QA chính: ${project.qaPrimary.displayName}` : ''}
-                      </span>
-                    </Link>
-
-                    <span className="hidden items-center gap-4 md:flex">
-                      {project.pic ? (
-                        <span className="flex items-center gap-2">
-                          <Avatar className="size-6">
-                            <AvatarFallback className="text-[10px]">
-                              {getInitials(project.pic.displayName)}
-                            </AvatarFallback>
-                          </Avatar>
-                          <span className="max-w-36 truncate text-sm text-body">
-                            PIC: {project.pic.displayName}
-                          </span>
-                        </span>
-                      ) : (
-                        <span className="text-sm text-subtle">Chưa gán PIC</span>
-                      )}
-                      {project.qaPrimary ? (
-                        <span className="hidden items-center gap-2 xl:flex">
-                          <Avatar className="size-6">
-                            <AvatarFallback className="text-[10px]">
-                              {getInitials(project.qaPrimary.displayName)}
-                            </AvatarFallback>
-                          </Avatar>
-                          <span className="max-w-36 truncate text-sm text-body">
-                            QA chính: {project.qaPrimary.displayName}
-                          </span>
-                        </span>
-                      ) : null}
-                    </span>
-
-                    <span className="hidden items-center gap-1.5 text-sm text-muted lg:flex">
-                      <Users className="size-4" aria-hidden="true" />
-                      {project.memberCount} thành viên
-                    </span>
-
-                    <span className="hidden text-sm whitespace-nowrap text-muted xl:block">
-                      {formatDateTime(project.updatedAt)}
-                    </span>
-                    <span className="hidden sm:block">
-                      <ProjectStatusBadge status={project.status} />
-                    </span>
-
-                    <span className="flex items-center gap-1">
-                      {canArchiveGlobally ? (
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label={`Thao tác với dự án ${project.name}`}
-                            >
-                              <MoreHorizontal aria-hidden="true" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
+          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {query.data.items.map((project) => (
+              <li
+                key={project.id}
+                className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-5 transition-colors hover:border-brand/40 hover:shadow-panel"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="rounded-control bg-soft px-2 py-1 text-xs font-semibold tracking-wide text-brand">
+                    {project.code}
+                  </span>
+                  <ProjectStatusBadge status={project.status} />
+                  <span className="ml-auto">
+                    {canArchiveGlobally ? (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label={`Thao tác với dự án ${project.name}`}
+                          >
+                            <MoreHorizontal aria-hidden="true" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem
+                            onSelect={() =>
+                              void navigate({
+                                to: '/projects/$projectId',
+                                params: { projectId: project.id },
+                              })
+                            }
+                          >
+                            <FolderOpen aria-hidden="true" />
+                            Mở dự án
+                          </DropdownMenuItem>
+                          {project.status === 'active' ? (
                             <DropdownMenuItem
                               onSelect={() =>
-                                void navigate({
-                                  to: '/projects/$projectId',
-                                  params: { projectId: project.id },
+                                setStatusTarget({
+                                  id: project.id,
+                                  name: project.name,
+                                  archived: false,
                                 })
                               }
                             >
-                              Mở dự án
+                              <Archive aria-hidden="true" />
+                              Lưu trữ dự án
                             </DropdownMenuItem>
-                            {project.status === 'active' ? (
-                              <DropdownMenuItem
-                                onSelect={() =>
-                                  setStatusTarget({
-                                    id: project.id,
-                                    name: project.name,
-                                    archived: false,
-                                  })
-                                }
-                              >
-                                <Archive aria-hidden="true" />
-                                Lưu trữ dự án
-                              </DropdownMenuItem>
-                            ) : (
-                              <DropdownMenuItem
-                                onSelect={() =>
-                                  setStatusTarget({
-                                    id: project.id,
-                                    name: project.name,
-                                    archived: true,
-                                  })
-                                }
-                              >
-                                <RotateCcw aria-hidden="true" />
-                                Khôi phục dự án
-                              </DropdownMenuItem>
-                            )}
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      ) : null}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+                          ) : (
+                            <DropdownMenuItem
+                              onSelect={() =>
+                                setStatusTarget({
+                                  id: project.id,
+                                  name: project.name,
+                                  archived: true,
+                                })
+                              }
+                            >
+                              <RotateCcw aria-hidden="true" />
+                              Khôi phục dự án
+                            </DropdownMenuItem>
+                          )}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    ) : null}
+                  </span>
+                </div>
+
+                <Link
+                  to="/projects/$projectId"
+                  params={{ projectId: project.id }}
+                  className="rounded-control focus-visible:outline-2 focus-visible:outline-brand"
+                >
+                  <span className="block text-lg font-semibold break-words text-ink">
+                    {project.name}
+                  </span>
+                </Link>
+
+                <div className="space-y-2">
+                  {[
+                    { label: 'PIC', person: project.pic },
+                    { label: 'QA chính', person: project.qaPrimary },
+                    { label: 'QA phụ', person: project.qaSecondary },
+                  ].map((assignment) => (
+                    <div key={assignment.label} className="flex items-center gap-2.5">
+                      <span className="w-16 shrink-0 text-xs font-medium text-muted">
+                        {assignment.label}
+                      </span>
+                      {assignment.person ? (
+                        <>
+                          <Avatar className="size-6 shrink-0">
+                            <AvatarFallback className="text-[10px]">
+                              {getInitials(assignment.person.displayName)}
+                            </AvatarFallback>
+                          </Avatar>
+                          <span className="min-w-0 truncate text-sm font-medium text-body">
+                            {assignment.person.displayName}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-sm text-subtle">Chưa gán</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3 text-xs text-muted">
+                  <span className="flex items-center gap-1.5">
+                    <Users className="size-4" aria-hidden="true" />
+                    {project.memberCount} thành viên
+                  </span>
+                  <span>Cập nhật {formatDateTime(project.updatedAt)}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
 
           <Pagination
             page={params.page}

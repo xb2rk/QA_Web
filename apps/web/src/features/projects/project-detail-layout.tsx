@@ -7,7 +7,7 @@ import {
   toProjectHeaderProject,
   type ProjectTab,
 } from '@/components/patterns/project-header';
-import { ApiRequestError, useSession } from '@/lib/auth/session';
+import { ApiRequestError } from '@/lib/auth/session';
 import { projectQueryOptions } from './api';
 
 export interface ProjectDetailLayoutProps {
@@ -16,7 +16,6 @@ export interface ProjectDetailLayoutProps {
 }
 
 export function ProjectDetailLayout({ projectId, activeTab }: ProjectDetailLayoutProps) {
-  const { me } = useSession();
   const query = useQuery(projectQueryOptions(projectId));
 
   if (query.isPending) {
@@ -49,11 +48,7 @@ export function ProjectDetailLayout({ projectId, activeTab }: ProjectDetailLayou
 
   return (
     <div className="space-y-6">
-      <ProjectHeader
-        project={toProjectHeaderProject(query.data)}
-        activeTab={activeTab}
-        switchableProjects={me?.projects ?? []}
-      />
+      <ProjectHeader project={toProjectHeaderProject(query.data)} activeTab={activeTab} />
       <Outlet />
     </div>
   );

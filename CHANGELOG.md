@@ -8,6 +8,17 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 - **Compose/migrate**: healthcheck MySQL chuyển từ socket (`-h localhost`) sang TCP (`-h 127.0.0.1 -P 3306`) kèm `start_period: 30s` — trước đây healthcheck xanh giả nhờ trả lời được từ temporary server lúc init trong khi server thật chưa listen ở 3306, khiến service `migrate` chết `ECONNREFUSED` dù đã qua lỗi `caching_sha2_password`. `migrateDatabase` nay retry tối đa 30 lần (giãn 2 giây) chỉ với lỗi kết nối tạm thời (`ECONNREFUSED`/`ENOTFOUND`/`ETIMEDOUT`/… kể cả khi nằm trong `cause` của Drizzle), lỗi auth/SQL vẫn throw ngay; kèm unit test cho classifier trong `packages/db/src/migrate.test.ts`. Đã kiểm chứng end-to-end: tắt mysqld local, chạy `packages/db/dist/cli-migrate.js` tự retry tới khi DB lên và hoàn tất migration.
 
+### Changed — Increment 2H: điều hướng gọn + card dự án + hồ sơ sửa tên (2027-01-01)
+
+- **Điều hướng dự án**: bỏ nút chuyển dự án trong header, thay bằng link “Tất cả dự án” quay về danh sách; menu 3 chấm của hàng/card dự án có icon cho Mở dự án. Trên mobile header dự án chỉ hiện PIC + QA chính (QA phụ xem ở card Phân công tab Tổng quan).
+- **Danh sách dự án dạng lưới card**: mỗi dự án một card thoáng (mã + trạng thái, tên lớn, khối phân công PIC/QA chính/QA phụ, chân card gồm số thành viên và ngày cập nhật); toggle “Kèm đã lưu trữ” mở cho cả thành viên thường để xem lịch sử dự án của chính mình (Admin/QA xem toàn bộ bản lưu trữ).
+- **Chức danh theo dự án**: migration `0003` thêm `project_members.title` (nhãn tự do tối đa 60 ký tự như Dev/PM/GD, không cấp quyền); gán khi thêm thành viên và sửa cùng dialog đổi vai trò; hiển thị ở tab Thành viên, dialog hồ sơ thành viên và trang Hồ sơ.
+- **Quản trị**: tab “Người dùng” đổi tên thành “Tài khoản” cho rõ khác biệt với Danh bạ (trang Thành viên); các trang con bỏ tiêu đề trùng với header Quản trị, thêm cột Ngày tạo; Nhật ký lọc thêm theo Loại đối tượng và có hàng card trên mobile.
+- **Bảng mobile**: `DataTable` hỗ trợ render hàng dạng card riêng cho mobile (đầy đủ thông tin, không cuộn ngang) áp dụng cho tab Thành viên, Danh bạ, Tài khoản và Nhật ký; desktop giữ nguyên bảng đầy đủ thông tin.
+- **Hồ sơ cá nhân**: cho tự sửa tên hiển thị qua `PATCH /me/profile` (chỉ tên; email/vai trò/trạng thái vẫn do Admin quản lý, có ghi audit `user.profile_updated`); Quyền hiệu lực mặc định thu gọn với nút Xem chi tiết và nhãn quyền bằng tiếng Việt; khuôn avatar + tên/email cùng hàng cho cả dialog hồ sơ thành viên lẫn trang Hồ sơ để không bị truncated trên điện thoại.
+- **Roadmap**: bổ sung ghi chú archetype widget cho P6-01 (Home theo vai trò sau khi có dữ liệu Phase 3–5).
+- **Kiểm chứng**: integration test cho sửa tên của chính mình + toggle lưu trữ theo phạm vi + chức danh; chụp kiểm tra Edge thật ở 360/1440 (card dự án, Quản trị > Tài khoản, Hồ sơ); kiểm chứng sống endpoint sửa tên trên API dev.
+
 ### Changed — Increment 2G: siết phân công + mobile bảng (2027-01-01)
 
 - **Phân công đủ điều kiện**: PIC/QA chính/phụ chỉ gán cho thành viên `manager`/`member` đang hoạt động (viewer bị từ chối 409 `PROJECT_ASSIGNEE_NOT_ELIGIBLE`); hạ vai trò người đang giữ phân công xuống viewer bị chặn 409 `PROJECT_ASSIGNMENT_LOCKED`; thêm thành viên bằng email chưa có tài khoản trả 404 `MEMBER_USER_NOT_FOUND` với hướng dẫn nhờ Admin cấp tài khoản.

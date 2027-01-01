@@ -85,6 +85,51 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
     onError: (error) => setAddError(mutationMessage(error, 'Không thể thêm vào dự án.')),
   });
 
+  function renderMemberMenu(member: MemberDirectoryEntry) {
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" aria-label={`Thao tác với ${member.displayName}`}>
+            <MoreHorizontal aria-hidden="true" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuItem onSelect={() => setViewing(member)}>
+            <UserRoundSearch aria-hidden="true" />
+            Xem hồ sơ
+          </DropdownMenuItem>
+          {manageableProjects.length > 0 ? (
+            <DropdownMenuItem
+              onSelect={() => {
+                setAddTarget(member);
+                setAddError(null);
+              }}
+            >
+              <UserPlus aria-hidden="true" />
+              Thêm vào dự án…
+            </DropdownMenuItem>
+          ) : null}
+          {isAdmin ? (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                onSelect={() =>
+                  void navigate({
+                    to: '/admin/users',
+                    search: { search: member.email, page: 1, pageSize: 20 },
+                  })
+                }
+              >
+                <ShieldCheck aria-hidden="true" />
+                Mở trong Quản trị
+              </DropdownMenuItem>
+            </>
+          ) : null}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  }
+
   const columns = React.useMemo<ColumnDef<MemberDirectoryEntry>[]>(
     () => [
       {
@@ -123,60 +168,10 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
       {
         id: 'actions',
         header: '',
-        cell: ({ row }) => {
-          const member = row.original;
-          return (
-            <div className="flex justify-end">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={`Thao tác với ${member.displayName}`}
-                  >
-                    <MoreHorizontal aria-hidden="true" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuItem onSelect={() => setViewing(member)}>
-                    <UserRoundSearch aria-hidden="true" />
-                    Xem hồ sơ
-                  </DropdownMenuItem>
-                  {manageableProjects.length > 0 ? (
-                    <DropdownMenuItem
-                      onSelect={() => {
-                        setAddTarget(member);
-                        setAddError(null);
-                      }}
-                    >
-                      <UserPlus aria-hidden="true" />
-                      Thêm vào dự án…
-                    </DropdownMenuItem>
-                  ) : null}
-                  {isAdmin ? (
-                    <>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        onSelect={() =>
-                          void navigate({
-                            to: '/admin/users',
-                            search: { search: member.email, page: 1, pageSize: 20 },
-                          })
-                        }
-                      >
-                        <ShieldCheck aria-hidden="true" />
-                        Mở trong Quản trị
-                      </DropdownMenuItem>
-                    </>
-                  ) : null}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-          );
-        },
+        cell: ({ row }) => <div className="flex justify-end">{renderMemberMenu(row.original)}</div>,
       },
     ],
-    [isAdmin, manageableProjects.length, navigate],
+    [isAdmin, manageableProjects.length, navigate, renderMemberMenu],
   );
 
   return (
@@ -213,6 +208,31 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
       <DataTable
         columns={columns}
         data={query.data?.items ?? []}
+        getRowId={(member) => member.id}
+        renderMobileRow={(member) => (
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setViewing(member)}
+              className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-control text-left focus-visible:outline-2 focus-visible:outline-brand"
+              aria-label={`Xem hồ sơ ${member.displayName}`}
+            >
+              <Avatar className="size-10 shrink-0">
+                <AvatarFallback>{getInitials(member.displayName)}</AvatarFallback>
+              </Avatar>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-medium text-ink">{member.displayName}</span>
+                <span className="block truncate text-xs text-muted">{member.email}</span>
+                <span className="mt-1 block">
+                  <Badge variant={member.systemRole === 'admin' ? 'default' : 'secondary'}>
+                    {SYSTEM_ROLE_LABELS[member.systemRole]}
+                  </Badge>
+                </span>
+              </span>
+            </button>
+            {renderMemberMenu(member)}
+          </div>
+        )}
         isLoading={query.isPending}
         errorMessage={
           query.isError ? mutationMessage(query.error, 'Không thể tải danh bạ thành viên.') : null

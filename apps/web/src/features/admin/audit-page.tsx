@@ -20,7 +20,6 @@ import {
 } from '@/components/ui/select';
 import { DataTable } from '@/components/patterns/data-table';
 import { FilterBar } from '@/components/patterns/filter-bar';
-import { PageHeader } from '@/components/patterns/page-header';
 import { Pagination } from '@/components/patterns/pagination';
 import {
   auditActionSchema,
@@ -44,6 +43,7 @@ const ACTION_LABELS: Record<
   'user.system_role_changed': 'Đổi vai trò hệ thống',
   'user.locked': 'Khóa tài khoản',
   'user.unlocked': 'Mở khóa tài khoản',
+  'user.profile_updated': 'Đổi tên hiển thị',
   'project.created': 'Tạo dự án',
   'project.updated': 'Sửa dự án',
   'project.archived': 'Lưu trữ dự án',
@@ -122,7 +122,6 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
       },
       {
         id: 'target',
-        meta: { hideOnMobile: true },
         header: 'Đối tượng',
         cell: ({ row }) => (
           <span className="whitespace-nowrap text-muted">
@@ -147,10 +146,9 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
 
   return (
     <div className="space-y-5">
-      <PageHeader
-        title="Nhật ký kiểm toán"
-        description="Mọi thao tác quản trị và thay đổi dự án đều được ghi lại tại đây."
-      />
+      <p className="max-w-xl text-sm text-muted">
+        Mọi thao tác quản trị và thay đổi dự án đều được ghi lại tại đây.
+      </p>
 
       <FilterBar>
         <Select
@@ -257,6 +255,31 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
       <DataTable
         columns={columns}
         data={query.data?.items ?? []}
+        getRowId={(entry) => entry.id}
+        renderMobileRow={(entry) => (
+          <div className="flex items-start gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="font-medium text-ink">
+                {ACTION_LABELS[entry.action as AuditAction] ?? entry.action}
+              </p>
+              <p className="mt-0.5 text-xs text-muted">
+                {entry.actor ? `${entry.actor.displayName} · ${entry.actor.email}` : 'Hệ thống'}
+              </p>
+              <p className="mt-0.5 text-xs break-all text-muted">
+                {entry.targetType} · {entry.targetId}
+              </p>
+              <p className="mt-0.5 text-xs text-muted">{formatDateTime(entry.createdAt)}</p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="shrink-0"
+              onClick={() => setViewing(entry)}
+            >
+              Chi tiết
+            </Button>
+          </div>
+        )}
         isLoading={query.isPending}
         errorMessage={
           query.isError

@@ -35,6 +35,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
+import { FormField } from '@/components/patterns/form-field';
 import { ConfirmDialog } from '@/components/patterns/confirm-dialog';
 import { DataTable } from '@/components/patterns/data-table';
 import { FilterBar } from '@/components/patterns/filter-bar';
@@ -77,6 +79,7 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
   const [addError, setAddError] = React.useState<string | null>(null);
   const [roleTarget, setRoleTarget] = React.useState<ProjectMemberDto | null>(null);
   const [roleValue, setRoleValue] = React.useState<ProjectRole>('member');
+  const [roleTitle, setRoleTitle] = React.useState('');
   const [roleError, setRoleError] = React.useState<string | null>(null);
   const [removeTarget, setRemoveTarget] = React.useState<ProjectMemberDto | null>(null);
   const [removeError, setRemoveError] = React.useState<string | null>(null);
@@ -111,7 +114,10 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
 
   const roleMutation = useMutation({
     mutationFn: (target: ProjectMemberDto) =>
-      updateMemberRole(projectId, target.userId, { role: roleValue }),
+      updateMemberRole(projectId, target.userId, {
+        role: roleValue,
+        title: roleTitle.trim() ? roleTitle.trim() : null,
+      }),
     onSuccess: () => {
       setRoleTarget(null);
       setRoleError(null);
@@ -164,6 +170,51 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
     onError: (error) => setAssignmentsError(mutationMessage(error, 'Không thể lưu phân công.')),
   });
 
+  function renderMemberMenu(member: ProjectMemberDto) {
+    const hasScheduleGrant = member.grants.includes('schedule:read');
+    const lockedByAssignment = member.isPic || member.qaPosition !== null;
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" aria-label={`Thao tác với ${member.displayName}`}>
+            <MoreHorizontal aria-hidden="true" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-60">
+          <DropdownMenuItem
+            onSelect={() => {
+              setRoleTarget(member);
+              setRoleValue(member.role);
+              setRoleTitle(member.title ?? '');
+              setRoleError(null);
+            }}
+          >
+            <UserRoundCog aria-hidden="true" />
+            Đổi vai trò dự án
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onSelect={() => grantMutation.mutate({ member, enabled: !hasScheduleGrant })}
+          >
+            <CalendarClock aria-hidden="true" />
+            {hasScheduleGrant ? 'Thu hồi quyền xem lịch' : 'Cấp quyền xem lịch'}
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            className="text-danger focus:text-danger"
+            disabled={lockedByAssignment}
+            onSelect={() => {
+              setRemoveTarget(member);
+              setRemoveError(null);
+            }}
+          >
+            <UserMinus aria-hidden="true" />
+            Gỡ khỏi dự án
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  }
+
   const columns = React.useMemo<ColumnDef<ProjectMemberDto>[]>(
     () => [
       {
@@ -181,6 +232,9 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
                 <span className="hidden truncate text-xs text-muted min-[420px]:block">
                   {member.email}
                 </span>
+                {member.title ? (
+                  <span className="block truncate text-xs text-muted">{member.title}</span>
+                ) : null}
               </span>
               {member.userStatus === 'locked' ? <UserStatusBadge status="locked" /> : null}
             </div>
@@ -198,7 +252,6 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
       },
       {
         id: 'assignments',
-        meta: { hideOnMobile: true },
         header: 'Phân công',
         cell: ({ row }) => {
           const member = row.original;
@@ -217,7 +270,6 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
       },
       {
         id: 'grants',
-        meta: { hideOnMobile: true },
         header: 'Xem lịch',
         cell: ({ row }) =>
           row.original.grants.includes('schedule:read') ? (
@@ -228,7 +280,6 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
       },
       {
         id: 'joined',
-        meta: { hideOnMobile: true },
         header: 'Ngày tham gia',
         cell: ({ row }) => (
           <span className="whitespace-nowrap text-muted">{formatDate(row.original.joinedAt)}</span>
@@ -239,63 +290,14 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
             {
               id: 'actions',
               header: '',
-              cell: ({ row }: { row: { original: ProjectMemberDto } }) => {
-                const member = row.original;
-                const hasScheduleGrant = member.grants.includes('schedule:read');
-                const lockedByAssignment = member.isPic || member.qaPosition !== null;
-                return (
-                  <div className="flex justify-end">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label={`Thao tác với ${member.displayName}`}
-                        >
-                          <MoreHorizontal aria-hidden="true" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="w-60">
-                        <DropdownMenuItem
-                          onSelect={() => {
-                            setRoleTarget(member);
-                            setRoleValue(member.role);
-                            setRoleError(null);
-                          }}
-                        >
-                          <UserRoundCog aria-hidden="true" />
-                          Đổi vai trò dự án
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onSelect={() =>
-                            grantMutation.mutate({ member, enabled: !hasScheduleGrant })
-                          }
-                        >
-                          <CalendarClock aria-hidden="true" />
-                          {hasScheduleGrant ? 'Thu hồi quyền xem lịch' : 'Cấp quyền xem lịch'}
-                        </DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                          className="text-danger focus:text-danger"
-                          disabled={lockedByAssignment}
-                          onSelect={() => {
-                            setRemoveTarget(member);
-                            setRemoveError(null);
-                          }}
-                        >
-                          <UserMinus aria-hidden="true" />
-                          Gỡ khỏi dự án
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
-                );
-              },
+              cell: ({ row }: { row: { original: ProjectMemberDto } }) => (
+                <div className="flex justify-end">{renderMemberMenu(row.original)}</div>
+              ),
             } satisfies ColumnDef<ProjectMemberDto>,
           ]
         : []),
     ],
-    [canManage, grantMutation],
+    [canManage, grantMutation, renderMemberMenu],
   );
 
   return (
@@ -338,6 +340,35 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
         columns={columns}
         data={membersQuery.data?.items ?? []}
         getRowId={(member) => member.userId}
+        renderMobileRow={(member) => (
+          <div className="flex items-center gap-3">
+            <Avatar className="size-10 shrink-0">
+              <AvatarFallback>{getInitials(member.displayName)}</AvatarFallback>
+            </Avatar>
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-medium text-ink">{member.displayName}</p>
+              <p className="truncate text-xs text-muted">
+                {member.email}
+                {member.title ? ` · ${member.title}` : ''}
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                <Badge variant={member.role === 'manager' ? 'default' : 'secondary'}>
+                  {PROJECT_ROLE_LABELS[member.role]}
+                </Badge>
+                {member.isPic ? <Badge variant="info">PIC</Badge> : null}
+                {member.qaPosition ? (
+                  <Badge variant="outline">{PROJECT_QA_POSITION_LABELS[member.qaPosition]}</Badge>
+                ) : null}
+                {member.grants.includes('schedule:read') ? (
+                  <Badge variant="success">Xem lịch</Badge>
+                ) : null}
+                {member.userStatus === 'locked' ? <UserStatusBadge status="locked" /> : null}
+              </div>
+              <p className="mt-1 text-xs text-muted">Tham gia {formatDate(member.joinedAt)}</p>
+            </div>
+            {canManage ? renderMemberMenu(member) : null}
+          </div>
+        )}
         isLoading={membersQuery.isPending}
         errorMessage={
           membersQuery.isError
@@ -400,6 +431,19 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
                 ))}
               </SelectContent>
             </Select>
+            <FormField
+              label="Chức danh (tùy chọn)"
+              htmlFor="member-title"
+              hint="Nhãn hiển thị như Dev, PM, GD, OPS — không cấp thêm quyền."
+            >
+              <Input
+                id="member-title"
+                value={roleTitle}
+                maxLength={60}
+                placeholder="Ví dụ: Dev, PM, GD…"
+                onChange={(event) => setRoleTitle(event.target.value)}
+              />
+            </FormField>
             {roleError ? (
               <p role="alert" className="text-sm text-danger">
                 {roleError}
@@ -415,10 +459,14 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
               </Button>
               <Button
                 loading={roleMutation.isPending}
-                disabled={!roleTarget || roleValue === roleTarget.role}
+                disabled={
+                  !roleTarget ||
+                  (roleValue === roleTarget.role &&
+                    (roleTitle.trim() ? roleTitle.trim() : null) === (roleTarget.title ?? null))
+                }
                 onClick={() => roleTarget && roleMutation.mutate(roleTarget)}
               >
-                Lưu vai trò
+                Lưu thay đổi
               </Button>
             </DialogFooter>
           </div>

@@ -4,18 +4,10 @@ import type {
   ProjectQaPositions,
   ProjectStatus,
 } from '@aether/contracts';
-import { Link, useNavigate } from '@tanstack/react-router';
-import { ChevronDown, FolderKanban } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import { ArrowLeft, FolderKanban } from 'lucide-react';
 import * as React from 'react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { cn, getInitials } from '@/lib/utils';
 import { ProjectStatusBadge } from './status-badge';
 
@@ -30,16 +22,9 @@ export interface ProjectHeaderProject {
   qaPositions: ProjectQaPositions;
 }
 
-export interface ProjectSwitcherProject {
-  id: string;
-  code: string;
-  name: string;
-}
-
 export interface ProjectHeaderProps {
   project: ProjectHeaderProject;
   activeTab: ProjectTab;
-  switchableProjects?: readonly ProjectSwitcherProject[];
   actions?: React.ReactNode;
 }
 
@@ -57,12 +42,19 @@ function tabPath(projectId: string, tab: ProjectTab): string {
 function AssignmentChip({
   label,
   person,
+  className,
 }: {
   label: string;
   person: ProjectManagerSummary | null;
+  className?: string;
 }) {
   return (
-    <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-line bg-soft py-1 pr-3 pl-1.5">
+    <span
+      className={cn(
+        'inline-flex min-w-0 items-center gap-2 rounded-full border border-line bg-soft py-1 pr-3 pl-1.5',
+        className,
+      )}
+    >
       <span className="text-xs font-medium text-muted">{label}</span>
       {person ? (
         <>
@@ -82,17 +74,18 @@ function AssignmentChip({
   );
 }
 
-export function ProjectHeader({
-  project,
-  activeTab,
-  switchableProjects = [],
-  actions,
-}: ProjectHeaderProps) {
-  const navigate = useNavigate();
-  const others = switchableProjects.filter((item) => item.id !== project.id);
-
+export function ProjectHeader({ project, activeTab, actions }: ProjectHeaderProps) {
   return (
     <header data-slot="project-header" className="space-y-4">
+      <Link
+        to="/projects"
+        search={{ page: 1, pageSize: 20 }}
+        className="inline-flex cursor-pointer items-center gap-1.5 self-start rounded-control text-sm font-medium text-muted transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        Tất cả dự án
+      </Link>
+
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -110,37 +103,17 @@ export function ProjectHeader({
           <div className="flex flex-wrap items-center gap-2" aria-label="Phân công dự án">
             <AssignmentChip label="PIC" person={project.pic} />
             <AssignmentChip label="QA chính" person={project.qaPositions.primary} />
-            <AssignmentChip label="QA phụ" person={project.qaPositions.secondary} />
+            <AssignmentChip
+              label="QA phụ"
+              person={project.qaPositions.secondary}
+              className="hidden sm:inline-flex"
+            />
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
-          {others.length > 0 ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm">
-                  <ChevronDown aria-hidden="true" />
-                  Chuyển dự án
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-64">
-                <DropdownMenuLabel>Chọn dự án khác</DropdownMenuLabel>
-                {others.map((item) => (
-                  <DropdownMenuItem
-                    key={item.id}
-                    onSelect={() => {
-                      void navigate({ href: tabPath(item.id, activeTab) });
-                    }}
-                  >
-                    <span className="font-medium">{item.code}</span>
-                    <span className="min-w-0 flex-1 truncate text-muted">{item.name}</span>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : null}
-          {actions}
-        </div>
+        {actions ? (
+          <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>
+        ) : null}
       </div>
 
       <nav

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { can, type AccessActor, type Capability } from '@aether/access';
 import {
   apiErrorMessages,
+  type AddProjectMemberRequest,
   type ApiErrorCode,
   type CreateProjectLinkRequest,
   type CreateProjectRequest,
@@ -18,6 +19,7 @@ import {
   type SetProjectPicRequest,
   type SetProjectQaPositionsRequest,
   type UpdateProjectLinkRequest,
+  type UpdateProjectMemberRequest,
   type UpdateProjectRequest,
 } from '@aether/contracts';
 import { resolveUniqueProjectCode } from '@aether/domain';
@@ -59,7 +61,9 @@ export class ProjectsService {
       globalReader ? null : user.id,
       {
         search: query.search,
-        includeArchived: globalReader && query.includeArchived,
+        // Toggle theo phạm vi: thành viên xem được dự án đã lưu trữ của chính mình,
+        // Admin/QA xem toàn bộ — phạm vi đã lọc ở tầng truy vấn.
+        includeArchived: query.includeArchived,
         page: query.page,
         pageSize: query.pageSize,
       },
@@ -72,7 +76,7 @@ export class ProjectsService {
       this.db,
       items.flatMap((project) => (project.picUserId ? [project.picUserId] : [])),
     );
-    const qaPrimaries = await queries.listQaPrimariesForProjects(
+    const qaPositions = await queries.listQaPositionsForProjects(
       this.db,
       items.map((project) => project.id),
     );
@@ -82,7 +86,8 @@ export class ProjectsService {
           project,
           counts.get(project.id) ?? 0,
           project.picUserId ? (picSummaries.get(project.picUserId) ?? null) : null,
-          qaPrimaries.get(project.id) ?? null,
+          qaPositions.get(project.id)?.primary ?? null,
+          qaPositions.get(project.id)?.secondary ?? null,
         ),
       ),
       total,
@@ -404,7 +409,7 @@ export class ProjectsService {
   async addMember(
     user: AuthUser,
     projectId: string,
-    input: { email: string; role: ProjectMember['role'] },
+    input: AddProjectMemberRequest,
     requestId: string,
   ): Promise<ProjectMemberDto> {
     const actor = await this.buildActor(user);
@@ -426,13 +431,15 @@ export class ProjectsService {
       const existing = await queries.findMembership(tx, projectId, target.id);
       if (existing?.status === 'active') throw apiError('MEMBER_ALREADY_EXISTS', 409);
 
+      const title = input.title?.trim() ? input.title.trim() : null;
       if (existing) {
-        await queries.reactivateMember(tx, existing.id, input.role, now);
+        await queries.reactivateMember(tx, existing.id, input.role, title, now);
       } else {
         await queries.insertMember(tx, {
           id: randomUUID(),
           projectId,
           userId: target.id,
+          title,
           role: input.role,
           status: 'active',
           createdBy: user.id,
@@ -462,7 +469,7 @@ export class ProjectsService {
     user: AuthUser,
     projectId: string,
     targetUserId: string,
-    role: ProjectMember['role'],
+    input: UpdateProjectMemberRequest,
     requestId: string,
   ): Promise<ProjectMemberDto> {
     const actor = await this.buildActor(user);
@@ -479,17 +486,29 @@ export class ProjectsService {
 
       const member = await queries.findMembership(tx, projectId, targetUserId);
       if (!member || member.status !== 'active') throw apiError('NOT_FOUND', 404);
-      if (member.role === role) return;
 
-      if (role === 'viewer') {
+      const nextRole = input.role ?? member.role;
+      const nextTitle =
+        input.title !== undefined
+          ? input.title?.trim()
+            ? input.title.trim()
+            : null
+          : member.title;
+      const roleChanged = nextRole !== member.role;
+      const titleChanged = nextTitle !== (member.title ?? null);
+      if (!roleChanged && !titleChanged) return;
+
+      if (roleChanged && nextRole === 'viewer') {
         const qaPosition = await queries.findQaPositionByUser(tx, projectId, targetUserId);
         if (locked.picUserId === targetUserId || qaPosition !== null) {
           throw apiError('PROJECT_ASSIGNMENT_LOCKED', 409);
         }
       }
 
-      await this.assertNotRemovingLastManager(tx, actor, projectId, member);
-      await queries.updateMemberRole(tx, member.id, role, now);
+      if (roleChanged) {
+        await this.assertNotRemovingLastManager(tx, actor, projectId, member);
+      }
+      await queries.updateMemberRole(tx, member.id, { role: nextRole, title: nextTitle }, now);
       await writeAuditEvent(
         tx,
         {
@@ -497,7 +516,7 @@ export class ProjectsService {
           action: 'project_member.role_changed',
           targetType: 'project_member',
           targetId: targetUserId,
-          metadata: { projectId, fromRole: member.role, toRole: role },
+          metadata: { projectId, fromRole: member.role, toRole: nextRole, titleChanged },
           requestId,
         },
         now,
@@ -905,6 +924,7 @@ export class ProjectsService {
     memberCount: number,
     pic: ProjectManagerSummary | null,
     qaPrimary: ProjectManagerSummary | null,
+    qaSecondary: ProjectManagerSummary | null,
   ): ProjectSummary {
     return {
       id: project.id,
@@ -914,6 +934,7 @@ export class ProjectsService {
       memberCount,
       pic,
       qaPrimary,
+      qaSecondary,
       updatedAt: project.updatedAt.toISOString(),
     };
   }
@@ -941,6 +962,7 @@ export class ProjectsService {
       displayName: row.displayName,
       systemRole: row.systemRole,
       userStatus: row.userStatus,
+      title: row.member.title,
       role: row.member.role,
       grants: [...grants],
       isPic: flags.isPic,

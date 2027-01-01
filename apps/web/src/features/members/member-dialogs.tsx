@@ -62,15 +62,15 @@ export function MemberProfileDialog({ user, onOpenChange }: MemberProfileDialogP
           </p>
         ) : detail ? (
           <div className="mt-4 space-y-5">
-            <div className="flex items-center gap-3">
-              <Avatar className="size-12">
+            <div className="flex flex-wrap items-center gap-3">
+              <Avatar className="size-12 shrink-0">
                 <AvatarFallback>{getInitials(detail.displayName)}</AvatarFallback>
               </Avatar>
-              <div className="min-w-0">
-                <p className="truncate font-semibold text-ink">{detail.displayName}</p>
-                <p className="truncate text-sm text-muted">{detail.email}</p>
+              <div className="min-w-0 flex-1 basis-[180px]">
+                <p className="font-semibold break-words text-ink">{detail.displayName}</p>
+                <p className="text-sm break-all text-muted">{detail.email}</p>
               </div>
-              <span className="ml-auto flex shrink-0 flex-wrap justify-end gap-1.5">
+              <span className="flex basis-full flex-wrap gap-1.5 sm:basis-auto sm:shrink-0 sm:justify-end">
                 <Badge variant={detail.systemRole === 'admin' ? 'default' : 'secondary'}>
                   {SYSTEM_ROLE_LABELS[detail.systemRole]}
                 </Badge>
@@ -91,24 +91,29 @@ export function MemberProfileDialog({ user, onOpenChange }: MemberProfileDialogP
                       <Link
                         to="/projects/$projectId"
                         params={{ projectId: project.id }}
-                        className="flex items-center gap-3 px-4 py-3 rounded-panel transition-colors hover:bg-soft focus-visible:outline-2 focus-visible:outline-brand"
+                        className="flex flex-col gap-1.5 px-4 py-3 rounded-panel transition-colors hover:bg-soft focus-visible:outline-2 focus-visible:outline-brand sm:flex-row sm:items-center sm:gap-3"
                         onClick={() => onOpenChange(false)}
                       >
                         <span className="min-w-0 flex-1">
                           <span className="block text-[11px] font-semibold tracking-[0.08em] text-muted">
                             {project.code}
                           </span>
-                          <span className="block truncate font-medium text-ink">
+                          <span className="block font-medium break-words text-ink">
                             {project.name}
                           </span>
+                          {project.title ? (
+                            <span className="block text-xs text-muted">{project.title}</span>
+                          ) : null}
                         </span>
-                        {project.isPic ? <Badge variant="info">PIC</Badge> : null}
-                        {project.qaPosition ? (
-                          <Badge variant="outline">
-                            {PROJECT_QA_POSITION_LABELS[project.qaPosition]}
-                          </Badge>
-                        ) : null}
-                        <Badge variant="secondary">{PROJECT_ROLE_LABELS[project.role]}</Badge>
+                        <span className="flex flex-wrap gap-1.5">
+                          {project.isPic ? <Badge variant="info">PIC</Badge> : null}
+                          {project.qaPosition ? (
+                            <Badge variant="outline">
+                              {PROJECT_QA_POSITION_LABELS[project.qaPosition]}
+                            </Badge>
+                          ) : null}
+                          <Badge variant="secondary">{PROJECT_ROLE_LABELS[project.role]}</Badge>
+                        </span>
                       </Link>
                     </li>
                   ))}

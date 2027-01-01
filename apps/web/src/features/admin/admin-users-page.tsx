@@ -22,7 +22,6 @@ import {
 import { ConfirmDialog } from '@/components/patterns/confirm-dialog';
 import { DataTable } from '@/components/patterns/data-table';
 import { FilterBar } from '@/components/patterns/filter-bar';
-import { PageHeader } from '@/components/patterns/page-header';
 import { Pagination } from '@/components/patterns/pagination';
 import { SearchInput } from '@/components/patterns/search-input';
 import { UserStatusBadge } from '@/components/patterns/status-badge';
@@ -114,6 +113,44 @@ export function AdminUsersPage({
     onError: (error) => setLockError(mutationMessage(error, 'Không thể đổi trạng thái tài khoản.')),
   });
 
+  function renderUserMenu(user: AdminUserDto) {
+    const locking = user.status !== 'locked';
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={`Thao tác với tài khoản ${user.displayName}`}
+          >
+            <MoreHorizontal aria-hidden="true" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-52">
+          <DropdownMenuItem
+            onSelect={() => {
+              setEditing(user);
+              setEditError(null);
+            }}
+          >
+            <Pencil aria-hidden="true" />
+            Sửa thông tin
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            className={locking ? 'text-danger focus:text-danger' : undefined}
+            onSelect={() => {
+              setLockTarget(user);
+              setLockError(null);
+            }}
+          >
+            {locking ? <Lock aria-hidden="true" /> : <LockOpen aria-hidden="true" />}
+            {locking ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  }
+
   const columns: ColumnDef<AdminUserDto>[] = [
     {
       id: 'user',
@@ -155,7 +192,6 @@ export function AdminUsersPage({
     },
     {
       id: 'createdAt',
-      meta: { hideOnMobile: true },
       header: 'Ngày tạo',
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-muted">
@@ -165,7 +201,6 @@ export function AdminUsersPage({
     },
     {
       id: 'lastLogin',
-      meta: { hideOnMobile: true },
       header: 'Đăng nhập gần nhất',
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-muted">
@@ -176,61 +211,21 @@ export function AdminUsersPage({
     {
       id: 'actions',
       header: '',
-      cell: ({ row }) => {
-        const user = row.original;
-        const locking = user.status !== 'locked';
-        return (
-          <div className="flex justify-end">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={`Thao tác với tài khoản ${user.displayName}`}
-                >
-                  <MoreHorizontal aria-hidden="true" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52">
-                <DropdownMenuItem
-                  onSelect={() => {
-                    setEditing(user);
-                    setEditError(null);
-                  }}
-                >
-                  <Pencil aria-hidden="true" />
-                  Sửa thông tin
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className={locking ? 'text-danger focus:text-danger' : undefined}
-                  onSelect={() => {
-                    setLockTarget(user);
-                    setLockError(null);
-                  }}
-                >
-                  {locking ? <Lock aria-hidden="true" /> : <LockOpen aria-hidden="true" />}
-                  {locking ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        );
-      },
+      cell: ({ row }) => <div className="flex justify-end">{renderUserMenu(row.original)}</div>,
     },
   ];
 
   return (
     <div className="space-y-5">
-      <PageHeader
-        title="Người dùng"
-        description="Cấp tài khoản theo email, đổi vai trò hệ thống và khóa/mở khóa."
-        actions={
-          <Button onClick={() => setCreateOpen(true)}>
-            <Plus aria-hidden="true" />
-            Cấp tài khoản
-          </Button>
-        }
-      />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="max-w-xl text-sm text-muted">
+          Cấp tài khoản theo email, đổi vai trò hệ thống và khóa/mở khóa tài khoản toàn workspace.
+        </p>
+        <Button onClick={() => setCreateOpen(true)}>
+          <Plus aria-hidden="true" />
+          Cấp tài khoản
+        </Button>
+      </div>
 
       <FilterBar>
         <SearchInput
@@ -283,6 +278,34 @@ export function AdminUsersPage({
       <DataTable
         columns={columns}
         data={query.data?.items ?? []}
+        getRowId={(user) => user.id}
+        renderMobileRow={(user) => (
+          <div className="flex items-center gap-3">
+            <Avatar className="size-10 shrink-0">
+              <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
+            </Avatar>
+            <div className="min-w-0 flex-1">
+              <p className="flex items-center gap-2 truncate font-medium text-ink">
+                <span className="truncate">{user.displayName}</span>
+                {me?.user.id === user.id ? <Badge variant="info">Bạn</Badge> : null}
+              </p>
+              <p className="truncate text-xs text-muted">{user.email}</p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                <Badge variant={user.systemRole === 'admin' ? 'default' : 'secondary'}>
+                  {SYSTEM_ROLE_LABELS[user.systemRole]}
+                </Badge>
+                <UserStatusBadge status={user.status} />
+              </div>
+              <p className="mt-1 text-xs text-muted">
+                Tạo {formatDateTime(user.createdAt)}
+                {user.lastLoginAt
+                  ? ` · Đăng nhập ${formatDateTime(user.lastLoginAt)}`
+                  : ' · Chưa đăng nhập'}
+              </p>
+            </div>
+            {renderUserMenu(user)}
+          </div>
+        )}
         isLoading={query.isPending}
         errorMessage={
           query.isError ? mutationMessage(query.error, 'Không thể tải danh sách tài khoản.') : null

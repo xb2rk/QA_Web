@@ -1,5 +1,5 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
-import type { AuthConfigResponse, MeResponse } from '@aether/contracts';
+import type { AuthConfigResponse, MeResponse, UserDto } from '@aether/contracts';
 import { apiClient } from '@/lib/api/client';
 
 export class ApiRequestError extends Error {
@@ -60,6 +60,18 @@ export async function fetchAuthConfig(): Promise<AuthConfigResponse> {
   }
 
   return result.data;
+}
+
+export async function updateMyDisplayName(displayName: string): Promise<UserDto> {
+  const result = await apiClient.PATCH('/me/profile', { body: { displayName } });
+  if (!result.response.ok || !result.data) {
+    throw new ApiRequestError(
+      getApiErrorMessage(result.error, 'Không thể cập nhật tên hiển thị.'),
+      result.response.status,
+      getApiErrorCode(result.error),
+    );
+  }
+  return result.data as UserDto;
 }
 
 export const sessionQueryKey = ['session', 'me'] as const;

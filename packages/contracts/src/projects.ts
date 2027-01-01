@@ -66,6 +66,7 @@ export const projectSummarySchema = z.object({
   memberCount: z.number().int().min(0),
   pic: projectManagerSummarySchema.nullable(),
   qaPrimary: projectManagerSummarySchema.nullable(),
+  qaSecondary: projectManagerSummarySchema.nullable(),
   updatedAt: z.iso.datetime(),
 });
 export type ProjectSummary = z.infer<typeof projectSummarySchema>;
@@ -138,6 +139,7 @@ export const projectMemberSchema = z.object({
   displayName: z.string().min(1),
   systemRole: systemRoleSchema,
   userStatus: userStatusSchema,
+  title: z.string().nullable(),
   role: projectRoleSchema,
   grants: z.array(grantCapabilitySchema),
   isPic: z.boolean(),
@@ -146,19 +148,26 @@ export const projectMemberSchema = z.object({
 });
 export type ProjectMemberDto = z.infer<typeof projectMemberSchema>;
 
+export const projectMemberTitleSchema = z.string().trim().max(60).nullable();
+
 export const addProjectMemberRequestSchema = z
   .object({
     email: normalizedEmailSchema,
     role: projectRoleSchema,
+    title: projectMemberTitleSchema.optional(),
   })
   .strict();
 export type AddProjectMemberRequest = z.infer<typeof addProjectMemberRequestSchema>;
 
 export const updateProjectMemberRequestSchema = z
   .object({
-    role: projectRoleSchema,
+    role: projectRoleSchema.optional(),
+    title: projectMemberTitleSchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine((value) => value.role !== undefined || value.title !== undefined, {
+    message: 'Cần ít nhất một trường để cập nhật.',
+  });
 export type UpdateProjectMemberRequest = z.infer<typeof updateProjectMemberRequestSchema>;
 
 export const setProjectGrantRequestSchema = z

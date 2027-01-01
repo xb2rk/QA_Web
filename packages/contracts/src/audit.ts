@@ -7,6 +7,7 @@ export const auditActionSchema = z.enum([
   'user.system_role_changed',
   'user.locked',
   'user.unlocked',
+  'user.profile_updated',
   'project.created',
   'project.updated',
   'project.archived',

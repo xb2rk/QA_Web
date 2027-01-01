@@ -4,6 +4,8 @@ import {
   authConfigResponseSchema,
   googleCallbackQuerySchema,
   googleStartQuerySchema,
+  updateProfileRequestSchema,
+  userSchema,
 } from '@aether/contracts';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
@@ -109,6 +111,26 @@ export function registerIdentityRoutes(app: FastifyInstance, deps: IdentityRoute
         }
         throw error;
       }
+    },
+  );
+
+  typedApp.patch(
+    '/api/v1/me/profile',
+    {
+      schema: {
+        tags: ['auth'],
+        summary: 'Update the current user display name',
+        body: updateProfileRequestSchema,
+        response: {
+          200: userSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+        },
+      },
+    },
+    async (request) => {
+      const user = await deps.service.authenticateSessionFromCookieHeader(request.headers.cookie);
+      return deps.service.updateOwnDisplayName(user, request.body.displayName, request.id);
     },
   );
 

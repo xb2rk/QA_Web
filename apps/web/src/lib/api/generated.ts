@@ -140,6 +140,95 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update the current user display name */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        displayName: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            /** Format: email */
+                            email: string;
+                            displayName: string;
+                            /** @enum {string} */
+                            systemRole: "admin" | "qa" | "member";
+                            /** @enum {string} */
+                            status: "active" | "locked";
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNMENT_LOCKED" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNMENT_LOCKED" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
     "/auth/logout": {
         parameters: {
             query?: never;
@@ -217,6 +306,12 @@ export interface paths {
                                     displayName: string;
                                 } | null;
                                 qaPrimary: {
+                                    userId: string;
+                                    /** Format: email */
+                                    email: string;
+                                    displayName: string;
+                                } | null;
+                                qaSecondary: {
                                     userId: string;
                                     /** Format: email */
                                     email: string;
@@ -1537,6 +1632,7 @@ export interface paths {
                                 systemRole: "admin" | "qa" | "member";
                                 /** @enum {string} */
                                 userStatus: "active" | "locked";
+                                title: string | null;
                                 /** @enum {string} */
                                 role: "manager" | "member" | "viewer";
                                 grants: "schedule:read"[];
@@ -1609,6 +1705,7 @@ export interface paths {
                         email: string;
                         /** @enum {string} */
                         role: "manager" | "member" | "viewer";
+                        title?: string | null;
                     };
                 };
             };
@@ -1628,6 +1725,7 @@ export interface paths {
                             systemRole: "admin" | "qa" | "member";
                             /** @enum {string} */
                             userStatus: "active" | "locked";
+                            title: string | null;
                             /** @enum {string} */
                             role: "manager" | "member" | "viewer";
                             grants: "schedule:read"[];
@@ -1888,7 +1986,8 @@ export interface paths {
                 content: {
                     "application/json": {
                         /** @enum {string} */
-                        role: "manager" | "member" | "viewer";
+                        role?: "manager" | "member" | "viewer";
+                        title?: string | null;
                     };
                 };
             };
@@ -1908,6 +2007,7 @@ export interface paths {
                             systemRole: "admin" | "qa" | "member";
                             /** @enum {string} */
                             userStatus: "active" | "locked";
+                            title: string | null;
                             /** @enum {string} */
                             role: "manager" | "member" | "viewer";
                             grants: "schedule:read"[];
@@ -2062,6 +2162,7 @@ export interface paths {
                             systemRole: "admin" | "qa" | "member";
                             /** @enum {string} */
                             userStatus: "active" | "locked";
+                            title: string | null;
                             /** @enum {string} */
                             role: "manager" | "member" | "viewer";
                             grants: "schedule:read"[];
@@ -2647,6 +2748,7 @@ export interface paths {
                                 id: string;
                                 code: string;
                                 name: string;
+                                title: string | null;
                                 /** @enum {string} */
                                 role: "manager" | "member" | "viewer";
                                 isPic: boolean;
@@ -3324,7 +3426,7 @@ export interface paths {
                     pageSize?: number;
                     search?: string;
                     actorUserId?: string;
-                    action?: "user.provisioned" | "user.updated" | "user.system_role_changed" | "user.locked" | "user.unlocked" | "project.created" | "project.updated" | "project.archived" | "project.restored" | "project_link.created" | "project_link.updated" | "project_link.deleted" | "project_member.added" | "project_member.role_changed" | "project_member.removed" | "project_member_grant.granted" | "project_member_grant.revoked" | "project.pic_changed" | "project.qa_positions_changed";
+                    action?: "user.provisioned" | "user.updated" | "user.system_role_changed" | "user.locked" | "user.unlocked" | "user.profile_updated" | "project.created" | "project.updated" | "project.archived" | "project.restored" | "project_link.created" | "project_link.updated" | "project_link.deleted" | "project_member.added" | "project_member.role_changed" | "project_member.removed" | "project_member_grant.granted" | "project_member_grant.revoked" | "project.pic_changed" | "project.qa_positions_changed";
                     targetType?: string;
                     targetId?: string;
                     from?: string;

@@ -43,11 +43,11 @@ export function AddMemberDialog({
 }: AddMemberDialogProps) {
   const form = useForm<AddProjectMemberRequest>({
     resolver: zodResolver(addProjectMemberRequestSchema),
-    defaultValues: { email: '', role: 'member' },
+    defaultValues: { email: '', role: 'member', title: '' },
   });
 
   React.useEffect(() => {
-    if (open) form.reset({ email: '', role: 'member' });
+    if (open) form.reset({ email: '', role: 'member', title: '' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -104,6 +104,20 @@ export function AddMemberDialog({
                 ))}
               </SelectContent>
             </Select>
+          </FormField>
+
+          <FormField
+            label="Chức danh (tùy chọn)"
+            htmlFor="add-member-title"
+            hint="Nhãn hiển thị như Dev, PM, GD, OPS — không cấp thêm quyền."
+            error={errors.title?.message}
+          >
+            <Input
+              id="add-member-title"
+              maxLength={60}
+              placeholder="Ví dụ: Dev, PM, GD…"
+              {...form.register('title')}
+            />
           </FormField>
 
           {errorMessage ? (

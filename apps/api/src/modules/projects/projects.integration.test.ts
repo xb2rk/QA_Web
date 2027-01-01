@@ -187,6 +187,15 @@ describe.skipIf(!hasTestDb)('projects API integration', () => {
     );
     expect(withArchived.items.map((item) => item.id)).toContain(project.id);
 
+    const managerDefault = listResponseSchema(projectSummarySchema).parse(
+      (await call(app, manager, 'GET', '/api/v1/projects')).json(),
+    );
+    expect(managerDefault.items.map((item) => item.id)).not.toContain(project.id);
+    const managerWithArchived = listResponseSchema(projectSummarySchema).parse(
+      (await call(app, manager, 'GET', '/api/v1/projects?includeArchived=true')).json(),
+    );
+    expect(managerWithArchived.items.map((item) => item.id)).toContain(project.id);
+
     const restoredResponse = await call(
       app,
       admin,
@@ -618,5 +627,14 @@ describe.skipIf(!hasTestDb)('projects API integration', () => {
     );
     expect(demotePic.statusCode).toBe(409);
     expect(apiErrorSchema.parse(demotePic.json()).error.code).toBe('PROJECT_ASSIGNMENT_LOCKED');
+
+    const titled = await call(
+      app,
+      manager,
+      'PATCH',
+      `/api/v1/projects/${project.id}/members/${viewerMember.userId}`,
+      { title: 'GD' },
+    );
+    expect(projectMemberSchema.parse(titled.json()).title).toBe('GD');
   });
 });

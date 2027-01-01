@@ -352,4 +352,27 @@ describe.skipIf(!hasTestDb)('user administration API integration', () => {
     const missing = await call(app, admin, 'GET', '/api/v1/members/does-not-exist');
     expect(missing.statusCode).toBe(404);
   });
+
+  it('lets a user update only their own display name', async () => {
+    const { app } = await useApp();
+    const member = await devLogin(app, 'member@garena.vn');
+
+    const updated = await call(app, member, 'PATCH', '/api/v1/me/profile', {
+      displayName: 'Thành viên mới',
+    });
+    expect(updated.statusCode).toBe(200);
+    expect(updated.json()).toMatchObject({ displayName: 'Thành viên mới' });
+
+    const me = meResponseSchema.parse((await call(app, member, 'GET', '/api/v1/me')).json());
+    expect(me.user.displayName).toBe('Thành viên mới');
+
+    const extraField = await call(app, member, 'PATCH', '/api/v1/me/profile', {
+      displayName: 'Hợp lệ',
+      systemRole: 'admin',
+    });
+    expect(extraField.statusCode).toBe(400);
+
+    const blank = await call(app, member, 'PATCH', '/api/v1/me/profile', { displayName: '  ' });
+    expect(blank.statusCode).toBe(400);
+  });
 });

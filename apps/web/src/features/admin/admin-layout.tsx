@@ -11,7 +11,7 @@ interface AdminNavItem {
 }
 
 const ITEMS: readonly AdminNavItem[] = [
-  { to: '/admin/users', label: 'Người dùng', icon: Users },
+  { to: '/admin/users', label: 'Tài khoản', icon: Users },
   { to: '/admin/audit', label: 'Nhật ký kiểm toán', icon: ScrollText },
 ];
 

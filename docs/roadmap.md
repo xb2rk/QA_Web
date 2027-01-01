@@ -161,7 +161,7 @@ Batch triển khai: **1A** repo/tooling/CI + tài liệu nền → **1B** DB/aut
 
 | ID | Size | Story | Tiêu chí chấp nhận |
 |---|---|---|---|
-| P6-01 | L | Home theo quyền | Đủ widget trong bản đồ sản phẩm; mỗi widget ẩn/hiện theo quyền và dữ liệu; QA/Quản lý dự án/Thành viên/Admin/Chỉ xem thấy nội dung khác nhau đúng ma trận; loading/empty/error độc lập |
+| P6-01 | L | Home theo quyền | Đủ widget trong bản đồ sản phẩm; mỗi widget ẩn/hiện theo quyền và dữ liệu; QA/Quản lý dự án/Thành viên/Admin/Chỉ xem thấy nội dung khác nhau đúng ma trận; loading/empty/error độc lập. Archetype dự kiến: QA thấy yêu cầu chờ tiếp nhận/lượt Server hôm nay, Quản lý dự án thấy yêu cầu thuộc dự án mình, Thành viên (Dev/GD) thấy yêu cầu của tôi, Chỉ xem chỉ thấy tổng quan đọc, Admin thêm thống kê quản trị và nhật ký gần đây; làm sau khi Phase 3–5 có dữ liệu thật |
 | P6-02 | M | Hoàn thiện Debug center | Fixtures reset được; persona chuyển được; xem quyền hiệu lực; UI kit đủ trạng thái; API debug không tồn tại ngoài môi trường cho phép; dữ liệu mẫu không lẫn dữ liệu thật |
 | P6-03 | L | Accessibility và responsive | Checklist thủ công: các luồng chính dùng được bằng bàn phím; focus rõ ràng; zoom 200% không vỡ; mobile 360px không cắt nội dung; tôn trọng reduced motion; không yêu cầu axe tự động |
 | P6-04 | L | Rà bảo mật | Không có IDOR trong toàn bộ endpoint; CSRF/Origin check; session/cookie; upload; rate limit; header bảo mật; không lộ secret trong bundle/log; dependency audit |

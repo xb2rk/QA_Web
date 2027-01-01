@@ -23,7 +23,7 @@ function AdminUsersRoute() {
 
 export const Route = createFileRoute('/_app/admin/users')({
   staticData: {
-    title: 'Người dùng',
+    title: 'Tài khoản',
     capability: { anyOf: ['user:manage'] },
   },
   validateSearch: (search: Record<string, unknown>) => searchSchema.parse(search),

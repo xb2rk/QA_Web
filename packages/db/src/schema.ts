@@ -176,6 +176,8 @@ export const projectMembers = mysqlTable(
       .references(() => projects.id),
     // Tham chiếu mềm sang users (khác module): kiểm tra tồn tại ở service.
     userId: char('user_id', { length: 36 }).notNull(),
+    // Chức danh hiển thị theo dự án (DEV/PM/GD...), không cấp thêm quyền.
+    title: varchar('title', { length: 60 }),
     role: mysqlEnum('role', projectRoles).notNull(),
     status: mysqlEnum('status', projectMemberStatuses).notNull().default('active'),
     createdBy: char('created_by', { length: 36 }).notNull(),

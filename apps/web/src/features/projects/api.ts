@@ -180,7 +180,7 @@ export async function addMember(
 ): Promise<ProjectMemberDto> {
   const result = await apiClient.POST('/projects/{projectId}/members', {
     params: { path: { projectId } },
-    body: input,
+    body: withoutUndefined(input),
   });
   throwOnError(result.response, result.error, 'Không thể thêm thành viên.');
   return result.data as ProjectMemberDto;
@@ -193,7 +193,7 @@ export async function updateMemberRole(
 ): Promise<ProjectMemberDto> {
   const result = await apiClient.PATCH('/projects/{projectId}/members/{userId}', {
     params: { path: { projectId, userId } },
-    body: input,
+    body: withoutUndefined(input),
   });
   throwOnError(result.response, result.error, 'Không thể đổi vai trò thành viên.');
   return result.data as ProjectMemberDto;

@@ -79,6 +79,7 @@ describe('MembersPage (route integration)', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Thành viên' }),
     ).toBeInTheDocument();
-    expect(await screen.findByText('member@garena.vn')).toBeInTheDocument();
+    // Bảng desktop và danh sách mobile cùng tồn tại trong DOM (ẩn bằng CSS theo breakpoint).
+    expect((await screen.findAllByText('member@garena.vn')).length).toBeGreaterThan(0);
   });
 });

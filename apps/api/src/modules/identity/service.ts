@@ -4,7 +4,7 @@ import type { ApiErrorCode } from '@aether/contracts';
 import type { Database, SystemRole, User, UserStatus } from '@aether/db';
 import { writeAuditEvent } from '../../lib/audit.js';
 import { createOpaqueToken, generateAuthSecrets, sha256Hex } from '../../lib/auth-crypto.js';
-import { authError } from '../../lib/errors.js';
+import { AppError, authError } from '../../lib/errors.js';
 import {
   isEmailAllowed,
   isValidEmail,
@@ -337,6 +337,33 @@ export class IdentityService {
       },
       now,
     );
+  }
+
+  async updateOwnDisplayName(
+    user: AuthUser,
+    displayName: string,
+    requestId: string,
+  ): Promise<AuthUser> {
+    const now = this.now();
+    await this.db.transaction(async (tx) => {
+      await repository.updateUserFields(tx, user.id, { displayName }, now);
+      await writeAuditEvent(
+        tx,
+        {
+          actorUserId: user.id,
+          action: 'user.profile_updated',
+          targetType: 'user',
+          targetId: user.id,
+          metadata: { fields: ['displayName'] },
+          requestId,
+        },
+        now,
+      );
+    });
+
+    const updated = await repository.findUserById(this.db, user.id);
+    if (!updated) throw new AppError('NOT_FOUND', 'Không tìm thấy tài khoản của bạn.', 404);
+    return toAuthUser(updated);
   }
 
   async logoutFromCookieHeader(cookieHeader: string | undefined, requestId: string): Promise<void> {
