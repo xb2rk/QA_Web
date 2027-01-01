@@ -95,7 +95,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -191,7 +192,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -327,6 +329,31 @@
                             "minimum": 0,
                             "maximum": 9007199254740991
                           },
+                          "pic": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "userId": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                              },
+                              "displayName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "userId",
+                              "email",
+                              "displayName"
+                            ],
+                            "additionalProperties": false
+                          },
                           "updatedAt": {
                             "type": "string",
                             "format": "date-time",
@@ -339,6 +366,7 @@
                           "name",
                           "status",
                           "memberCount",
+                          "pic",
                           "updatedAt"
                         ],
                         "additionalProperties": false
@@ -407,7 +435,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -543,6 +572,91 @@
                         "additionalProperties": false
                       }
                     },
+                    "pic": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "userId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "qaPositions": {
+                      "type": "object",
+                      "properties": {
+                        "primary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "secondary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "primary",
+                        "secondary"
+                      ],
+                      "additionalProperties": false
+                    },
                     "archivedAt": {
                       "nullable": true,
                       "type": "string",
@@ -569,6 +683,8 @@
                     "revision",
                     "memberCount",
                     "managers",
+                    "pic",
+                    "qaPositions",
                     "archivedAt",
                     "createdAt",
                     "updatedAt"
@@ -614,7 +730,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -682,7 +799,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -750,7 +868,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -818,7 +937,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -938,6 +1058,91 @@
                         "additionalProperties": false
                       }
                     },
+                    "pic": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "userId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "qaPositions": {
+                      "type": "object",
+                      "properties": {
+                        "primary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "secondary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "primary",
+                        "secondary"
+                      ],
+                      "additionalProperties": false
+                    },
                     "archivedAt": {
                       "nullable": true,
                       "type": "string",
@@ -964,6 +1169,8 @@
                     "revision",
                     "memberCount",
                     "managers",
+                    "pic",
+                    "qaPositions",
                     "archivedAt",
                     "createdAt",
                     "updatedAt"
@@ -1009,7 +1216,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -1077,7 +1285,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -1226,6 +1435,91 @@
                         "additionalProperties": false
                       }
                     },
+                    "pic": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "userId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "qaPositions": {
+                      "type": "object",
+                      "properties": {
+                        "primary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "secondary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "primary",
+                        "secondary"
+                      ],
+                      "additionalProperties": false
+                    },
                     "archivedAt": {
                       "nullable": true,
                       "type": "string",
@@ -1252,6 +1546,8 @@
                     "revision",
                     "memberCount",
                     "managers",
+                    "pic",
+                    "qaPositions",
                     "archivedAt",
                     "createdAt",
                     "updatedAt"
@@ -1297,7 +1593,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -1365,7 +1662,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -1433,7 +1731,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -1501,7 +1800,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -1569,7 +1869,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -1689,6 +1990,91 @@
                         "additionalProperties": false
                       }
                     },
+                    "pic": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "userId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "qaPositions": {
+                      "type": "object",
+                      "properties": {
+                        "primary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "secondary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "primary",
+                        "secondary"
+                      ],
+                      "additionalProperties": false
+                    },
                     "archivedAt": {
                       "nullable": true,
                       "type": "string",
@@ -1715,6 +2101,8 @@
                     "revision",
                     "memberCount",
                     "managers",
+                    "pic",
+                    "qaPositions",
                     "archivedAt",
                     "createdAt",
                     "updatedAt"
@@ -1760,7 +2148,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -1828,7 +2217,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -1896,7 +2286,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -1964,7 +2355,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -2084,6 +2476,91 @@
                         "additionalProperties": false
                       }
                     },
+                    "pic": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "userId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "qaPositions": {
+                      "type": "object",
+                      "properties": {
+                        "primary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "secondary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "primary",
+                        "secondary"
+                      ],
+                      "additionalProperties": false
+                    },
                     "archivedAt": {
                       "nullable": true,
                       "type": "string",
@@ -2110,6 +2587,8 @@
                     "revision",
                     "memberCount",
                     "managers",
+                    "pic",
+                    "qaPositions",
                     "archivedAt",
                     "createdAt",
                     "updatedAt"
@@ -2155,7 +2634,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -2223,7 +2703,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -2291,7 +2772,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -2359,7 +2841,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -2562,7 +3045,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -2630,7 +3114,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -2802,7 +3287,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -2870,7 +3356,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -2938,7 +3425,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3006,7 +3494,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3074,7 +3563,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3253,7 +3743,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3321,7 +3812,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3389,7 +3881,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3457,7 +3950,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3525,7 +4019,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3635,7 +4130,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3703,7 +4199,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3771,7 +4268,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3839,7 +4337,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -3907,7 +4406,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -4048,6 +4548,17 @@
                               ]
                             }
                           },
+                          "isPic": {
+                            "type": "boolean"
+                          },
+                          "qaPosition": {
+                            "nullable": true,
+                            "type": "string",
+                            "enum": [
+                              "primary",
+                              "secondary"
+                            ]
+                          },
                           "joinedAt": {
                             "type": "string",
                             "format": "date-time",
@@ -4062,6 +4573,8 @@
                           "userStatus",
                           "role",
                           "grants",
+                          "isPic",
+                          "qaPosition",
                           "joinedAt"
                         ],
                         "additionalProperties": false
@@ -4130,7 +4643,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -4198,7 +4712,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -4329,6 +4844,17 @@
                         ]
                       }
                     },
+                    "isPic": {
+                      "type": "boolean"
+                    },
+                    "qaPosition": {
+                      "nullable": true,
+                      "type": "string",
+                      "enum": [
+                        "primary",
+                        "secondary"
+                      ]
+                    },
                     "joinedAt": {
                       "type": "string",
                       "format": "date-time",
@@ -4343,6 +4869,8 @@
                     "userStatus",
                     "role",
                     "grants",
+                    "isPic",
+                    "qaPosition",
                     "joinedAt"
                   ],
                   "additionalProperties": false
@@ -4386,7 +4914,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -4454,7 +4983,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -4522,7 +5052,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -4590,7 +5121,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -4658,7 +5190,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -4796,6 +5329,17 @@
                         ]
                       }
                     },
+                    "isPic": {
+                      "type": "boolean"
+                    },
+                    "qaPosition": {
+                      "nullable": true,
+                      "type": "string",
+                      "enum": [
+                        "primary",
+                        "secondary"
+                      ]
+                    },
                     "joinedAt": {
                       "type": "string",
                       "format": "date-time",
@@ -4810,6 +5354,8 @@
                     "userStatus",
                     "role",
                     "grants",
+                    "isPic",
+                    "qaPosition",
                     "joinedAt"
                   ],
                   "additionalProperties": false
@@ -4853,7 +5399,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -4921,7 +5468,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -4989,7 +5537,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5057,7 +5606,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5125,7 +5675,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5235,7 +5786,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5303,7 +5855,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5371,7 +5924,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5439,7 +5993,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5507,7 +6062,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5647,6 +6203,17 @@
                         ]
                       }
                     },
+                    "isPic": {
+                      "type": "boolean"
+                    },
+                    "qaPosition": {
+                      "nullable": true,
+                      "type": "string",
+                      "enum": [
+                        "primary",
+                        "secondary"
+                      ]
+                    },
                     "joinedAt": {
                       "type": "string",
                       "format": "date-time",
@@ -5661,6 +6228,8 @@
                     "userStatus",
                     "role",
                     "grants",
+                    "isPic",
+                    "qaPosition",
                     "joinedAt"
                   ],
                   "additionalProperties": false
@@ -5704,7 +6273,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5772,7 +6342,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5840,7 +6411,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5908,7 +6480,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -5976,7 +6549,3489 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/pic": {
+      "put": {
+        "summary": "Assign or clear the project PIC",
+        "tags": [
+          "projects"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "userId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "projectId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "active",
+                        "archived"
+                      ]
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "memberCount": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "managers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "userId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "email": {
+                            "type": "string",
+                            "format": "email",
+                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                          },
+                          "displayName": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "userId",
+                          "email",
+                          "displayName"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "pic": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "userId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "qaPositions": {
+                      "type": "object",
+                      "properties": {
+                        "primary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "secondary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "primary",
+                        "secondary"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "archivedAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "description",
+                    "status",
+                    "revision",
+                    "memberCount",
+                    "managers",
+                    "pic",
+                    "qaPositions",
+                    "archivedAt",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/qa-positions": {
+      "put": {
+        "summary": "Assign primary and secondary QA for the project",
+        "tags": [
+          "projects"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "primaryUserId": {
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "secondaryUserId": {
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "primaryUserId",
+                  "secondaryUserId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "projectId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "active",
+                        "archived"
+                      ]
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "memberCount": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "managers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "userId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "email": {
+                            "type": "string",
+                            "format": "email",
+                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                          },
+                          "displayName": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "userId",
+                          "email",
+                          "displayName"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "pic": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "userId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "qaPositions": {
+                      "type": "object",
+                      "properties": {
+                        "primary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "secondary": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "userId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email",
+                              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "userId",
+                            "email",
+                            "displayName"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "primary",
+                        "secondary"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "archivedAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "description",
+                    "status",
+                    "revision",
+                    "memberCount",
+                    "managers",
+                    "pic",
+                    "qaPositions",
+                    "archivedAt",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/members": {
+      "get": {
+        "summary": "List active workspace members (directory)",
+        "tags": [
+          "users"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": 1,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "in": "query",
+            "name": "page",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "pageSize",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "in": "query",
+            "name": "search",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "email": {
+                            "type": "string",
+                            "format": "email",
+                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                          },
+                          "displayName": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "systemRole": {
+                            "type": "string",
+                            "enum": [
+                              "admin",
+                              "qa",
+                              "member"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "email",
+                          "displayName",
+                          "systemRole"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "pageSize": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "page",
+                    "pageSize",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/users": {
+      "post": {
+        "summary": "Provision a user account by email (Admin only)",
+        "tags": [
+          "users"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "systemRole": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "qa",
+                      "member"
+                    ]
+                  }
+                },
+                "required": [
+                  "email",
+                  "displayName"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "systemRole": {
+                      "type": "string",
+                      "enum": [
+                        "admin",
+                        "qa",
+                        "member"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "active",
+                        "locked"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "lastLoginAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "email",
+                    "displayName",
+                    "systemRole",
+                    "status",
+                    "createdAt",
+                    "lastLoginAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "List workspace users (Admin only)",
+        "tags": [
+          "users"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": 1,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "in": "query",
+            "name": "page",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "pageSize",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "in": "query",
+            "name": "search",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "active",
+                "locked"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "admin",
+                "qa",
+                "member"
+              ]
+            },
+            "in": "query",
+            "name": "systemRole",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "email": {
+                            "type": "string",
+                            "format": "email",
+                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                          },
+                          "displayName": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "systemRole": {
+                            "type": "string",
+                            "enum": [
+                              "admin",
+                              "qa",
+                              "member"
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "active",
+                              "locked"
+                            ]
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          },
+                          "lastLoginAt": {
+                            "nullable": true,
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "email",
+                          "displayName",
+                          "systemRole",
+                          "status",
+                          "createdAt",
+                          "lastLoginAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "pageSize": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "page",
+                    "pageSize",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/users/{userId}": {
+      "patch": {
+        "summary": "Update a user display name or system role (Admin only)",
+        "tags": [
+          "users"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "systemRole": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "qa",
+                      "member"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "userId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "systemRole": {
+                      "type": "string",
+                      "enum": [
+                        "admin",
+                        "qa",
+                        "member"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "active",
+                        "locked"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "lastLoginAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "email",
+                    "displayName",
+                    "systemRole",
+                    "status",
+                    "createdAt",
+                    "lastLoginAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/users/{userId}/lock": {
+      "post": {
+        "summary": "Lock a user and revoke all sessions (Admin only)",
+        "tags": [
+          "users"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "userId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "systemRole": {
+                      "type": "string",
+                      "enum": [
+                        "admin",
+                        "qa",
+                        "member"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "active",
+                        "locked"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "lastLoginAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "email",
+                    "displayName",
+                    "systemRole",
+                    "status",
+                    "createdAt",
+                    "lastLoginAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/users/{userId}/unlock": {
+      "post": {
+        "summary": "Unlock a user account (Admin only)",
+        "tags": [
+          "users"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "userId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email",
+                      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "systemRole": {
+                      "type": "string",
+                      "enum": [
+                        "admin",
+                        "qa",
+                        "member"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "active",
+                        "locked"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "lastLoginAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "email",
+                    "displayName",
+                    "systemRole",
+                    "status",
+                    "createdAt",
+                    "lastLoginAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/audit": {
+      "get": {
+        "summary": "List audit events (Admin only)",
+        "tags": [
+          "audit"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "default": 1,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "in": "query",
+            "name": "page",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "pageSize",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "in": "query",
+            "name": "search",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "name": "actorUserId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "user.provisioned",
+                "user.updated",
+                "user.system_role_changed",
+                "user.locked",
+                "user.unlocked",
+                "project.created",
+                "project.updated",
+                "project.archived",
+                "project.restored",
+                "project_link.created",
+                "project_link.updated",
+                "project_link.deleted",
+                "project_member.added",
+                "project_member.role_changed",
+                "project_member.removed",
+                "project_member_grant.granted",
+                "project_member_grant.revoked",
+                "project.pic_changed",
+                "project.qa_positions_changed"
+              ]
+            },
+            "in": "query",
+            "name": "action",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "in": "query",
+            "name": "targetType",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "query",
+            "name": "targetId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "in": "query",
+            "name": "from",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "in": "query",
+            "name": "to",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "actor": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                              },
+                              "displayName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "email",
+                              "displayName"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "action": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "targetType": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "targetId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "metadata": {
+                            "nullable": true,
+                            "type": "object",
+                            "additionalProperties": {}
+                          },
+                          "requestId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "actor",
+                          "action",
+                          "targetType",
+                          "targetId",
+                          "metadata",
+                          "requestId",
+                          "createdAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "page": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "pageSize": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "page",
+                    "pageSize",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -6221,7 +10276,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -6376,7 +10432,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -6444,7 +10501,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -6512,7 +10570,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -6580,7 +10639,8 @@
                             "LAST_MANAGER_REQUIRED",
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
-                            "USER_NOT_ACTIVE"
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNMENT_LOCKED"
                           ]
                         },
                         "message": {
@@ -6633,6 +10693,14 @@
     {
       "name": "projects",
       "description": "Dự án, link, thành viên và quyền theo dự án"
+    },
+    {
+      "name": "users",
+      "description": "Quản trị tài khoản và danh bạ thành viên"
+    },
+    {
+      "name": "audit",
+      "description": "Nhật ký kiểm toán"
     },
     {
       "name": "debug",

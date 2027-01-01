@@ -471,4 +471,111 @@ describe.skipIf(!hasTestDb)('projects API integration', () => {
     expect(actions.filter((action) => action === 'project_member_grant.granted')).toHaveLength(1);
     expect(JSON.stringify(events)).not.toContain('qa_session=');
   });
+
+  it('assigns PIC and QA positions and locks removal of assignees', async () => {
+    const { app } = await useApp();
+    const admin = await devLogin(app, 'admin@garena.vn');
+    const project = await createProject(app, admin, { name: 'Dự án Phân công', code: 'ASSG1' });
+    const managerMember = await addMember(app, admin, project.id, 'member@garena.vn', 'manager');
+    const qaMember = await addMember(app, admin, project.id, 'qa@garena.vn', 'viewer');
+    const manager = await devLogin(app, 'member@garena.vn');
+    const viewer = await devLogin(app, 'qa@garena.vn');
+
+    const picResponse = await call(app, manager, 'PUT', `/api/v1/projects/${project.id}/pic`, {
+      userId: managerMember.userId,
+    });
+    expect(picResponse.statusCode).toBe(200);
+    expect(projectSchema.parse(picResponse.json()).pic).toMatchObject({
+      userId: managerMember.userId,
+      email: 'member@garena.vn',
+    });
+
+    const viewerPic = await call(app, viewer, 'PUT', `/api/v1/projects/${project.id}/pic`, {
+      userId: qaMember.userId,
+    });
+    expect(viewerPic.statusCode).toBe(403);
+
+    const adminMe = meResponseSchema.parse((await call(app, admin, 'GET', '/api/v1/me')).json());
+    const nonMemberPic = await call(app, manager, 'PUT', `/api/v1/projects/${project.id}/pic`, {
+      userId: adminMe.user.id,
+    });
+    expect(nonMemberPic.statusCode).toBe(404);
+
+    const qaResponse = await call(
+      app,
+      manager,
+      'PUT',
+      `/api/v1/projects/${project.id}/qa-positions`,
+      { primaryUserId: qaMember.userId, secondaryUserId: managerMember.userId },
+    );
+    expect(qaResponse.statusCode).toBe(200);
+    expect(projectSchema.parse(qaResponse.json()).qaPositions).toEqual({
+      primary: expect.objectContaining({ email: 'qa@garena.vn' }),
+      secondary: expect.objectContaining({ email: 'member@garena.vn' }),
+    });
+
+    const sameUserBothPositions = await call(
+      app,
+      manager,
+      'PUT',
+      `/api/v1/projects/${project.id}/qa-positions`,
+      { primaryUserId: qaMember.userId, secondaryUserId: qaMember.userId },
+    );
+    expect(sameUserBothPositions.statusCode).toBe(400);
+
+    const members = listResponseSchema(projectMemberSchema).parse(
+      (await call(app, manager, 'GET', `/api/v1/projects/${project.id}/members`)).json(),
+    );
+    expect(members.items.find((item) => item.userId === managerMember.userId)).toMatchObject({
+      isPic: true,
+      qaPosition: 'secondary',
+    });
+    expect(members.items.find((item) => item.userId === qaMember.userId)).toMatchObject({
+      isPic: false,
+      qaPosition: 'primary',
+    });
+
+    const removePic = await call(
+      app,
+      manager,
+      'DELETE',
+      `/api/v1/projects/${project.id}/members/${managerMember.userId}`,
+    );
+    expect(removePic.statusCode).toBe(409);
+    expect(apiErrorSchema.parse(removePic.json()).error.code).toBe('PROJECT_ASSIGNMENT_LOCKED');
+
+    const removeQa = await call(
+      app,
+      manager,
+      'DELETE',
+      `/api/v1/projects/${project.id}/members/${qaMember.userId}`,
+    );
+    expect(removeQa.statusCode).toBe(409);
+    expect(apiErrorSchema.parse(removeQa.json()).error.code).toBe('PROJECT_ASSIGNMENT_LOCKED');
+
+    const unassignQa = await call(
+      app,
+      manager,
+      'PUT',
+      `/api/v1/projects/${project.id}/qa-positions`,
+      { primaryUserId: null, secondaryUserId: null },
+    );
+    expect(projectSchema.parse(unassignQa.json()).qaPositions).toEqual({
+      primary: null,
+      secondary: null,
+    });
+
+    const unassignPic = await call(app, manager, 'PUT', `/api/v1/projects/${project.id}/pic`, {
+      userId: null,
+    });
+    expect(projectSchema.parse(unassignPic.json()).pic).toBeNull();
+
+    const removeQaAfter = await call(
+      app,
+      manager,
+      'DELETE',
+      `/api/v1/projects/${project.id}/members/${qaMember.userId}`,
+    );
+    expect(removeQaAfter.statusCode).toBe(204);
+  });
 });

@@ -1,7 +1,7 @@
 # Kế hoạch kỹ thuật Phase 2 — Dự án, thành viên, quản trị
 
 - **Phiên bản:** 1.0
-- **Trạng thái:** Bản thảo chờ duyệt, 2027-01-01 — Increment 0, 2A, 2B đã triển khai cùng ngày (hardening server/header/boundary; contracts nền + `DatabaseExecutor` kèm test rollback; auth thử mọi `qa_session` trong header Cookie; session stale 5s + refetch-on-focus; baseline bundle JS chính 710.772 B; migration `0001`, contracts dự án/user, sinh mã trong domain, `/me` dùng loader membership thật; 2C đã triển khai API dự án/link/thành viên/grant + test đồng thời quản lý cuối)
+- **Trạng thái:** Bản thảo chờ duyệt, 2027-01-01 — Increment 0, 2A, 2B đã triển khai cùng ngày (hardening server/header/boundary; contracts nền + `DatabaseExecutor` kèm test rollback; auth thử mọi `qa_session` trong header Cookie; session stale 5s + refetch-on-focus; baseline bundle JS chính 710.772 B; migration `0001`, contracts dự án/user, sinh mã trong domain, `/me` dùng loader membership thật; 2C đã triển khai API dự án/link/thành viên/grant + test đồng thời quản lý cuối; 2D đã triển khai phân công PIC/QA + quản trị tài khoản + audit)
 - **Liên quan:** [Thiết kế Phase 2](../superpowers/specs/2027-01-01-phase-2-design.md), [Roadmap Phase 2](../roadmap.md), [Ma trận quyền](../product/access-matrix.md), [Bản đồ sản phẩm](../product/domain-map.md), [SAD](../architecture/sad.md), [Kế hoạch kỹ thuật Phase 1](phase-1-technical-plan.md), [Nền tảng giao diện](ui-foundation.md), [Xác thực & phiên](auth-and-sessions.md)
 
 ## 1. Mục tiêu và cách chia increment
@@ -186,6 +186,10 @@ Cấu trúc module: `routes.ts`, `service.ts`, `queries.ts`, `index.ts`, `projec
 - Audit ghi trong cùng transaction với action tương ứng ở mục 3.4; metadata chỉ chứa role cũ/mới, enabled, status.
 
 ## 6. Increment 2D — API quản trị (module `identity` + `admin`)
+
+### 6.0 Phân công theo dự án: PIC và QA chính/phụ (bổ sung trước 6.1)
+
+Tách khỏi hệ thống quyền (xem [ma trận quyền](../product/access-matrix.md) mục Phân công): migration `0002` thêm `projects.pic_user_id` và bảng `project_qa_positions` (unique theo dự án+vị trí và dự án+người). API trong module `projects`: `PUT /projects/:id/pic` (`{userId|null}`) và `PUT /projects/:id/qa-positions` (`{primaryUserId, secondaryUserId}`), đều yêu cầu `project:update`, người được gán phải là thành viên đang hoạt động, ghi vào dự án archived bị chặn, audit `project.pic_changed`/`project.qa_positions_changed` trong transaction khóa dòng project. DTO dự án trả thêm `pic` và `qaPositions`; DTO thành viên trả thêm `isPic` và `qaPosition`. Gỡ thành viên đang giữ phân công trả `409 PROJECT_ASSIGNMENT_LOCKED`; chốt chặn tương tự áp dụng khi khóa tài khoản ở 6.1. Chức danh DEV/GD/PM/OPS không được mô hình hoá thành vai trò.
 
 ### 6.1 Quản trị tài khoản trong module `identity`
 

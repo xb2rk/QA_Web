@@ -134,6 +134,8 @@ export const projects = mysqlTable(
     description: text('description'),
     status: mysqlEnum('status', projectStatuses).notNull().default('active'),
     revision: int('revision').notNull().default(1),
+    // PIC phụ trách dự án (phân công, không phải quyền): tham chiếu mềm users.
+    picUserId: char('pic_user_id', { length: 36 }),
     createdBy: char('created_by', { length: 36 }).notNull(),
     archivedAt: datetime('archived_at', { mode: 'date', fsp: 3 }),
     createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
@@ -206,6 +208,29 @@ export const projectMemberGrants = mysqlTable(
   ],
 );
 
+export const projectQaPositions = ['primary', 'secondary'] as const;
+export type ProjectQaPosition = (typeof projectQaPositions)[number];
+
+/** QA chính/phụ của dự án (phân công, không phải quyền): mỗi dự án tối đa một người mỗi vị trí. */
+export const projectQaPositionAssignments = mysqlTable(
+  'project_qa_positions',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    projectId: char('project_id', { length: 36 })
+      .notNull()
+      .references(() => projects.id),
+    userId: char('user_id', { length: 36 }).notNull(),
+    position: mysqlEnum('position', projectQaPositions).notNull(),
+    assignedBy: char('assigned_by', { length: 36 }).notNull(),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+    updatedAt: datetime('updated_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('project_qa_positions_project_position_unique').on(table.projectId, table.position),
+    uniqueIndex('project_qa_positions_project_user_unique').on(table.projectId, table.userId),
+  ],
+);
+
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 export type UserIdentity = typeof userIdentities.$inferSelect;
@@ -219,3 +244,5 @@ export type ProjectMember = typeof projectMembers.$inferSelect;
 export type NewProjectMember = typeof projectMembers.$inferInsert;
 export type ProjectMemberGrant = typeof projectMemberGrants.$inferSelect;
 export type NewProjectMemberGrant = typeof projectMemberGrants.$inferInsert;
+export type ProjectQaPositionAssignment = typeof projectQaPositionAssignments.$inferSelect;
+export type NewProjectQaPositionAssignment = typeof projectQaPositionAssignments.$inferInsert;

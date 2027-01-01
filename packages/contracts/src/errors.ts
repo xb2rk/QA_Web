@@ -25,6 +25,7 @@ export const API_ERROR_CODES = [
   'LAST_ADMIN_REQUIRED',
   'MEMBER_ALREADY_EXISTS',
   'USER_NOT_ACTIVE',
+  'PROJECT_ASSIGNMENT_LOCKED',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
@@ -57,6 +58,8 @@ export const apiErrorMessages: Record<ApiErrorCode, string> = {
   LAST_ADMIN_REQUIRED: 'Không thể thay đổi tài khoản Admin cuối cùng đang hoạt động.',
   MEMBER_ALREADY_EXISTS: 'Tài khoản đã là thành viên của dự án này.',
   USER_NOT_ACTIVE: 'Tài khoản này đang bị khóa nên chưa thể thêm vào dự án.',
+  PROJECT_ASSIGNMENT_LOCKED:
+    'Người này đang giữ phân công PIC/QA của dự án. Hãy chuyển phân công trước.',
 };
 
 export const apiErrorSchema = z.object({

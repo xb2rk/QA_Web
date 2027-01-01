@@ -8,6 +8,13 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 - **Compose/migrate**: healthcheck MySQL chuyển từ socket (`-h localhost`) sang TCP (`-h 127.0.0.1 -P 3306`) kèm `start_period: 30s` — trước đây healthcheck xanh giả nhờ trả lời được từ temporary server lúc init trong khi server thật chưa listen ở 3306, khiến service `migrate` chết `ECONNREFUSED` dù đã qua lỗi `caching_sha2_password`. `migrateDatabase` nay retry tối đa 30 lần (giãn 2 giây) chỉ với lỗi kết nối tạm thời (`ECONNREFUSED`/`ENOTFOUND`/`ETIMEDOUT`/… kể cả khi nằm trong `cause` của Drizzle), lỗi auth/SQL vẫn throw ngay; kèm unit test cho classifier trong `packages/db/src/migrate.test.ts`. Đã kiểm chứng end-to-end: tắt mysqld local, chạy `packages/db/dist/cli-migrate.js` tự retry tới khi DB lên và hoàn tất migration.
 
+### Added — Increment 2D: phân công dự án + quản trị tài khoản/audit (2027-01-01)
+
+- **Phân công theo dự án** (tách khỏi quyền truy cập): migration `0002` thêm `projects.pic_user_id` và bảng `project_qa_positions` (QA chính/phụ, unique theo dự án). API `PUT /projects/:id/pic` và `PUT /projects/:id/qa-positions` (người được gán phải là thành viên đang hoạt động); DTO dự án trả thêm `pic`/`qaPositions`, DTO thành viên trả `isPic`/`qaPosition`. Gỡ thành viên đang giữ phân công trả 409 `PROJECT_ASSIGNMENT_LOCKED`.
+- **Quản trị tài khoản** (`identity/users.ts` + routes): Admin provision tài khoản theo email (tái dùng `createProvisionedUser` trong transaction), đổi tên/vai trò hệ thống, khóa tài khoản kèm thu hồi mọi phiên và mở khóa; hạ quyền/khóa Admin đang hoạt động cuối cùng bị chặn trong transaction khóa tập hợp Admin, khóa người đang giữ PIC/QA vị trí bị chặn. Danh bạ `GET /members` chỉ gồm tài khoản đang hoạt động.
+- **Audit**: `GET /admin/audit` lọc theo actor/action/loại+id đối tượng/khoảng thời gian, phân trang, kèm tóm tắt actor; chỉ Admin.
+- **Tests**: integration cho phân công + chốt gỡ người giữ vị trí, provision/role/khóa/thu hồi phiên, Admin-cuối kể cả hai Admin tự hạ quyền lẫn nhau đồng thời, danh bạ và lọc audit (MySQL thật ở CI); đã smoke trực tiếp trên API dev gồm chặn khóa PIC (409) rồi khóa/mở khóa sau khi tháo phân công.
+
 ### Added — Increment 2C: API dự án/thành viên (2027-01-01)
 
 - **Module projects** (`routes/service/queries`): vòng đời dự án (tạo kèm mã tự sinh khi bỏ trống, sửa kèm `expectedRevision`, lưu trữ/khôi phục), link dự án (chỉ http/https, xóa mềm, sắp xếp), thành viên (thêm bằng email, đổi vai trò, gỡ mềm kèm thu hồi grant, kích hoạt lại không hồi sinh grant) và cấp/thu hồi `schedule:read` qua `PUT .../grants`.

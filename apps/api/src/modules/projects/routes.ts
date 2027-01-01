@@ -10,6 +10,8 @@ import {
   projectSchema,
   projectSummarySchema,
   setProjectGrantRequestSchema,
+  setProjectPicRequestSchema,
+  setProjectQaPositionsRequestSchema,
   updateProjectLinkRequestSchema,
   updateProjectMemberRequestSchema,
   updateProjectRequestSchema,
@@ -431,6 +433,54 @@ export function registerProjectsRoutes(app: FastifyInstance, deps: ProjectsRoute
         request.body,
         request.id,
       );
+    },
+  );
+
+  typedApp.put(
+    '/api/v1/projects/:projectId/pic',
+    {
+      schema: {
+        tags: ['projects'],
+        summary: 'Assign or clear the project PIC',
+        params: projectIdParamsSchema,
+        body: setProjectPicRequestSchema,
+        response: {
+          200: projectSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          403: apiErrorSchema,
+          404: apiErrorSchema,
+          409: apiErrorSchema,
+        },
+      },
+    },
+    async (request) => {
+      const user = await requireUser(request);
+      return deps.service.setPic(user, request.params.projectId, request.body, request.id);
+    },
+  );
+
+  typedApp.put(
+    '/api/v1/projects/:projectId/qa-positions',
+    {
+      schema: {
+        tags: ['projects'],
+        summary: 'Assign primary and secondary QA for the project',
+        params: projectIdParamsSchema,
+        body: setProjectQaPositionsRequestSchema,
+        response: {
+          200: projectSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          403: apiErrorSchema,
+          404: apiErrorSchema,
+          409: apiErrorSchema,
+        },
+      },
+    },
+    async (request) => {
+      const user = await requireUser(request);
+      return deps.service.setQaPositions(user, request.params.projectId, request.body, request.id);
     },
   );
 }

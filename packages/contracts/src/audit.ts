@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { paginationQuerySchema } from './common.js';
 
 export const auditActionSchema = z.enum([
   'user.provisioned',
@@ -18,6 +19,41 @@ export const auditActionSchema = z.enum([
   'project_member.removed',
   'project_member_grant.granted',
   'project_member_grant.revoked',
+  'project.pic_changed',
+  'project.qa_positions_changed',
 ]);
 
 export type AuditAction = z.infer<typeof auditActionSchema>;
+
+export const auditActorSummarySchema = z.object({
+  id: z.string().min(1),
+  email: z.email(),
+  displayName: z.string().min(1),
+});
+export type AuditActorSummary = z.infer<typeof auditActorSummarySchema>;
+
+export const auditLogEntrySchema = z.object({
+  id: z.string().min(1),
+  actor: auditActorSummarySchema.nullable(),
+  action: z.string().min(1),
+  targetType: z.string().min(1),
+  targetId: z.string().min(1),
+  metadata: z.record(z.string(), z.unknown()).nullable(),
+  requestId: z.string().nullable(),
+  createdAt: z.iso.datetime(),
+});
+export type AuditLogEntry = z.infer<typeof auditLogEntrySchema>;
+
+export const auditListQuerySchema = paginationQuerySchema
+  .extend({
+    actorUserId: z.string().min(1).optional(),
+    action: auditActionSchema.optional(),
+    targetType: z.string().trim().min(1).max(64).optional(),
+    targetId: z.string().min(1).optional(),
+    from: z.iso.datetime().optional(),
+    to: z.iso.datetime().optional(),
+  })
+  .refine((value) => !value.from || !value.to || value.from <= value.to, {
+    message: 'Khoảng thời gian không hợp lệ.',
+  });
+export type AuditListQuery = z.infer<typeof auditListQuerySchema>;

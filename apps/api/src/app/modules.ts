@@ -3,10 +3,13 @@ import type { Database } from '@aether/db';
 import type { FastifyInstance } from 'fastify';
 import { FixedWindowRateLimiter } from '../lib/rate-limit.js';
 import { AccessService, registerAccessRoutes } from '../modules/access/index.js';
+import { AuditService, registerAuditRoutes } from '../modules/admin/index.js';
 import { registerDebugRoutes } from '../modules/debug/index.js';
 import {
   IdentityService,
   registerIdentityRoutes,
+  registerUserAdminRoutes,
+  UserAdminService,
   type IdentityProvider,
 } from '../modules/identity/index.js';
 import {
@@ -43,6 +46,14 @@ export function registerApiModules(app: FastifyInstance, deps: ApiModuleDeps): v
   registerProjectsRoutes(app, {
     identityService,
     service: new ProjectsService(deps.db, deps.now),
+  });
+  registerUserAdminRoutes(app, {
+    identityService,
+    service: new UserAdminService(deps.db, deps.env, deps.now),
+  });
+  registerAuditRoutes(app, {
+    identityService,
+    service: new AuditService(deps.db),
   });
   registerAccessRoutes(app, {
     identityService,

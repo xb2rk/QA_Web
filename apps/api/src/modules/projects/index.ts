@@ -1,4 +1,8 @@
-export { loadAccessibleProjects } from './queries.js';
+export {
+  findAssignmentConflicts,
+  findUserSummariesByIds,
+  loadAccessibleProjects,
+} from './queries.js';
 export { registerProjectsRoutes } from './routes.js';
 export type { ProjectsRouteDeps } from './routes.js';
 export { ProjectsService } from './service.js';

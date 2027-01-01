@@ -20,6 +20,8 @@ export async function registerOpenApi(app: FastifyInstance, env: ApiEnv): Promis
         { name: 'auth', description: 'Đăng nhập, đăng xuất và phiên' },
         { name: 'identity', description: 'Người dùng hiện tại và quyền hiệu lực' },
         { name: 'projects', description: 'Dự án, link, thành viên và quyền theo dự án' },
+        { name: 'users', description: 'Quản trị tài khoản và danh bạ thành viên' },
+        { name: 'audit', description: 'Nhật ký kiểm toán' },
         { name: 'debug', description: 'Công cụ phát triển ngoài production' },
       ],
     },

@@ -9,9 +9,14 @@ import {
   type PaginationQuery,
   type ProjectDto,
   type ProjectLinkDto,
+  type ProjectManagerSummary,
   type ProjectMemberDto,
+  type ProjectQaPosition,
+  type ProjectQaPositions,
   type ProjectSummary,
   type SetProjectGrantRequest,
+  type SetProjectPicRequest,
+  type SetProjectQaPositionsRequest,
   type UpdateProjectLinkRequest,
   type UpdateProjectRequest,
 } from '@aether/contracts';
@@ -24,22 +29,13 @@ import type {
   ProjectMember,
 } from '@aether/db';
 import { writeAuditEvent } from '../../lib/audit.js';
-import { AppError } from '../../lib/errors.js';
+import { AppError, isUniqueViolation } from '../../lib/errors.js';
 import type { AuthUser } from '../identity/index.js';
 import * as queries from './queries.js';
 import type { MemberWithUser } from './queries.js';
 
 function apiError(code: ApiErrorCode, status: number): AppError {
   return new AppError(code, apiErrorMessages[code], status);
-}
-
-function isUniqueError(error: unknown): boolean {
-  let current: unknown = error;
-  for (let depth = 0; depth < 3 && current instanceof Error; depth += 1) {
-    if ((current as { code?: unknown }).code === 'ER_DUP_ENTRY') return true;
-    current = (current as { cause?: unknown }).cause;
-  }
-  return false;
 }
 
 export interface ListProjectsQuery extends PaginationQuery {
@@ -72,8 +68,18 @@ export class ProjectsService {
       this.db,
       items.map((project) => project.id),
     );
+    const picSummaries = await queries.findUserSummariesByIds(
+      this.db,
+      items.flatMap((project) => (project.picUserId ? [project.picUserId] : [])),
+    );
     return {
-      items: items.map((project) => this.toProjectSummary(project, counts.get(project.id) ?? 0)),
+      items: items.map((project) =>
+        this.toProjectSummary(
+          project,
+          counts.get(project.id) ?? 0,
+          project.picUserId ? (picSummaries.get(project.picUserId) ?? null) : null,
+        ),
+      ),
       total,
       page: query.page,
       pageSize: query.pageSize,
@@ -101,6 +107,7 @@ export class ProjectsService {
           description: input.description ?? null,
           status: 'active' as const,
           revision: 1,
+          picUserId: null,
           createdBy: user.id,
           archivedAt: null,
           createdAt: now,
@@ -111,7 +118,7 @@ export class ProjectsService {
         try {
           await queries.insertProject(tx, buildRow(input.code));
         } catch (error) {
-          if (isUniqueError(error)) throw apiError('PROJECT_CODE_EXISTS', 409);
+          if (isUniqueViolation(error)) throw apiError('PROJECT_CODE_EXISTS', 409);
           throw error;
         }
       } else {
@@ -126,7 +133,7 @@ export class ProjectsService {
             finalCode = candidate;
             inserted = true;
           } catch (error) {
-            if (!isUniqueError(error)) throw error;
+            if (!isUniqueViolation(error)) throw error;
           }
         }
         if (!inserted) throw apiError('PROJECT_CODE_EXISTS', 409);
@@ -362,7 +369,7 @@ export class ProjectsService {
     query: PaginationQuery,
   ): Promise<{ items: ProjectMemberDto[]; total: number; page: number; pageSize: number }> {
     const actor = await this.buildActor(user);
-    await this.loadProjectOr404(projectId);
+    const project = await this.loadProjectOr404(projectId);
     this.requireProjectRead(actor, projectId);
 
     const { items, total } = await queries.listMembers(this.db, projectId, {
@@ -374,8 +381,15 @@ export class ProjectsService {
       this.db,
       items.map((row) => row.member.id),
     );
+    const qaPositions = await queries.listQaPositionSummaries(this.db, projectId);
+    const qaPositionByUser = new Map(qaPositions.map((row) => [row.userId, row.position]));
     return {
-      items: items.map((row) => this.toMemberDto(row, grants.get(row.member.id) ?? [])),
+      items: items.map((row) =>
+        this.toMemberDto(row, grants.get(row.member.id) ?? [], {
+          isPic: project.picUserId === row.userId,
+          qaPosition: qaPositionByUser.get(row.userId) ?? null,
+        }),
+      ),
       total,
       page: query.page,
       pageSize: query.pageSize,
@@ -502,6 +516,11 @@ export class ProjectsService {
       const member = await queries.findMembership(tx, projectId, targetUserId);
       if (!member || member.status !== 'active') throw apiError('NOT_FOUND', 404);
 
+      const qaPosition = await queries.findQaPositionByUser(tx, projectId, targetUserId);
+      if (locked.picUserId === targetUserId || qaPosition !== null) {
+        throw apiError('PROJECT_ASSIGNMENT_LOCKED', 409);
+      }
+
       await this.assertNotRemovingLastManager(tx, actor, projectId, member);
       await queries.deactivateMember(tx, member.id, now);
       await queries.deleteGrantsForMember(tx, member.id);
@@ -581,6 +600,127 @@ export class ProjectsService {
     });
 
     return this.getMemberDto(projectId, targetUserId, true);
+  }
+
+  async setPic(
+    user: AuthUser,
+    projectId: string,
+    input: SetProjectPicRequest,
+    requestId: string,
+  ): Promise<ProjectDto> {
+    const actor = await this.buildActor(user);
+    const project = await this.loadProjectOr404(projectId);
+    this.requireProjectRead(actor, projectId);
+    this.requireProjectCapability(actor, 'project:update', projectId);
+    this.requireNotArchived(project);
+
+    const now = this.now();
+    await this.db.transaction(async (tx) => {
+      const locked = await queries.lockProjectRow(tx, projectId);
+      if (!locked) throw apiError('NOT_FOUND', 404);
+      this.requireNotArchived(locked);
+      if (locked.picUserId === input.userId) return;
+
+      if (input.userId !== null) {
+        const member = await queries.findMembership(tx, projectId, input.userId);
+        if (!member || member.status !== 'active') throw apiError('NOT_FOUND', 404);
+      }
+
+      await queries.setProjectPic(tx, projectId, input.userId, now);
+      await writeAuditEvent(
+        tx,
+        {
+          actorUserId: user.id,
+          action: 'project.pic_changed',
+          targetType: 'project',
+          targetId: projectId,
+          metadata: { projectId, picUserId: input.userId },
+          requestId,
+        },
+        now,
+      );
+    });
+
+    const fresh = await queries.findProjectById(this.db, projectId);
+    if (!fresh) throw apiError('NOT_FOUND', 404);
+    return this.toProjectDto(fresh);
+  }
+
+  async setQaPositions(
+    user: AuthUser,
+    projectId: string,
+    input: SetProjectQaPositionsRequest,
+    requestId: string,
+  ): Promise<ProjectDto> {
+    const actor = await this.buildActor(user);
+    const project = await this.loadProjectOr404(projectId);
+    this.requireProjectRead(actor, projectId);
+    this.requireProjectCapability(actor, 'project:update', projectId);
+    this.requireNotArchived(project);
+
+    const now = this.now();
+    await this.db.transaction(async (tx) => {
+      const locked = await queries.lockProjectRow(tx, projectId);
+      if (!locked) throw apiError('NOT_FOUND', 404);
+      this.requireNotArchived(locked);
+
+      const assignedUserIds = [input.primaryUserId, input.secondaryUserId].filter(
+        (userId): userId is string => userId !== null,
+      );
+      for (const assignedUserId of assignedUserIds) {
+        const member = await queries.findMembership(tx, projectId, assignedUserId);
+        if (!member || member.status !== 'active') throw apiError('NOT_FOUND', 404);
+      }
+
+      await queries.replaceQaPositions(tx, projectId, [
+        ...(input.primaryUserId
+          ? [
+              {
+                id: randomUUID(),
+                projectId,
+                userId: input.primaryUserId,
+                position: 'primary' as const,
+                assignedBy: user.id,
+                createdAt: now,
+                updatedAt: now,
+              },
+            ]
+          : []),
+        ...(input.secondaryUserId
+          ? [
+              {
+                id: randomUUID(),
+                projectId,
+                userId: input.secondaryUserId,
+                position: 'secondary' as const,
+                assignedBy: user.id,
+                createdAt: now,
+                updatedAt: now,
+              },
+            ]
+          : []),
+      ]);
+      await writeAuditEvent(
+        tx,
+        {
+          actorUserId: user.id,
+          action: 'project.qa_positions_changed',
+          targetType: 'project',
+          targetId: projectId,
+          metadata: {
+            projectId,
+            primaryUserId: input.primaryUserId,
+            secondaryUserId: input.secondaryUserId,
+          },
+          requestId,
+        },
+        now,
+      );
+    });
+
+    const fresh = await queries.findProjectById(this.db, projectId);
+    if (!fresh) throw apiError('NOT_FOUND', 404);
+    return this.toProjectDto(fresh);
   }
 
   private async setArchived(
@@ -690,7 +830,12 @@ export class ProjectsService {
       : await this.findMemberDtoByEmail(projectId, userIdOrEmail);
     if (!row) throw apiError('INTERNAL_ERROR', 500);
     const grants = await queries.listGrantsForMembers(this.db, [row.member.id]);
-    return this.toMemberDto(row, grants.get(row.member.id) ?? []);
+    const project = await queries.findProjectById(this.db, projectId);
+    const qaPosition = await queries.findQaPositionByUser(this.db, projectId, row.userId);
+    return this.toMemberDto(row, grants.get(row.member.id) ?? [], {
+      isPic: project?.picUserId === row.userId,
+      qaPosition,
+    });
   }
 
   private async findMemberDtoByEmail(
@@ -703,9 +848,11 @@ export class ProjectsService {
   }
 
   private async toProjectDto(project: Project): Promise<ProjectDto> {
-    const [managers, counts] = await Promise.all([
+    const [managers, counts, pic, qaPositions] = await Promise.all([
       queries.listProjectManagers(this.db, project.id),
       queries.countActiveMembers(this.db, [project.id]),
+      this.getPicSummary(project),
+      this.getQaPositions(project.id),
     ]);
     return {
       id: project.id,
@@ -716,19 +863,41 @@ export class ProjectsService {
       revision: project.revision,
       memberCount: counts.get(project.id) ?? 0,
       managers,
+      pic,
+      qaPositions,
       archivedAt: project.archivedAt?.toISOString() ?? null,
       createdAt: project.createdAt.toISOString(),
       updatedAt: project.updatedAt.toISOString(),
     };
   }
 
-  private toProjectSummary(project: Project, memberCount: number): ProjectSummary {
+  private async getPicSummary(project: Project): Promise<ProjectManagerSummary | null> {
+    if (!project.picUserId) return null;
+    const summaries = await queries.findUserSummariesByIds(this.db, [project.picUserId]);
+    return summaries.get(project.picUserId) ?? null;
+  }
+
+  private async getQaPositions(projectId: string): Promise<ProjectQaPositions> {
+    const rows = await queries.listQaPositionSummaries(this.db, projectId);
+    const toSummary = (position: ProjectQaPosition) => {
+      const row = rows.find((item) => item.position === position);
+      return row ? { userId: row.userId, email: row.email, displayName: row.displayName } : null;
+    };
+    return { primary: toSummary('primary'), secondary: toSummary('secondary') };
+  }
+
+  private toProjectSummary(
+    project: Project,
+    memberCount: number,
+    pic: ProjectManagerSummary | null,
+  ): ProjectSummary {
     return {
       id: project.id,
       code: project.code,
       name: project.name,
       status: project.status,
       memberCount,
+      pic,
       updatedAt: project.updatedAt.toISOString(),
     };
   }
@@ -745,7 +914,11 @@ export class ProjectsService {
     };
   }
 
-  private toMemberDto(row: MemberWithUser, grants: readonly GrantCapability[]): ProjectMemberDto {
+  private toMemberDto(
+    row: MemberWithUser,
+    grants: readonly GrantCapability[],
+    flags: { isPic: boolean; qaPosition: ProjectQaPosition | null },
+  ): ProjectMemberDto {
     return {
       userId: row.userId,
       email: row.email,
@@ -754,6 +927,8 @@ export class ProjectsService {
       userStatus: row.userStatus,
       role: row.member.role,
       grants: [...grants],
+      isPic: flags.isPic,
+      qaPosition: flags.qaPosition,
       joinedAt: row.member.createdAt.toISOString(),
     };
   }

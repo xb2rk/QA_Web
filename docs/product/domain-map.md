@@ -174,9 +174,9 @@ Chi tiết ở [đặc tả hàng đợi Server](../specs/server-queue.md).
 | Màn hình | Nội dung |
 |---|---|
 | Danh sách dự án | Dự án đang hoạt động; Admin có thêm bộ lọc lưu trữ và nút tạo |
-| Tổng quan dự án | Tên, mã, mô tả, trạng thái, danh sách link, quản lý dự án |
+| Tổng quan dự án | Tên, mã, mô tả, trạng thái, danh sách link, quản lý dự án, PIC và QA chính/phụ |
 | Tab Yêu cầu | Danh sách/tạo yêu cầu trong dự án |
-| Tab Thành viên | Thành viên, vai trò dự án, quyền xem lịch; quản lý bởi quản lý dự án/Admin |
+| Tab Thành viên | Thành viên, vai trò dự án, quyền xem lịch, phân công PIC/QA; quản lý bởi quản lý dự án/Admin |
 | Tab Lịch | Chỉ xuất hiện nếu được xem lịch |
 
 Thông tin dự án và link là dữ liệu có cấu trúc; không nhận HTML tự do.

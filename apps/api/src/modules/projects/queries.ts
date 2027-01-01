@@ -3,16 +3,19 @@ import {
   projectLinks,
   projectMemberGrants,
   projectMembers,
+  projectQaPositionAssignments,
   projects,
   users,
   type DatabaseExecutor,
   type NewProject,
   type NewProjectLink,
   type NewProjectMember,
+  type NewProjectQaPositionAssignment,
   type Project,
   type ProjectGrantCapability,
   type ProjectLink,
   type ProjectMember,
+  type ProjectQaPosition,
   type SystemRole,
   type User,
   type UserStatus,
@@ -518,4 +521,108 @@ export async function deleteGrant(
 
 export async function deleteGrantsForMember(db: DatabaseExecutor, memberId: string): Promise<void> {
   await db.delete(projectMemberGrants).where(eq(projectMemberGrants.memberId, memberId));
+}
+
+export interface UserSummary {
+  userId: string;
+  email: string;
+  displayName: string;
+}
+
+export async function findUserSummariesByIds(
+  db: DatabaseExecutor,
+  userIds: readonly string[],
+): Promise<Map<string, UserSummary>> {
+  const summaries = new Map<string, UserSummary>();
+  if (userIds.length === 0) return summaries;
+  const rows = await db
+    .select({ userId: users.id, email: users.email, displayName: users.displayName })
+    .from(users)
+    .where(inArray(users.id, [...userIds]));
+  for (const row of rows) {
+    summaries.set(row.userId, row);
+  }
+  return summaries;
+}
+
+export async function setProjectPic(
+  db: DatabaseExecutor,
+  projectId: string,
+  picUserId: string | null,
+  now: Date,
+): Promise<void> {
+  await db.update(projects).set({ picUserId, updatedAt: now }).where(eq(projects.id, projectId));
+}
+
+export interface QaPositionSummary extends UserSummary {
+  position: ProjectQaPosition;
+}
+
+export async function listQaPositionSummaries(
+  db: DatabaseExecutor,
+  projectId: string,
+): Promise<QaPositionSummary[]> {
+  return db
+    .select({
+      position: projectQaPositionAssignments.position,
+      userId: users.id,
+      email: users.email,
+      displayName: users.displayName,
+    })
+    .from(projectQaPositionAssignments)
+    .innerJoin(users, eq(users.id, projectQaPositionAssignments.userId))
+    .where(eq(projectQaPositionAssignments.projectId, projectId));
+}
+
+export async function findQaPositionByUser(
+  db: DatabaseExecutor,
+  projectId: string,
+  userId: string,
+): Promise<ProjectQaPosition | null> {
+  const [row] = await db
+    .select({ position: projectQaPositionAssignments.position })
+    .from(projectQaPositionAssignments)
+    .where(
+      and(
+        eq(projectQaPositionAssignments.projectId, projectId),
+        eq(projectQaPositionAssignments.userId, userId),
+      ),
+    )
+    .limit(1);
+  return row?.position ?? null;
+}
+
+export async function replaceQaPositions(
+  db: DatabaseExecutor,
+  projectId: string,
+  assignments: readonly NewProjectQaPositionAssignment[],
+): Promise<void> {
+  await db
+    .delete(projectQaPositionAssignments)
+    .where(eq(projectQaPositionAssignments.projectId, projectId));
+  if (assignments.length > 0) {
+    await db.insert(projectQaPositionAssignments).values([...assignments]);
+  }
+}
+
+/**
+ * Các dự án đã lưu trữ không tính: chỉ chặn khi dự án còn đang hoạt động.
+ */
+export async function findAssignmentConflicts(
+  db: DatabaseExecutor,
+  userId: string,
+): Promise<{ picProjectIds: string[]; qaProjectIds: string[] }> {
+  const picRows = await db
+    .select({ id: projects.id })
+    .from(projects)
+    .where(and(eq(projects.picUserId, userId), eq(projects.status, 'active')));
+  const qaRows = await db
+    .select({ projectId: projectQaPositionAssignments.projectId })
+    .from(projectQaPositionAssignments)
+    .innerJoin(projects, eq(projects.id, projectQaPositionAssignments.projectId))
+    .where(and(eq(projectQaPositionAssignments.userId, userId), eq(projects.status, 'active')));
+  return {
+    picProjectIds: picRows.map((row) => row.id),
+    qaProjectIds: qaRows.map((row) => row.projectId),
+  };
 }

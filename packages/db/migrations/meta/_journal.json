@@ -15,6 +15,13 @@
       "when": 1798775918749,
       "tag": "0001_certain_zarek",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1798778070259,
+      "tag": "0002_flawless_korath",
+      "breakpoints": true
     }
   ]
 }

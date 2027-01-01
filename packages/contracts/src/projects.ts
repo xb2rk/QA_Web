@@ -34,6 +34,15 @@ export const projectManagerSummarySchema = z.object({
 });
 export type ProjectManagerSummary = z.infer<typeof projectManagerSummarySchema>;
 
+export const projectQaPositionSchema = z.enum(['primary', 'secondary']);
+export type ProjectQaPosition = z.infer<typeof projectQaPositionSchema>;
+
+export const projectQaPositionsSchema = z.object({
+  primary: projectManagerSummarySchema.nullable(),
+  secondary: projectManagerSummarySchema.nullable(),
+});
+export type ProjectQaPositions = z.infer<typeof projectQaPositionsSchema>;
+
 export const projectSchema = z.object({
   id: z.string().min(1),
   code: z.string().min(1),
@@ -43,6 +52,8 @@ export const projectSchema = z.object({
   revision: z.number().int().min(1),
   memberCount: z.number().int().min(0),
   managers: z.array(projectManagerSummarySchema),
+  pic: projectManagerSummarySchema.nullable(),
+  qaPositions: projectQaPositionsSchema,
   archivedAt: z.iso.datetime().nullable(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
@@ -55,6 +66,7 @@ export const projectSummarySchema = z.object({
   name: z.string().min(1),
   status: projectStatusSchema,
   memberCount: z.number().int().min(0),
+  pic: projectManagerSummarySchema.nullable(),
   updatedAt: z.iso.datetime(),
 });
 export type ProjectSummary = z.infer<typeof projectSummarySchema>;
@@ -129,6 +141,8 @@ export const projectMemberSchema = z.object({
   userStatus: userStatusSchema,
   role: projectRoleSchema,
   grants: z.array(grantCapabilitySchema),
+  isPic: z.boolean(),
+  qaPosition: projectQaPositionSchema.nullable(),
   joinedAt: z.iso.datetime(),
 });
 export type ProjectMemberDto = z.infer<typeof projectMemberSchema>;
@@ -155,3 +169,25 @@ export const setProjectGrantRequestSchema = z
   })
   .strict();
 export type SetProjectGrantRequest = z.infer<typeof setProjectGrantRequestSchema>;
+
+export const setProjectPicRequestSchema = z
+  .object({
+    userId: z.string().min(1).nullable(),
+  })
+  .strict();
+export type SetProjectPicRequest = z.infer<typeof setProjectPicRequestSchema>;
+
+export const setProjectQaPositionsRequestSchema = z
+  .object({
+    primaryUserId: z.string().min(1).nullable(),
+    secondaryUserId: z.string().min(1).nullable(),
+  })
+  .strict()
+  .refine(
+    (value) =>
+      value.primaryUserId === null ||
+      value.secondaryUserId === null ||
+      value.primaryUserId !== value.secondaryUserId,
+    { message: 'Một người không thể giữ cả vị trí QA chính và QA phụ.' },
+  );
+export type SetProjectQaPositionsRequest = z.infer<typeof setProjectQaPositionsRequestSchema>;

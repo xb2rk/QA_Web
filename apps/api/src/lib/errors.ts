@@ -29,6 +29,16 @@ export function authError(code: ApiErrorCode, statusCode: number, message?: stri
   return new AppError(code, message ?? apiErrorMessages[code], statusCode);
 }
 
+/** Nhận diện lỗi trùng khóa duy nhất của MySQL kể cả khi bị Drizzle bọc trong cause. */
+export function isUniqueViolation(error: unknown): boolean {
+  let current: unknown = error;
+  for (let depth = 0; depth < 3 && current instanceof Error; depth += 1) {
+    if ((current as { code?: unknown }).code === 'ER_DUP_ENTRY') return true;
+    current = (current as { cause?: unknown }).cause;
+  }
+  return false;
+}
+
 export function toErrorEnvelope(error: AppError, requestId: string): ErrorEnvelope {
   return {
     error: {
