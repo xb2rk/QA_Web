@@ -121,23 +121,17 @@ export function ProjectOverviewTab({ projectId }: { projectId: string }) {
               </Button>
             ) : null}
           </CardHeader>
-          <CardContent className="space-y-5">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-muted">Mã dự án</p>
-                <p className="mt-1 font-semibold break-all text-ink">{project.code}</p>
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-muted">Số thành viên đang hoạt động</p>
-                <p className="mt-1 font-semibold text-ink">{project.memberCount}</p>
-              </div>
-            </div>
+          <CardContent className="space-y-4">
             <div className="min-w-0">
               <p className="text-xs font-medium text-muted">Mô tả</p>
               <p className="mt-1 leading-relaxed break-words whitespace-pre-wrap text-body">
                 {project.description ?? 'Chưa có mô tả.'}
               </p>
             </div>
+            <p className="text-xs text-muted">
+              Tạo {formatDateTime(project.createdAt)} · Cập nhật lần cuối{' '}
+              {formatDateTime(project.updatedAt)} · {project.memberCount} thành viên đang hoạt động
+            </p>
           </CardContent>
         </Card>
 

@@ -321,6 +321,8 @@ export interface paths {
                                     title: string | null;
                                 } | null;
                                 /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
                                 updatedAt: string;
                             }[];
                             page: number;

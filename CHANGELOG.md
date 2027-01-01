@@ -8,6 +8,16 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 - **Compose/migrate**: healthcheck MySQL chuyển từ socket (`-h localhost`) sang TCP (`-h 127.0.0.1 -P 3306`) kèm `start_period: 30s` — trước đây healthcheck xanh giả nhờ trả lời được từ temporary server lúc init trong khi server thật chưa listen ở 3306, khiến service `migrate` chết `ECONNREFUSED` dù đã qua lỗi `caching_sha2_password`. `migrateDatabase` nay retry tối đa 30 lần (giãn 2 giây) chỉ với lỗi kết nối tạm thời (`ECONNREFUSED`/`ENOTFOUND`/`ETIMEDOUT`/… kể cả khi nằm trong `cause` của Drizzle), lỗi auth/SQL vẫn throw ngay; kèm unit test cho classifier trong `packages/db/src/migrate.test.ts`. Đã kiểm chứng end-to-end: tắt mysqld local, chạy `packages/db/dist/cli-migrate.js` tự retry tới khi DB lên và hoàn tất migration.
 
+### Changed — Increment 2K: bộ lọc panel thống nhất + card dự án bấm cả card + header gọn (2027-01-02)
+
+- **Bộ lọc một khuôn mọi màn hình**: `FilterBar` nay luôn hiện Search + nút “Bộ lọc” (badge đếm, chevron); bấm mở panel ngay bên dưới chứa các select dạng lưới (mobile 1 cột, desktop 2–3 cột) kèm Xóa bộ lọc/Đóng, đẩy nội dung xuống thay cho dialog. Khi panel đóng và có lọc đang áp dụng, hiện chip từng điều kiện có nút gỡ riêng. Áp dụng cho Dự án, Danh bạ, Tài khoản và Audit Log.
+- **Card dự án**: toàn bộ card bấm được (stretched-link, menu 3 chấm bấm riêng), chân card hiện “Bắt đầu dd/mm/yyyy” thay cho thời gian cập nhật khó hiểu.
+- **Header chi tiết dự án**: bỏ pill PIC/QA và badge “Đang hoạt động” khỏi header (chỉ hiện khi Đã lưu trữ); phân công xem đầy đủ ở tab Tổng quan/thành viên.
+- **Tab Tổng quan**: bỏ khối Mã/Số thành viên, chỉ còn Mô tả + dòng meta (Ngày tạo · Cập nhật lần cuối · Số thành viên); card Phân công là bản tóm tắt chỉ-đọc dẫn sang tab Thành viên.
+- **Hồ sơ**: bỏ dòng mô tả “thông tin trong phạm vi…” ở dialog hồ sơ thành viên (giữ mô tả ẩn cho accessibility) và các ghi chú thừa ở trang Hồ sơ cá nhân.
+- **Session freshness**: bỏ override stale 5s/refetch-on-focus của session query (về mặc định 30s toàn cục) để alt-tab không còn cảm giác tải lại trang; mutation của chính người dùng vẫn làm tươi quyền ngay.
+- **Kiểm chứng**: chụp Edge thật ở 1440px (lưới card dự án, header/Tổng quan dự án) và 360px (toolbar Bộ lọc ở Audit); `pnpm check` + `pnpm build` xanh.
+
 ### Changed — Increment 2J: header dự án gọn + tab Liên kết + filter mobile dialog (2027-01-02)
 
 - **Header chi tiết dự án**: thêm tab Liên kết (tổng 4 tab, xuống hàng thay vì cuộn ngang), mobile hiện phân công dạng một dòng chữ thay pill, nút Lưu trữ/Khôi phục chuyển lên header (chỉ Admin); bỏ badge trạng thái trùng và khối Quản lý dự án ở tab Tổng quan, card Phân công ở Tổng quan thành bản tóm tắt chỉ-đọc dẫn sang tab Thành viên (nơi thao tác duy nhất).

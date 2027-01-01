@@ -221,6 +221,17 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
           />
         }
         activeFilterCount={params.systemRole ? 1 : 0}
+        activeFilterChips={
+          params.systemRole
+            ? [
+                {
+                  key: 'systemRole',
+                  label: SYSTEM_ROLE_LABELS[params.systemRole],
+                  onRemove: () => onParamsChange({ ...params, systemRole: undefined, page: 1 }),
+                },
+              ]
+            : []
+        }
         onResetFilters={() => onParamsChange({ ...params, systemRole: undefined, page: 1 })}
       >
         <Select

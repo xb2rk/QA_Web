@@ -46,7 +46,9 @@ export function MemberProfileDialog({ user, onOpenChange }: MemberProfileDialogP
       <DialogContent className="max-h-[85vh] overflow-y-auto p-5 sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Hồ sơ thành viên</DialogTitle>
-          <DialogDescription>Thông tin hiển thị trong phạm vi bạn được phép xem.</DialogDescription>
+          <DialogDescription className="sr-only">
+            Hồ sơ thành viên và các dự án chung với người xem.
+          </DialogDescription>
         </DialogHeader>
 
         {query.isPending && user ? (

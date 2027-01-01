@@ -80,11 +80,9 @@ export const sessionQueryOptions = queryOptions({
   queryKey: sessionQueryKey,
   queryFn: fetchSession,
   retry: false,
-  // Phiên ngắn hơn mặc định toàn cục: thay đổi quyền do người khác thực hiện
-  // phản ánh lên UI ở lần điều hướng/quay lại cửa sổ kế tiếp. API luôn kiểm tra
-  // lại từ DB nên đây chỉ là độ tươi của giao diện.
-  staleTime: 5_000,
-  refetchOnWindowFocus: true,
+  // Dùng mặc định toàn cục (stale 30s, không refetch khi focus cửa sổ) để alt-tab
+  // không gây cảm giác tải lại trang. Mutation đổi quyền của chính người dùng
+  // tự invalidate query này; API luôn kiểm tra lại quyền từ DB mỗi request.
 });
 
 export const authConfigQueryOptions = queryOptions({

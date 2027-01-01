@@ -947,6 +947,7 @@ export class ProjectsService {
       pic,
       qaPrimary,
       qaSecondary,
+      createdAt: project.createdAt.toISOString(),
       updatedAt: project.updatedAt.toISOString(),
     };
   }

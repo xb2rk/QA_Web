@@ -66,7 +66,6 @@ export function ProfilePageContent({ me, onEditName }: ProfilePageContentProps) 
           <CardHeader className="flex-row items-start justify-between gap-3 space-y-0">
             <div>
               <CardTitle>Tài khoản</CardTitle>
-              <CardDescription>Đăng nhập bằng Google Workspace @garena.vn</CardDescription>
             </div>
             {onEditName ? (
               <Button variant="outline" size="sm" onClick={onEditName}>
@@ -93,10 +92,6 @@ export function ProfilePageContent({ me, onEditName }: ProfilePageContentProps) 
                 <UserStatusBadge status={me.user.status} />
               </div>
             </div>
-            <p className="text-xs text-muted">
-              Chỉ đổi được tên hiển thị. Email đăng nhập Google, vai trò và trạng thái tài khoản do
-              Quản trị viên quản lý.
-            </p>
 
             <Separator />
 

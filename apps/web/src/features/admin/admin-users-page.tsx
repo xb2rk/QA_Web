@@ -239,6 +239,26 @@ export function AdminUsersPage({
           />
         }
         activeFilterCount={(params.status ? 1 : 0) + (params.systemRole ? 1 : 0)}
+        activeFilterChips={[
+          ...(params.status
+            ? [
+                {
+                  key: 'status',
+                  label: params.status === 'active' ? 'Đang hoạt động' : 'Đã khóa',
+                  onRemove: () => onParamsChange({ ...params, status: undefined, page: 1 }),
+                },
+              ]
+            : []),
+          ...(params.systemRole
+            ? [
+                {
+                  key: 'systemRole',
+                  label: SYSTEM_ROLE_LABELS[params.systemRole],
+                  onRemove: () => onParamsChange({ ...params, systemRole: undefined, page: 1 }),
+                },
+              ]
+            : []),
+        ]}
         onResetFilters={() =>
           onParamsChange({ ...params, status: undefined, systemRole: undefined, page: 1 })
         }

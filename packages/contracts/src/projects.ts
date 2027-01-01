@@ -68,6 +68,7 @@ export const projectSummarySchema = z.object({
   pic: projectManagerSummarySchema.nullable(),
   qaPrimary: projectManagerSummarySchema.nullable(),
   qaSecondary: projectManagerSummarySchema.nullable(),
+  createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });
 export type ProjectSummary = z.infer<typeof projectSummarySchema>;

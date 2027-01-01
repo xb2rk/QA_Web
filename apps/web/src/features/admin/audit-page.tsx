@@ -160,6 +160,52 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
           (params.targetType ? 1 : 0) +
           (params.from || params.to ? 1 : 0)
         }
+        activeFilterChips={[
+          ...(params.actorUserId
+            ? [
+                {
+                  key: 'actor',
+                  label:
+                    (actorsQuery.data?.items ?? []).find((user) => user.id === params.actorUserId)
+                      ?.displayName ?? 'Người thực hiện đã chọn',
+                  onRemove: () => onParamsChange({ ...params, actorUserId: undefined, page: 1 }),
+                },
+              ]
+            : []),
+          ...(params.action
+            ? [
+                {
+                  key: 'action',
+                  label: ACTION_LABELS[params.action] ?? params.action,
+                  onRemove: () => onParamsChange({ ...params, action: undefined, page: 1 }),
+                },
+              ]
+            : []),
+          ...(params.targetType
+            ? [
+                {
+                  key: 'targetType',
+                  label: TARGET_TYPE_LABELS[params.targetType] ?? params.targetType,
+                  onRemove: () => onParamsChange({ ...params, targetType: undefined, page: 1 }),
+                },
+              ]
+            : []),
+          ...(params.from || params.to
+            ? [
+                {
+                  key: 'period',
+                  label: [
+                    params.from ? `Từ ${formatDateTime(params.from)}` : null,
+                    params.to ? `Đến ${formatDateTime(params.to)}` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · '),
+                  onRemove: () =>
+                    onParamsChange({ ...params, from: undefined, to: undefined, page: 1 }),
+                },
+              ]
+            : []),
+        ]}
         onResetFilters={() =>
           onParamsChange({
             ...params,

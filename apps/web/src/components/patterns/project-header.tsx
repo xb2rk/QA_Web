@@ -1,14 +1,8 @@
-import type {
-  ProjectDto,
-  ProjectManagerSummary,
-  ProjectQaPositions,
-  ProjectStatus,
-} from '@aether/contracts';
+import type { ProjectDto, ProjectStatus } from '@aether/contracts';
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft, FolderKanban } from 'lucide-react';
 import * as React from 'react';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { cn, getInitials } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { ProjectStatusBadge } from './status-badge';
 
 export type ProjectTab = 'overview' | 'requests' | 'links' | 'team';
@@ -18,8 +12,6 @@ export interface ProjectHeaderProject {
   code: string;
   name: string;
   status: ProjectStatus;
-  pic: ProjectManagerSummary | null;
-  qaPositions: ProjectQaPositions;
 }
 
 export interface ProjectHeaderProps {
@@ -40,44 +32,6 @@ function tabPath(projectId: string, tab: ProjectTab): string {
   return `/projects/${projectId}/${tab}`;
 }
 
-function AssignmentChip({
-  label,
-  person,
-  className,
-}: {
-  label: string;
-  person: ProjectManagerSummary | null;
-  className?: string;
-}) {
-  return (
-    <span
-      className={cn(
-        'inline-flex min-w-0 items-center gap-2 rounded-full border border-line bg-soft py-1 pr-3 pl-1.5',
-        className,
-      )}
-    >
-      <span className="text-xs font-medium text-muted">{label}</span>
-      {person ? (
-        <>
-          <Avatar className="size-5">
-            <AvatarFallback className="text-[10px]">
-              {getInitials(person.displayName)}
-            </AvatarFallback>
-          </Avatar>
-          <span className="max-w-44 truncate text-[13px] font-medium text-ink">
-            {person.displayName}
-            {person.title ? (
-              <span className="font-normal text-muted"> · {person.title}</span>
-            ) : null}
-          </span>
-        </>
-      ) : (
-        <span className="text-[13px] text-subtle">Chưa gán</span>
-      )}
-    </span>
-  );
-}
-
 export function ProjectHeader({ project, activeTab, actions }: ProjectHeaderProps) {
   return (
     <header data-slot="project-header" className="space-y-4">
@@ -91,28 +45,17 @@ export function ProjectHeader({ project, activeTab, actions }: ProjectHeaderProp
       </Link>
 
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 space-y-2">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-panel bg-brand-tint text-brand">
-              <FolderKanban className="size-5" aria-hidden="true" />
-            </span>
-            <h1 className="truncate text-2xl font-semibold tracking-tight text-ink">
-              {project.name}
-            </h1>
-            <span className="rounded-control bg-soft px-2 py-0.5 text-xs font-semibold tracking-wide text-muted">
-              {project.code}
-            </span>
-            <ProjectStatusBadge status={project.status} />
-          </div>
-          <p className="text-sm text-muted sm:hidden">
-            PIC: {project.pic ? project.pic.displayName : 'Chưa gán'} · QA chính:{' '}
-            {project.qaPositions.primary ? project.qaPositions.primary.displayName : 'Chưa gán'}
-          </p>
-          <div className="hidden flex-wrap items-center gap-2 sm:flex" aria-label="Phân công dự án">
-            <AssignmentChip label="PIC" person={project.pic} />
-            <AssignmentChip label="QA chính" person={project.qaPositions.primary} />
-            <AssignmentChip label="QA phụ" person={project.qaPositions.secondary} />
-          </div>
+        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-panel bg-brand-tint text-brand">
+            <FolderKanban className="size-5" aria-hidden="true" />
+          </span>
+          <h1 className="text-2xl font-semibold tracking-tight break-words text-ink">
+            {project.name}
+          </h1>
+          <span className="rounded-control bg-soft px-2 py-0.5 text-xs font-semibold tracking-wide text-muted">
+            {project.code}
+          </span>
+          {project.status === 'archived' ? <ProjectStatusBadge status={project.status} /> : null}
         </div>
 
         {actions ? (
@@ -153,7 +96,5 @@ export function toProjectHeaderProject(project: ProjectDto): ProjectHeaderProjec
     code: project.code,
     name: project.name,
     status: project.status,
-    pic: project.pic,
-    qaPositions: project.qaPositions,
   };
 }

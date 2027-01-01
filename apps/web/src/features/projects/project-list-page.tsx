@@ -36,7 +36,7 @@ import { SearchInput } from '@/components/patterns/search-input';
 import { ProjectStatusBadge } from '@/components/patterns/status-badge';
 import { hasPermission } from '@/lib/auth/permissions';
 import { ApiRequestError, sessionQueryKey, useSession } from '@/lib/auth/session';
-import { formatDateTime, getInitials } from '@/lib/utils';
+import { formatDate, getInitials } from '@/lib/utils';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   archiveProject,
@@ -145,6 +145,17 @@ export function ProjectListPage({
           />
         }
         activeFilterCount={params.includeArchived ? 1 : 0}
+        activeFilterChips={
+          params.includeArchived
+            ? [
+                {
+                  key: 'archived',
+                  label: 'Kèm đã lưu trữ',
+                  onRemove: () => onParamsChange({ ...params, includeArchived: false, page: 1 }),
+                },
+              ]
+            : []
+        }
         onResetFilters={() => onParamsChange({ ...params, includeArchived: false, page: 1 })}
       >
         {showArchivedFilter ? (
@@ -203,14 +214,20 @@ export function ProjectListPage({
             {query.data.items.map((project) => (
               <li
                 key={project.id}
-                className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-5 transition-colors hover:border-brand/40 hover:shadow-panel"
+                className="relative flex flex-col gap-4 rounded-panel border border-line bg-surface p-5 transition-colors hover:border-brand/40 hover:shadow-panel"
               >
-                <div className="flex items-center gap-2">
+                <Link
+                  to="/projects/$projectId"
+                  params={{ projectId: project.id }}
+                  aria-label={`Mở dự án ${project.name}`}
+                  className="absolute inset-0 z-0 rounded-panel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+                />
+                <div className="pointer-events-none flex items-center gap-2">
                   <span className="rounded-control bg-soft px-2 py-1 text-xs font-semibold tracking-wide text-brand">
                     {project.code}
                   </span>
                   <ProjectStatusBadge status={project.status} />
-                  <span className="ml-auto">
+                  <span className="pointer-events-auto relative z-10 ml-auto">
                     {canArchiveGlobally ? (
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -267,17 +284,11 @@ export function ProjectListPage({
                   </span>
                 </div>
 
-                <Link
-                  to="/projects/$projectId"
-                  params={{ projectId: project.id }}
-                  className="rounded-control focus-visible:outline-2 focus-visible:outline-brand"
-                >
-                  <span className="block text-lg font-semibold break-words text-ink">
-                    {project.name}
-                  </span>
-                </Link>
+                <span className="pointer-events-none block text-lg font-semibold break-words text-ink">
+                  {project.name}
+                </span>
 
-                <div className="space-y-2">
+                <div className="pointer-events-none space-y-2">
                   {[
                     { label: 'PIC', person: project.pic },
                     { label: 'QA chính', person: project.qaPrimary },
@@ -311,12 +322,12 @@ export function ProjectListPage({
                   ))}
                 </div>
 
-                <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3 text-xs text-muted">
+                <div className="pointer-events-none mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3 text-xs text-muted">
                   <span className="flex items-center gap-1.5">
                     <Users className="size-4" aria-hidden="true" />
                     {project.memberCount} thành viên
                   </span>
-                  <span>Cập nhật {formatDateTime(project.updatedAt)}</span>
+                  <span>Bắt đầu {formatDate(project.createdAt)}</span>
                 </div>
               </li>
             ))}
