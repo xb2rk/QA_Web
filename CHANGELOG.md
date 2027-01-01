@@ -8,6 +8,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 - **Compose/migrate**: healthcheck MySQL chuyển từ socket (`-h localhost`) sang TCP (`-h 127.0.0.1 -P 3306`) kèm `start_period: 30s` — trước đây healthcheck xanh giả nhờ trả lời được từ temporary server lúc init trong khi server thật chưa listen ở 3306, khiến service `migrate` chết `ECONNREFUSED` dù đã qua lỗi `caching_sha2_password`. `migrateDatabase` nay retry tối đa 30 lần (giãn 2 giây) chỉ với lỗi kết nối tạm thời (`ECONNREFUSED`/`ENOTFOUND`/`ETIMEDOUT`/… kể cả khi nằm trong `cause` của Drizzle), lỗi auth/SQL vẫn throw ngay; kèm unit test cho classifier trong `packages/db/src/migrate.test.ts`. Đã kiểm chứng end-to-end: tắt mysqld local, chạy `packages/db/dist/cli-migrate.js` tự retry tới khi DB lên và hoàn tất migration.
 
+### Added — Increment 2C: API dự án/thành viên (2027-01-01)
+
+- **Module projects** (`routes/service/queries`): vòng đời dự án (tạo kèm mã tự sinh khi bỏ trống, sửa kèm `expectedRevision`, lưu trữ/khôi phục), link dự án (chỉ http/https, xóa mềm, sắp xếp), thành viên (thêm bằng email, đổi vai trò, gỡ mềm kèm thu hồi grant, kích hoạt lại không hồi sinh grant) và cấp/thu hồi `schedule:read` qua `PUT .../grants`.
+- **Phân quyền đúng thứ tự đặc tả**: endpoint toàn cục kiểm `can()` trước khi tải bản ghi (403); endpoint theo dự án tải dự án + kiểm `project:read` trước (404 ngoài phạm vi) rồi capability riêng (403); ghi vào dự án đã lưu trữ trả 409 `PROJECT_ARCHIVED`.
+- **Đồng thời**: transaction khóa dòng project serialize mọi thay đổi membership; chặn gỡ/hạ quản lý dự án cuối cùng (Admin hệ thống được miễn theo ma trận); sửa dự án kiểm revision nguyên tử. Mọi mutation ghi audit trong cùng transaction.
+- **OpenAPI**: sinh lại client gồm 9 path `/projects*`; `@aether/api` khai báo thêm dependency workspace `@aether/domain`.
+- **Tests**: integration cho CRUD/phạm vi/revision/archive/link/thành viên/grant, chặn quản lý cuối kể cả hai quản lý gỡ nhau đồng thời, và kiểm tra audit (chạy MySQL thật ở CI). Đã smoke trực tiếp trên API dev: tạo dự án, thêm manager, tạo link, chặn URL xấu, cấp grant, sửa theo revision, archive.
+
 ### Added — Increment 2B: dữ liệu dự án/thành viên + `/me` thật (2027-01-01)
 
 - **Database**: migration `0001_certain_zarek` tạo `projects`, `project_links`, `project_members`, `project_member_grants` (unique mã dự án/cặp thành viên/grant, khóa ngoại trong cùng module, `user_id` tham chiếu mềm sang module identity). Đã áp vào DB dev local bằng `pnpm db:migrate`.

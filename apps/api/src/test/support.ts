@@ -152,3 +152,18 @@ export function getCookieValue(headers: Record<string, unknown>, name: string): 
 export function getCookieLine(headers: Record<string, unknown>, name: string): string | undefined {
   return getSetCookies(headers).find((cookie) => cookie.startsWith(`${name}=`));
 }
+
+export async function devLogin(app: FastifyInstance, email: string): Promise<string> {
+  const response = await app.inject({
+    method: 'POST',
+    url: '/api/v1/debug/auth/login',
+    payload: { email },
+    headers: { origin: 'http://localhost:3000' },
+  });
+  if (response.statusCode !== 200) {
+    throw new Error(`devLogin failed (${response.statusCode}): ${response.body}`);
+  }
+  const token = getCookieValue(response.headers, 'qa_session');
+  if (!token) throw new Error('devLogin did not return a session cookie');
+  return token;
+}

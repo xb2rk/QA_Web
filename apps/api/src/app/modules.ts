@@ -9,7 +9,11 @@ import {
   registerIdentityRoutes,
   type IdentityProvider,
 } from '../modules/identity/index.js';
-import { loadAccessibleProjects } from '../modules/projects/index.js';
+import {
+  loadAccessibleProjects,
+  ProjectsService,
+  registerProjectsRoutes,
+} from '../modules/projects/index.js';
 
 export interface ApiModuleDeps {
   env: ApiEnv;
@@ -35,6 +39,10 @@ export function registerApiModules(app: FastifyInstance, deps: ApiModuleDeps): v
     env: deps.env,
     service: identityService,
     rateLimiter,
+  });
+  registerProjectsRoutes(app, {
+    identityService,
+    service: new ProjectsService(deps.db, deps.now),
   });
   registerAccessRoutes(app, {
     identityService,

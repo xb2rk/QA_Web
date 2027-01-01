@@ -174,6 +174,1885 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/projects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List projects visible to the current user */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    search?: string;
+                    includeArchived?: "true" | "false";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                id: string;
+                                code: string;
+                                name: string;
+                                /** @enum {string} */
+                                status: "active" | "archived";
+                                memberCount: number;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            }[];
+                            page: number;
+                            pageSize: number;
+                            total: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Create a project (Admin only) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        code?: string;
+                        description?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            code: string;
+                            name: string;
+                            description: string | null;
+                            /** @enum {string} */
+                            status: "active" | "archived";
+                            revision: number;
+                            memberCount: number;
+                            managers: {
+                                userId: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            }[];
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/projects/{projectId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a project visible to the current user */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            code: string;
+                            name: string;
+                            description: string | null;
+                            /** @enum {string} */
+                            status: "active" | "archived";
+                            revision: number;
+                            memberCount: number;
+                            managers: {
+                                userId: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            }[];
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update project information */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name?: string;
+                        description?: string | null;
+                        expectedRevision: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            code: string;
+                            name: string;
+                            description: string | null;
+                            /** @enum {string} */
+                            status: "active" | "archived";
+                            revision: number;
+                            memberCount: number;
+                            managers: {
+                                userId: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            }[];
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/projects/{projectId}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Archive a project (Admin only) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            code: string;
+                            name: string;
+                            description: string | null;
+                            /** @enum {string} */
+                            status: "active" | "archived";
+                            revision: number;
+                            memberCount: number;
+                            managers: {
+                                userId: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            }[];
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/projects/{projectId}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore an archived project (Admin only) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            code: string;
+                            name: string;
+                            description: string | null;
+                            /** @enum {string} */
+                            status: "active" | "archived";
+                            revision: number;
+                            memberCount: number;
+                            managers: {
+                                userId: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            }[];
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/projects/{projectId}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List project links */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    search?: string;
+                };
+                header?: never;
+                path: {
+                    projectId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                id: string;
+                                projectId: string;
+                                title: string;
+                                url: string;
+                                sortOrder: number;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            }[];
+                            page: number;
+                            pageSize: number;
+                            total: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Add a project link */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        title: string;
+                        url: string;
+                        sortOrder?: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            projectId: string;
+                            title: string;
+                            url: string;
+                            sortOrder: number;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/projects/{projectId}/links/{linkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a project link (soft) */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                    linkId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": null;
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /** Update a project link */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                    linkId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        title?: string;
+                        url?: string;
+                        sortOrder?: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            projectId: string;
+                            title: string;
+                            url: string;
+                            sortOrder: number;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/projects/{projectId}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List project members */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    search?: string;
+                };
+                header?: never;
+                path: {
+                    projectId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                userId: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                                /** @enum {string} */
+                                systemRole: "admin" | "qa" | "member";
+                                /** @enum {string} */
+                                userStatus: "active" | "locked";
+                                /** @enum {string} */
+                                role: "manager" | "member" | "viewer";
+                                grants: "schedule:read"[];
+                                /** Format: date-time */
+                                joinedAt: string;
+                            }[];
+                            page: number;
+                            pageSize: number;
+                            total: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Add a user to the project by email */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        email: string;
+                        /** @enum {string} */
+                        role: "manager" | "member" | "viewer";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            userId: string;
+                            /** Format: email */
+                            email: string;
+                            displayName: string;
+                            /** @enum {string} */
+                            systemRole: "admin" | "qa" | "member";
+                            /** @enum {string} */
+                            userStatus: "active" | "locked";
+                            /** @enum {string} */
+                            role: "manager" | "member" | "viewer";
+                            grants: "schedule:read"[];
+                            /** Format: date-time */
+                            joinedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/projects/{projectId}/members/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove a user from the project */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                    userId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": null;
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /** Change a project member role */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                    userId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        role: "manager" | "member" | "viewer";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            userId: string;
+                            /** Format: email */
+                            email: string;
+                            displayName: string;
+                            /** @enum {string} */
+                            systemRole: "admin" | "qa" | "member";
+                            /** @enum {string} */
+                            userStatus: "active" | "locked";
+                            /** @enum {string} */
+                            role: "manager" | "member" | "viewer";
+                            grants: "schedule:read"[];
+                            /** Format: date-time */
+                            joinedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/projects/{projectId}/members/{userId}/grants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Grant or revoke a project member grant */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    projectId: string;
+                    userId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        capability: "schedule:read";
+                        enabled: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            userId: string;
+                            /** Format: email */
+                            email: string;
+                            displayName: string;
+                            /** @enum {string} */
+                            systemRole: "admin" | "qa" | "member";
+                            /** @enum {string} */
+                            userStatus: "active" | "locked";
+                            /** @enum {string} */
+                            role: "manager" | "member" | "viewer";
+                            grants: "schedule:read"[];
+                            /** Format: date-time */
+                            joinedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me": {
         parameters: {
             query?: never;

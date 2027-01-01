@@ -11,12 +11,7 @@ import {
 import { projectMemberGrants, projectMembers, projects, systemRoles, users } from '@aether/db';
 import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it } from 'vitest';
-import {
-  createTestApp,
-  getCookieValue,
-  hasTestDb,
-  type TestAppContext,
-} from '../../test/support.js';
+import { createTestApp, devLogin, hasTestDb, type TestAppContext } from '../../test/support.js';
 
 const APP_ORIGIN = 'http://localhost:3000';
 
@@ -41,19 +36,6 @@ describe('access registry and contracts', () => {
     }
   });
 });
-
-async function devLogin(app: TestAppContext['app'], email: string): Promise<string> {
-  const response = await app.inject({
-    method: 'POST',
-    url: '/api/v1/debug/auth/login',
-    payload: { email },
-    headers: { origin: APP_ORIGIN },
-  });
-  expect(response.statusCode).toBe(200);
-  const session = getCookieValue(response.headers, 'qa_session');
-  expect(session).toBeTruthy();
-  return session ?? '';
-}
 
 describe.skipIf(!hasTestDb)('access /me integration', () => {
   let ctx: TestAppContext | null = null;

@@ -16,6 +16,7 @@
     "@aether/config": "workspace:*",
     "@aether/contracts": "workspace:*",
     "@aether/db": "workspace:*",
+    "@aether/domain": "workspace:*",
     "@fastify/cookie": "catalog:",
     "@fastify/helmet": "catalog:",
     "@fastify/static": "catalog:",

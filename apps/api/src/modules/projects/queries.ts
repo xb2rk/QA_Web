@@ -1,5 +1,22 @@
-import { and, asc, eq } from 'drizzle-orm';
-import { projectMemberGrants, projectMembers, projects, type DatabaseExecutor } from '@aether/db';
+import { and, asc, eq, inArray, isNull, like, or } from 'drizzle-orm';
+import {
+  projectLinks,
+  projectMemberGrants,
+  projectMembers,
+  projects,
+  users,
+  type DatabaseExecutor,
+  type NewProject,
+  type NewProjectLink,
+  type NewProjectMember,
+  type Project,
+  type ProjectGrantCapability,
+  type ProjectLink,
+  type ProjectMember,
+  type SystemRole,
+  type User,
+  type UserStatus,
+} from '@aether/db';
 import type { AccessibleProject } from '../access/index.js';
 
 /**
@@ -50,4 +67,455 @@ export async function loadAccessibleProjects(
     role: membership.role,
     grants: grantsByMember.get(membership.memberId) ?? [],
   }));
+}
+
+export interface ProjectListFilter {
+  search?: string | undefined;
+  includeArchived: boolean;
+  page: number;
+  pageSize: number;
+}
+
+export async function findProjectById(
+  db: DatabaseExecutor,
+  projectId: string,
+): Promise<Project | null> {
+  const [project] = await db.select().from(projects).where(eq(projects.id, projectId)).limit(1);
+  return project ?? null;
+}
+
+export async function findProjectByCode(
+  db: DatabaseExecutor,
+  code: string,
+): Promise<Project | null> {
+  const [project] = await db.select().from(projects).where(eq(projects.code, code)).limit(1);
+  return project ?? null;
+}
+
+export async function insertProject(db: DatabaseExecutor, values: NewProject): Promise<void> {
+  await db.insert(projects).values(values);
+}
+
+/**
+ * Danh sách dự án đã lọc phạm vi trước khi đếm/phân trang.
+ * `viewerUserId = null` nghĩa là người xem toàn cục (Admin/QA).
+ */
+export async function listScopedProjects(
+  db: DatabaseExecutor,
+  viewerUserId: string | null,
+  filter: ProjectListFilter,
+): Promise<{ items: Project[]; total: number }> {
+  const projectConditions = [];
+  if (!filter.includeArchived) {
+    projectConditions.push(eq(projects.status, 'active'));
+  }
+  if (filter.search) {
+    const pattern = `%${filter.search}%`;
+    projectConditions.push(or(like(projects.name, pattern), like(projects.code, pattern)));
+  }
+
+  const offset = (filter.page - 1) * filter.pageSize;
+
+  if (viewerUserId === null) {
+    const where = projectConditions.length > 0 ? and(...projectConditions) : undefined;
+    const total = await db.$count(projects, where);
+    const items = await db
+      .select()
+      .from(projects)
+      .where(where)
+      .orderBy(asc(projects.name), asc(projects.id))
+      .limit(filter.pageSize)
+      .offset(offset);
+    return { items, total };
+  }
+
+  const where = and(
+    eq(projectMembers.userId, viewerUserId),
+    eq(projectMembers.status, 'active'),
+    ...projectConditions,
+  );
+  const totalRows = await db
+    .select({ id: projects.id })
+    .from(projectMembers)
+    .innerJoin(projects, eq(projects.id, projectMembers.projectId))
+    .where(where);
+  const rows = await db
+    .select({ project: projects })
+    .from(projectMembers)
+    .innerJoin(projects, eq(projects.id, projectMembers.projectId))
+    .where(where)
+    .orderBy(asc(projects.name), asc(projects.id))
+    .limit(filter.pageSize)
+    .offset(offset);
+
+  return { items: rows.map((row) => row.project), total: totalRows.length };
+}
+
+export async function countActiveMembers(
+  db: DatabaseExecutor,
+  projectIds: readonly string[],
+): Promise<Map<string, number>> {
+  const counts = new Map<string, number>();
+  if (projectIds.length === 0) return counts;
+  const rows = await db
+    .select({ projectId: projectMembers.projectId })
+    .from(projectMembers)
+    .where(
+      and(inArray(projectMembers.projectId, [...projectIds]), eq(projectMembers.status, 'active')),
+    );
+  for (const row of rows) {
+    counts.set(row.projectId, (counts.get(row.projectId) ?? 0) + 1);
+  }
+  return counts;
+}
+
+export async function countActiveManagers(
+  db: DatabaseExecutor,
+  projectId: string,
+): Promise<number> {
+  const rows = await db
+    .select({ id: projectMembers.id })
+    .from(projectMembers)
+    .where(
+      and(
+        eq(projectMembers.projectId, projectId),
+        eq(projectMembers.status, 'active'),
+        eq(projectMembers.role, 'manager'),
+      ),
+    );
+  return rows.length;
+}
+
+export async function listProjectManagers(
+  db: DatabaseExecutor,
+  projectId: string,
+): Promise<{ userId: string; email: string; displayName: string }[]> {
+  return db
+    .select({ userId: users.id, email: users.email, displayName: users.displayName })
+    .from(projectMembers)
+    .innerJoin(users, eq(users.id, projectMembers.userId))
+    .where(
+      and(
+        eq(projectMembers.projectId, projectId),
+        eq(projectMembers.status, 'active'),
+        eq(projectMembers.role, 'manager'),
+      ),
+    )
+    .orderBy(asc(users.displayName));
+}
+
+export async function updateProjectFields(
+  db: DatabaseExecutor,
+  projectId: string,
+  values: { name: string; description: string | null; expectedRevision: number; now: Date },
+): Promise<boolean> {
+  const result = await db
+    .update(projects)
+    .set({
+      name: values.name,
+      description: values.description,
+      revision: values.expectedRevision + 1,
+      updatedAt: values.now,
+    })
+    .where(and(eq(projects.id, projectId), eq(projects.revision, values.expectedRevision)));
+  return result[0].affectedRows === 1;
+}
+
+export async function updateProjectStatus(
+  db: DatabaseExecutor,
+  projectId: string,
+  values: {
+    status: Project['status'];
+    archivedAt: Date | null;
+    revision: number;
+    now: Date;
+  },
+): Promise<void> {
+  await db
+    .update(projects)
+    .set({
+      status: values.status,
+      archivedAt: values.archivedAt,
+      revision: values.revision,
+      updatedAt: values.now,
+    })
+    .where(eq(projects.id, projectId));
+}
+
+/** Khóa dòng project trong transaction để serialize thay đổi membership. */
+export async function lockProjectRow(
+  db: DatabaseExecutor,
+  projectId: string,
+): Promise<Project | null> {
+  const [project] = await db
+    .select()
+    .from(projects)
+    .where(eq(projects.id, projectId))
+    .for('update')
+    .limit(1);
+  return project ?? null;
+}
+
+export async function listLinks(
+  db: DatabaseExecutor,
+  projectId: string,
+  filter: { page: number; pageSize: number },
+): Promise<{ items: ProjectLink[]; total: number }> {
+  const where = and(eq(projectLinks.projectId, projectId), isNull(projectLinks.deletedAt));
+  const total = await db.$count(projectLinks, where);
+  const items = await db
+    .select()
+    .from(projectLinks)
+    .where(where)
+    .orderBy(asc(projectLinks.sortOrder), asc(projectLinks.createdAt))
+    .limit(filter.pageSize)
+    .offset((filter.page - 1) * filter.pageSize);
+  return { items, total };
+}
+
+export async function findLink(
+  db: DatabaseExecutor,
+  projectId: string,
+  linkId: string,
+): Promise<ProjectLink | null> {
+  const [link] = await db
+    .select()
+    .from(projectLinks)
+    .where(
+      and(
+        eq(projectLinks.id, linkId),
+        eq(projectLinks.projectId, projectId),
+        isNull(projectLinks.deletedAt),
+      ),
+    )
+    .limit(1);
+  return link ?? null;
+}
+
+export async function insertLink(db: DatabaseExecutor, values: NewProjectLink): Promise<void> {
+  await db.insert(projectLinks).values(values);
+}
+
+export async function updateLink(
+  db: DatabaseExecutor,
+  linkId: string,
+  values: {
+    title?: string | undefined;
+    url?: string | undefined;
+    sortOrder?: number | undefined;
+    now: Date;
+  },
+): Promise<void> {
+  const { now, ...fields } = values;
+  await db
+    .update(projectLinks)
+    .set({ ...fields, updatedAt: now })
+    .where(eq(projectLinks.id, linkId));
+}
+
+export async function softDeleteLink(
+  db: DatabaseExecutor,
+  linkId: string,
+  now: Date,
+): Promise<void> {
+  await db
+    .update(projectLinks)
+    .set({ deletedAt: now, updatedAt: now })
+    .where(eq(projectLinks.id, linkId));
+}
+
+export interface MemberWithUser {
+  member: ProjectMember;
+  userId: string;
+  email: string;
+  displayName: string;
+  systemRole: SystemRole;
+  userStatus: UserStatus;
+}
+
+export async function findMembership(
+  db: DatabaseExecutor,
+  projectId: string,
+  userId: string,
+): Promise<ProjectMember | null> {
+  const [member] = await db
+    .select()
+    .from(projectMembers)
+    .where(and(eq(projectMembers.projectId, projectId), eq(projectMembers.userId, userId)))
+    .limit(1);
+  return member ?? null;
+}
+
+export async function findMemberWithUser(
+  db: DatabaseExecutor,
+  projectId: string,
+  userId: string,
+): Promise<MemberWithUser | null> {
+  const [row] = await db
+    .select({
+      member: projectMembers,
+      userId: users.id,
+      email: users.email,
+      displayName: users.displayName,
+      systemRole: users.systemRole,
+      userStatus: users.status,
+    })
+    .from(projectMembers)
+    .innerJoin(users, eq(users.id, projectMembers.userId))
+    .where(and(eq(projectMembers.projectId, projectId), eq(projectMembers.userId, userId)))
+    .limit(1);
+  return row ?? null;
+}
+
+export async function findUserByEmail(db: DatabaseExecutor, email: string): Promise<User | null> {
+  const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
+  return user ?? null;
+}
+
+export async function listMembers(
+  db: DatabaseExecutor,
+  projectId: string,
+  filter: { search?: string | undefined; page: number; pageSize: number },
+): Promise<{ items: MemberWithUser[]; total: number }> {
+  const searchCondition = filter.search
+    ? or(like(users.displayName, `%${filter.search}%`), like(users.email, `%${filter.search}%`))
+    : undefined;
+  const where = and(
+    eq(projectMembers.projectId, projectId),
+    eq(projectMembers.status, 'active'),
+    searchCondition,
+  );
+
+  const totalRows = await db
+    .select({ id: projectMembers.id })
+    .from(projectMembers)
+    .innerJoin(users, eq(users.id, projectMembers.userId))
+    .where(where);
+  const items = await db
+    .select({
+      member: projectMembers,
+      userId: users.id,
+      email: users.email,
+      displayName: users.displayName,
+      systemRole: users.systemRole,
+      userStatus: users.status,
+    })
+    .from(projectMembers)
+    .innerJoin(users, eq(users.id, projectMembers.userId))
+    .where(where)
+    .orderBy(asc(users.displayName), asc(users.email))
+    .limit(filter.pageSize)
+    .offset((filter.page - 1) * filter.pageSize);
+
+  return { items, total: totalRows.length };
+}
+
+export async function listGrantsForMembers(
+  db: DatabaseExecutor,
+  memberIds: readonly string[],
+): Promise<Map<string, ProjectGrantCapability[]>> {
+  const grants = new Map<string, ProjectGrantCapability[]>();
+  if (memberIds.length === 0) return grants;
+  const rows = await db
+    .select({
+      memberId: projectMemberGrants.memberId,
+      capability: projectMemberGrants.capability,
+    })
+    .from(projectMemberGrants)
+    .where(inArray(projectMemberGrants.memberId, [...memberIds]));
+  for (const row of rows) {
+    const list = grants.get(row.memberId) ?? [];
+    list.push(row.capability);
+    grants.set(row.memberId, list);
+  }
+  return grants;
+}
+
+export async function insertMember(db: DatabaseExecutor, values: NewProjectMember): Promise<void> {
+  await db.insert(projectMembers).values(values);
+}
+
+export async function updateMemberRole(
+  db: DatabaseExecutor,
+  memberId: string,
+  role: ProjectMember['role'],
+  now: Date,
+): Promise<void> {
+  await db
+    .update(projectMembers)
+    .set({ role, updatedAt: now })
+    .where(eq(projectMembers.id, memberId));
+}
+
+export async function reactivateMember(
+  db: DatabaseExecutor,
+  memberId: string,
+  role: ProjectMember['role'],
+  now: Date,
+): Promise<void> {
+  await db
+    .update(projectMembers)
+    .set({ role, status: 'active', updatedAt: now })
+    .where(eq(projectMembers.id, memberId));
+}
+
+export async function deactivateMember(
+  db: DatabaseExecutor,
+  memberId: string,
+  now: Date,
+): Promise<void> {
+  await db
+    .update(projectMembers)
+    .set({ status: 'inactive', updatedAt: now })
+    .where(eq(projectMembers.id, memberId));
+}
+
+export async function findGrant(
+  db: DatabaseExecutor,
+  memberId: string,
+  capability: ProjectGrantCapability,
+): Promise<boolean> {
+  const [row] = await db
+    .select({ id: projectMemberGrants.id })
+    .from(projectMemberGrants)
+    .where(
+      and(
+        eq(projectMemberGrants.memberId, memberId),
+        eq(projectMemberGrants.capability, capability),
+      ),
+    )
+    .limit(1);
+  return row !== undefined;
+}
+
+export async function insertGrant(
+  db: DatabaseExecutor,
+  values: {
+    id: string;
+    memberId: string;
+    capability: ProjectGrantCapability;
+    grantedBy: string;
+    createdAt: Date;
+  },
+): Promise<void> {
+  await db.insert(projectMemberGrants).values(values);
+}
+
+export async function deleteGrant(
+  db: DatabaseExecutor,
+  memberId: string,
+  capability: ProjectGrantCapability,
+): Promise<void> {
+  await db
+    .delete(projectMemberGrants)
+    .where(
+      and(
+        eq(projectMemberGrants.memberId, memberId),
+        eq(projectMemberGrants.capability, capability),
+      ),
+    );
+}
+
+export async function deleteGrantsForMember(db: DatabaseExecutor, memberId: string): Promise<void> {
+  await db.delete(projectMemberGrants).where(eq(projectMemberGrants.memberId, memberId));
 }
