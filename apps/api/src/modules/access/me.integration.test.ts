@@ -8,7 +8,8 @@ import {
   projectRoleSchema,
   systemRoleSchema,
 } from '@aether/contracts';
-import { systemRoles } from '@aether/db';
+import { projectMemberGrants, projectMembers, projects, systemRoles, users } from '@aether/db';
+import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   createTestApp,
@@ -148,6 +149,76 @@ describe.skipIf(!hasTestDb)('access /me integration', () => {
 
     expect(response.statusCode).toBe(200);
     expect(meResponseSchema.parse(response.json()).user.email).toBe('admin@garena.vn');
+  });
+
+  it('returns project memberships with code, status, and grants in /me', async () => {
+    const { app, connection } = await useApp();
+
+    const [admin] = await connection.db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.email, 'admin@garena.vn'))
+      .limit(1);
+    const [member] = await connection.db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.email, 'member@garena.vn'))
+      .limit(1);
+    expect(admin).toBeTruthy();
+    expect(member).toBeTruthy();
+
+    const now = new Date();
+    await connection.db.insert(projects).values({
+      id: 'project-me-1',
+      code: 'MEONE',
+      name: 'Dự án ME',
+      description: null,
+      status: 'active',
+      revision: 1,
+      createdBy: admin!.id,
+      archivedAt: null,
+      createdAt: now,
+      updatedAt: now,
+    });
+    await connection.db.insert(projectMembers).values({
+      id: 'member-me-1',
+      projectId: 'project-me-1',
+      userId: member!.id,
+      role: 'member',
+      status: 'active',
+      createdBy: admin!.id,
+      createdAt: now,
+      updatedAt: now,
+    });
+    await connection.db.insert(projectMemberGrants).values({
+      id: 'grant-me-1',
+      memberId: 'member-me-1',
+      capability: 'schedule:read',
+      grantedBy: admin!.id,
+      createdAt: now,
+    });
+
+    const session = await devLogin(app, 'member@garena.vn');
+    const response = await app.inject({
+      method: 'GET',
+      url: '/api/v1/me',
+      cookies: { qa_session: session },
+    });
+
+    expect(response.statusCode).toBe(200);
+    const me = meResponseSchema.parse(response.json());
+    expect(me.projects).toHaveLength(1);
+    expect(me.projects[0]).toMatchObject({
+      id: 'project-me-1',
+      code: 'MEONE',
+      name: 'Dự án ME',
+      status: 'active',
+      role: 'member',
+      grants: ['schedule:read'],
+    });
+    expect(me.projects[0]?.permissions).toEqual(
+      expect.arrayContaining(['project:read', 'request:create', 'schedule:read']),
+    );
   });
 
   it('returns validation, origin, and not-found errors in the standard envelope', async () => {

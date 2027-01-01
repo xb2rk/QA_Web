@@ -12,8 +12,15 @@ const memberUser = {
 describe('AccessService.getMe', () => {
   it('merges workspace capabilities with project roles and grants', async () => {
     const service = new AccessService(async () => [
-      { id: 'p1', name: 'Dự án A', role: 'viewer', grants: ['schedule:read'] },
-      { id: 'p2', name: 'Dự án B', role: 'manager', grants: [] },
+      {
+        id: 'p1',
+        code: 'DA',
+        name: 'Dự án A',
+        status: 'active',
+        role: 'viewer',
+        grants: ['schedule:read'],
+      },
+      { id: 'p2', code: 'DB', name: 'Dự án B', status: 'archived', role: 'manager', grants: [] },
     ]);
 
     const me = await service.getMe(memberUser);
@@ -37,7 +44,9 @@ describe('AccessService.getMe', () => {
     const projectA = me.projects.find((project) => project.id === 'p1');
     expect(projectA).toEqual({
       id: 'p1',
+      code: 'DA',
       name: 'Dự án A',
+      status: 'active',
       role: 'viewer',
       grants: ['schedule:read'],
       permissions: expect.arrayContaining([
@@ -67,7 +76,7 @@ describe('AccessService.getMe', () => {
   });
 
   it('returns only the directory capability for a user without project membership', async () => {
-    const service = new AccessService();
+    const service = new AccessService(async () => []);
     const me = await service.getMe(memberUser);
 
     expect(me.permissions).toEqual(['member:read']);

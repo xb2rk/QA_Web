@@ -330,9 +330,20 @@
                             "type": "string",
                             "minLength": 1
                           },
+                          "code": {
+                            "type": "string",
+                            "minLength": 1
+                          },
                           "name": {
                             "type": "string",
                             "minLength": 1
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "active",
+                              "archived"
+                            ]
                           },
                           "role": {
                             "type": "string",
@@ -381,7 +392,9 @@
                         },
                         "required": [
                           "id",
+                          "code",
                           "name",
+                          "status",
                           "role",
                           "grants",
                           "permissions"

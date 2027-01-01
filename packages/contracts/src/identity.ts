@@ -9,6 +9,9 @@ export type UserStatus = z.infer<typeof userStatusSchema>;
 export const projectRoleSchema = z.enum(['manager', 'member', 'viewer']);
 export type ProjectRole = z.infer<typeof projectRoleSchema>;
 
+export const projectStatusSchema = z.enum(['active', 'archived']);
+export type ProjectStatus = z.infer<typeof projectStatusSchema>;
+
 export const grantCapabilitySchema = z.enum(['schedule:read']);
 export type GrantCapability = z.infer<typeof grantCapabilitySchema>;
 
@@ -46,7 +49,9 @@ export type UserDto = z.infer<typeof userSchema>;
 
 export const projectAccessSchema = z.object({
   id: z.string().min(1),
+  code: z.string().min(1),
   name: z.string().min(1),
+  status: projectStatusSchema,
   role: projectRoleSchema,
   grants: z.array(grantCapabilitySchema),
   permissions: z.array(capabilitySchema),

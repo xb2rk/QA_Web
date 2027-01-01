@@ -8,6 +8,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 - **Compose/migrate**: healthcheck MySQL chuyển từ socket (`-h localhost`) sang TCP (`-h 127.0.0.1 -P 3306`) kèm `start_period: 30s` — trước đây healthcheck xanh giả nhờ trả lời được từ temporary server lúc init trong khi server thật chưa listen ở 3306, khiến service `migrate` chết `ECONNREFUSED` dù đã qua lỗi `caching_sha2_password`. `migrateDatabase` nay retry tối đa 30 lần (giãn 2 giây) chỉ với lỗi kết nối tạm thời (`ECONNREFUSED`/`ENOTFOUND`/`ETIMEDOUT`/… kể cả khi nằm trong `cause` của Drizzle), lỗi auth/SQL vẫn throw ngay; kèm unit test cho classifier trong `packages/db/src/migrate.test.ts`. Đã kiểm chứng end-to-end: tắt mysqld local, chạy `packages/db/dist/cli-migrate.js` tự retry tới khi DB lên và hoàn tất migration.
 
+### Added — Increment 2B: dữ liệu dự án/thành viên + `/me` thật (2027-01-01)
+
+- **Database**: migration `0001_certain_zarek` tạo `projects`, `project_links`, `project_members`, `project_member_grants` (unique mã dự án/cặp thành viên/grant, khóa ngoại trong cùng module, `user_id` tham chiếu mềm sang module identity). Đã áp vào DB dev local bằng `pnpm db:migrate`.
+- **Contracts**: thêm `projects.ts` (DTO + request schema cho dự án/link/thành viên/grant; mã dự án chuẩn hoá 2–16 ký tự, URL link chỉ http/https) và `users.ts` (admin user/provision/cập nhật/danh bạ); `/me` thêm `code` + `status` cho từng dự án.
+- **Domain**: `generateProjectCode`/`resolveUniqueProjectCode` thuần trong `@aether/domain` kèm unit test (bỏ dấu, chữ đầu các từ, hậu tố số khi trùng).
+- **API**: module `projects/queries.ts` tải memberships thật cho `/me` qua composition root; `AccessService` bỏ loader rỗng mặc định (bắt buộc truyền loader). `/me` trả dự án kèm mã/trạng thái/grant và quyền theo dự án, gồm cả dự án đã lưu trữ để hiển thị chỉ-đọc.
+- **Tests**: unit test sinh mã + contracts (mã dự án, URL, phân trang); integration test `/me` với membership + grant và ràng buộc unique ở DB (chạy trên MySQL thật ở CI).
+
 ### Changed — Increment 2A: nền cho Phase 2 (2027-01-01)
 
 - **Contracts**: thêm `common.ts` (pagination dùng chung `page`/`pageSize`/`search` và hàm sinh list response `{items,page,pageSize,total}`), `audit.ts` (registry 17 audit action của Phase 2) và 9 mã lỗi mới (`FORBIDDEN`, `PROJECT_CODE_EXISTS`, `PROJECT_ARCHIVED`, `PROJECT_NOT_ARCHIVED`, `PROJECT_REVISION_CONFLICT`, `LAST_MANAGER_REQUIRED`, `LAST_ADMIN_REQUIRED`, `MEMBER_ALREADY_EXISTS`, `USER_NOT_ACTIVE`) kèm thông điệp tiếng Việt; OpenAPI/client sinh lại chỉ khác ở enum mã lỗi mở rộng.

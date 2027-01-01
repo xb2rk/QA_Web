@@ -5,22 +5,22 @@ import {
   type ProjectGrant,
   type ProjectRole,
 } from '@aether/access';
-import type { MeResponse } from '@aether/contracts';
+import type { MeResponse, ProjectStatus } from '@aether/contracts';
 import type { AuthUser } from '../identity/index.js';
 
 export interface AccessibleProject {
   id: string;
+  code: string;
   name: string;
+  status: ProjectStatus;
   role: ProjectRole;
   grants: readonly ProjectGrant[];
 }
 
 export type AccessibleProjectLoader = (userId: string) => Promise<AccessibleProject[]>;
 
-const emptyProjectLoader: AccessibleProjectLoader = async () => [];
-
 export class AccessService {
-  constructor(private readonly loadProjects: AccessibleProjectLoader = emptyProjectLoader) {}
+  constructor(private readonly loadProjects: AccessibleProjectLoader) {}
 
   async getMe(user: AuthUser): Promise<MeResponse> {
     const projects = await this.loadProjects(user.id);
@@ -45,7 +45,9 @@ export class AccessService {
       permissions: getActorCapabilities(actor),
       projects: projects.map((project) => ({
         id: project.id,
+        code: project.code,
         name: project.name,
+        status: project.status,
         role: project.role,
         grants: [...project.grants],
         permissions: getProjectCapabilities(actor, project.id),

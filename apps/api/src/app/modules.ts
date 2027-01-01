@@ -9,13 +9,14 @@ import {
   registerIdentityRoutes,
   type IdentityProvider,
 } from '../modules/identity/index.js';
+import { loadAccessibleProjects } from '../modules/projects/index.js';
 
 export interface ApiModuleDeps {
   env: ApiEnv;
   db: Database;
   identityProvider: IdentityProvider | null;
   now: () => Date;
-  loadProjects?: ConstructorParameters<typeof AccessService>[0];
+  loadProjects?: ConstructorParameters<typeof AccessService>[0] | undefined;
 }
 
 export function registerApiModules(app: FastifyInstance, deps: ApiModuleDeps): void {
@@ -26,7 +27,9 @@ export function registerApiModules(app: FastifyInstance, deps: ApiModuleDeps): v
     identityProvider: deps.identityProvider,
     now: deps.now,
   });
-  const accessService = new AccessService(deps.loadProjects);
+  const loadProjects =
+    deps.loadProjects ?? ((userId: string) => loadAccessibleProjects(deps.db, userId));
+  const accessService = new AccessService(loadProjects);
 
   registerIdentityRoutes(app, {
     env: deps.env,

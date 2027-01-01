@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
   createDatabase,
   migrateDatabase,
+  projectMembers,
+  projects,
   resetDatabase,
   seedDevDatabase,
   sessions,
@@ -82,6 +84,51 @@ describe.skipIf(!hasTestDb)('database foundation', () => {
         .where(eq(users.email, 'first@garena.vn'));
 
       expect(storedUsers).toHaveLength(1);
+    } finally {
+      await connection.close();
+    }
+  });
+
+  it('enforces project code and project membership uniqueness', async () => {
+    await resetDatabase(testUrl);
+    await migrateDatabase(testUrl);
+    const connection = createDatabase(testUrl);
+
+    try {
+      const now = new Date();
+      const project = {
+        id: 'project-1',
+        code: 'DUP1',
+        name: 'Dự án một',
+        description: null,
+        status: 'active' as const,
+        revision: 1,
+        createdBy: 'user-creator',
+        archivedAt: null,
+        createdAt: now,
+        updatedAt: now,
+      };
+      await connection.db.insert(projects).values(project);
+
+      await expect(
+        connection.db.insert(projects).values({ ...project, id: 'project-2' }),
+      ).rejects.toThrow();
+
+      const member = {
+        id: 'member-1',
+        projectId: 'project-1',
+        userId: 'user-member',
+        role: 'member' as const,
+        status: 'active' as const,
+        createdBy: 'user-creator',
+        createdAt: now,
+        updatedAt: now,
+      };
+      await connection.db.insert(projectMembers).values(member);
+
+      await expect(
+        connection.db.insert(projectMembers).values({ ...member, id: 'member-2' }),
+      ).rejects.toThrow();
     } finally {
       await connection.close();
     }

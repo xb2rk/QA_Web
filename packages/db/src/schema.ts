@@ -2,9 +2,11 @@ import {
   char,
   datetime,
   index,
+  int,
   json,
   mysqlEnum,
   mysqlTable,
+  text,
   uniqueIndex,
   varchar,
 } from 'drizzle-orm/mysql-core';
@@ -111,8 +113,109 @@ export const auditEvents = mysqlTable(
   ],
 );
 
+export const projectStatuses = ['active', 'archived'] as const;
+export type ProjectStatus = (typeof projectStatuses)[number];
+
+export const projectRoles = ['manager', 'member', 'viewer'] as const;
+export type ProjectRole = (typeof projectRoles)[number];
+
+export const projectMemberStatuses = ['active', 'inactive'] as const;
+export type ProjectMemberStatus = (typeof projectMemberStatuses)[number];
+
+export const projectGrantCapabilities = ['schedule:read'] as const;
+export type ProjectGrantCapability = (typeof projectGrantCapabilities)[number];
+
+export const projects = mysqlTable(
+  'projects',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    code: varchar('code', { length: 16 }).notNull(),
+    name: varchar('name', { length: 160 }).notNull(),
+    description: text('description'),
+    status: mysqlEnum('status', projectStatuses).notNull().default('active'),
+    revision: int('revision').notNull().default(1),
+    createdBy: char('created_by', { length: 36 }).notNull(),
+    archivedAt: datetime('archived_at', { mode: 'date', fsp: 3 }),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+    updatedAt: datetime('updated_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('projects_code_unique').on(table.code),
+    index('projects_status_idx').on(table.status),
+  ],
+);
+
+export const projectLinks = mysqlTable(
+  'project_links',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    projectId: char('project_id', { length: 36 })
+      .notNull()
+      .references(() => projects.id),
+    title: varchar('title', { length: 160 }).notNull(),
+    url: varchar('url', { length: 1024 }).notNull(),
+    sortOrder: int('sort_order').notNull().default(0),
+    createdBy: char('created_by', { length: 36 }).notNull(),
+    deletedAt: datetime('deleted_at', { mode: 'date', fsp: 3 }),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+    updatedAt: datetime('updated_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    index('project_links_project_idx').on(table.projectId, table.deletedAt, table.sortOrder),
+  ],
+);
+
+export const projectMembers = mysqlTable(
+  'project_members',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    projectId: char('project_id', { length: 36 })
+      .notNull()
+      .references(() => projects.id),
+    // Tham chiếu mềm sang users (khác module): kiểm tra tồn tại ở service.
+    userId: char('user_id', { length: 36 }).notNull(),
+    role: mysqlEnum('role', projectRoles).notNull(),
+    status: mysqlEnum('status', projectMemberStatuses).notNull().default('active'),
+    createdBy: char('created_by', { length: 36 }).notNull(),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+    updatedAt: datetime('updated_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('project_members_project_user_unique').on(table.projectId, table.userId),
+    index('project_members_user_status_idx').on(table.userId, table.status),
+    index('project_members_project_status_idx').on(table.projectId, table.status),
+  ],
+);
+
+export const projectMemberGrants = mysqlTable(
+  'project_member_grants',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    memberId: char('member_id', { length: 36 })
+      .notNull()
+      .references(() => projectMembers.id),
+    capability: mysqlEnum('capability', projectGrantCapabilities).notNull(),
+    grantedBy: char('granted_by', { length: 36 }).notNull(),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('project_member_grants_member_capability_unique').on(
+      table.memberId,
+      table.capability,
+    ),
+  ],
+);
+
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 export type UserIdentity = typeof userIdentities.$inferSelect;
 export type Session = typeof sessions.$inferSelect;
 export type AuthTransaction = typeof authTransactions.$inferSelect;
+export type Project = typeof projects.$inferSelect;
+export type NewProject = typeof projects.$inferInsert;
+export type ProjectLink = typeof projectLinks.$inferSelect;
+export type NewProjectLink = typeof projectLinks.$inferInsert;
+export type ProjectMember = typeof projectMembers.$inferSelect;
+export type NewProjectMember = typeof projectMembers.$inferInsert;
+export type ProjectMemberGrant = typeof projectMemberGrants.$inferSelect;
+export type NewProjectMemberGrant = typeof projectMemberGrants.$inferInsert;

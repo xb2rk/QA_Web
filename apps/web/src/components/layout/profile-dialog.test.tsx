@@ -17,7 +17,9 @@ const adminMe: MeResponse = {
   projects: [
     {
       id: 'project-1',
+      code: 'AE',
       name: 'Aether',
+      status: 'active',
       role: 'manager',
       grants: [],
       permissions: ['project:read'],
