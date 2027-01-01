@@ -15,6 +15,7 @@ coverage/
 
 # Tool caches
 .vite/
+.tanstack/
 .cache/
 .DS_Store
 Thumbs.db
