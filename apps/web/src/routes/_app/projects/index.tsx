@@ -9,6 +9,7 @@ const searchSchema = paginationQuerySchema.extend({
     .enum(['true', 'false'])
     .transform((value) => value === 'true')
     .optional(),
+  create: z.enum(['1']).optional(),
 });
 
 function ProjectListRoute() {
@@ -16,6 +17,7 @@ function ProjectListRoute() {
   const navigate = useNavigate({ from: Route.fullPath });
   return (
     <ProjectListPage
+      autoOpenCreate={search.create === '1'}
       params={{
         page: search.page,
         pageSize: search.pageSize,

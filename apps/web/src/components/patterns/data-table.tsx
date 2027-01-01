@@ -13,6 +13,11 @@ import { cn } from '@/lib/utils';
 import { EmptyState } from './empty-state';
 import { ErrorState } from './error-state';
 
+function mobileHiddenClass<TData>(column: { columnDef: ColumnDef<TData> }): string | undefined {
+  const meta = column.columnDef.meta as { hideOnMobile?: boolean } | undefined;
+  return meta?.hideOnMobile ? 'hidden sm:table-cell' : undefined;
+}
+
 export interface DataTableProps<TData> {
   columns: ColumnDef<TData>[];
   data: readonly TData[];
@@ -69,7 +74,7 @@ export function DataTable<TData>({
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id} className="hover:bg-transparent">
               {headerGroup.headers.map((header) => (
-                <TableHead key={header.id}>
+                <TableHead key={header.id} className={mobileHiddenClass(header.column)}>
                   {header.isPlaceholder
                     ? null
                     : flexRender(header.column.columnDef.header, header.getContext())}
@@ -82,8 +87,15 @@ export function DataTable<TData>({
           {isLoading ? (
             Array.from({ length: 5 }, (_, index) => (
               <TableRow key={`skeleton-${index}`} className="hover:bg-transparent">
-                {columns.map((_, columnIndex) => (
-                  <TableCell key={columnIndex}>
+                {columns.map((column, columnIndex) => (
+                  <TableCell
+                    key={columnIndex}
+                    className={
+                      (column.meta as { hideOnMobile?: boolean } | undefined)?.hideOnMobile
+                        ? 'hidden sm:table-cell'
+                        : undefined
+                    }
+                  >
                     <Skeleton className="h-4 w-full max-w-40" />
                   </TableCell>
                 ))}
@@ -104,7 +116,7 @@ export function DataTable<TData>({
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id}>
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
+                  <TableCell key={cell.id} className={mobileHiddenClass(cell.column)}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}

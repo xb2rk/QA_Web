@@ -39,13 +39,16 @@ export function canAccessProjectRoute(
 ): boolean {
   const capability = staticData?.capability;
   if (!capability) return true;
-  if (capability.anyOf.some((required) => me.permissions.includes(required))) {
-    return true;
+  if (capability.projectParam) {
+    const projectId = params?.[capability.projectParam];
+    const project = projectId ? me.projects.find((item) => item.id === projectId) : undefined;
+    // Thuộc dự án: chỉ tin quyền của chính dự án đó (quyền hợp nhất toàn cục
+    // có thể chứa capability từ dự án khác mà người dùng làm quản lý ở đó).
+    if (project) {
+      return capability.anyOf.some((required) => project.permissions.includes(required));
+    }
+    // Không thuộc dự án: chỉ Admin/QA hệ thống được dùng quyền toàn cục.
+    if (me.user.systemRole !== 'admin' && me.user.systemRole !== 'qa') return false;
   }
-  if (!capability.projectParam) return false;
-  const projectId = params?.[capability.projectParam];
-  if (!projectId) return false;
-  const project = me.projects.find((item) => item.id === projectId);
-  if (!project) return false;
-  return capability.anyOf.some((required) => project.permissions.includes(required));
+  return capability.anyOf.some((required) => me.permissions.includes(required));
 }

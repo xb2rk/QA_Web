@@ -1,5 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Archive, ExternalLink, Link2, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import {
+  Archive,
+  ExternalLink,
+  Link2,
+  Pencil,
+  Plus,
+  RotateCcw,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react';
 import * as React from 'react';
 import { toast } from 'sonner';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -24,11 +33,15 @@ import {
   createLink,
   deleteLink,
   linksQueryOptions,
+  membersQueryOptions,
   projectQueryOptions,
   restoreProject,
+  setProjectPic,
+  setProjectQaPositions,
   updateLink,
   updateProject,
 } from './api';
+import { AssignmentsDialog, type AssignmentsValue } from './assignments-dialog';
 import {
   LinkFormDialog,
   toCreateLinkPayload,
@@ -46,11 +59,30 @@ function mutationMessage(error: unknown, fallback: string): string {
   return error instanceof ApiRequestError ? error.message : fallback;
 }
 
+function AssignmentRow({ label, personName }: { label: string; personName: string | null }) {
+  return (
+    <div className="flex items-center gap-3 py-2.5">
+      <span className="w-20 shrink-0 text-xs font-medium text-muted">{label}</span>
+      {personName ? (
+        <>
+          <Avatar className="size-7 shrink-0">
+            <AvatarFallback className="text-[11px]">{getInitials(personName)}</AvatarFallback>
+          </Avatar>
+          <span className="min-w-0 truncate text-sm font-medium text-ink">{personName}</span>
+        </>
+      ) : (
+        <span className="text-sm text-subtle">Chưa gán</span>
+      )}
+    </div>
+  );
+}
+
 export function ProjectOverviewTab({ projectId }: { projectId: string }) {
   const { me } = useSession();
   const queryClient = useQueryClient();
   const projectQuery = useQuery(projectQueryOptions(projectId));
   const linksQuery = useQuery(linksQueryOptions(projectId, { page: 1, pageSize: 100 }));
+  const optionsQuery = useQuery(membersQueryOptions(projectId, { page: 1, pageSize: 100 }));
 
   const [editOpen, setEditOpen] = React.useState(false);
   const [editError, setEditError] = React.useState<string | null>(null);
@@ -61,6 +93,8 @@ export function ProjectOverviewTab({ projectId }: { projectId: string }) {
   const [linkError, setLinkError] = React.useState<string | null>(null);
   const [deletingLink, setDeletingLink] = React.useState<ProjectLinkDto | null>(null);
   const [deleteError, setDeleteError] = React.useState<string | null>(null);
+  const [assignmentsOpen, setAssignmentsOpen] = React.useState(false);
+  const [assignmentsError, setAssignmentsError] = React.useState<string | null>(null);
 
   const project = projectQuery.data;
   const archived = project?.status === 'archived';
@@ -117,6 +151,23 @@ export function ProjectOverviewTab({ projectId }: { projectId: string }) {
       toast.success(editingLink ? 'Đã cập nhật liên kết.' : 'Đã thêm liên kết.');
     },
     onError: (error) => setLinkError(mutationMessage(error, 'Không thể lưu liên kết.')),
+  });
+
+  const assignmentsMutation = useMutation({
+    mutationFn: async (value: AssignmentsValue) => {
+      await setProjectPic(projectId, { userId: value.picUserId });
+      await setProjectQaPositions(projectId, {
+        primaryUserId: value.primaryUserId,
+        secondaryUserId: value.secondaryUserId,
+      });
+    },
+    onSuccess: () => {
+      setAssignmentsOpen(false);
+      setAssignmentsError(null);
+      invalidateProject();
+      toast.success('Đã cập nhật phân công dự án.');
+    },
+    onError: (error) => setAssignmentsError(mutationMessage(error, 'Không thể lưu phân công.')),
   });
 
   const deleteMutation = useMutation({
@@ -317,6 +368,62 @@ export function ProjectOverviewTab({ projectId }: { projectId: string }) {
           </CardContent>
         </Card>
       </div>
+
+      <Card>
+        <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <ShieldCheck className="size-4 text-brand" aria-hidden="true" />
+              Phân công dự án
+            </CardTitle>
+            <CardDescription>
+              PIC chịu trách nhiệm chính; QA chính/phụ kiểm thử phụ trách game này.
+            </CardDescription>
+          </div>
+          {canEdit ? (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setAssignmentsError(null);
+                setAssignmentsOpen(true);
+              }}
+            >
+              Phân công
+            </Button>
+          ) : null}
+        </CardHeader>
+        <CardContent>
+          <div className="divide-y divide-line">
+            <AssignmentRow label="PIC" personName={project.pic?.displayName ?? null} />
+            <AssignmentRow
+              label="QA chính"
+              personName={project.qaPositions.primary?.displayName ?? null}
+            />
+            <AssignmentRow
+              label="QA phụ"
+              personName={project.qaPositions.secondary?.displayName ?? null}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      <AssignmentsDialog
+        open={assignmentsOpen}
+        onOpenChange={(open) => {
+          setAssignmentsOpen(open);
+          if (!open) setAssignmentsError(null);
+        }}
+        members={optionsQuery.data?.items ?? []}
+        initial={{
+          picUserId: project.pic?.userId ?? null,
+          primaryUserId: project.qaPositions.primary?.userId ?? null,
+          secondaryUserId: project.qaPositions.secondary?.userId ?? null,
+        }}
+        pending={assignmentsMutation.isPending}
+        errorMessage={assignmentsError}
+        onSubmit={(value) => assignmentsMutation.mutate(value)}
+      />
 
       <ProjectFormDialog
         open={editOpen}

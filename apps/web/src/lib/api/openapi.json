@@ -96,7 +96,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -193,7 +195,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -462,7 +466,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -757,7 +763,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -826,7 +834,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -895,7 +905,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -964,7 +976,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -1243,7 +1257,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -1312,7 +1328,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -1620,7 +1638,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -1689,7 +1709,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -1758,7 +1780,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -1827,7 +1851,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -1896,7 +1922,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -2175,7 +2203,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -2244,7 +2274,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -2313,7 +2345,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -2382,7 +2416,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -2661,7 +2697,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -2730,7 +2768,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -2799,7 +2839,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -2868,7 +2910,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3072,7 +3116,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3141,7 +3187,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3314,7 +3362,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3383,7 +3433,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3452,7 +3504,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3521,7 +3575,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3590,7 +3646,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3770,7 +3828,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3839,7 +3899,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3908,7 +3970,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -3977,7 +4041,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -4046,7 +4112,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -4157,7 +4225,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -4226,7 +4296,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -4295,7 +4367,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -4364,7 +4438,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -4433,7 +4509,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -4670,7 +4748,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -4739,7 +4819,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -4941,7 +5023,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5010,7 +5094,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5079,7 +5165,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5148,7 +5236,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5217,7 +5307,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5426,7 +5518,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5495,7 +5589,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5564,7 +5660,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5633,7 +5731,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5702,7 +5802,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5813,7 +5915,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5882,7 +5986,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -5951,7 +6057,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -6020,7 +6128,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -6089,7 +6199,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -6300,7 +6412,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -6369,7 +6483,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -6438,7 +6554,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -6507,7 +6625,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -6576,7 +6696,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -6876,7 +6998,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -6945,7 +7069,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -7014,7 +7140,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -7083,7 +7211,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -7152,7 +7282,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -7458,7 +7590,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -7527,7 +7661,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -7596,7 +7732,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -7665,7 +7803,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -7734,7 +7874,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -7916,7 +8058,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -8103,7 +8247,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -8172,7 +8318,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -8345,7 +8493,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -8414,7 +8564,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -8483,7 +8635,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -8552,7 +8706,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -8778,7 +8934,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -8847,7 +9005,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9024,7 +9184,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9093,7 +9255,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9162,7 +9326,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9231,7 +9397,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9300,7 +9468,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9451,7 +9621,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9520,7 +9692,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9589,7 +9763,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9658,7 +9834,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9809,7 +9987,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9878,7 +10058,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -9947,7 +10129,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -10244,7 +10428,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -10313,7 +10499,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -10572,7 +10760,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -10728,7 +10918,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -10797,7 +10989,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -10866,7 +11060,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -10935,7 +11131,9 @@
                             "LAST_ADMIN_REQUIRED",
                             "MEMBER_ALREADY_EXISTS",
                             "USER_NOT_ACTIVE",
-                            "PROJECT_ASSIGNMENT_LOCKED"
+                            "PROJECT_ASSIGNMENT_LOCKED",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND"
                           ]
                         },
                         "message": {

@@ -10,8 +10,9 @@ export function projectAccess(me: MeResponse | null, projectId: string) {
 
 /**
  * Quyền hiệu lực trong một dự án. Khi là thành viên chỉ tin quyền của
- * chính dự án đó (đã gồm quyền hệ thống); khi không phải thành viên
- * (Admin/QA toàn cục) mới dùng hợp nhất toàn cục của `/me`.
+ * chính dự án đó (đã gồm quyền hệ thống); khi không phải thành viên,
+ * chỉ Admin/QA hệ thống mới được dùng hợp nhất toàn cục của `/me`
+ * (tránh rò quyền từ dự án khác qua tập quyền hợp nhất).
  */
 export function hasProjectPermission(
   me: MeResponse | null,
@@ -21,6 +22,7 @@ export function hasProjectPermission(
   if (!me) return false;
   const access = projectAccess(me, projectId);
   if (access) return access.permissions.includes(capability);
+  if (me.user.systemRole !== 'admin' && me.user.systemRole !== 'qa') return false;
   return me.permissions.includes(capability);
 }
 

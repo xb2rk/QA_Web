@@ -91,7 +91,12 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
         id: 'member',
         header: 'Thành viên',
         cell: ({ row }) => (
-          <div className="flex min-w-44 items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setViewing(row.original)}
+            className="flex min-w-0 sm:min-w-44 cursor-pointer items-center gap-3 rounded-control text-left focus-visible:outline-2 focus-visible:outline-brand"
+            aria-label={`Xem hồ sơ ${row.original.displayName}`}
+          >
             <Avatar className="size-9 shrink-0">
               <AvatarFallback>{getInitials(row.original.displayName)}</AvatarFallback>
             </Avatar>
@@ -99,9 +104,11 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
               <span className="block truncate font-medium text-ink">
                 {row.original.displayName}
               </span>
-              <span className="block truncate text-xs text-muted">{row.original.email}</span>
+              <span className="hidden truncate text-xs text-muted min-[420px]:block">
+                {row.original.email}
+              </span>
             </span>
-          </div>
+          </button>
         ),
       },
       {

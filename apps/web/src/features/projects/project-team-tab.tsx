@@ -172,13 +172,15 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
         cell: ({ row }) => {
           const member = row.original;
           return (
-            <div className="flex min-w-44 items-center gap-3">
+            <div className="flex min-w-0 sm:min-w-44 items-center gap-3">
               <Avatar className="size-9 shrink-0">
                 <AvatarFallback>{getInitials(member.displayName)}</AvatarFallback>
               </Avatar>
               <span className="min-w-0">
                 <span className="block truncate font-medium text-ink">{member.displayName}</span>
-                <span className="block truncate text-xs text-muted">{member.email}</span>
+                <span className="hidden truncate text-xs text-muted min-[420px]:block">
+                  {member.email}
+                </span>
               </span>
               {member.userStatus === 'locked' ? <UserStatusBadge status="locked" /> : null}
             </div>
@@ -196,6 +198,7 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
       },
       {
         id: 'assignments',
+        meta: { hideOnMobile: true },
         header: 'Phân công',
         cell: ({ row }) => {
           const member = row.original;
@@ -214,6 +217,7 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
       },
       {
         id: 'grants',
+        meta: { hideOnMobile: true },
         header: 'Xem lịch',
         cell: ({ row }) =>
           row.original.grants.includes('schedule:read') ? (
@@ -224,6 +228,7 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
       },
       {
         id: 'joined',
+        meta: { hideOnMobile: true },
         header: 'Ngày tham gia',
         cell: ({ row }) => (
           <span className="whitespace-nowrap text-muted">{formatDate(row.original.joinedAt)}</span>

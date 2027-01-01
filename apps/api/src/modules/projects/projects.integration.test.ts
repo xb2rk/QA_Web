@@ -302,6 +302,7 @@ describe.skipIf(!hasTestDb)('projects API integration', () => {
       role: 'member',
     });
     expect(unknown.statusCode).toBe(404);
+    expect(apiErrorSchema.parse(unknown.json()).error.code).toBe('MEMBER_USER_NOT_FOUND');
 
     const now = new Date();
     await connection.db.insert(users).values({
@@ -577,5 +578,45 @@ describe.skipIf(!hasTestDb)('projects API integration', () => {
       `/api/v1/projects/${project.id}/members/${qaMember.userId}`,
     );
     expect(removeQaAfter.statusCode).toBe(204);
+  });
+
+  it('rejects viewer assignees and demoting assignees to viewer', async () => {
+    const { app } = await useApp();
+    const admin = await devLogin(app, 'admin@garena.vn');
+    const project = await createProject(app, admin, { name: 'Dự án Eligibility', code: 'ELIG1' });
+    const managerMember = await addMember(app, admin, project.id, 'member@garena.vn', 'manager');
+    const viewerMember = await addMember(app, admin, project.id, 'qa@garena.vn', 'viewer');
+    const manager = await devLogin(app, 'member@garena.vn');
+
+    const picViewer = await call(app, manager, 'PUT', `/api/v1/projects/${project.id}/pic`, {
+      userId: viewerMember.userId,
+    });
+    expect(picViewer.statusCode).toBe(409);
+    expect(apiErrorSchema.parse(picViewer.json()).error.code).toBe('PROJECT_ASSIGNEE_NOT_ELIGIBLE');
+
+    const qaViewer = await call(
+      app,
+      manager,
+      'PUT',
+      `/api/v1/projects/${project.id}/qa-positions`,
+      { primaryUserId: viewerMember.userId, secondaryUserId: null },
+    );
+    expect(qaViewer.statusCode).toBe(409);
+    expect(apiErrorSchema.parse(qaViewer.json()).error.code).toBe('PROJECT_ASSIGNEE_NOT_ELIGIBLE');
+
+    const assigned = await call(app, manager, 'PUT', `/api/v1/projects/${project.id}/pic`, {
+      userId: managerMember.userId,
+    });
+    expect(assigned.statusCode).toBe(200);
+
+    const demotePic = await call(
+      app,
+      manager,
+      'PATCH',
+      `/api/v1/projects/${project.id}/members/${managerMember.userId}`,
+      { role: 'viewer' },
+    );
+    expect(demotePic.statusCode).toBe(409);
+    expect(apiErrorSchema.parse(demotePic.json()).error.code).toBe('PROJECT_ASSIGNMENT_LOCKED');
   });
 });

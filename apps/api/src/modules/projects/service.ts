@@ -420,7 +420,7 @@ export class ProjectsService {
       this.requireNotArchived(locked);
 
       const target = await queries.findUserByEmail(tx, input.email);
-      if (!target) throw apiError('NOT_FOUND', 404);
+      if (!target) throw apiError('MEMBER_USER_NOT_FOUND', 404);
       if (target.status !== 'active') throw apiError('USER_NOT_ACTIVE', 409);
 
       const existing = await queries.findMembership(tx, projectId, target.id);
@@ -480,6 +480,13 @@ export class ProjectsService {
       const member = await queries.findMembership(tx, projectId, targetUserId);
       if (!member || member.status !== 'active') throw apiError('NOT_FOUND', 404);
       if (member.role === role) return;
+
+      if (role === 'viewer') {
+        const qaPosition = await queries.findQaPositionByUser(tx, projectId, targetUserId);
+        if (locked.picUserId === targetUserId || qaPosition !== null) {
+          throw apiError('PROJECT_ASSIGNMENT_LOCKED', 409);
+        }
+      }
 
       await this.assertNotRemovingLastManager(tx, actor, projectId, member);
       await queries.updateMemberRole(tx, member.id, role, now);
@@ -629,6 +636,7 @@ export class ProjectsService {
       if (input.userId !== null) {
         const member = await queries.findMembership(tx, projectId, input.userId);
         if (!member || member.status !== 'active') throw apiError('NOT_FOUND', 404);
+        if (member.role === 'viewer') throw apiError('PROJECT_ASSIGNEE_NOT_ELIGIBLE', 409);
       }
 
       await queries.setProjectPic(tx, projectId, input.userId, now);
@@ -675,6 +683,7 @@ export class ProjectsService {
       for (const assignedUserId of assignedUserIds) {
         const member = await queries.findMembership(tx, projectId, assignedUserId);
         if (!member || member.status !== 'active') throw apiError('NOT_FOUND', 404);
+        if (member.role === 'viewer') throw apiError('PROJECT_ASSIGNEE_NOT_ELIGIBLE', 409);
       }
 
       await queries.replaceQaPositions(tx, projectId, [

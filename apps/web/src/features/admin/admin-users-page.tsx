@@ -122,7 +122,7 @@ export function AdminUsersPage({
         const user = row.original;
         const isSelf = me?.user.id === user.id;
         return (
-          <div className="flex min-w-44 items-center gap-3">
+          <div className="flex min-w-0 sm:min-w-44 items-center gap-3">
             <Avatar className="size-9 shrink-0">
               <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
             </Avatar>
@@ -131,7 +131,9 @@ export function AdminUsersPage({
                 <span className="truncate font-medium text-ink">{user.displayName}</span>
                 {isSelf ? <Badge variant="info">Bạn</Badge> : null}
               </span>
-              <span className="block truncate text-xs text-muted">{user.email}</span>
+              <span className="hidden truncate text-xs text-muted min-[420px]:block">
+                {user.email}
+              </span>
             </span>
           </div>
         );
@@ -152,7 +154,18 @@ export function AdminUsersPage({
       cell: ({ row }) => <UserStatusBadge status={row.original.status} />,
     },
     {
+      id: 'createdAt',
+      meta: { hideOnMobile: true },
+      header: 'Ngày tạo',
+      cell: ({ row }) => (
+        <span className="whitespace-nowrap text-muted">
+          {formatDateTime(row.original.createdAt)}
+        </span>
+      ),
+    },
+    {
       id: 'lastLogin',
+      meta: { hideOnMobile: true },
       header: 'Đăng nhập gần nhất',
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-muted">

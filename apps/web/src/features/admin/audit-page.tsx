@@ -67,6 +67,16 @@ export interface AuditPageProps {
 
 const ALL_ACTORS = '__all_actors__';
 const ALL_ACTIONS = '__all_actions__';
+const ALL_TARGET_TYPES = '__all_target_types__';
+
+const TARGET_TYPE_LABELS: Record<string, string> = {
+  user: 'Tài khoản',
+  project: 'Dự án',
+  project_link: 'Liên kết dự án',
+  project_member: 'Thành viên dự án',
+  session: 'Phiên đăng nhập',
+  auth: 'Xác thực',
+};
 
 export function AuditPage({ params, onParamsChange }: AuditPageProps) {
   const [viewing, setViewing] = React.useState<AuditLogEntry | null>(null);
@@ -112,6 +122,7 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
       },
       {
         id: 'target',
+        meta: { hideOnMobile: true },
         header: 'Đối tượng',
         cell: ({ row }) => (
           <span className="whitespace-nowrap text-muted">
@@ -183,6 +194,29 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
             {auditActionSchema.options.map((action) => (
               <SelectItem key={action} value={action}>
                 {ACTION_LABELS[action]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Select
+          value={params.targetType ?? ALL_TARGET_TYPES}
+          onValueChange={(value) =>
+            onParamsChange({
+              ...params,
+              targetType: value === ALL_TARGET_TYPES ? undefined : value,
+              page: 1,
+            })
+          }
+        >
+          <SelectTrigger className="w-52" aria-label="Lọc theo loại đối tượng">
+            <SelectValue placeholder="Mọi loại đối tượng" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ALL_TARGET_TYPES}>Mọi loại đối tượng</SelectItem>
+            {Object.entries(TARGET_TYPE_LABELS).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
               </SelectItem>
             ))}
           </SelectContent>

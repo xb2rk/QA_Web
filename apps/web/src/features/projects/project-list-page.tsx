@@ -26,6 +26,7 @@ import { PageHeader } from '@/components/patterns/page-header';
 import { Pagination } from '@/components/patterns/pagination';
 import { SearchInput } from '@/components/patterns/search-input';
 import { ProjectStatusBadge } from '@/components/patterns/status-badge';
+import { PROJECT_STATUS_LABELS } from '@/lib/auth/labels';
 import { hasPermission } from '@/lib/auth/permissions';
 import { ApiRequestError, sessionQueryKey, useSession } from '@/lib/auth/session';
 import { formatDateTime, getInitials } from '@/lib/utils';
@@ -50,17 +51,22 @@ export interface ProjectListPageParams extends ListProjectsParams {
 export interface ProjectListPageProps {
   params: ProjectListPageParams;
   onParamsChange: (params: ProjectListPageParams) => void;
+  autoOpenCreate?: boolean;
 }
 
 function mutationMessage(error: unknown, fallback: string): string {
   return error instanceof ApiRequestError ? error.message : fallback;
 }
 
-export function ProjectListPage({ params, onParamsChange }: ProjectListPageProps) {
+export function ProjectListPage({
+  params,
+  onParamsChange,
+  autoOpenCreate = false,
+}: ProjectListPageProps) {
   const { me } = useSession();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [createOpen, setCreateOpen] = React.useState(false);
+  const [createOpen, setCreateOpen] = React.useState(autoOpenCreate);
   const [createError, setCreateError] = React.useState<string | null>(null);
   const [statusTarget, setStatusTarget] = React.useState<{
     id: string;
@@ -193,6 +199,8 @@ export function ProjectListPage({ params, onParamsChange }: ProjectListPageProps
                       </span>
                       <span className="block truncate font-medium text-ink">{project.name}</span>
                       <span className="mt-0.5 block truncate text-xs text-muted md:hidden">
+                        {PROJECT_STATUS_LABELS[project.status]}
+                        {' · '}
                         {project.pic ? `PIC: ${project.pic.displayName}` : 'Chưa gán PIC'}
                         {project.qaPrimary ? ` · QA chính: ${project.qaPrimary.displayName}` : ''}
                       </span>
@@ -235,7 +243,9 @@ export function ProjectListPage({ params, onParamsChange }: ProjectListPageProps
                     <span className="hidden text-sm whitespace-nowrap text-muted xl:block">
                       {formatDateTime(project.updatedAt)}
                     </span>
-                    <ProjectStatusBadge status={project.status} />
+                    <span className="hidden sm:block">
+                      <ProjectStatusBadge status={project.status} />
+                    </span>
 
                     <span className="flex items-center gap-1">
                       {canArchiveGlobally ? (

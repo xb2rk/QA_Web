@@ -1,4 +1,5 @@
-import { FolderKanban, ShieldCheck } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import { FolderKanban, Plus, ShieldCheck, Users } from 'lucide-react';
 import { PageHeader } from '@/components/patterns/page-header';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -9,6 +10,8 @@ import {
   PROJECT_ROLE_LABELS,
   SYSTEM_ROLE_LABELS,
 } from '@/lib/auth/labels';
+import { buttonVariants } from '@/components/ui/button';
+import { hasPermission } from '@/lib/auth/permissions';
 import { useSession } from '@/lib/auth/session';
 import { getInitials } from '@/lib/utils';
 
@@ -24,6 +27,37 @@ export function HomePage() {
       <PageHeader
         title="Tổng quan"
         description={`Xin chào, ${me.user.displayName}. Đây là không gian làm việc QA nội bộ của bạn.`}
+        actions={
+          <>
+            <Link
+              to="/members"
+              search={{ page: 1, pageSize: 20 }}
+              className={buttonVariants({ variant: 'outline', size: 'sm' })}
+            >
+              <Users aria-hidden="true" />
+              Danh bạ thành viên
+            </Link>
+            {hasPermission(me, 'project:create') ? (
+              <Link
+                to="/projects"
+                search={{ page: 1, pageSize: 20, create: '1' }}
+                className={buttonVariants({ size: 'sm' })}
+              >
+                <Plus aria-hidden="true" />
+                Tạo dự án
+              </Link>
+            ) : (
+              <Link
+                to="/projects"
+                search={{ page: 1, pageSize: 20 }}
+                className={buttonVariants({ size: 'sm' })}
+              >
+                <FolderKanban aria-hidden="true" />
+                Xem tất cả dự án
+              </Link>
+            )}
+          </>
+        }
       />
 
       <div className="grid gap-4 lg:grid-cols-5">

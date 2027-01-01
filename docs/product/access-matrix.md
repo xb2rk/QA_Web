@@ -112,7 +112,7 @@ Ký hiệu:
 ### Phân công theo dự án (không phải quyền)
 
 - Mỗi dự án có tối đa một **PIC** (người phụ trách chính của dự án) và tối đa một **QA chính**, một **QA phụ**. Đây là phân công trách nhiệm, không tự cấp thêm capability nào; quyền vẫn do vai trò hệ thống/dự án quyết định.
-- PIC và QA chính/phụ phải là thành viên đang hoạt động của dự án; gán/tháo phân công thuộc quyền quản lý dự án (`project:update`).
+- PIC và QA chính/phụ phải là thành viên đang hoạt động của dự án với vai trò `manager` hoặc `member` (không gán cho `viewer`); gán/tháo phân công thuộc quyền quản lý dự án (`project:update`). Hạ vai trò của người đang giữ phân công xuống `viewer` bị chặn tới khi tháo phân công trước.
 - Không thể gỡ thành viên đang giữ PIC hoặc QA vị trí, và Admin không thể khóa tài khoản đang giữ PIC/QA ở dự án đang hoạt động — phải chuyển/tháo phân công trước (`409 PROJECT_ASSIGNMENT_LOCKED`).
 - Chức danh nghề nghiệp (DEV, GD, PM, OPS...) là nhãn hiển thị, không phải vai trò phân quyền.
 
