@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { paginationQuerySchema } from './common.js';
 import {
   projectQaPositionSchema,
   projectRoleSchema,
@@ -68,3 +69,44 @@ export const memberDirectoryDetailSchema = memberDirectoryEntrySchema.extend({
   projects: z.array(memberProjectSummarySchema),
 });
 export type MemberDirectoryDetail = z.infer<typeof memberDirectoryDetailSchema>;
+
+export const accessRequestStatusSchema = z.enum(['pending', 'approved', 'rejected']);
+export type AccessRequestStatus = z.infer<typeof accessRequestStatusSchema>;
+
+export const accessRequestSchema = z.object({
+  id: z.string().min(1),
+  email: z.email(),
+  displayName: z.string().min(1),
+  status: accessRequestStatusSchema,
+  requestCount: z.number().int().min(1),
+  decidedBy: z
+    .object({
+      id: z.string().min(1),
+      email: z.email(),
+      displayName: z.string().min(1),
+    })
+    .nullable(),
+  decidedAt: z.iso.datetime().nullable(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+});
+export type AccessRequestDto = z.infer<typeof accessRequestSchema>;
+
+export const accessRequestListQuerySchema = paginationQuerySchema.extend({
+  status: accessRequestStatusSchema.optional(),
+});
+export type AccessRequestListQuery = z.infer<typeof accessRequestListQuerySchema>;
+
+export const approveAccessRequestRequestSchema = z
+  .object({
+    systemRole: systemRoleSchema.optional(),
+  })
+  .strict();
+export type ApproveAccessRequestRequest = z.infer<typeof approveAccessRequestRequestSchema>;
+
+export const rejectAccessRequestRequestSchema = z
+  .object({
+    reason: z.string().trim().max(200).nullable().optional(),
+  })
+  .strict();
+export type RejectAccessRequestRequest = z.infer<typeof rejectAccessRequestRequestSchema>;

@@ -5,7 +5,7 @@ import {
   devLoginRequestSchema,
   type DevLoginRequest,
 } from '@aether/contracts';
-import { AlertCircle, LogIn, Wrench } from 'lucide-react';
+import { AlertCircle, Info, LogIn, Wrench } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -34,6 +34,18 @@ const devLoginFormSchema = devLoginRequestSchema.extend({
 export interface LoginPageProps {
   errorCode?: string | undefined;
   redirectTo?: string | undefined;
+}
+
+function PendingBanner({ message }: { message: string }) {
+  return (
+    <div
+      role="status"
+      className="flex items-start gap-2 rounded-control border border-info/25 bg-info-soft px-3 py-2.5 text-sm text-info"
+    >
+      <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+      <p>{message}</p>
+    </div>
+  );
 }
 
 function ErrorBanner({ message }: { message: string }) {
@@ -99,7 +111,11 @@ export function LoginPage({ errorCode, redirectTo }: LoginPageProps) {
 
         {pageError ? (
           <div className="mt-6">
-            <ErrorBanner message={pageError} />
+            {errorCode === 'ACCESS_REQUEST_PENDING' ? (
+              <PendingBanner message={pageError} />
+            ) : (
+              <ErrorBanner message={pageError} />
+            )}
           </div>
         ) : null}
 

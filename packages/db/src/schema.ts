@@ -94,6 +94,29 @@ export const authTransactions = mysqlTable(
   ],
 );
 
+export const accessRequestStatuses = ['pending', 'approved', 'rejected'] as const;
+export type AccessRequestStatus = (typeof accessRequestStatuses)[number];
+
+/** Yêu cầu cấp tài khoản tự phục vụ từ người dùng Google chưa được provision; một hàng cho mỗi email. */
+export const accessRequests = mysqlTable(
+  'access_requests',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    email: varchar('email', { length: 255 }).notNull(),
+    displayName: varchar('display_name', { length: 120 }).notNull(),
+    status: mysqlEnum('status', accessRequestStatuses).notNull().default('pending'),
+    requestCount: int('request_count').notNull().default(1),
+    decidedBy: char('decided_by', { length: 36 }),
+    decidedAt: datetime('decided_at', { mode: 'date', fsp: 3 }),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+    updatedAt: datetime('updated_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('access_requests_email_unique').on(table.email),
+    index('access_requests_status_idx').on(table.status),
+  ],
+);
+
 export const auditEvents = mysqlTable(
   'audit_events',
   {
@@ -248,3 +271,5 @@ export type ProjectMemberGrant = typeof projectMemberGrants.$inferSelect;
 export type NewProjectMemberGrant = typeof projectMemberGrants.$inferInsert;
 export type ProjectQaPositionAssignment = typeof projectQaPositionAssignments.$inferSelect;
 export type NewProjectQaPositionAssignment = typeof projectQaPositionAssignments.$inferInsert;
+export type AccessRequest = typeof accessRequests.$inferSelect;
+export type NewAccessRequest = typeof accessRequests.$inferInsert;

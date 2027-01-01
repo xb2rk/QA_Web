@@ -18,6 +18,7 @@ import { Route as AppForbiddenRouteImport } from './routes/_app/forbidden'
 import { Route as AppMembersRouteImport } from './routes/_app/members'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
+import { Route as AppAdminAccessRequestsRouteImport } from './routes/_app/admin/access-requests'
 import { Route as AppAdminAuditRouteImport } from './routes/_app/admin/audit'
 import { Route as AppAdminUsersRouteImport } from './routes/_app/admin/users'
 import { Route as AppDebugIndexRouteImport } from './routes/_app/debug/index'
@@ -70,6 +71,11 @@ const AppProfileRoute = AppProfileRouteImport.update({
 const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminAccessRequestsRoute = AppAdminAccessRequestsRouteImport.update({
+  id: '/access-requests',
+  path: '/access-requests',
   getParentRoute: () => AppAdminRoute,
 } as any)
 const AppAdminAuditRoute = AppAdminAuditRouteImport.update({
@@ -129,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/forbidden': typeof AppForbiddenRoute
   '/members': typeof AppMembersRoute
   '/profile': typeof AppProfileRoute
+  '/admin/access-requests': typeof AppAdminAccessRequestsRoute
   '/admin/audit': typeof AppAdminAuditRoute
   '/admin/users': typeof AppAdminUsersRoute
   '/debug/ui-kit': typeof AppDebugUiKitRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/members': typeof AppMembersRoute
   '/profile': typeof AppProfileRoute
   '/': typeof AppIndexRoute
+  '/admin/access-requests': typeof AppAdminAccessRequestsRoute
   '/admin/audit': typeof AppAdminAuditRoute
   '/admin/users': typeof AppAdminUsersRoute
   '/debug/ui-kit': typeof AppDebugUiKitRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/_app/members': typeof AppMembersRoute
   '/_app/profile': typeof AppProfileRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/admin/access-requests': typeof AppAdminAccessRequestsRoute
   '/_app/admin/audit': typeof AppAdminAuditRoute
   '/_app/admin/users': typeof AppAdminUsersRoute
   '/_app/debug/ui-kit': typeof AppDebugUiKitRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/forbidden'
     | '/members'
     | '/profile'
+    | '/admin/access-requests'
     | '/admin/audit'
     | '/admin/users'
     | '/debug/ui-kit'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/members'
     | '/profile'
     | '/'
+    | '/admin/access-requests'
     | '/admin/audit'
     | '/admin/users'
     | '/debug/ui-kit'
@@ -223,6 +234,7 @@ export interface FileRouteTypes {
     | '/_app/members'
     | '/_app/profile'
     | '/_app/'
+    | '/_app/admin/access-requests'
     | '/_app/admin/audit'
     | '/_app/admin/users'
     | '/_app/debug/ui-kit'
@@ -305,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminIndexRouteImport
       parentRoute: typeof AppAdminRoute
     }
+    '/_app/admin/access-requests': {
+      id: '/_app/admin/access-requests'
+      path: '/access-requests'
+      fullPath: '/admin/access-requests'
+      preLoaderRoute: typeof AppAdminAccessRequestsRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
     '/_app/admin/audit': {
       id: '/_app/admin/audit'
       path: '/audit'
@@ -372,12 +391,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppAdminRouteChildren {
+  AppAdminAccessRequestsRoute: typeof AppAdminAccessRequestsRoute
   AppAdminAuditRoute: typeof AppAdminAuditRoute
   AppAdminUsersRoute: typeof AppAdminUsersRoute
   AppAdminIndexRoute: typeof AppAdminIndexRoute
 }
 
 const AppAdminRouteChildren: AppAdminRouteChildren = {
+  AppAdminAccessRequestsRoute: AppAdminAccessRequestsRoute,
   AppAdminAuditRoute: AppAdminAuditRoute,
   AppAdminUsersRoute: AppAdminUsersRoute,
   AppAdminIndexRoute: AppAdminIndexRoute,

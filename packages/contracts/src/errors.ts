@@ -28,6 +28,9 @@ export const API_ERROR_CODES = [
   'PROJECT_ASSIGNMENT_LOCKED',
   'PROJECT_ASSIGNEE_NOT_ELIGIBLE',
   'MEMBER_USER_NOT_FOUND',
+  'ACCESS_REQUEST_PENDING',
+  'ACCESS_REQUEST_REJECTED',
+  'ACCESS_REQUEST_NOT_PENDING',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
@@ -66,6 +69,11 @@ export const apiErrorMessages: Record<ApiErrorCode, string> = {
     'Chỉ Quản lý dự án hoặc Thành viên đang hoạt động mới nhận được phân công PIC/QA.',
   MEMBER_USER_NOT_FOUND:
     'Chưa có tài khoản nào với email này. Hãy nhờ Quản trị viên cấp tài khoản trước.',
+  ACCESS_REQUEST_PENDING:
+    'Đã gửi yêu cầu cấp tài khoản. Vui lòng chờ Quản trị viên duyệt rồi đăng nhập lại.',
+  ACCESS_REQUEST_REJECTED:
+    'Yêu cầu cấp tài khoản trước đây đã bị từ chối. Liên hệ Quản trị viên nếu cần hỗ trợ.',
+  ACCESS_REQUEST_NOT_PENDING: 'Yêu cầu này đã được xử lý trước đó.',
 };
 
 export const apiErrorSchema = z.object({

@@ -147,6 +147,7 @@ Giao dịch đăng nhập thất bại ghi audit `auth.login_failed` với `reas
 - Mọi request xác thực đọc lại `users.status`; không cache trạng thái tài khoản.
 - Các request ghi (`POST`, `PATCH`, `PUT`, `DELETE`) phải có header `Origin` đúng bằng origin của `PUBLIC_APP_URL` hoặc nằm trong `ALLOWED_ORIGINS`; thiếu/sai trả `403` `AUTH_ORIGIN_INVALID`. Ngoài production, origin thuộc loopback/mạng riêng (localhost, `10/8`, `172.16/12`, `192.168/16`, `100.64/10`, `::1`) có cùng giao thức và cổng với `PUBLIC_APP_URL` cũng được chấp nhận để test trên điện thoại qua LAN (`vite --host`) hoặc Tailscale; production không áp dụng ngoại lệ này. Lưu ý đăng nhập Google vẫn quay về `PUBLIC_APP_URL` nên trên điện thoại qua LAN dùng dev login.
 - Callback OIDC là `GET` top-level từ Google nên không áp dụng kiểm tra `Origin`; được bảo vệ bằng `state` + cookie `qa_oidc_state` + PKCE + nonce.
+- Email thuộc miền cho phép, đã xác minh nhưng chưa provision: callback tạo/cập nhật hàng `access_requests` ở trạng thái `pending` (mỗi email một hàng, tăng `request_count` khi gửi lại) rồi chuyển về `/login?error=ACCESS_REQUEST_PENDING`. Yêu cầu bị từ chối trong vòng 7 ngày trả `ACCESS_REQUEST_REJECTED`; sau 7 ngày cho gửi lại (chuyển về `pending`). Admin duyệt/từ chối qua `/admin/access-requests` (increment 2I); duyệt sẽ provision tài khoản trong cùng transaction với audit.
 - Giới hạn tần suất: `GET /auth/google/start`, callback và dev login tối đa 30 request/5 phút/IP; vượt trả `429` `RATE_LIMITED`.
 - Không có CSRF token riêng trong MVP.
 
@@ -161,6 +162,8 @@ Giao dịch đăng nhập thất bại ghi audit `auth.login_failed` với `reas
 | `POST /api/v1/debug/auth/login` | Chỉ dev/test | `200` + cookie phiên; ngoài điều kiện debug trả `404` |
 
 `POST /api/v1/debug/auth/login` nhận `{ "email": "..." }`, chỉ đăng nhập được user đã provision và đang `active`, và chỉ được đăng ký khi `APP_ENV !== "production"` đồng thời `DEV_AUTH_ENABLED=true` và `DEBUG_TOOLS_ENABLED=true`.
+
+Endpoint quản trị yêu cầu truy cập (2I): `GET /api/v1/admin/access-requests` (lọc `status`), `POST /api/v1/admin/access-requests/:requestId/approve` (`{systemRole?}`, mặc định `member`), `POST /api/v1/admin/access-requests/:requestId/reject` (`{reason?}`) — chỉ Admin (`user:manage`); yêu cầu đã xử lý trả `409 ACCESS_REQUEST_NOT_PENDING`.
 
 ### 5.1. Payload `/api/v1/me`
 

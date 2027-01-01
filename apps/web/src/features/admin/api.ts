@@ -1,8 +1,12 @@
 import { queryOptions } from '@tanstack/react-query';
 import type {
+  AccessRequestDto,
+  AccessRequestListQuery,
   AdminUserDto,
+  ApproveAccessRequestRequest,
   AuditListQuery,
   AuditLogEntry,
+  RejectAccessRequestRequest,
   PaginationQuery,
   ProvisionUserRequest,
   SystemRole,
@@ -75,6 +79,47 @@ export async function unlockAdminUser(userId: string): Promise<AdminUserDto> {
   });
   throwOnError(result.response, result.error, 'Không thể mở khóa tài khoản.');
   return result.data as AdminUserDto;
+}
+
+export async function fetchAccessRequests(
+  params: AccessRequestListQuery,
+): Promise<ListResult<AccessRequestDto>> {
+  const result = await apiClient.GET('/admin/access-requests', {
+    params: { query: withoutUndefined(params) },
+  });
+  throwOnError(result.response, result.error, 'Không thể tải danh sách yêu cầu truy cập.');
+  return result.data as ListResult<AccessRequestDto>;
+}
+
+export function accessRequestsQueryOptions(params: AccessRequestListQuery) {
+  return queryOptions({
+    queryKey: ['admin', 'access-requests', params],
+    queryFn: () => fetchAccessRequests(params),
+  });
+}
+
+export async function approveAccessRequest(
+  requestId: string,
+  input: ApproveAccessRequestRequest,
+): Promise<AccessRequestDto> {
+  const result = await apiClient.POST('/admin/access-requests/{requestId}/approve', {
+    params: { path: { requestId } },
+    body: withoutUndefined(input),
+  });
+  throwOnError(result.response, result.error, 'Không thể duyệt yêu cầu truy cập.');
+  return result.data as AccessRequestDto;
+}
+
+export async function rejectAccessRequest(
+  requestId: string,
+  input: RejectAccessRequestRequest,
+): Promise<AccessRequestDto> {
+  const result = await apiClient.POST('/admin/access-requests/{requestId}/reject', {
+    params: { path: { requestId } },
+    body: withoutUndefined(input),
+  });
+  throwOnError(result.response, result.error, 'Không thể từ chối yêu cầu truy cập.');
+  return result.data as AccessRequestDto;
 }
 
 export async function fetchAuditEntries(

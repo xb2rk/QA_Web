@@ -24,7 +24,7 @@ MVP không cố gắng tái tạo toàn bộ QA Web cũ. Các module ngoài ph�
 | Lịch QA: phiên QA, lịch tháng/tuần/ngày | Tối ưu capacity nâng cao, tự động chia slot QA |
 | Hàng đợi Server đầy đủ | Tự động điều khiển GTOP/GMTool, adapter extension |
 | Dự án, link dự án, thành viên dự án | Release, performance, tri thức, config, localization, social, cuộc họp |
-| Thành viên, vai trò hệ thống | Tự phục vụ yêu cầu truy cập, đồng bộ nhân sự từ hệ thống ngoài |
+| Thành viên, vai trò hệ thống, yêu cầu cấp tài khoản chờ duyệt | Đồng bộ nhân sự từ hệ thống ngoài |
 | Quản trị, audit | Cấu hình động cho mọi chính sách nghiệp vụ |
 | Bằng chứng tải lên thủ công | Chụp ảnh tự động, xử lý ảnh, OCR |
 | Debug chỉ ở môi trường phát triển | Môi trường demo công khai dùng dữ liệu giả trong production |

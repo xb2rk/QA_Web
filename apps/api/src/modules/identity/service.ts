@@ -4,7 +4,7 @@ import type { ApiErrorCode } from '@aether/contracts';
 import type { Database, SystemRole, User, UserStatus } from '@aether/db';
 import { writeAuditEvent } from '../../lib/audit.js';
 import { createOpaqueToken, generateAuthSecrets, sha256Hex } from '../../lib/auth-crypto.js';
-import { AppError, authError } from '../../lib/errors.js';
+import { AppError, authError, isUniqueViolation } from '../../lib/errors.js';
 import {
   isEmailAllowed,
   isValidEmail,
@@ -215,8 +215,11 @@ export class IdentityService {
     } else {
       const foundUser = await repository.findUserByEmail(this.db, email);
       if (!foundUser) {
-        return this.failLogin('AUTH_ACCOUNT_NOT_PROVISIONED', {
+        return this.handleUnprovisionedLogin({
+          email,
+          claimsName: claims.name,
           requestId: input.requestId,
+          now,
         });
       }
 
@@ -402,6 +405,93 @@ export class IdentityService {
     });
 
     return { user: toAuthUser(user), sessionToken: session.token };
+  }
+
+  /**
+   * Người dùng Google đã xác minh thuộc miền công ty nhưng chưa được cấp tài khoản:
+   * tạo/cập nhật yêu cầu truy cập chờ duyệt thay vì từ chối thẳng, rồi hướng về
+   * trang đăng nhập kèm mã tương ứng. Yêu cầu bị từ chối chỉ gửi lại được sau 7 ngày.
+   */
+  private async handleUnprovisionedLogin(input: {
+    email: string;
+    claimsName: string | undefined;
+    requestId: string;
+    now: Date;
+  }): Promise<never> {
+    const displayName = input.claimsName?.trim() || input.email.split('@')[0] || input.email;
+    const existing = await repository.findAccessRequestByEmail(this.db, input.email);
+    const rejectionCooldownMs = 7 * 24 * 60 * 60 * 1000;
+
+    if (
+      existing?.status === 'rejected' &&
+      existing.updatedAt.getTime() > input.now.getTime() - rejectionCooldownMs
+    ) {
+      return this.failLogin('ACCESS_REQUEST_REJECTED', { requestId: input.requestId });
+    }
+
+    if (!existing) {
+      const requestIdValue = randomUUID();
+      try {
+        await repository.insertAccessRequest(this.db, {
+          id: requestIdValue,
+          email: input.email,
+          displayName,
+          status: 'pending',
+          requestCount: 1,
+          decidedBy: null,
+          decidedAt: null,
+          createdAt: input.now,
+          updatedAt: input.now,
+        });
+        await writeAuditEvent(
+          this.db,
+          {
+            actorUserId: null,
+            action: 'user.access_requested',
+            targetType: 'access_request',
+            targetId: requestIdValue,
+            metadata: { status: 'pending', requestCount: 1 },
+            requestId: input.requestId,
+          },
+          input.now,
+        );
+      } catch (error) {
+        // Hai lần đăng nhập đồng thời: hàng chờ của lần kia đã tạo yêu cầu.
+        if (!isUniqueViolation(error)) throw error;
+      }
+      throw authError('ACCESS_REQUEST_PENDING', 403);
+    }
+
+    if (existing.status === 'rejected' || existing.status === 'approved') {
+      const previousStatus = existing.status;
+      await repository.updateAccessRequest(this.db, existing.id, {
+        displayName,
+        status: 'pending',
+        requestCount: existing.requestCount + 1,
+        decidedBy: null,
+        decidedAt: null,
+        now: input.now,
+      });
+      await writeAuditEvent(
+        this.db,
+        {
+          actorUserId: null,
+          action: 'user.access_requested',
+          targetType: 'access_request',
+          targetId: existing.id,
+          metadata: { status: 'pending', previousStatus, requestCount: existing.requestCount + 1 },
+          requestId: input.requestId,
+        },
+        input.now,
+      );
+    } else {
+      await repository.updateAccessRequest(this.db, existing.id, {
+        displayName,
+        requestCount: existing.requestCount + 1,
+        now: input.now,
+      });
+    }
+    throw authError('ACCESS_REQUEST_PENDING', 403);
   }
 
   private async createSession(

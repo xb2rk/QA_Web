@@ -1,11 +1,15 @@
-import { and, asc, eq, gt, isNull, like, or } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, isNull, like, or } from 'drizzle-orm';
 import {
+  accessRequests,
   authTransactions,
   sessions,
   userIdentities,
   users,
+  type AccessRequest,
+  type AccessRequestStatus,
   type AuthTransaction,
   type DatabaseExecutor,
+  type NewAccessRequest,
   type Session,
   type SystemRole,
   type User,
@@ -223,6 +227,80 @@ export async function setUserStatus(
   now: Date,
 ): Promise<void> {
   await db.update(users).set({ status, updatedAt: now }).where(eq(users.id, userId));
+}
+
+export async function findAccessRequestByEmail(
+  db: DatabaseExecutor,
+  email: string,
+): Promise<AccessRequest | null> {
+  const [row] = await db
+    .select()
+    .from(accessRequests)
+    .where(eq(accessRequests.email, email))
+    .limit(1);
+  return row ?? null;
+}
+
+export async function findAccessRequestById(
+  db: DatabaseExecutor,
+  requestId: string,
+): Promise<AccessRequest | null> {
+  const [row] = await db
+    .select()
+    .from(accessRequests)
+    .where(eq(accessRequests.id, requestId))
+    .limit(1);
+  return row ?? null;
+}
+
+export async function lockAccessRequest(
+  db: DatabaseExecutor,
+  requestId: string,
+): Promise<AccessRequest | null> {
+  const [row] = await db
+    .select()
+    .from(accessRequests)
+    .where(eq(accessRequests.id, requestId))
+    .for('update')
+    .limit(1);
+  return row ?? null;
+}
+
+export async function insertAccessRequest(
+  db: DatabaseExecutor,
+  values: NewAccessRequest,
+): Promise<void> {
+  await db.insert(accessRequests).values(values);
+}
+
+export async function updateAccessRequest(
+  db: DatabaseExecutor,
+  requestId: string,
+  values: Partial<
+    Pick<AccessRequest, 'displayName' | 'status' | 'requestCount' | 'decidedBy' | 'decidedAt'>
+  > & { now: Date },
+): Promise<void> {
+  const { now, ...fields } = values;
+  await db
+    .update(accessRequests)
+    .set({ ...fields, updatedAt: now })
+    .where(eq(accessRequests.id, requestId));
+}
+
+export async function listAccessRequests(
+  db: DatabaseExecutor,
+  filter: { status?: AccessRequestStatus | undefined; page: number; pageSize: number },
+): Promise<{ items: AccessRequest[]; total: number }> {
+  const where = filter.status ? eq(accessRequests.status, filter.status) : undefined;
+  const total = await db.$count(accessRequests, where);
+  const items = await db
+    .select()
+    .from(accessRequests)
+    .where(where)
+    .orderBy(desc(accessRequests.updatedAt))
+    .limit(filter.pageSize)
+    .offset((filter.page - 1) * filter.pageSize);
+  return { items, total };
 }
 
 export async function revokeAllSessionsForUser(

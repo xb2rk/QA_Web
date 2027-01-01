@@ -116,6 +116,11 @@ Ký hiệu:
 - Không thể gỡ thành viên đang giữ PIC hoặc QA vị trí, và Admin không thể khóa tài khoản đang giữ PIC/QA ở dự án đang hoạt động — phải chuyển/tháo phân công trước (`409 PROJECT_ASSIGNMENT_LOCKED`).
 - Chức danh nghề nghiệp (DEV, GD, PM, OPS...) là nhãn hiển thị, không phải vai trò phân quyền.
 
+### Yêu cầu cấp tài khoản
+
+- Email Google thuộc miền công ty đã xác minh nhưng chưa được provision sẽ tạo yêu cầu truy cập ở trạng thái `pending` thay vì bị từ chối thẳng; mỗi email tối đa một yêu cầu đang chờ. Email ngoài miền công ty vẫn bị từ chối ngay.
+- Admin (qua `user:manage`) duyệt yêu cầu sẽ cấp tài khoản với vai trò hệ thống mặc định `member` (Admin chọn khi duyệt) hoặc từ chối kèm lý do tùy chọn; mọi quyết định ghi audit. Yêu cầu bị từ chối chỉ gửi lại được sau 7 ngày.
+
 ### Yêu cầu QA
 
 - Người tạo phải là thành viên dự án đang hoạt động hoặc QA/Admin.

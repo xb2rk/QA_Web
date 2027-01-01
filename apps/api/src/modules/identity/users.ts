@@ -2,21 +2,27 @@ import { can, type AccessActor, type Capability } from '@aether/access';
 import type { ApiEnv } from '@aether/config';
 import {
   apiErrorMessages,
+  type AccessRequestDto,
+  type AccessRequestListQuery,
+  type AccessRequestStatus,
   type AdminUserDto,
   type ApiErrorCode,
+  type ApproveAccessRequestRequest,
   type MemberDirectoryDetail,
   type MemberDirectoryEntry,
   type PaginationQuery,
   type ProvisionUserRequest,
+  type RejectAccessRequestRequest,
   type SystemRole,
   type UpdateAdminUserRequest,
   type UserStatus,
 } from '@aether/contracts';
-import type { Database, User } from '@aether/db';
+import type { AccessRequest, Database, User } from '@aether/db';
 import { writeAuditEvent } from '../../lib/audit.js';
 import { AppError, isUniqueViolation } from '../../lib/errors.js';
 import {
   findAssignmentConflicts,
+  findUserSummariesByIds,
   listVisibleProjectsForMember,
   loadAccessibleProjects,
 } from '../projects/index.js';
@@ -298,6 +304,158 @@ export class UserAdminService {
       systemRole: target.systemRole,
       status: target.status,
       projects,
+    };
+  }
+
+  async listAccessRequests(
+    actorUser: AuthUser,
+    query: AccessRequestListQuery,
+  ): Promise<{ items: AccessRequestDto[]; total: number; page: number; pageSize: number }> {
+    this.requireGlobal(actorUser, 'user:manage');
+    const { items, total } = await repository.listAccessRequests(this.db, {
+      status: query.status as AccessRequestStatus | undefined,
+      page: query.page,
+      pageSize: query.pageSize,
+    });
+    const decidedBySummaries = await findUserSummariesByIds(
+      this.db,
+      items.flatMap((row) => (row.decidedBy ? [row.decidedBy] : [])),
+    );
+    return {
+      items: items.map((row) => {
+        const summary = row.decidedBy ? decidedBySummaries.get(row.decidedBy) : undefined;
+        return this.toAccessRequestDto(
+          row,
+          summary
+            ? { id: summary.userId, email: summary.email, displayName: summary.displayName }
+            : null,
+        );
+      }),
+      total,
+      page: query.page,
+      pageSize: query.pageSize,
+    };
+  }
+
+  async approveAccessRequest(
+    actorUser: AuthUser,
+    requestId: string,
+    input: ApproveAccessRequestRequest,
+    auditRequestId: string,
+  ): Promise<AccessRequestDto> {
+    this.requireGlobal(actorUser, 'user:manage');
+
+    const now = this.now();
+    let decidedRow: AccessRequest | undefined;
+    await this.db.transaction(async (tx) => {
+      const locked = await repository.lockAccessRequest(tx, requestId);
+      if (!locked) throw apiError('NOT_FOUND', 404);
+      if (locked.status !== 'pending') throw apiError('ACCESS_REQUEST_NOT_PENDING', 409);
+
+      const systemRole = input.systemRole ?? 'member';
+      const existingUser = await repository.findUserByEmail(tx, locked.email);
+      let effectiveRole: SystemRole;
+      if (!existingUser) {
+        const created = await createProvisionedUser(tx, {
+          email: locked.email,
+          displayName: locked.displayName,
+          role: systemRole,
+          allowedDomain: this.env.ALLOWED_EMAIL_DOMAIN,
+          now,
+        });
+        effectiveRole = created.systemRole;
+      } else {
+        effectiveRole = existingUser.systemRole;
+      }
+
+      await repository.updateAccessRequest(tx, requestId, {
+        status: 'approved',
+        decidedBy: actorUser.id,
+        decidedAt: now,
+        now,
+      });
+      await writeAuditEvent(
+        tx,
+        {
+          actorUserId: actorUser.id,
+          action: 'user.access_request_approved',
+          targetType: 'access_request',
+          targetId: requestId,
+          metadata: { systemRole: effectiveRole, existingUser: existingUser !== null },
+          requestId: auditRequestId,
+        },
+        now,
+      );
+      decidedRow = (await repository.findAccessRequestById(tx, requestId)) ?? undefined;
+    });
+
+    if (!decidedRow) throw apiError('NOT_FOUND', 404);
+    return this.toAccessRequestDto(decidedRow, {
+      id: actorUser.id,
+      email: actorUser.email,
+      displayName: actorUser.displayName,
+    });
+  }
+
+  async rejectAccessRequest(
+    actorUser: AuthUser,
+    requestId: string,
+    input: RejectAccessRequestRequest,
+    auditRequestId: string,
+  ): Promise<AccessRequestDto> {
+    this.requireGlobal(actorUser, 'user:manage');
+
+    const now = this.now();
+    const reason = input.reason?.trim() ? input.reason.trim() : null;
+    let decidedRow: AccessRequest | undefined;
+    await this.db.transaction(async (tx) => {
+      const locked = await repository.lockAccessRequest(tx, requestId);
+      if (!locked) throw apiError('NOT_FOUND', 404);
+      if (locked.status !== 'pending') throw apiError('ACCESS_REQUEST_NOT_PENDING', 409);
+
+      await repository.updateAccessRequest(tx, requestId, {
+        status: 'rejected',
+        decidedBy: actorUser.id,
+        decidedAt: now,
+        now,
+      });
+      await writeAuditEvent(
+        tx,
+        {
+          actorUserId: actorUser.id,
+          action: 'user.access_request_rejected',
+          targetType: 'access_request',
+          targetId: requestId,
+          metadata: { reason },
+          requestId: auditRequestId,
+        },
+        now,
+      );
+      decidedRow = (await repository.findAccessRequestById(tx, requestId)) ?? undefined;
+    });
+
+    if (!decidedRow) throw apiError('NOT_FOUND', 404);
+    return this.toAccessRequestDto(decidedRow, {
+      id: actorUser.id,
+      email: actorUser.email,
+      displayName: actorUser.displayName,
+    });
+  }
+
+  private toAccessRequestDto(
+    row: AccessRequest,
+    decidedBy: { id: string; email: string; displayName: string } | null,
+  ): AccessRequestDto {
+    return {
+      id: row.id,
+      email: row.email,
+      displayName: row.displayName,
+      status: row.status,
+      requestCount: row.requestCount,
+      decidedBy,
+      decidedAt: row.decidedAt?.toISOString() ?? null,
+      createdAt: row.createdAt.toISOString(),
+      updatedAt: row.updatedAt.toISOString(),
     };
   }
 

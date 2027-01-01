@@ -1,8 +1,12 @@
+import { useQuery } from '@tanstack/react-query';
 import { Link, Outlet, useLocation } from '@tanstack/react-router';
-import { ScrollText, Users, type LucideIcon } from 'lucide-react';
+import { MailPlus, ScrollText, Users, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { hasPermission } from '@/lib/auth/permissions';
+import { useSession } from '@/lib/auth/session';
+import { accessRequestsQueryOptions } from './api';
 
-type AdminNavTarget = '/admin/users' | '/admin/audit';
+type AdminNavTarget = '/admin/users' | '/admin/access-requests' | '/admin/audit';
 
 interface AdminNavItem {
   to: AdminNavTarget;
@@ -12,10 +16,19 @@ interface AdminNavItem {
 
 const ITEMS: readonly AdminNavItem[] = [
   { to: '/admin/users', label: 'Tài khoản', icon: Users },
+  { to: '/admin/access-requests', label: 'Yêu cầu truy cập', icon: MailPlus },
   { to: '/admin/audit', label: 'Nhật ký kiểm toán', icon: ScrollText },
 ];
 
-function AdminNavLink({ item, active }: { item: AdminNavItem; active: boolean }) {
+function AdminNavLink({
+  item,
+  active,
+  badgeCount,
+}: {
+  item: AdminNavItem;
+  active: boolean;
+  badgeCount?: number | undefined;
+}) {
   const Icon = item.icon;
   const className = cn(
     'inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:min-h-10',
@@ -25,6 +38,14 @@ function AdminNavLink({ item, active }: { item: AdminNavItem; active: boolean })
     <>
       <Icon className={cn('size-4', active ? 'text-brand' : 'text-muted')} aria-hidden="true" />
       {item.label}
+      {badgeCount !== undefined && badgeCount > 0 ? (
+        <span
+          className="rounded-full bg-brand px-1.5 py-0.5 text-[11px] leading-none font-semibold text-surface"
+          aria-label={`${badgeCount} yêu cầu đang chờ`}
+        >
+          {badgeCount}
+        </span>
+      ) : null}
     </>
   );
 
@@ -33,6 +54,19 @@ function AdminNavLink({ item, active }: { item: AdminNavItem; active: boolean })
       <Link
         to="/admin/users"
         search={{ page: 1, pageSize: 20 }}
+        aria-current={active ? 'page' : undefined}
+        className={className}
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  if (item.to === '/admin/access-requests') {
+    return (
+      <Link
+        to="/admin/access-requests"
+        search={{ page: 1, pageSize: 20, status: 'pending' }}
         aria-current={active ? 'page' : undefined}
         className={className}
       >
@@ -55,6 +89,11 @@ function AdminNavLink({ item, active }: { item: AdminNavItem; active: boolean })
 
 export function AdminLayout() {
   const pathname = useLocation({ select: (location) => location.pathname });
+  const { me } = useSession();
+  const pendingQuery = useQuery({
+    ...accessRequestsQueryOptions({ page: 1, pageSize: 1, status: 'pending' }),
+    enabled: hasPermission(me, 'user:manage'),
+  });
 
   return (
     <div className="space-y-5">
@@ -70,7 +109,14 @@ export function AdminLayout() {
         </div>
         <nav aria-label="Khu quản trị" className="flex flex-wrap gap-1">
           {ITEMS.map((item) => (
-            <AdminNavLink key={item.to} item={item} active={pathname.startsWith(item.to)} />
+            <AdminNavLink
+              key={item.to}
+              item={item}
+              active={pathname.startsWith(item.to)}
+              badgeCount={
+                item.to === '/admin/access-requests' ? pendingQuery.data?.total : undefined
+              }
+            />
           ))}
         </nav>
       </div>

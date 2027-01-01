@@ -8,6 +8,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 - **Compose/migrate**: healthcheck MySQL chuyển từ socket (`-h localhost`) sang TCP (`-h 127.0.0.1 -P 3306`) kèm `start_period: 30s` — trước đây healthcheck xanh giả nhờ trả lời được từ temporary server lúc init trong khi server thật chưa listen ở 3306, khiến service `migrate` chết `ECONNREFUSED` dù đã qua lỗi `caching_sha2_password`. `migrateDatabase` nay retry tối đa 30 lần (giãn 2 giây) chỉ với lỗi kết nối tạm thời (`ECONNREFUSED`/`ENOTFOUND`/`ETIMEDOUT`/… kể cả khi nằm trong `cause` của Drizzle), lỗi auth/SQL vẫn throw ngay; kèm unit test cho classifier trong `packages/db/src/migrate.test.ts`. Đã kiểm chứng end-to-end: tắt mysqld local, chạy `packages/db/dist/cli-migrate.js` tự retry tới khi DB lên và hoàn tất migration.
 
+### Added — Increment 2I: yêu cầu cấp tài khoản tự phục vụ (2027-01-02)
+
+- **Luồng đăng nhập**: email Google thuộc miền Garena đã xác minh nhưng chưa được provision nay tự tạo/cập nhật yêu cầu truy cập `pending` (migration `0004_access_requests`, mỗi email một hàng, đếm số lần gửi) và quay về trang đăng nhập với card thông báo “Đã gửi yêu cầu… chờ Quản trị viên duyệt” thay vì lỗi từ chối thẳng; yêu cầu bị từ chối chờ 7 ngày mới gửi lại được (`ACCESS_REQUEST_REJECTED`). Người ngoài miền Garena vẫn bị từ chối ngay.
+- **Quản trị**: tab mới “Yêu cầu truy cập” trong khu Quản trị (badge số yêu cầu đang chờ): Admin lọc theo trạng thái, Duyệt kèm chọn vai trò hệ thống để cấp tài khoản trong transaction kèm audit, Từ chối kèm lý do tùy chọn; chỉ Admin (`user:manage`), xử lý trùng trả 409 `ACCESS_REQUEST_NOT_PENDING`.
+- **Audit**: thêm action `user.access_requested`/`user.access_request_approved`/`user.access_request_rejected`.
+- **Đặc tả**: cập nhật ma trận quyền, bản đồ sản phẩm, đặc tả auth và roadmap §14 theo quyết định đưa self-service vào Phase 2.
+- **Kiểm chứng**: integration test cho luồng callback tạo pending → duyệt (đăng nhập được với vai trò đã chọn), từ chối + chặn gửi lại, phân quyền Admin; chụp kiểm tra trang duyệt bằng Edge thật (badge đếm, hàng chờ duyệt); `pnpm check` + `pnpm build` xanh.
+
 ### Changed — Increment 2H: điều hướng gọn + card dự án + hồ sơ sửa tên (2027-01-01)
 
 - **Điều hướng dự án**: bỏ nút chuyển dự án trong header, thay bằng link “Tất cả dự án” quay về danh sách; menu 3 chấm của hàng/card dự án có icon cho Mở dự án. Trên mobile header dự án chỉ hiện PIC + QA chính (QA phụ xem ở card Phân công tab Tổng quan).

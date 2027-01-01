@@ -1,7 +1,11 @@
 import {
+  accessRequestListQuerySchema,
+  accessRequestSchema,
   adminUserSchema,
   apiErrorSchema,
+  approveAccessRequestRequestSchema,
   listResponseSchema,
+  rejectAccessRequestRequestSchema,
   memberDirectoryDetailSchema,
   memberDirectoryEntrySchema,
   paginationQuerySchema,
@@ -22,6 +26,7 @@ export interface UserAdminRouteDeps {
 }
 
 const userIdParamsSchema = z.object({ userId: z.string().min(1) });
+const accessRequestIdParamsSchema = z.object({ requestId: z.string().min(1) });
 
 const adminUserListQuerySchema = paginationQuerySchema.extend({
   status: userStatusSchema.optional(),
@@ -71,6 +76,84 @@ export function registerUserAdminRoutes(app: FastifyInstance, deps: UserAdminRou
     async (request) => {
       const user = await requireUser(request);
       return deps.service.getMemberDetail(user, request.params.userId);
+    },
+  );
+
+  typedApp.get(
+    '/api/v1/admin/access-requests',
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'List self-service access requests (Admin only)',
+        querystring: accessRequestListQuerySchema,
+        response: {
+          200: listResponseSchema(accessRequestSchema),
+          401: apiErrorSchema,
+          403: apiErrorSchema,
+        },
+      },
+    },
+    async (request) => {
+      const user = await requireUser(request);
+      return deps.service.listAccessRequests(user, request.query);
+    },
+  );
+
+  typedApp.post(
+    '/api/v1/admin/access-requests/:requestId/approve',
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Approve an access request and provision the account (Admin only)',
+        params: accessRequestIdParamsSchema,
+        body: approveAccessRequestRequestSchema,
+        response: {
+          200: accessRequestSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          403: apiErrorSchema,
+          404: apiErrorSchema,
+          409: apiErrorSchema,
+        },
+      },
+    },
+    async (request) => {
+      const user = await requireUser(request);
+      return deps.service.approveAccessRequest(
+        user,
+        request.params.requestId,
+        request.body,
+        request.id,
+      );
+    },
+  );
+
+  typedApp.post(
+    '/api/v1/admin/access-requests/:requestId/reject',
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Reject an access request (Admin only)',
+        params: accessRequestIdParamsSchema,
+        body: rejectAccessRequestRequestSchema,
+        response: {
+          200: accessRequestSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          403: apiErrorSchema,
+          404: apiErrorSchema,
+          409: apiErrorSchema,
+        },
+      },
+    },
+    async (request) => {
+      const user = await requireUser(request);
+      return deps.service.rejectAccessRequest(
+        user,
+        request.params.requestId,
+        request.body,
+        request.id,
+      );
     },
   );
 

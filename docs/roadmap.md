@@ -243,6 +243,6 @@ Các hạng mục sau không nằm trong cam kết go-live và chỉ bắt đầ
 | Thông báo | Email/SeaTalk, nhắc lịch, bản tin thay đổi hàng đợi |
 | Vận hành nâng cao | Cấu hình chính sách hàng đợi, cấu hình feature theo dự án, lưu trữ/retention |
 | Module nghiệp vụ | Release, Performance, Test management, Knowledge, Localization, Collaboration, Social |
-| Tài khoản | Yêu cầu truy cập tự phục vụ, đồng bộ danh bạ, SSO nâng cao |
+| Tài khoản | Đồng bộ danh bạ, SSO nâng cao (yêu cầu truy cập tự phục vụ đã được đưa vào Phase 2 ở increment 2I) |
 
 Mỗi hạng mục sau MVP phải có feature ID, ma trận quyền bổ sung (nếu có), đặc tả và được xếp vào phase riêng trước khi code.
