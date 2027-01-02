@@ -86,9 +86,9 @@ describe('AccessService.getMe', () => {
         'request:create',
         'request:update',
         'request:cancel',
+        'schedule:read',
       ]),
     );
-    expect(projectB?.permissions).not.toContain('schedule:read');
   });
 
   it('returns only the directory capability for a user without project membership', async () => {

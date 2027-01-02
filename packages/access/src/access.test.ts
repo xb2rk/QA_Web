@@ -127,7 +127,7 @@ describe('can() — project roles and grants', () => {
     expect(can(manager, 'project:create', globalTarget)).toBe(false);
     expect(can(manager, 'project:archive', globalTarget)).toBe(false);
     expect(can(manager, 'request:accept', requestTarget('p1', 'someone-else'))).toBe(false);
-    expect(can(manager, 'schedule:read', projectTarget('p1'))).toBe(false);
+    expect(can(manager, 'schedule:read', projectTarget('p1'))).toBe(true);
   });
 
   it('limits project members to their own submitted requests for edit and cancel', () => {
@@ -144,7 +144,7 @@ describe('can() — project roles and grants', () => {
     expect(can(member, 'request:update', requestTarget('p2', 'user-1', 'submitted'))).toBe(false);
     expect(can(member, 'project:update', projectTarget('p1'))).toBe(false);
     expect(can(member, 'request:accept', requestTarget('p1', 'user-1'))).toBe(false);
-    expect(can(member, 'schedule:read', projectTarget('p1'))).toBe(false);
+    expect(can(member, 'schedule:read', projectTarget('p1'))).toBe(true);
   });
 
   it('lets viewers read only', () => {
@@ -158,19 +158,21 @@ describe('can() — project roles and grants', () => {
     expect(can(viewer, 'project:update', projectTarget('p1'))).toBe(false);
   });
 
-  it('grants schedule:read per project without queue access or schedule management', () => {
+  it('gives every project role schedule:read inside its projects without queue access', () => {
     const person = actor('member', [
-      { projectId: 'p1', role: 'viewer', grants: ['schedule:read'] },
-      { projectId: 'p2', role: 'viewer', grants: [] },
+      { projectId: 'p1', role: 'viewer', grants: [] },
+      { projectId: 'p2', role: 'member', grants: [] },
+      { projectId: 'p3', role: 'manager', grants: [] },
     ]);
     expect(can(person, 'schedule:read', projectTarget('p1'))).toBe(true);
-    expect(can(person, 'schedule:read', requestTarget('p1', 'other'))).toBe(true);
-    expect(can(person, 'schedule:read', projectTarget('p2'))).toBe(false);
+    expect(can(person, 'schedule:read', projectTarget('p2'))).toBe(true);
+    expect(can(person, 'schedule:read', projectTarget('p3'))).toBe(true);
+    expect(can(person, 'schedule:read', projectTarget('p4'))).toBe(false);
     expect(can(person, 'schedule:read', globalTarget)).toBe(false);
     expect(can(person, 'schedule:manage', projectTarget('p1'))).toBe(false);
     expect(can(person, 'server_queue:read', globalTarget)).toBe(false);
-    expect(getProjectCapabilities(person, 'p1')).toContain('schedule:read');
-    expect(getProjectCapabilities(person, 'p2')).not.toContain('schedule:read');
+    expect(getProjectCapabilities(person, 'p2')).toContain('schedule:read');
+    expect(getProjectCapabilities(person, 'p4')).not.toContain('schedule:read');
   });
 
   it('enforces target scope compatibility', () => {

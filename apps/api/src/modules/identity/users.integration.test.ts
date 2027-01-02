@@ -193,7 +193,7 @@ describe.skipIf(!hasTestDb)('user administration API integration', () => {
     expect(meAfterUnlock.statusCode).toBe(200);
   });
 
-  it('blocks locking the last Admin and users holding project assignments', async () => {
+  it('blocks locking the last Admin and clears assignments when locking a holder', async () => {
     const { app } = await useApp();
     const admin = await devLogin(app, 'admin@garena.vn');
     const adminId = await currentUserId(app, admin);
@@ -222,22 +222,14 @@ describe.skipIf(!hasTestDb)('user administration API integration', () => {
     });
     expect(assigned.statusCode).toBe(200);
 
+    // Khóa tài khoản đang giữ PIC: khóa thành công và slot PIC tự trống.
     const lockPic = await call(app, admin, 'POST', `/api/v1/admin/users/${memberId}/lock`);
-    expect(lockPic.statusCode).toBe(409);
-    expect(apiErrorSchema.parse(lockPic.json()).error.code).toBe('PROJECT_ASSIGNMENT_LOCKED');
+    expect(adminUserSchema.parse(lockPic.json()).status).toBe('locked');
 
-    const unassigned = await call(app, admin, 'PUT', `/api/v1/projects/${project.id}/pic`, {
-      userId: null,
-    });
-    expect(unassigned.statusCode).toBe(200);
-
-    const lockAfterUnassign = await call(
-      app,
-      admin,
-      'POST',
-      `/api/v1/admin/users/${memberId}/lock`,
+    const afterLock = projectSchema.parse(
+      (await call(app, admin, 'GET', `/api/v1/projects/${project.id}`)).json(),
     );
-    expect(adminUserSchema.parse(lockAfterUnassign.json()).status).toBe('locked');
+    expect(afterLock.pic).toBeNull();
   });
 
   it('lists only active users in the member directory', async () => {

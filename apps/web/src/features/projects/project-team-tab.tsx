@@ -1,26 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ColumnDef } from '@tanstack/react-table';
-import {
-  CalendarClock,
-  MoreHorizontal,
-  ShieldCheck,
-  UserMinus,
-  UserPlus,
-  UserRoundCog,
-} from 'lucide-react';
+import { MoreHorizontal, UserMinus, UserPlus, UserRoundCog } from 'lucide-react';
 import * as React from 'react';
 import { toast } from 'sonner';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,15 +13,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { FormField } from '@/components/patterns/form-field';
 import { ConfirmDialog } from '@/components/patterns/confirm-dialog';
 import { DataTable } from '@/components/patterns/data-table';
 import { FilterBar } from '@/components/patterns/filter-bar';
@@ -53,13 +29,12 @@ import {
   membersQueryOptions,
   projectQueryOptions,
   removeMember,
-  setMemberGrant,
   setProjectPic,
   setProjectQaPositions,
   updateMemberRole,
 } from './api';
 import { AddMemberDialog } from './add-member-dialog';
-import { AssignmentsDialog, type AssignmentsValue } from './assignments-dialog';
+import { MemberEditDialog, type MemberEditValue } from './member-edit-dialog';
 
 function mutationMessage(error: unknown, fallback: string): string {
   return error instanceof ApiRequestError ? error.message : fallback;
@@ -77,18 +52,14 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
 
   const [addOpen, setAddOpen] = React.useState(false);
   const [addError, setAddError] = React.useState<string | null>(null);
-  const [roleTarget, setRoleTarget] = React.useState<ProjectMemberDto | null>(null);
-  const [roleValue, setRoleValue] = React.useState<ProjectRole>('member');
-  const [roleTitle, setRoleTitle] = React.useState('');
-  const [roleError, setRoleError] = React.useState<string | null>(null);
+  const [editTarget, setEditTarget] = React.useState<ProjectMemberDto | null>(null);
+  const [editSeq, setEditSeq] = React.useState(0);
+  const [editError, setEditError] = React.useState<string | null>(null);
   const [removeTarget, setRemoveTarget] = React.useState<ProjectMemberDto | null>(null);
   const [removeError, setRemoveError] = React.useState<string | null>(null);
-  const [assignmentsOpen, setAssignmentsOpen] = React.useState(false);
-  const [assignmentsError, setAssignmentsError] = React.useState<string | null>(null);
 
   const projectQuery = useQuery(projectQueryOptions(projectId));
   const membersQuery = useQuery(membersQueryOptions(projectId, params));
-  const optionsQuery = useQuery(membersQueryOptions(projectId, { page: 1, pageSize: 100 }));
 
   const project = projectQuery.data;
   const archived = project?.status === 'archived';
@@ -112,34 +83,43 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
     onError: (error) => setAddError(mutationMessage(error, 'Không thể thêm thành viên.')),
   });
 
-  const roleMutation = useMutation({
-    mutationFn: (target: ProjectMemberDto) =>
-      updateMemberRole(projectId, target.userId, {
-        role: roleValue,
-        title: roleTitle.trim() ? roleTitle.trim() : null,
-      }),
+  const editMutation = useMutation({
+    mutationFn: async (input: { member: ProjectMemberDto; value: MemberEditValue }) => {
+      const { member, value } = input;
+      if (value.role !== member.role || value.title !== (member.title ?? null)) {
+        await updateMemberRole(projectId, member.userId, {
+          role: value.role,
+          title: value.title,
+        });
+      }
+      // Hạ xuống Chỉ xem: backend tự tháo phân công, không gọi thêm bước gán.
+      if (value.role !== 'viewer') {
+        if (value.isPic !== member.isPic) {
+          await setProjectPic(projectId, {
+            userId: value.isPic ? member.userId : null,
+          });
+        }
+        if (value.qaPosition !== member.qaPosition) {
+          const primaryId = project?.qaPositions.primary?.userId ?? null;
+          const secondaryId = project?.qaPositions.secondary?.userId ?? null;
+          let nextPrimary = primaryId === member.userId ? null : primaryId;
+          let nextSecondary = secondaryId === member.userId ? null : secondaryId;
+          if (value.qaPosition === 'primary') nextPrimary = member.userId;
+          if (value.qaPosition === 'secondary') nextSecondary = member.userId;
+          await setProjectQaPositions(projectId, {
+            primaryUserId: nextPrimary,
+            secondaryUserId: nextSecondary,
+          });
+        }
+      }
+    },
     onSuccess: () => {
-      setRoleTarget(null);
-      setRoleError(null);
+      setEditTarget(null);
+      setEditError(null);
       invalidateAll();
-      toast.success('Đã đổi vai trò thành viên.');
+      toast.success('Đã cập nhật thành viên.');
     },
-    onError: (error) => setRoleError(mutationMessage(error, 'Không thể đổi vai trò.')),
-  });
-
-  const grantMutation = useMutation({
-    mutationFn: (input: { member: ProjectMemberDto; enabled: boolean }) =>
-      setMemberGrant(projectId, input.member.userId, {
-        capability: 'schedule:read',
-        enabled: input.enabled,
-      }),
-    onSuccess: (_result, input) => {
-      invalidateAll();
-      toast.success(
-        input.enabled ? 'Đã cấp quyền xem lịch dự án.' : 'Đã thu hồi quyền xem lịch dự án.',
-      );
-    },
-    onError: (error) => toast.error(mutationMessage(error, 'Không thể cập nhật quyền xem lịch.')),
+    onError: (error) => setEditError(mutationMessage(error, 'Không thể lưu thay đổi.')),
   });
 
   const removeMutation = useMutation({
@@ -147,32 +127,14 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
     onSuccess: () => {
       setRemoveTarget(null);
       setRemoveError(null);
+      setEditTarget(null);
       invalidateAll();
       toast.success('Đã gỡ thành viên khỏi dự án.');
     },
     onError: (error) => setRemoveError(mutationMessage(error, 'Không thể gỡ thành viên.')),
   });
 
-  const assignmentsMutation = useMutation({
-    mutationFn: async (value: AssignmentsValue) => {
-      await setProjectPic(projectId, { userId: value.picUserId });
-      await setProjectQaPositions(projectId, {
-        primaryUserId: value.primaryUserId,
-        secondaryUserId: value.secondaryUserId,
-      });
-    },
-    onSuccess: () => {
-      setAssignmentsOpen(false);
-      setAssignmentsError(null);
-      invalidateAll();
-      toast.success('Đã cập nhật phân công dự án.');
-    },
-    onError: (error) => setAssignmentsError(mutationMessage(error, 'Không thể lưu phân công.')),
-  });
-
-  function renderMemberMenu(member: ProjectMemberDto) {
-    const hasScheduleGrant = member.grants.includes('schedule:read');
-    const lockedByAssignment = member.isPic || member.qaPosition !== null;
+  const renderMemberMenu = React.useCallback((member: ProjectMemberDto) => {
     return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -183,25 +145,17 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
         <DropdownMenuContent align="end" className="w-60">
           <DropdownMenuItem
             onSelect={() => {
-              setRoleTarget(member);
-              setRoleValue(member.role);
-              setRoleTitle(member.title ?? '');
-              setRoleError(null);
+              setEditSeq((seq) => seq + 1);
+              setEditTarget(member);
+              setEditError(null);
             }}
           >
             <UserRoundCog aria-hidden="true" />
-            Đổi vai trò dự án
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onSelect={() => grantMutation.mutate({ member, enabled: !hasScheduleGrant })}
-          >
-            <CalendarClock aria-hidden="true" />
-            {hasScheduleGrant ? 'Thu hồi quyền xem lịch' : 'Cấp quyền xem lịch'}
+            Chỉnh sửa thành viên
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
             className="text-danger focus:text-danger"
-            disabled={lockedByAssignment}
             onSelect={() => {
               setRemoveTarget(member);
               setRemoveError(null);
@@ -213,7 +167,7 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
         </DropdownMenuContent>
       </DropdownMenu>
     );
-  }
+  }, []);
 
   const columns = React.useMemo<ColumnDef<ProjectMemberDto>[]>(
     () => [
@@ -244,22 +198,13 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
       {
         id: 'role',
         header: 'Vai trò',
-        cell: ({ row }) => (
-          <Badge variant={row.original.role === 'manager' ? 'default' : 'secondary'}>
-            {PROJECT_ROLE_LABELS[row.original.role]}
-          </Badge>
-        ),
-      },
-      {
-        id: 'assignments',
-        header: 'Phân công',
         cell: ({ row }) => {
           const member = row.original;
-          if (!member.isPic && !member.qaPosition) {
-            return <span className="text-muted">—</span>;
-          }
           return (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-col items-start gap-1.5">
+              <Badge variant={member.role === 'manager' ? 'default' : 'secondary'}>
+                {PROJECT_ROLE_LABELS[member.role]}
+              </Badge>
               {member.isPic ? <Badge variant="info">PIC</Badge> : null}
               {member.qaPosition ? (
                 <Badge variant="outline">{PROJECT_QA_POSITION_LABELS[member.qaPosition]}</Badge>
@@ -267,16 +212,6 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
             </div>
           );
         },
-      },
-      {
-        id: 'grants',
-        header: 'Xem lịch',
-        cell: ({ row }) =>
-          row.original.grants.includes('schedule:read') ? (
-            <Badge variant="success">Đã cấp</Badge>
-          ) : (
-            <span className="text-muted">—</span>
-          ),
       },
       {
         id: 'joined',
@@ -297,8 +232,15 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
           ]
         : []),
     ],
-    [canManage, grantMutation, renderMemberMenu],
+    [canManage, renderMemberMenu],
   );
+
+  const removeAssignmentNote = removeTarget
+    ? [
+        ...(removeTarget.isPic ? ['PIC'] : []),
+        ...(removeTarget.qaPosition ? [PROJECT_QA_POSITION_LABELS[removeTarget.qaPosition]] : []),
+      ]
+    : [];
 
   return (
     <div className="space-y-4">
@@ -320,26 +262,12 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
           />
         }
         actions={
-          <>
-            {canAssign ? (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setAssignmentsError(null);
-                  setAssignmentsOpen(true);
-                }}
-              >
-                <ShieldCheck aria-hidden="true" />
-                Phân công PIC/QA
-              </Button>
-            ) : null}
-            {canManage ? (
-              <Button onClick={() => setAddOpen(true)}>
-                <UserPlus aria-hidden="true" />
-                Thêm thành viên
-              </Button>
-            ) : null}
-          </>
+          canManage ? (
+            <Button onClick={() => setAddOpen(true)}>
+              <UserPlus aria-hidden="true" />
+              Thêm thành viên
+            </Button>
+          ) : undefined
         }
       />
 
@@ -365,9 +293,6 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
                 {member.isPic ? <Badge variant="info">PIC</Badge> : null}
                 {member.qaPosition ? (
                   <Badge variant="outline">{PROJECT_QA_POSITION_LABELS[member.qaPosition]}</Badge>
-                ) : null}
-                {member.grants.includes('schedule:read') ? (
-                  <Badge variant="success">Xem lịch</Badge>
                 ) : null}
                 {member.userStatus === 'locked' ? <UserStatusBadge status="locked" /> : null}
               </div>
@@ -409,76 +334,30 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
         onSubmit={(input) => addMutation.mutate(input)}
       />
 
-      <Dialog
-        open={roleTarget !== null}
+      <MemberEditDialog
+        key={`member-edit-${editSeq}`}
+        open={editTarget !== null}
         onOpenChange={(open) => {
           if (!open) {
-            setRoleTarget(null);
-            setRoleError(null);
+            setEditTarget(null);
+            setEditError(null);
           }
         }}
-      >
-        <DialogContent className="p-5 sm:max-w-sm">
-          <DialogHeader>
-            <DialogTitle>Đổi vai trò dự án</DialogTitle>
-            <DialogDescription>
-              {roleTarget ? `${roleTarget.displayName} · ${roleTarget.email}` : ''}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="mt-4 space-y-4">
-            <Select value={roleValue} onValueChange={(value) => setRoleValue(value as ProjectRole)}>
-              <SelectTrigger aria-label="Vai trò trong dự án" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {(['manager', 'member', 'viewer'] as const).map((role) => (
-                  <SelectItem key={role} value={role}>
-                    {PROJECT_ROLE_LABELS[role]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <FormField
-              label="Chức danh (tùy chọn)"
-              htmlFor="member-title"
-              hint="Nhãn hiển thị như Dev, PM, GD, OPS — không cấp thêm quyền."
-            >
-              <Input
-                id="member-title"
-                value={roleTitle}
-                maxLength={60}
-                placeholder="Ví dụ: Dev, PM, GD…"
-                onChange={(event) => setRoleTitle(event.target.value)}
-              />
-            </FormField>
-            {roleError ? (
-              <p role="alert" className="text-sm text-danger">
-                {roleError}
-              </p>
-            ) : null}
-            <DialogFooter>
-              <Button
-                variant="outline"
-                disabled={roleMutation.isPending}
-                onClick={() => setRoleTarget(null)}
-              >
-                Hủy
-              </Button>
-              <Button
-                loading={roleMutation.isPending}
-                disabled={
-                  !roleTarget ||
-                  (roleValue === roleTarget.role &&
-                    (roleTitle.trim() ? roleTitle.trim() : null) === (roleTarget.title ?? null))
-                }
-                onClick={() => roleTarget && roleMutation.mutate(roleTarget)}
-              >
-                Lưu thay đổi
-              </Button>
-            </DialogFooter>
-          </div>
-        </DialogContent>
-      </Dialog>
+        member={editTarget}
+        project={project}
+        canAssign={canAssign}
+        pending={editMutation.isPending}
+        errorMessage={editError}
+        onSubmit={(value) => {
+          if (editTarget) editMutation.mutate({ member: editTarget, value });
+        }}
+        onRemoveRequest={() => {
+          if (editTarget) {
+            setRemoveTarget(editTarget);
+            setRemoveError(null);
+          }
+        }}
+      />
 
       <ConfirmDialog
         open={removeTarget !== null}
@@ -489,7 +368,11 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
           }
         }}
         title="Gỡ thành viên khỏi dự án?"
-        description={`“${removeTarget?.displayName ?? ''}” sẽ mất quyền truy cập dự án này từ lần tải dữ liệu kế tiếp. Lịch sử thao tác vẫn được giữ trong nhật ký.`}
+        description={`“${removeTarget?.displayName ?? ''}” sẽ mất quyền truy cập dự án này từ lần tải dữ liệu kế tiếp. Lịch sử thao tác vẫn được giữ trong nhật ký.${
+          removeAssignmentNote.length > 0
+            ? ` Người này đang giữ ${removeAssignmentNote.join(' và ')} — gỡ sẽ tự để trống các vị trí đó để phân công lại sau.`
+            : ''
+        }`}
         confirmLabel="Gỡ khỏi dự án"
         destructive
         pending={removeMutation.isPending}
@@ -497,23 +380,6 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
         onConfirm={() => {
           if (removeTarget) removeMutation.mutate(removeTarget);
         }}
-      />
-
-      <AssignmentsDialog
-        open={assignmentsOpen}
-        onOpenChange={(open) => {
-          setAssignmentsOpen(open);
-          if (!open) setAssignmentsError(null);
-        }}
-        members={optionsQuery.data?.items ?? []}
-        initial={{
-          picUserId: project?.pic?.userId ?? null,
-          primaryUserId: project?.qaPositions.primary?.userId ?? null,
-          secondaryUserId: project?.qaPositions.secondary?.userId ?? null,
-        }}
-        pending={assignmentsMutation.isPending}
-        errorMessage={assignmentsError}
-        onSubmit={(value) => assignmentsMutation.mutate(value)}
       />
     </div>
   );

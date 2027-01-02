@@ -4,6 +4,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Changed — Gỡ/hạ/khóa thành viên tự để trống slot PIC/QA + một dialog chỉnh sửa thành viên duy nhất + lịch cho mọi thành viên dự án (2027-01-02)
+
+- **Bỏ chốt khoá phân công**: gỡ thành viên, hạ vai trò xuống Chỉ xem, hoặc khóa tài khoản khi người đó đang giữ PIC/QA không còn bị chặn `409 PROJECT_ASSIGNMENT_LOCKED` (đã gỡ khỏi contracts). Hệ thống thực hiện ngay và tự để trống các vị trí liên quan trong cùng transaction, ghi audit kèm danh sách vị trí đã trống (`clearedAssignments`) — không cần tìm người thay thế cùng lúc, quản lý dự án gán lại sau. Giữ nguyên các chốt khác (không gỡ quản lý cuối cùng nếu người thao tác không phải Admin).
+- **Lịch QA cho mọi thành viên dự án**: `schedule:read` nằm sẵn trong cả ba gói vai trò dự án (`manager`/`member`/`viewer`); cơ chế grant thủ công theo thành viên giữ tương thích ở API nhưng không còn trên giao diện (bỏ cột “Xem lịch”, bỏ mục cấp quyền trong menu). Cập nhật ma trận quyền tương ứng; redaction hàng đợi Server giữ nguyên.
+- **Một dialog “Chỉnh sửa thành viên”**: gộp đổi vai trò + chức danh + phân công PIC/QA (switch bật/tắt từng vị trí, cảnh báo khi chuyển vị trí đang có người giữ và khi hạ xuống Chỉ xem) và nút gỡ vào cùng một dialog; bỏ dialog Phân công riêng và nút “Phân công PIC/QA” trên toolbar. Cột Vai trò gộp thêm badge PIC/QA chính/QA phụ ngay dưới; bỏ cột Phân công riêng.
+- **Toolbar tab Thành viên**: dưới `sm`, ô tìm kiếm chiếm trọn hàng đầu, nút Thêm thành viên xuống hàng dưới căn phải — hết cảnh tìm kiếm bị bóp hẹp ở bề rộng vừa (434px).
+- **Kiểm chứng**: integration test trên MySQL thật cho cả ba đường gỡ/hạ/khóa (slot tự trống) 19/19 xanh; lưu thật qua dialog hợp nhất bằng trình duyệt (đổi chức danh, chuyển QA chính→QA phụ) rồi hoàn nguyên dữ liệu mẫu; chụp 360/434/1440 cho toolbar, thẻ thành viên và dialog.
+
 ### Changed — Dọn dẹp sau audit toàn repo: tách module API, đồng bộ tài liệu, chuẩn hoá UI/viewport (2027-01-02)
 
 - **Module `projects` (API)**: tách `service.ts` (987 dòng) và `queries.ts` (830 dòng) thành `service-context` (kiểm quyền/DTO dùng chung) + 4 service con (`project`/`link`/`member`/`assignment`) và 4 file queries tương ứng theo thực thể. `ProjectsService` thành façade ủy quyền, giữ nguyên chữ ký công khai — routes và composition root không đổi; parity bằng integration test hiện có.

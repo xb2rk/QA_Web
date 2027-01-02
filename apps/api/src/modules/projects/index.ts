@@ -1,5 +1,5 @@
 export {
-  findAssignmentConflicts,
+  clearAssignmentsForUser,
   findUserSummariesByIds,
   type UserSummary,
 } from './assignment-queries.js';

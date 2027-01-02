@@ -32,7 +32,7 @@ import {
   type AuthUser,
 } from '../identity/index.js';
 import {
-  findAssignmentConflicts,
+  clearAssignmentsForUser,
   findUserSummariesByIds,
   listVisibleProjectsForMember,
   loadAccessibleProjects,
@@ -196,10 +196,7 @@ export class UserAdminService {
         throw apiError('LAST_ADMIN_REQUIRED', 409);
       }
 
-      const conflicts = await findAssignmentConflicts(tx, targetUserId);
-      if (conflicts.picProjectIds.length > 0 || conflicts.qaProjectIds.length > 0) {
-        throw apiError('PROJECT_ASSIGNMENT_LOCKED', 409);
-      }
+      await clearAssignmentsForUser(tx, targetUserId, now);
 
       await queries.setUserStatus(tx, targetUserId, 'locked', now);
       await revokeAllSessionsForUser(tx, targetUserId, now);

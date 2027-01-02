@@ -8,7 +8,6 @@ import type {
   ProjectLinkDto,
   ProjectMemberDto,
   ProjectSummary,
-  SetProjectGrantRequest,
   SetProjectPicRequest,
   SetProjectQaPositionsRequest,
   UpdateProjectLinkRequest,
@@ -204,19 +203,6 @@ export async function removeMember(projectId: string, userId: string): Promise<v
     params: { path: { projectId, userId } },
   });
   throwOnError(result.response, result.error, 'Không thể gỡ thành viên.');
-}
-
-export async function setMemberGrant(
-  projectId: string,
-  userId: string,
-  input: SetProjectGrantRequest,
-): Promise<ProjectMemberDto> {
-  const result = await apiClient.PUT('/projects/{projectId}/members/{userId}/grants', {
-    params: { path: { projectId, userId } },
-    body: input,
-  });
-  throwOnError(result.response, result.error, 'Không thể cập nhật quyền thành viên.');
-  return result.data as ProjectMemberDto;
 }
 
 export async function setProjectPic(

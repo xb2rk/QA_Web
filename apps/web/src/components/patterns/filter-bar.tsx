@@ -58,7 +58,18 @@ export function FilterBar({
   return (
     <div data-slot="filter-bar" className={cn('space-y-2.5', className)}>
       <div className="flex flex-wrap items-center gap-2.5">
-        {search ? <div className="min-w-0 flex-1 sm:flex-none">{search}</div> : null}
+        {search ? (
+          <div
+            className={cn(
+              'min-w-0 flex-1',
+              // Có nút hành động trên toolbar: mobile cho search chiếm trọn hàng đầu,
+              // nút hành động xuống hàng dưới căn phải — tránh search bị bóp hẹp.
+              actions && 'basis-full sm:basis-auto sm:flex-none',
+            )}
+          >
+            {search}
+          </div>
+        ) : null}
         {hasFilters ? (
           <Popover open={open} onOpenChange={setOpen} modal={false}>
             <PopoverTrigger asChild>
@@ -115,7 +126,9 @@ export function FilterBar({
             </PopoverContent>
           </Popover>
         ) : null}
-        {actions ? <div className="flex flex-wrap items-center gap-2.5">{actions}</div> : null}
+        {actions ? (
+          <div className="ms-auto flex flex-wrap items-center gap-2.5">{actions}</div>
+        ) : null}
       </div>
 
       {!open && activeFilterChips.length > 0 ? (

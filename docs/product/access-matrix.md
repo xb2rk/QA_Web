@@ -10,7 +10,7 @@ Quyền được quyết định bởi ba thành phần:
 
 1. **Vai trò hệ thống** — gắn với tài khoản trong toàn workspace.
 2. **Vai trò dự án** — gắn với tài khoản trong từng dự án.
-3. **Quyền bổ sung theo dự án** — hiện chỉ có `schedule:read`.
+3. **Quyền bổ sung theo dự án** — `schedule:read` nằm sẵn trong mọi gói vai trò dự án; cơ chế grant thủ công theo thành viên được giữ tương thích nhưng không còn dùng trên giao diện.
 
 Chức danh như Dev, GD, PM, PIC **không phải vai trò phân quyền**. Một người có chức danh PM chỉ có quyền quản lý dự án khi được gán vai trò dự án tương ứng.
 
@@ -38,9 +38,9 @@ Mỗi capability có dạng `resource:action` và được kiểm tra trong mộ
 
 ### Quyền bổ sung
 
-- `schedule:read`: cho phép xem lịch của một dự án cụ thể. Không tự động đi kèm vai trò dự án nào.
-- Có thể cấp cho bất kỳ thành viên dự án nào, kể cả `viewer`.
-- Admin và QA đã có `schedule:read` toàn workspace, không cần cấp thêm.
+- `schedule:read`: cho phép xem lịch của một dự án cụ thể. Mọi vai trò dự án (`manager`/`member`/`viewer`) đều có sẵn quyền này trong gói quyền của mình — ai trong dự án cũng xem được lịch của dự án đó.
+- Grant thủ công `schedule:read` theo thành viên (API cũ) vẫn được tôn trọng khi tồn tại nhưng không còn là cách cấp chính; giao diện không còn mục cấp/thu hồi riêng.
+- Admin và QA đã có `schedule:read` toàn workspace, không cần là thành viên dự án.
 
 ---
 
@@ -66,7 +66,7 @@ Ký hiệu:
 | `request:update` | Bản ghi | Tất cả | Tất cả | Dự án tham gia | Chỉ yêu cầu của mình khi `submitted` | — |
 | `request:cancel` | Bản ghi | Tất cả | Tất cả | Dự án tham gia | Chỉ yêu cầu của mình khi `submitted` | — |
 | `request:accept` | Bản ghi | Có | Có | — | — | — |
-| `schedule:read` | Dự án / tất cả | Tất cả | Tất cả | Dự án được cấp | Dự án được cấp | Dự án được cấp |
+| `schedule:read` | Dự án / tất cả | Tất cả | Tất cả | Dự án tham gia | Dự án tham gia | Dự án tham gia |
 | `schedule:manage` | Dự án / tất cả | Tất cả | Tất cả | — | — | — |
 | `server_queue:read` | Global | Có | Có | — | — | — |
 | `server_queue:manage` | Global | Có | Có | — | — | — |
@@ -101,7 +101,7 @@ Ký hiệu:
 - Dự án đã lưu trữ ở chế độ chỉ đọc; không nhận yêu cầu, lịch hoặc thay đổi thành viên mới cho đến khi được khôi phục.
 - Không xóa cứng dự án, yêu cầu, phiên, lượt chạy hoặc audit trong MVP.
 - Quản lý dự án được thêm tài khoản **đang hoạt động** vào dự án của mình với vai trò `manager`, `member` hoặc `viewer`.
-- Quản lý dự án được đổi vai trò dự án và cấp/thu hồi `schedule:read` cho thành viên dự án của mình.
+- Quản lý dự án được đổi vai trò dự án và phân công PIC/QA cho thành viên dự án của mình (một dialog chỉnh sửa thành viên duy nhất).
 - Quản lý dự án không được:
   - thay đổi vai trò hệ thống;
   - thêm tài khoản bị khóa hoặc chưa được provision;
@@ -112,8 +112,8 @@ Ký hiệu:
 ### Phân công theo dự án (không phải quyền)
 
 - Mỗi dự án có tối đa một **PIC** (người phụ trách chính của dự án) và tối đa một **QA chính**, một **QA phụ**. Đây là phân công trách nhiệm, không tự cấp thêm capability nào; quyền vẫn do vai trò hệ thống/dự án quyết định.
-- PIC và QA chính/phụ phải là thành viên đang hoạt động của dự án với vai trò `manager` hoặc `member` (không gán cho `viewer`); gán/tháo phân công thuộc quyền quản lý dự án (`project:update`). Hạ vai trò của người đang giữ phân công xuống `viewer` bị chặn tới khi tháo phân công trước.
-- Không thể gỡ thành viên đang giữ PIC hoặc QA vị trí, và Admin không thể khóa tài khoản đang giữ PIC/QA ở dự án đang hoạt động — phải chuyển/tháo phân công trước (`409 PROJECT_ASSIGNMENT_LOCKED`).
+- PIC và QA chính/phụ phải là thành viên đang hoạt động của dự án với vai trò `manager` hoặc `member` (không gán cho `viewer`); gán/tháo phân công thuộc quyền quản lý dự án (`project:update`).
+- Gỡ thành viên, hạ vai trò xuống `viewer`, hoặc khóa tài khoản khi người đó đang giữ PIC/QA: hệ thống thực hiện ngay và tự để trống các vị trí phân công liên quan trong cùng transaction (ghi audit kèm danh sách vị trí đã trống). Không bắt buộc tìm người thay thế cùng lúc — quản lý dự án gán lại sau. Các chốt còn lại giữ nguyên: không gỡ/hạ quản lý cuối cùng nếu người thao tác không phải Admin (S-10).
 - Chức danh nghề nghiệp (DEV, GD, PM, OPS...) là nhãn hiển thị, không phải vai trò phân quyền.
 
 ### Yêu cầu cấp tài khoản
@@ -188,8 +188,8 @@ Không route nào được tự viết điều kiện kiểu `role === 'admin' |
 | S-01 | QA mở danh sách yêu cầu toàn cục | Thấy yêu cầu của mọi dự án, kể cả dự án chưa là thành viên |
 | S-02 | Quản lý dự án X mở danh sách yêu cầu dự án X | Chỉ thấy yêu cầu của X |
 | S-03 | Quản lý dự án X gọi API danh sách của dự án Y | `404`; không lộ dữ liệu Y |
-| S-04 | Dev thuộc dự án X không có `schedule:read` mở `/schedule` | Không thấy dữ liệu lịch; API từ chối |
-| S-05 | Dev được cấp `schedule:read` ở X, không được cấp ở Y | Chỉ thấy lịch X; không thấy số thứ tự hàng đợi Server |
+| S-04 | Người dùng không thuộc dự án X mở `/schedule` lọc theo X | Không thấy dữ liệu lịch của X; API từ chối |
+| S-05 | Thành viên dự án X (kể cả `viewer`) xem lịch | Chỉ thấy lịch X; không thấy số thứ tự hàng đợi Server |
 | S-06 | Quản lý dự án X sửa link của X | Thành công |
 | S-07 | Quản lý dự án X sửa link của Y | `404` |
 | S-08 | Quản lý dự án X thêm một tài khoản đang hoạt động vào X | Thành công; người đó thấy X ở lần tải kế tiếp |

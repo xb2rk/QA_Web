@@ -37,7 +37,15 @@ export const PROJECT_ROLE_CAPABILITIES: Record<ProjectRole, readonly Capability[
     'request:create',
     'request:update',
     'request:cancel',
+    'schedule:read',
   ],
-  member: ['project:read', 'request:read', 'request:create', 'request:update', 'request:cancel'],
-  viewer: ['project:read', 'request:read'],
+  member: [
+    'project:read',
+    'request:read',
+    'request:create',
+    'request:update',
+    'request:cancel',
+    'schedule:read',
+  ],
+  viewer: ['project:read', 'request:read', 'schedule:read'],
 };

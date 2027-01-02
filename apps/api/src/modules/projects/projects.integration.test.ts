@@ -546,51 +546,39 @@ describe.skipIf(!hasTestDb)('projects API integration', () => {
       qaPosition: 'primary',
     });
 
-    const removePic = await call(
-      app,
-      manager,
-      'DELETE',
-      `/api/v1/projects/${project.id}/members/${managerMember.userId}`,
-    );
-    expect(removePic.statusCode).toBe(409);
-    expect(apiErrorSchema.parse(removePic.json()).error.code).toBe('PROJECT_ASSIGNMENT_LOCKED');
-
+    // Gỡ thành viên đang giữ phân công: gỡ được ngay, slot tự trống để gán lại sau.
     const removeQa = await call(
       app,
       manager,
       'DELETE',
       `/api/v1/projects/${project.id}/members/${qaMember.userId}`,
     );
-    expect(removeQa.statusCode).toBe(409);
-    expect(apiErrorSchema.parse(removeQa.json()).error.code).toBe('PROJECT_ASSIGNMENT_LOCKED');
+    expect(removeQa.statusCode).toBe(204);
 
-    const unassignQa = await call(
-      app,
-      manager,
-      'PUT',
-      `/api/v1/projects/${project.id}/qa-positions`,
-      { primaryUserId: null, secondaryUserId: null },
+    const afterRemoveQa = projectSchema.parse(
+      (await call(app, manager, 'GET', `/api/v1/projects/${project.id}`)).json(),
     );
-    expect(projectSchema.parse(unassignQa.json()).qaPositions).toEqual({
-      primary: null,
-      secondary: null,
-    });
+    expect(afterRemoveQa.qaPositions.primary).toBeNull();
+    expect(afterRemoveQa.qaPositions.secondary).toEqual(
+      expect.objectContaining({ email: 'member@garena.vn' }),
+    );
+    expect(afterRemoveQa.pic).toEqual(expect.objectContaining({ email: 'member@garena.vn' }));
 
-    const unassignPic = await call(app, manager, 'PUT', `/api/v1/projects/${project.id}/pic`, {
-      userId: null,
-    });
-    expect(projectSchema.parse(unassignPic.json()).pic).toBeNull();
-
-    const removeQaAfter = await call(
+    const removePic = await call(
       app,
-      manager,
+      admin,
       'DELETE',
-      `/api/v1/projects/${project.id}/members/${qaMember.userId}`,
+      `/api/v1/projects/${project.id}/members/${managerMember.userId}`,
     );
-    expect(removeQaAfter.statusCode).toBe(204);
+    expect(removePic.statusCode).toBe(204);
+
+    const afterRemovePic = projectSchema.parse(
+      (await call(app, admin, 'GET', `/api/v1/projects/${project.id}`)).json(),
+    );
+    expect(afterRemovePic.pic).toBeNull();
   });
 
-  it('rejects viewer assignees and demoting assignees to viewer', async () => {
+  it('rejects viewer assignees and clears assignments when demoting to viewer', async () => {
     const { app } = await useApp();
     const admin = await devLogin(app, 'admin@garena.vn');
     const project = await createProject(app, admin, { name: 'Dự án Eligibility', code: 'ELIG1' });
@@ -621,17 +609,25 @@ describe.skipIf(!hasTestDb)('projects API integration', () => {
 
     const demotePic = await call(
       app,
-      manager,
+      admin,
       'PATCH',
       `/api/v1/projects/${project.id}/members/${managerMember.userId}`,
       { role: 'viewer' },
     );
-    expect(demotePic.statusCode).toBe(409);
-    expect(apiErrorSchema.parse(demotePic.json()).error.code).toBe('PROJECT_ASSIGNMENT_LOCKED');
+    expect(projectMemberSchema.parse(demotePic.json())).toMatchObject({
+      role: 'viewer',
+      isPic: false,
+      qaPosition: null,
+    });
+
+    const afterDemote = projectSchema.parse(
+      (await call(app, admin, 'GET', `/api/v1/projects/${project.id}`)).json(),
+    );
+    expect(afterDemote.pic).toBeNull();
 
     const titled = await call(
       app,
-      manager,
+      admin,
       'PATCH',
       `/api/v1/projects/${project.id}/members/${viewerMember.userId}`,
       { title: 'GD' },

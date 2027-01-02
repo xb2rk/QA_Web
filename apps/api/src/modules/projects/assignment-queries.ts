@@ -204,24 +204,32 @@ export async function listQaPositionsForProjects(
   return positions;
 }
 
-/**
- * Các dự án đã lưu trữ không tính: chỉ chặn khi dự án còn đang hoạt động.
- */
-export async function findAssignmentConflicts(
+export async function deleteQaAssignment(
+  db: DatabaseExecutor,
+  projectId: string,
+  userId: string,
+): Promise<void> {
+  await db
+    .delete(projectQaPositionAssignments)
+    .where(
+      and(
+        eq(projectQaPositionAssignments.projectId, projectId),
+        eq(projectQaPositionAssignments.userId, userId),
+      ),
+    );
+}
+
+/** Để trống mọi slot PIC/QA của một người dùng trên các dự án đang hoạt động (khi gỡ/hạ/khóa). */
+export async function clearAssignmentsForUser(
   db: DatabaseExecutor,
   userId: string,
-): Promise<{ picProjectIds: string[]; qaProjectIds: string[] }> {
-  const picRows = await db
-    .select({ id: projects.id })
-    .from(projects)
+  now: Date,
+): Promise<void> {
+  await db
+    .update(projects)
+    .set({ picUserId: null, updatedAt: now })
     .where(and(eq(projects.picUserId, userId), eq(projects.status, 'active')));
-  const qaRows = await db
-    .select({ projectId: projectQaPositionAssignments.projectId })
-    .from(projectQaPositionAssignments)
-    .innerJoin(projects, eq(projects.id, projectQaPositionAssignments.projectId))
-    .where(and(eq(projectQaPositionAssignments.userId, userId), eq(projects.status, 'active')));
-  return {
-    picProjectIds: picRows.map((row) => row.id),
-    qaProjectIds: qaRows.map((row) => row.projectId),
-  };
+  await db
+    .delete(projectQaPositionAssignments)
+    .where(eq(projectQaPositionAssignments.userId, userId));
 }

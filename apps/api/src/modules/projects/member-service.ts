@@ -149,14 +149,10 @@ export class ProjectMemberService {
       if (!roleChanged && !titleChanged) return;
 
       if (roleChanged && nextRole === 'viewer') {
-        const qaPosition = await assignmentQueries.findQaPositionByUser(
-          tx,
-          projectId,
-          targetUserId,
-        );
-        if (locked.picUserId === targetUserId || qaPosition !== null) {
-          throw apiError('PROJECT_ASSIGNMENT_LOCKED', 409);
+        if (locked.picUserId === targetUserId) {
+          await assignmentQueries.setProjectPic(tx, projectId, null, now);
         }
+        await assignmentQueries.deleteQaAssignment(tx, projectId, targetUserId);
       }
 
       if (roleChanged) {
@@ -201,9 +197,13 @@ export class ProjectMemberService {
       const member = await queries.findMembership(tx, projectId, targetUserId);
       if (!member || member.status !== 'active') throw apiError('NOT_FOUND', 404);
 
+      const hadPic = locked.picUserId === targetUserId;
       const qaPosition = await assignmentQueries.findQaPositionByUser(tx, projectId, targetUserId);
-      if (locked.picUserId === targetUserId || qaPosition !== null) {
-        throw apiError('PROJECT_ASSIGNMENT_LOCKED', 409);
+      if (hadPic) {
+        await assignmentQueries.setProjectPic(tx, projectId, null, now);
+      }
+      if (qaPosition !== null) {
+        await assignmentQueries.deleteQaAssignment(tx, projectId, targetUserId);
       }
 
       await this.assertNotRemovingLastManager(tx, actor, projectId, member);
@@ -216,7 +216,14 @@ export class ProjectMemberService {
           action: 'project_member.removed',
           targetType: 'project_member',
           targetId: targetUserId,
-          metadata: { projectId, previousRole: member.role },
+          metadata: {
+            projectId,
+            previousRole: member.role,
+            clearedAssignments: [
+              ...(hadPic ? ['pic'] : []),
+              ...(qaPosition ? [`qa:${qaPosition}`] : []),
+            ],
+          },
           requestId,
         },
         now,
