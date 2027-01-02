@@ -1,7 +1,7 @@
 export { RequestDetailPage } from './request-detail';
 export { RequestFormPage } from './request-form';
 export { RequestList } from './request-list';
-export type { RequestListScope } from './api';
+export { requestsQueryOptions, type RequestListScope } from './api';
 export {
   DEFAULT_REQUEST_LIST_PARAMS,
   requestListParamsFromSearch,

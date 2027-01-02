@@ -1,7 +1,7 @@
 # Roadmap & Story — MVP QA Web V2
 
 - **Phiên bản:** 1.2
-- **Trạng thái:** Chốt phạm vi MVP; Phase 0 đạt 2026-12-31, Phase 1 đạt 2026-12-31, Phase 2 đạt thực tế qua Increment 2A–2K (2027-01-02), Phase 3 đạt thực tế qua Increment 3A–3G (2027-01-02), Phase 4 đạt thực tế qua Increment 4A–4D (2027-01-02); đang hoàn thiện Home theo vai trò (một phần P6-01)
+- **Trạng thái:** Chốt phạm vi MVP; Phase 0 đạt 2026-12-31, Phase 1 đạt 2026-12-31, Phase 2 đạt thực tế qua Increment 2A–2K (2027-01-02), Phase 3 đạt thực tế qua Increment 3A–3G (2027-01-02), Phase 4 đạt thực tế qua Increment 4A–4D (2027-01-02); Home-lite theo vai trò (một phần P6-01) đã vào cùng đợt, Phase 5 là phase kế tiếp
 - **Liên quan:** [SAD](architecture/sad.md), [Bản đồ sản phẩm](product/domain-map.md), [Ma trận quyền](product/access-matrix.md), [Hàng đợi Server](specs/server-queue.md), [Xác thực & phiên](specs/auth-and-sessions.md), [Nền tảng giao diện](specs/ui-foundation.md), [Kế hoạch kỹ thuật Phase 1](specs/phase-1-technical-plan.md)
 
 ## 1. Cách đọc roadmap

@@ -244,14 +244,14 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
                             search={{ from: 'global' }}
                             title={`${formatVnTime(session.startsAt)} · ${session.requestTitle}`}
                             onClick={(event) => event.stopPropagation()}
-                            className="block truncate rounded-panel bg-hover px-1.5 py-0.5 text-[11px] font-medium text-body hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"
+                            className="block truncate rounded-panel bg-hover px-1.5 py-0.5 text-xs font-medium text-body hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"
                           >
                             {formatVnTime(session.startsAt)} {session.project.code} ·{' '}
                             {session.requestTitle}
                           </Link>
                         ))}
                         {cell.sessions.length > 3 ? (
-                          <span className="block px-1 text-[11px] text-muted">
+                          <span className="block px-1 text-xs text-muted">
                             +{cell.sessions.length - 3} phiên nữa
                           </span>
                         ) : null}

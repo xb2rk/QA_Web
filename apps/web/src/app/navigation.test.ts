@@ -1,5 +1,45 @@
+import { ClipboardList } from 'lucide-react';
 import { describe, expect, it } from 'vitest';
-import { getHeaderLocation } from './navigation';
+import { buildMenuSections, getHeaderLocation, type NavItem } from './navigation';
+
+type RouterWithRoutesArg = Parameters<typeof buildMenuSections>[0];
+
+function fakeRouter(): RouterWithRoutesArg {
+  return {
+    routesById: {
+      requests: {
+        id: '_app/requests/',
+        fullPath: '/requests',
+        options: {
+          staticData: {
+            title: 'Yêu cầu QA',
+            icon: ClipboardList,
+            navGroup: 'Công việc',
+            capability: { anyOf: ['request:read'], systemRoles: ['admin', 'qa'] },
+          },
+        },
+      },
+    },
+  } as unknown as RouterWithRoutesArg;
+}
+
+function firstItem(router: RouterWithRoutesArg, badges?: Record<string, number>): NavItem {
+  const sections = buildMenuSections(router, ['request:read'], false, 'qa', badges);
+  const item = sections[0]?.items[0];
+  if (!item) throw new Error('Không có nav item nào');
+  return item;
+}
+
+describe('buildMenuSections badges', () => {
+  it('gắn số đếm badge theo đường dẫn khi được cung cấp', () => {
+    expect(firstItem(fakeRouter(), { '/requests': 3 }).badge).toBe(3);
+  });
+
+  it('không gắn badge khi số đếm bằng 0 hoặc không truyền', () => {
+    expect(firstItem(fakeRouter(), { '/requests': 0 }).badge).toBeUndefined();
+    expect(firstItem(fakeRouter()).badge).toBeUndefined();
+  });
+});
 
 describe('getHeaderLocation', () => {
   it('returns null when there is no distinct ancestor title', () => {

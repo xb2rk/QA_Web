@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Home-lite theo vai trò và badge chờ tiếp nhận trên menu (B3, một phần P6-01) (2027-01-02)
+
+- **Widget Home theo vai trò**: QA/Admin thấy số yêu cầu chờ tiếp nhận, đang xử lý và của mình đang mở (từ facet danh sách thật, kèm link lọc sẵn); quản lý dự án thấy số chờ tiếp nhận cộng dồn ở các dự án phụ trách; thành viên thấy yêu cầu của mình đang mở cộng dồn theo dự án tham gia; mọi người có quyền xem lịch thấy số phiên QA hôm nay. Widget lỗi tải thì ẩn thay vì hiện số liệu giả.
+- **Badge menu**: mục Yêu cầu QA hiện số đang chờ tiếp nhận toàn workspace cho QA/Admin (chấm tròn khi sidebar thu gọn), cùng query key với danh sách/Home nên tự cập nhật sau mọi thao tác.
+- **Phạm vi**: đây là bản lite của P6-01 — widget hàng đợi Server, thống kê quản trị nâng cao và nhật ký gần đây chờ Phase 5/6 như đặc tả gốc.
+
 ### Added — Phase 4: Lịch QA (phiên QA, chống trùng lịch, lịch tháng/tuần/ngày) (2027-01-02)
 
 - **Nền (4A)**: domain thuần validate khung giờ phiên (tương lai, 15 phút–8 giờ theo bước 15 phút, không vượt nửa đêm `Asia/Ho_Chi_Minh` kể cả biên kết thúc đúng nửa đêm, chồng lịch nửa khoảng mở); migration `0007` thêm `qa_session_events`, cột `idempotency_key`/`payload_hash` và unique theo người tạo; contracts cho phiên/lịch (khoảng tối đa 93 ngày), bảy mã lỗi `QA_SESSION_*`/`REQUEST_NOT_ACCEPTED`/`IDEMPOTENCY_KEY_REUSED` và audit `qa_session.*`.

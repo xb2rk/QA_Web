@@ -1,11 +1,14 @@
 import type { MeResponse } from '@aether/contracts';
+import { useQuery } from '@tanstack/react-query';
 import { Link, useRouter } from '@tanstack/react-router';
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { buildMenuSections, type NavItem } from '@/app/navigation';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { DEFAULT_REQUEST_LIST_PARAMS, requestsQueryOptions } from '@/features/requests';
 import { webEnv } from '@/lib/env';
+import { hasGlobalRole } from '@/lib/auth/permissions';
 import { cn } from '@/lib/utils';
 import { AetherMark, BrandLockup } from './brand';
 
@@ -25,11 +28,18 @@ export function AppSidebar({
   className,
 }: AppSidebarProps) {
   const router = useRouter();
+  // Badge "chờ tiếp nhận" chỉ dành cho vai trò toàn cục (QA/Admin); query dùng chung key với Home/list.
+  const pendingQuery = useQuery({
+    ...requestsQueryOptions({ type: 'global' }, DEFAULT_REQUEST_LIST_PARAMS),
+    enabled: hasGlobalRole(me),
+  });
+  const pendingCount = pendingQuery.data?.facets.byStatus.submitted ?? 0;
   const sections = buildMenuSections(
     router,
     me.permissions,
     webEnv.VITE_ENABLE_DEBUG,
     me.user.systemRole,
+    pendingCount > 0 ? { '/requests': pendingCount } : undefined,
   );
   const mainSections = sections.filter((section) => section.label !== 'Phát triển');
   const debugSection = sections.find((section) => section.label === 'Phát triển');
@@ -57,13 +67,30 @@ export function AppSidebar({
           debug ? 'focus-visible:outline-debug' : 'focus-visible:outline-mint active:bg-nav-active',
           collapsed ? 'h-11 w-full justify-center px-0' : 'min-h-11 px-3 py-2',
         )}
-        aria-label={collapsed ? item.title : undefined}
+        aria-label={
+          collapsed
+            ? item.badge
+              ? `${item.title}, ${item.badge} yêu cầu đang chờ tiếp nhận`
+              : item.title
+            : undefined
+        }
       >
         <Icon
           className={cn('size-[18px] shrink-0', debug ? 'text-debug' : 'text-mint')}
           aria-hidden="true"
         />
         {collapsed ? <span className="sr-only">{item.title}</span> : <span>{item.title}</span>}
+        {!collapsed && item.badge ? (
+          <span className="ml-auto rounded-full bg-mint px-1.5 py-0.5 text-xs leading-none font-semibold text-nav-text">
+            {item.badge}
+          </span>
+        ) : null}
+        {collapsed && item.badge ? (
+          <span
+            aria-hidden="true"
+            className="absolute top-1.5 right-1.5 size-2 rounded-full bg-mint"
+          />
+        ) : null}
       </Link>
     );
 

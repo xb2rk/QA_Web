@@ -11,6 +11,8 @@ export interface NavItem {
   to: RoutePath;
   title: string;
   icon: LucideIcon;
+  /** Số đếm nổi bật hiển thị trên menu (chỉ khi > 0). */
+  badge?: number;
 }
 
 export interface MenuSection {
@@ -30,6 +32,7 @@ export function buildMenuSections(
   permissions: readonly Capability[],
   debugEnabled: boolean,
   systemRole?: SystemRole | null,
+  badges?: Readonly<Record<string, number>>,
 ): MenuSection[] {
   const items: Array<NavItem & { group: NavGroup }> = [];
 
@@ -40,12 +43,14 @@ export function buildMenuSections(
     if (!canAccessRoute(data, permissions, systemRole)) continue;
     const to = route.fullPath;
     if (!to || !to.startsWith('/') || to.includes('$')) continue;
+    const badge = badges?.[to];
     items.push({
       id: route.id,
       to: to as RoutePath,
       title: data.title,
       icon: data.icon,
       group: data.navGroup,
+      ...(badge && badge > 0 ? { badge } : {}),
     });
   }
 
@@ -53,7 +58,13 @@ export function buildMenuSections(
     label,
     items: items
       .filter((item) => item.group === label)
-      .map((item) => ({ id: item.id, to: item.to, title: item.title, icon: item.icon })),
+      .map((item) => ({
+        id: item.id,
+        to: item.to,
+        title: item.title,
+        icon: item.icon,
+        ...(item.badge ? { badge: item.badge } : {}),
+      })),
   })).filter((section) => section.items.length > 0);
 }
 

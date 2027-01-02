@@ -1,13 +1,215 @@
+import type { MeResponse } from '@aether/contracts';
+import { useQueries, useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, FolderKanban, Plus, ShieldCheck, Users } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { PageHeader } from '@/components/patterns/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PROJECT_QA_POSITION_LABELS, PROJECT_ROLE_LABELS } from '@/lib/auth/labels';
 import { buttonVariants } from '@/components/ui/button';
-import { DEFAULT_REQUEST_LIST_PARAMS, requestListSearchFromParams } from '@/features/requests';
-import { hasPermission } from '@/lib/auth/permissions';
+import {
+  DEFAULT_REQUEST_LIST_PARAMS,
+  requestListSearchFromParams,
+  requestsQueryOptions,
+} from '@/features/requests';
+import { addDaysKey, scheduleQueryOptions, todayKey, vnDayStartISO } from '@/features/sessions';
+import { hasGlobalRole, hasPermission } from '@/lib/auth/permissions';
 import { useSession } from '@/lib/auth/session';
+
+interface StatCardProps {
+  title: string;
+  count: number | undefined;
+  description: string;
+  children?: ReactNode;
+}
+
+function StatCard({ title, count, description, children }: StatCardProps) {
+  return (
+    <Card>
+      <CardContent className="space-y-1 pt-4">
+        <p className="text-sm text-muted">{title}</p>
+        <p className="text-3xl font-semibold text-ink">{count ?? '—'}</p>
+        <p className="text-xs text-muted">{description}</p>
+        {children}
+      </CardContent>
+    </Card>
+  );
+}
+
+/**
+ * Widget tổng quan theo vai trò (B3 lite của P6-01): số liệu thật từ facet của
+ * danh sách yêu cầu và lịch hôm nay; widget lỗi tải thì ẩn thay vì hiện số bịa.
+ */
+function HomeWidgets({ me }: { me: MeResponse }) {
+  const globalRole = hasGlobalRole(me);
+  const globalFacetsQuery = useQuery({
+    ...requestsQueryOptions({ type: 'global' }, DEFAULT_REQUEST_LIST_PARAMS),
+    enabled: globalRole,
+  });
+  const mineFacetsQuery = useQuery({
+    ...requestsQueryOptions({ type: 'global' }, { ...DEFAULT_REQUEST_LIST_PARAMS, mine: true }),
+    enabled: globalRole,
+  });
+
+  const managedProjects = me.projects.filter((project) => project.role === 'manager');
+  const memberProjects = me.projects.filter((project) => project.role === 'member');
+  const perProjectTargets = globalRole
+    ? []
+    : managedProjects.length > 0
+      ? managedProjects
+      : memberProjects;
+  const perProjectQueries = useQueries({
+    queries: perProjectTargets.map((project) =>
+      requestsQueryOptions(
+        { type: 'project', projectId: project.id },
+        { ...DEFAULT_REQUEST_LIST_PARAMS, mine: managedProjects.length === 0 },
+      ),
+    ),
+  });
+  const perProjectLoading = perProjectQueries.some((query) => query.isPending);
+  const perProjectFailed =
+    perProjectQueries.length > 0 && perProjectQueries.some((query) => query.isError);
+  const perProjectSubmitted = perProjectQueries.reduce(
+    (sum, query) => sum + (query.data?.facets.byStatus.submitted ?? 0),
+    0,
+  );
+  const perProjectOpenMine = perProjectQueries.reduce(
+    (sum, query) =>
+      sum +
+      (query.data?.facets.byStatus.submitted ?? 0) +
+      (query.data?.facets.byStatus.accepted ?? 0),
+    0,
+  );
+
+  const today = todayKey();
+  const scheduleTodayQuery = useQuery(
+    scheduleQueryOptions({
+      from: vnDayStartISO(today),
+      to: vnDayStartISO(addDaysKey(today, 1)),
+    }),
+  );
+
+  const listSearch = (
+    partial: Partial<typeof DEFAULT_REQUEST_LIST_PARAMS> & { status?: 'submitted' | 'accepted' },
+    includeProjectSearch: boolean,
+  ) =>
+    requestListSearchFromParams(
+      { ...DEFAULT_REQUEST_LIST_PARAMS, ...partial },
+      {
+        includeProjectSearch,
+      },
+    );
+
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {globalRole && !globalFacetsQuery.isError ? (
+        <StatCard
+          title="Yêu cầu chờ tiếp nhận"
+          count={
+            globalFacetsQuery.isPending
+              ? undefined
+              : globalFacetsQuery.data?.facets.byStatus.submitted
+          }
+          description="Toàn workspace, cần QA tiếp nhận."
+        >
+          <Link
+            to="/requests"
+            search={listSearch({ status: 'submitted', openOnly: false }, true)}
+            className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            Mở danh sách chờ tiếp nhận <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
+        </StatCard>
+      ) : null}
+
+      {globalRole && !globalFacetsQuery.isError ? (
+        <StatCard
+          title="Yêu cầu đang xử lý"
+          count={
+            globalFacetsQuery.isPending
+              ? undefined
+              : globalFacetsQuery.data?.facets.byStatus.accepted
+          }
+          description="Toàn workspace, đã tiếp nhận."
+        >
+          <Link
+            to="/requests"
+            search={listSearch({ status: 'accepted', openOnly: false }, true)}
+            className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            Xem yêu cầu đang xử lý <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
+        </StatCard>
+      ) : null}
+
+      {globalRole && !mineFacetsQuery.isError ? (
+        <StatCard
+          title="Yêu cầu của tôi đang mở"
+          count={
+            mineFacetsQuery.isPending
+              ? undefined
+              : (mineFacetsQuery.data?.facets.byStatus.submitted ?? 0) +
+                (mineFacetsQuery.data?.facets.byStatus.accepted ?? 0)
+          }
+          description="Do chính bạn tạo, còn đang xử lý."
+        >
+          <Link
+            to="/requests"
+            search={listSearch({ mine: true }, true)}
+            className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            Xem yêu cầu của tôi <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
+        </StatCard>
+      ) : null}
+
+      {!globalRole && perProjectTargets.length > 0 && !perProjectFailed ? (
+        managedProjects.length > 0 ? (
+          <StatCard
+            title="Chờ tiếp nhận ở dự án phụ trách"
+            count={perProjectLoading ? undefined : perProjectSubmitted}
+            description="Cộng dồn các dự án bạn làm quản lý."
+          >
+            {perProjectTargets[0] ? (
+              <Link
+                to="/projects/$projectId/requests"
+                params={{ projectId: perProjectTargets[0].id }}
+                search={listSearch({ status: 'submitted', openOnly: false }, false)}
+                className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+              >
+                Mở {perProjectTargets[0].code}{' '}
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
+            ) : null}
+          </StatCard>
+        ) : (
+          <StatCard
+            title="Yêu cầu của tôi đang mở"
+            count={perProjectLoading ? undefined : perProjectOpenMine}
+            description="Cộng dồn các dự án bạn tham gia."
+          />
+        )
+      ) : null}
+
+      {!scheduleTodayQuery.isError ? (
+        <StatCard
+          title="Phiên QA hôm nay"
+          count={scheduleTodayQuery.isPending ? undefined : scheduleTodayQuery.data?.items.length}
+          description="Theo lịch giờ Việt Nam, trong phạm vi bạn được xem."
+        >
+          <Link
+            to="/calendar"
+            search={{ view: 'day', date: today }}
+            className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            Mở lịch hôm nay <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
+        </StatCard>
+      ) : null}
+    </div>
+  );
+}
 
 export function HomePage() {
   const { me } = useSession();
@@ -53,6 +255,8 @@ export function HomePage() {
           </>
         }
       />
+
+      <HomeWidgets me={me} />
 
       <Card>
         <CardHeader>
