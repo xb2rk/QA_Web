@@ -15,11 +15,18 @@ export type ServerRunStatus = z.infer<typeof serverRunStatusSchema>;
 const laneSchema = z.union([z.literal(1), z.literal(2)]);
 const nullableDateTime = z.iso.datetime().nullable();
 
+const serverRunProjectSummarySchema = z.object({
+  id: z.string().min(1),
+  code: z.string().min(1),
+  name: z.string().min(1),
+});
+
 /** DTO lượt đầy đủ — chỉ cho người có `server_queue:read`. */
 export const serverRunSchema = z.object({
   id: z.string().min(1),
   requestId: z.string().min(1),
-  projectId: z.string().min(1),
+  requestTitle: z.string().min(1),
+  project: serverRunProjectSummarySchema,
   mode: serverModeSchema,
   durationMinutes: z.number().int().min(1),
   status: serverRunStatusSchema,
@@ -41,7 +48,8 @@ export type ServerRun = z.infer<typeof serverRunSchema>;
 export const serverRunPublicSchema = z.object({
   id: z.string().min(1),
   requestId: z.string().min(1),
-  projectId: z.string().min(1),
+  requestTitle: z.string().min(1),
+  project: serverRunProjectSummarySchema,
   mode: serverModeSchema,
   durationMinutes: z.number().int().min(1),
   status: serverRunStatusSchema,
@@ -188,3 +196,34 @@ export const evidenceListResponseSchema = z.object({
   items: z.array(evidenceFileSchema),
 });
 export type EvidenceListResponse = z.infer<typeof evidenceListResponseSchema>;
+
+export const serverRunHistoryItemSchema = z.object({
+  id: z.string().min(1),
+  action: z.enum([
+    'created',
+    'placed',
+    'rescheduled',
+    'unplaced',
+    'reordered',
+    'started',
+    'blocked',
+    'requeued',
+    'completed',
+    'cancelled',
+  ]),
+  fromStatus: serverRunStatusSchema.nullable(),
+  toStatus: serverRunStatusSchema,
+  actor: auditActorSummarySchema.nullable(),
+  reason: z.string().nullable(),
+  snapshot: z.record(z.string(), z.unknown()).nullable(),
+  createdAt: z.iso.datetime(),
+});
+export type ServerRunHistoryItem = z.infer<typeof serverRunHistoryItemSchema>;
+
+export const serverRunHistoryResponseSchema = z.object({
+  items: z.array(serverRunHistoryItemSchema),
+  total: z.number().int().min(0),
+  page: z.number().int().min(1),
+  pageSize: z.number().int().min(1),
+});
+export type ServerRunHistoryResponse = z.infer<typeof serverRunHistoryResponseSchema>;

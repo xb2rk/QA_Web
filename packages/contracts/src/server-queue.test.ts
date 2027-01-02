@@ -68,7 +68,8 @@ describe('serverRunSchema', () => {
   const baseRun = {
     id: uuid,
     requestId: uuid2,
-    projectId: uuid,
+    requestTitle: 'Perf test thanh toán',
+    project: { id: uuid, code: 'ONE1', name: 'Dự án Một' },
     mode: 'draft' as const,
     durationMinutes: 60,
     status: 'scheduled' as const,

@@ -4,6 +4,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 5 increment 5B: API lõi hàng đợi Server (2027-01-02)
+
+- **Module `server-queue`** (`apps/api/src/modules/server-queue/`): mọi thao tác ghi khóa dòng `server_queue_state` trước rồi chạy scheduler thuần trong cùng transaction; ghi event + audit nguyên tử, lượt bị dời gián tiếp không tăng revision.
+- **Tiếp nhận/hủy yêu cầu `server`**: `canTransitionRequest` mở accept cho cả hai loại; requests service gọi hook của server-queue trong cùng transaction (tạo lượt ở cuối hàng, hủy lượt + nén vị trí, chặn hủy khi đang chạy). Sửa yêu cầu bị chặn khi lượt `in_progress`.
+- **API**: `GET /server-queue` (kế hoạch tươi theo `now` nhưng không ghi), reorder preview/confirm với `queueVersion`, các hành động lượt start/block/requeue/complete/cancel đúng điều kiện đặc tả §4.4, chi tiết lượt hai bản DTO theo quyền và lịch sử sự kiện phân trang. Hoàn tất/hủy lượt tự hoàn tất/hủy yêu cầu kèm sự kiện ở module requests.
+- **Thông báo ghi sẵn cho lượt**: xếp chỗ/đổi lịch/mất chỗ/bắt đầu/tạm dừng/hoàn tất/hủy báo người tạo yêu cầu trong cùng transaction (chuông hiển thị ở 5E).
+- **Kiểm chứng**: integration MySQL thật cho 20 accept đồng thời không trùng làn, đua version reorder, cổng DUE/BUSY/HEAD khi bắt đầu, vòng đời trọn vẹn, hủy hai chiều, redaction và chặn sửa khi đang chạy.
+
 ### Added — Phase 5 increment 5A: nền hàng đợi Server (2027-01-02)
 
 - **Scheduler thuần** (`packages/domain/src/server-queue.ts`): chính sách v1 đóng băng, `scheduleServerQueue` đúng thuật toán đặc tả Hàng đợi §5.3 (không chen lên khi lượt đầu không có chỗ, neo lượt đang chạy, hòa chọn làn 1), máy trạng thái lượt và điều kiện bắt đầu có lý do chặn cụ thể. 24 tình huống bắt buộc + bất biến I1–I4/I6/I8 có unit/property test với `now` cố định.

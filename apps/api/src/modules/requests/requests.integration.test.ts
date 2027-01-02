@@ -408,7 +408,7 @@ describe.skipIf(!hasTestDb)('requests API integration', () => {
     });
   });
 
-  it('accepts qa requests, rejects server accept and stale revision accept', async () => {
+  it('accepts qa and server requests, rejects stale revision accept', async () => {
     const { app } = await useApp();
     const admin = await devLogin(app, 'admin@garena.vn');
     const project = await createProject(app, admin, { name: 'Dự án Tiếp', code: 'ACC1' });
@@ -452,7 +452,7 @@ describe.skipIf(!hasTestDb)('requests API integration', () => {
         await createRequest(app, member, {
           kind: 'server',
           projectId: project.id,
-          title: 'Server chưa tiếp nhận ở Phase 3',
+          title: 'Server chờ xếp hàng đợi',
           mode: 'test',
           durationMinutes: 360,
         })
@@ -461,8 +461,11 @@ describe.skipIf(!hasTestDb)('requests API integration', () => {
     const serverAccept = await call(app, qa, 'POST', `/api/v1/requests/${serverReq.id}/accept`, {
       expectedRevision: 1,
     });
-    expect(serverAccept.statusCode).toBe(409);
-    expect(apiErrorSchema.parse(serverAccept.json()).error.code).toBe('REQUEST_STATE_CONFLICT');
+    expect(serverAccept.statusCode).toBe(200);
+    expect(requestDetailSchema.parse(serverAccept.json())).toMatchObject({
+      status: 'accepted',
+      revision: 2,
+    });
   });
 
   it('enforces edit permission by owner and status, and kind-specific fields', async () => {

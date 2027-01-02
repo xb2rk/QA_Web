@@ -8,9 +8,9 @@ import {
 } from './requests.js';
 
 describe('request state machine', () => {
-  it('allows accept only from submitted qa requests', () => {
+  it('allows accept only from submitted requests of either kind (Phase 5 opens server)', () => {
     expect(canTransitionRequest('qa', 'submitted', 'accept')).toBe(true);
-    expect(canTransitionRequest('server', 'submitted', 'accept')).toBe(false);
+    expect(canTransitionRequest('server', 'submitted', 'accept')).toBe(true);
     expect(canTransitionRequest('qa', 'accepted', 'accept')).toBe(false);
   });
 

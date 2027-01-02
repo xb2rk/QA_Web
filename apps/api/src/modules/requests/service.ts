@@ -13,7 +13,13 @@ import type {
   RequestListResponse,
   UpdateRequest,
 } from '@aether/contracts';
-import type { Database, DatabaseExecutor, Project, Request as RequestRow } from '@aether/db';
+import type {
+  Database,
+  DatabaseExecutor,
+  Project,
+  Request as RequestRow,
+  ServerQueueState,
+} from '@aether/db';
 import {
   canEditServerFields,
   canTransitionRequest,
@@ -23,6 +29,7 @@ import {
 import { writeAuditEvent } from '../../lib/audit.js';
 import { apiError, type AppError } from '../../lib/errors.js';
 import type { AuthUser } from '../identity/index.js';
+import type { ServerQueueHooks } from '../server-queue/index.js';
 import { loadAccessibleProjects } from '../projects/index.js';
 import * as queries from './queries.js';
 import type { RequestListFilter, RequestListScope } from './queries.js';
@@ -35,6 +42,8 @@ export class RequestsService {
   constructor(
     private readonly db: Database,
     private readonly now: () => Date,
+    // Điểm nối Phase 5: tạo/hủy lượt Server trong cùng transaction accept/cancel (D5-04).
+    private readonly serverQueueHooks?: ServerQueueHooks,
   ) {}
 
   private async buildActor(user: AuthUser): Promise<AccessActor> {
@@ -297,7 +306,9 @@ export class RequestsService {
     await this.db.transaction(async (tx) => {
       const { row } = await this.loadLockedForMutation(tx, actor, requestId, 'request:update');
       this.requireRevision(row, input.expectedRevision);
-      if (!isRequestEditable(row.kind, row.status, false)) {
+      const serverRun =
+        row.kind === 'server' ? await queries.findServerRunByRequestId(tx, row.id) : null;
+      if (!isRequestEditable(row.kind, row.status, serverRun?.status === 'in_progress')) {
         throw this.stateConflict(row);
       }
 
@@ -375,7 +386,15 @@ export class RequestsService {
   ): Promise<RequestDetail> {
     const actor = await this.buildActor(user);
     const now = this.now();
+    // Kind là bất biến nên đọc trước transaction để khóa hàng đợi trước dòng yêu cầu (D5-04).
+    const preview = await queries.findRequestById(this.db, requestId);
+    const isServer = preview?.kind === 'server';
     await this.db.transaction(async (tx) => {
+      let queueState: ServerQueueState | null = null;
+      if (isServer) {
+        if (!this.serverQueueHooks) throw apiError('INTERNAL_ERROR', 500);
+        queueState = await this.serverQueueHooks.lockQueueState(tx, now);
+      }
       const { row } = await this.loadLockedForMutation(tx, actor, requestId, 'request:accept');
       this.requireRevision(row, input.expectedRevision);
       if (!canTransitionRequest(row.kind, row.status, 'accept')) throw this.stateConflict(row);
@@ -386,6 +405,15 @@ export class RequestsService {
       });
       if (!applied) this.requireRevision(row, input.expectedRevision);
       await this.recordEventAndAudit(tx, user, httpRequestId, now, row, 'accepted');
+      if (isServer && queueState && this.serverQueueHooks) {
+        await this.serverQueueHooks.acceptServerRun(tx, {
+          queueState,
+          request: row,
+          actorUserId: user.id,
+          now,
+          httpRequestId,
+        });
+      }
     });
     const fresh = await queries.findRequestById(this.db, requestId);
     if (!fresh) throw apiError('NOT_FOUND', 404);
@@ -432,7 +460,14 @@ export class RequestsService {
   ): Promise<RequestDetail> {
     const actor = await this.buildActor(user);
     const now = this.now();
+    const preview = await queries.findRequestById(this.db, requestId);
+    const isServer = preview?.kind === 'server';
     await this.db.transaction(async (tx) => {
+      let queueState: ServerQueueState | null = null;
+      if (isServer) {
+        if (!this.serverQueueHooks) throw apiError('INTERNAL_ERROR', 500);
+        queueState = await this.serverQueueHooks.lockQueueState(tx, now);
+      }
       const { row } = await this.loadLockedForMutation(tx, actor, requestId, 'request:cancel');
       this.requireRevision(row, input.expectedRevision);
       if (!canTransitionRequest(row.kind, row.status, 'cancel')) throw this.stateConflict(row);
@@ -441,6 +476,16 @@ export class RequestsService {
         throw apiError('REQUEST_CANCEL_BLOCKED', 409, {
           currentStatus: row.status,
           completedSessionCount: counts.completed,
+        });
+      }
+      if (isServer && queueState && this.serverQueueHooks) {
+        await this.serverQueueHooks.cancelServerRun(tx, {
+          queueState,
+          request: row,
+          actorUserId: user.id,
+          reason: input.reason,
+          now,
+          httpRequestId,
         });
       }
       const applied = await queries.applyRequestMutation(tx, row.id, input.expectedRevision, now, {

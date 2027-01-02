@@ -19,8 +19,9 @@ export function canTransitionRequest(
 ): boolean {
   switch (action) {
     case 'accept':
-      // Tiếp nhận Server thuộc Phase 5 (D3-01).
-      return kind === 'qa' && status === 'submitted';
+      // Cả hai loại đều tiếp nhận từ `submitted`; loại `server` tạo lượt trong cùng transaction (Phase 5).
+      void kind;
+      return status === 'submitted';
     case 'complete':
       // Hoàn tất Server do lượt chạy hoàn tất ở Phase 5, không qua nút này.
       return kind === 'qa' && status === 'accepted';

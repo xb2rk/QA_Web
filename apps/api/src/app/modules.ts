@@ -21,6 +21,7 @@ import {
   registerProjectsRoutes,
 } from '../modules/projects/index.js';
 import { registerRequestsRoutes, RequestsService } from '../modules/requests/index.js';
+import { registerServerQueueRoutes, ServerQueueService } from '../modules/server-queue/index.js';
 import { registerSessionsRoutes, SessionsService } from '../modules/sessions/index.js';
 
 export interface ApiModuleDeps {
@@ -52,13 +53,18 @@ export function registerApiModules(app: FastifyInstance, deps: ApiModuleDeps): v
     identityService,
     service: new ProjectsService(deps.db, deps.now),
   });
+  const serverQueueService = new ServerQueueService(deps.db, deps.now);
   registerRequestsRoutes(app, {
     identityService,
-    service: new RequestsService(deps.db, deps.now),
+    service: new RequestsService(deps.db, deps.now, serverQueueService),
   });
   registerSessionsRoutes(app, {
     identityService,
     service: new SessionsService(deps.db, deps.now),
+  });
+  registerServerQueueRoutes(app, {
+    identityService,
+    service: serverQueueService,
   });
   registerUserAdminRoutes(app, {
     identityService,

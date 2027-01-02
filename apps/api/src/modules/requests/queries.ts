@@ -7,6 +7,7 @@ import {
   qaSessions,
   requestEvents,
   requests,
+  serverRuns,
   users,
   type DatabaseExecutor,
   type NewRequest,
@@ -219,6 +220,19 @@ export async function findRequestById(
   requestId: string,
 ): Promise<Request | null> {
   const [row] = await db.select().from(requests).where(eq(requests.id, requestId)).limit(1);
+  return row ?? null;
+}
+
+/** Lượt Server của yêu cầu (Phase 5): chỉ đọc trạng thái để chặn sửa khi đang chạy (D5-11). */
+export async function findServerRunByRequestId(
+  db: DatabaseExecutor,
+  requestId: string,
+): Promise<typeof serverRuns.$inferSelect | null> {
+  const [row] = await db
+    .select()
+    .from(serverRuns)
+    .where(eq(serverRuns.requestId, requestId))
+    .limit(1);
   return row ?? null;
 }
 
