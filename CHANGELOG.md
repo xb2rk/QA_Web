@@ -4,6 +4,11 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Đặc tả và kế hoạch kỹ thuật Phase 5 (2027-01-02)
+
+- Thêm `docs/specs/phase-5-technical-plan.md`: freeze interface cho hàng đợi Server (scheduler thuần trong domain, migration `0008`, module `server-queue` nối requests bằng hook trong cùng transaction, redaction ở lịch, bằng chứng qua `FileStorage`) và kế hoạch incremental 5A–5G — không big-bang rewrite, merge khi đạt exit gate.
+- Roadmap: mở rộng P5-10 thành chuông thông báo trong ứng dụng (polling 30s, không websocket/email) và liên kết tới kế hoạch Phase 5.
+
 ### Changed — Polish mật độ trang Yêu cầu/Lịch QA: ẩn nội dung phụ sau nút bật, panel ngày dạng sheet trên mobile (2027-01-02)
 
 - **Lịch QA**: phiên đã hủy ẩn mặc định (toggle “Hiện phiên đã hủy” trên URL); thêm bộ lọc người phụ trách suy từ dữ liệu đã tải; màn nhỏ mở liên kết trần mặc định view tuần thay vì lưới tháng bị bóp; dưới `lg`, chọn ngày ở lưới tháng mở panel ngày dạng bottom-sheet (`Sheet` thêm mặt `bottom`) thay vì cột panel nằm dưới lưới; ô ngày không còn phần tử click lồng liên kết (nút chọn ngày + chip phiên tách riêng, “+N phiên nữa” bấm được); header ngày ở view tuần bấm sang view ngày và ngày hôm nay có viền nhấn.

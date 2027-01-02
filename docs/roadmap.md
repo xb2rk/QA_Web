@@ -140,6 +140,8 @@ Batch triển khai: **1A** repo/tooling/CI + tài liệu nền → **1B** DB/aut
 
 ## 8. Phase 5 — Yêu cầu Server và hàng đợi đầy đủ
 
+Kế hoạch kỹ thuật và interface freeze của phase: [Đặc tả và kế hoạch kỹ thuật Phase 5](specs/phase-5-technical-plan.md) — triển khai incremental 5A–5G trên một nhánh, không rewrite hệ thống Phase 3–4.
+
 | ID | Size | Story | Tiêu chí chấp nhận |
 |---|---|---|---|
 | P5-01 | S | Hoàn thiện validate yêu cầu Server | Chỉ nhận `mode`/`duration` hợp lệ; trường cố định sau khi tiếp nhận; tạo yêu cầu Server hiển thị ở chi tiết với mode/duration; chưa tạo lượt khi còn `submitted` |
@@ -151,7 +153,7 @@ Batch triển khai: **1A** repo/tooling/CI + tài liệu nền → **1B** DB/aut
 | P5-07 | M | Bằng chứng thủ công | Tải PNG/JPEG/WebP/PDF ≤ 15 MiB, tối đa 20 tệp/lượt; kiểm magic bytes; lưu object storage; tải qua API có xác thực; không lộ storage key; metadata + audit; lỗi lưu trữ không tạo bản ghi treo |
 | P5-08 | M | Lịch tích hợp Server và redaction | Lịch hiển thị khung Server; QA/Admin thấy đủ; người chỉ có `schedule:read` chỉ thấy thời gian/mode/tên, không thấy làn/queue; API lịch tuân thủ redaction; bộ lọc dự án đúng |
 | P5-09 | L | Test đồng thời và checklist UI hàng đợi | Toàn bộ kịch bản mục 12.2–12.3 của đặc tả hàng đợi đạt ở API integration và checklist giao diện thủ công; test hai người đổi thứ tự đồng thời; test bắt đầu muộn; test hoàn tất sớm; test tải bằng chứng và quyền xem |
-| P5-10 | S | Lịch sử và thông báo thay đổi trong ứng dụng | Chi tiết lượt hiển thị sự kiện theo thời gian; khi thao tác làm đổi lịch người khác, UI có thông báo dựa trên dữ liệu trả về; không gửi email/SeaTalk |
+| P5-10 | M | Lịch sử lượt và chuông thông báo trong ứng dụng | Chi tiết lượt hiển thị sự kiện theo thời gian; bảng thông báo ghi trong cùng transaction với các thao tác (yêu cầu/phiên/lượt đổi lịch, yêu cầu cấp tài khoản chờ) và chuông ở topbar có badge chưa đọc + đánh dấu đã đọc, đồng bộ bằng polling 30s riêng cho thông báo; không gửi cho chính người thao tác; không websocket/SSE, không gửi email/SeaTalk |
 
 **Exit gate Phase 5:**
 
