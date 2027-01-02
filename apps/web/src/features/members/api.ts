@@ -4,8 +4,7 @@ import type {
   MemberDirectoryEntry,
   MemberDirectoryListQuery,
 } from '@aether/contracts';
-import { apiClient, withoutUndefined, type ListResult } from '@/lib/api/client';
-import { ApiRequestError, getApiErrorCode, getApiErrorMessage } from '@/lib/auth/session';
+import { apiClient, throwOnApiError, withoutUndefined, type ListResult } from '@/lib/api/client';
 
 export async function fetchMemberDirectory(
   params: MemberDirectoryListQuery,
@@ -13,13 +12,7 @@ export async function fetchMemberDirectory(
   const result = await apiClient.GET('/members', {
     params: { query: withoutUndefined(params) },
   });
-  if (!result.response.ok || !result.data) {
-    throw new ApiRequestError(
-      getApiErrorMessage(result.error, 'Không thể tải danh bạ thành viên.'),
-      result.response.status,
-      getApiErrorCode(result.error),
-    );
-  }
+  throwOnApiError(result.response, result.error, 'Không thể tải danh bạ thành viên.');
   return result.data as ListResult<MemberDirectoryEntry>;
 }
 
@@ -34,13 +27,7 @@ export async function fetchMemberDetail(userId: string): Promise<MemberDirectory
   const result = await apiClient.GET('/members/{userId}', {
     params: { path: { userId } },
   });
-  if (!result.response.ok || !result.data) {
-    throw new ApiRequestError(
-      getApiErrorMessage(result.error, 'Không thể tải thông tin thành viên.'),
-      result.response.status,
-      getApiErrorCode(result.error),
-    );
-  }
+  throwOnApiError(result.response, result.error, 'Không thể tải thông tin thành viên.');
   return result.data as MemberDirectoryDetail;
 }
 

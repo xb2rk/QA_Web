@@ -1,34 +1,17 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import type { AuthConfigResponse, MeResponse, UserDto } from '@aether/contracts';
-import { apiClient } from '@/lib/api/client';
+import {
+  apiClient,
+  ApiRequestError,
+  getApiErrorCode,
+  getApiErrorDetails,
+  getApiErrorMessage,
+  throwOnApiError,
+} from '@/lib/api/client';
 
-export class ApiRequestError extends Error {
-  readonly status: number;
-  readonly code: string | null;
-
-  constructor(message: string, status: number, code: string | null = null) {
-    super(message);
-    this.name = 'ApiRequestError';
-    this.status = status;
-    this.code = code;
-  }
-}
-
-function readNestedString(value: unknown, parentKey: string, childKey: string): string | null {
-  if (!value || typeof value !== 'object' || !(parentKey in value)) return null;
-  const parent = (value as Record<string, unknown>)[parentKey];
-  if (!parent || typeof parent !== 'object' || !(childKey in parent)) return null;
-  const child = (parent as Record<string, unknown>)[childKey];
-  return typeof child === 'string' ? child : null;
-}
-
-export function getApiErrorCode(error: unknown): string | null {
-  return readNestedString(error, 'error', 'code');
-}
-
-export function getApiErrorMessage(error: unknown, fallback: string): string {
-  return readNestedString(error, 'error', 'message') ?? fallback;
-}
+// Re-export để các feature cũ import từ session không phải đổi hàng loạt;
+// định nghĩa chuẩn nằm ở lib/api/client (tầng API dùng chung).
+export { ApiRequestError, getApiErrorCode, getApiErrorDetails, getApiErrorMessage };
 
 export async function fetchSession(): Promise<MeResponse | null> {
   const result = await apiClient.GET('/me');
@@ -42,6 +25,7 @@ export async function fetchSession(): Promise<MeResponse | null> {
       getApiErrorMessage(result.error, 'Không thể tải phiên đăng nhập.'),
       result.response.status,
       getApiErrorCode(result.error),
+      getApiErrorDetails(result.error),
     );
   }
 
@@ -51,12 +35,9 @@ export async function fetchSession(): Promise<MeResponse | null> {
 export async function fetchAuthConfig(): Promise<AuthConfigResponse> {
   const result = await apiClient.GET('/auth/config');
 
-  if (!result.response.ok || !result.data) {
-    throw new ApiRequestError(
-      getApiErrorMessage(result.error, 'Không thể tải cấu hình đăng nhập.'),
-      result.response.status,
-      getApiErrorCode(result.error),
-    );
+  throwOnApiError(result.response, result.error, 'Không thể tải cấu hình đăng nhập.');
+  if (!result.data) {
+    throw new ApiRequestError('Không thể tải cấu hình đăng nhập.', result.response.status);
   }
 
   return result.data;
@@ -64,12 +45,9 @@ export async function fetchAuthConfig(): Promise<AuthConfigResponse> {
 
 export async function updateMyDisplayName(displayName: string): Promise<UserDto> {
   const result = await apiClient.PATCH('/me/profile', { body: { displayName } });
-  if (!result.response.ok || !result.data) {
-    throw new ApiRequestError(
-      getApiErrorMessage(result.error, 'Không thể cập nhật tên hiển thị.'),
-      result.response.status,
-      getApiErrorCode(result.error),
-    );
+  throwOnApiError(result.response, result.error, 'Không thể cập nhật tên hiển thị.');
+  if (!result.data) {
+    throw new ApiRequestError('Không thể cập nhật tên hiển thị.', result.response.status);
   }
   return result.data as UserDto;
 }

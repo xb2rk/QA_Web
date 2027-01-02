@@ -13,17 +13,7 @@ import type {
   UpdateAdminUserRequest,
   UserStatus,
 } from '@aether/contracts';
-import { apiClient, withoutUndefined, type ListResult } from '@/lib/api/client';
-import { ApiRequestError, getApiErrorCode, getApiErrorMessage } from '@/lib/auth/session';
-
-function throwOnError(response: Response, error: unknown, fallback: string): void {
-  if (response.ok) return;
-  throw new ApiRequestError(
-    getApiErrorMessage(error, fallback),
-    response.status,
-    getApiErrorCode(error),
-  );
-}
+import { apiClient, throwOnApiError, withoutUndefined, type ListResult } from '@/lib/api/client';
 
 export type AdminUserListParams = PaginationQuery & {
   status?: UserStatus | undefined;
@@ -36,7 +26,7 @@ export async function fetchAdminUsers(
   const result = await apiClient.GET('/admin/users', {
     params: { query: withoutUndefined(params) },
   });
-  throwOnError(result.response, result.error, 'Không thể tải danh sách tài khoản.');
+  throwOnApiError(result.response, result.error, 'Không thể tải danh sách tài khoản.');
   return result.data as ListResult<AdminUserDto>;
 }
 
@@ -49,7 +39,7 @@ export function adminUsersQueryOptions(params: AdminUserListParams) {
 
 export async function provisionUser(input: ProvisionUserRequest): Promise<AdminUserDto> {
   const result = await apiClient.POST('/admin/users', { body: withoutUndefined(input) });
-  throwOnError(result.response, result.error, 'Không thể cấp tài khoản.');
+  throwOnApiError(result.response, result.error, 'Không thể cấp tài khoản.');
   return result.data as AdminUserDto;
 }
 
@@ -61,7 +51,7 @@ export async function updateAdminUser(
     params: { path: { userId } },
     body: withoutUndefined(input),
   });
-  throwOnError(result.response, result.error, 'Không thể cập nhật tài khoản.');
+  throwOnApiError(result.response, result.error, 'Không thể cập nhật tài khoản.');
   return result.data as AdminUserDto;
 }
 
@@ -69,7 +59,7 @@ export async function lockAdminUser(userId: string): Promise<AdminUserDto> {
   const result = await apiClient.POST('/admin/users/{userId}/lock', {
     params: { path: { userId } },
   });
-  throwOnError(result.response, result.error, 'Không thể khóa tài khoản.');
+  throwOnApiError(result.response, result.error, 'Không thể khóa tài khoản.');
   return result.data as AdminUserDto;
 }
 
@@ -77,7 +67,7 @@ export async function unlockAdminUser(userId: string): Promise<AdminUserDto> {
   const result = await apiClient.POST('/admin/users/{userId}/unlock', {
     params: { path: { userId } },
   });
-  throwOnError(result.response, result.error, 'Không thể mở khóa tài khoản.');
+  throwOnApiError(result.response, result.error, 'Không thể mở khóa tài khoản.');
   return result.data as AdminUserDto;
 }
 
@@ -87,7 +77,7 @@ export async function fetchAccessRequests(
   const result = await apiClient.GET('/admin/access-requests', {
     params: { query: withoutUndefined(params) },
   });
-  throwOnError(result.response, result.error, 'Không thể tải danh sách yêu cầu truy cập.');
+  throwOnApiError(result.response, result.error, 'Không thể tải danh sách yêu cầu truy cập.');
   return result.data as ListResult<AccessRequestDto>;
 }
 
@@ -106,7 +96,7 @@ export async function approveAccessRequest(
     params: { path: { requestId } },
     body: withoutUndefined(input),
   });
-  throwOnError(result.response, result.error, 'Không thể duyệt yêu cầu truy cập.');
+  throwOnApiError(result.response, result.error, 'Không thể duyệt yêu cầu truy cập.');
   return result.data as AccessRequestDto;
 }
 
@@ -118,7 +108,7 @@ export async function rejectAccessRequest(
     params: { path: { requestId } },
     body: withoutUndefined(input),
   });
-  throwOnError(result.response, result.error, 'Không thể từ chối yêu cầu truy cập.');
+  throwOnApiError(result.response, result.error, 'Không thể từ chối yêu cầu truy cập.');
   return result.data as AccessRequestDto;
 }
 
@@ -128,7 +118,7 @@ export async function fetchAuditEntries(
   const result = await apiClient.GET('/admin/audit', {
     params: { query: withoutUndefined(params) },
   });
-  throwOnError(result.response, result.error, 'Không thể tải nhật ký kiểm toán.');
+  throwOnApiError(result.response, result.error, 'Không thể tải nhật ký kiểm toán.');
   return result.data as ListResult<AuditLogEntry>;
 }
 

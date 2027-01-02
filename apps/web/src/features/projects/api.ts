@@ -14,17 +14,7 @@ import type {
   UpdateProjectMemberRequest,
   UpdateProjectRequest,
 } from '@aether/contracts';
-import { apiClient, withoutUndefined, type ListResult } from '@/lib/api/client';
-import { ApiRequestError, getApiErrorCode, getApiErrorMessage } from '@/lib/auth/session';
-
-function throwOnError(response: Response, error: unknown, fallback: string): void {
-  if (response.ok) return;
-  throw new ApiRequestError(
-    getApiErrorMessage(error, fallback),
-    response.status,
-    getApiErrorCode(error),
-  );
-}
+import { apiClient, throwOnApiError, withoutUndefined, type ListResult } from '@/lib/api/client';
 
 export interface ListProjectsParams extends PaginationQuery {
   includeArchived?: boolean | undefined;
@@ -43,7 +33,7 @@ export async function fetchProjects(
       }),
     },
   });
-  throwOnError(result.response, result.error, 'Không thể tải danh sách dự án.');
+  throwOnApiError(result.response, result.error, 'Không thể tải danh sách dự án.');
   return result.data as ListResult<ProjectSummary>;
 }
 
@@ -60,7 +50,7 @@ export async function fetchProject(projectId: string): Promise<ProjectDto> {
   const result = await apiClient.GET('/projects/{projectId}', {
     params: { path: { projectId } },
   });
-  throwOnError(result.response, result.error, 'Không thể tải thông tin dự án.');
+  throwOnApiError(result.response, result.error, 'Không thể tải thông tin dự án.');
   return result.data as ProjectDto;
 }
 
@@ -73,7 +63,7 @@ export function projectQueryOptions(projectId: string) {
 
 export async function createProject(input: CreateProjectRequest): Promise<ProjectDto> {
   const result = await apiClient.POST('/projects', { body: withoutUndefined(input) });
-  throwOnError(result.response, result.error, 'Không thể tạo dự án.');
+  throwOnApiError(result.response, result.error, 'Không thể tạo dự án.');
   return result.data as ProjectDto;
 }
 
@@ -85,7 +75,7 @@ export async function updateProject(
     params: { path: { projectId } },
     body: withoutUndefined(input),
   });
-  throwOnError(result.response, result.error, 'Không thể cập nhật dự án.');
+  throwOnApiError(result.response, result.error, 'Không thể cập nhật dự án.');
   return result.data as ProjectDto;
 }
 
@@ -93,7 +83,7 @@ export async function archiveProject(projectId: string): Promise<ProjectDto> {
   const result = await apiClient.POST('/projects/{projectId}/archive', {
     params: { path: { projectId } },
   });
-  throwOnError(result.response, result.error, 'Không thể lưu trữ dự án.');
+  throwOnApiError(result.response, result.error, 'Không thể lưu trữ dự án.');
   return result.data as ProjectDto;
 }
 
@@ -101,7 +91,7 @@ export async function restoreProject(projectId: string): Promise<ProjectDto> {
   const result = await apiClient.POST('/projects/{projectId}/restore', {
     params: { path: { projectId } },
   });
-  throwOnError(result.response, result.error, 'Không thể khôi phục dự án.');
+  throwOnApiError(result.response, result.error, 'Không thể khôi phục dự án.');
   return result.data as ProjectDto;
 }
 
@@ -112,7 +102,7 @@ export async function fetchLinks(
   const result = await apiClient.GET('/projects/{projectId}/links', {
     params: { path: { projectId }, query: withoutUndefined(params) },
   });
-  throwOnError(result.response, result.error, 'Không thể tải danh sách liên kết.');
+  throwOnApiError(result.response, result.error, 'Không thể tải danh sách liên kết.');
   return result.data as ListResult<ProjectLinkDto>;
 }
 
@@ -131,7 +121,7 @@ export async function createLink(
     params: { path: { projectId } },
     body: withoutUndefined(input),
   });
-  throwOnError(result.response, result.error, 'Không thể thêm liên kết.');
+  throwOnApiError(result.response, result.error, 'Không thể thêm liên kết.');
   return result.data as ProjectLinkDto;
 }
 
@@ -144,7 +134,7 @@ export async function updateLink(
     params: { path: { projectId, linkId } },
     body: withoutUndefined(input),
   });
-  throwOnError(result.response, result.error, 'Không thể cập nhật liên kết.');
+  throwOnApiError(result.response, result.error, 'Không thể cập nhật liên kết.');
   return result.data as ProjectLinkDto;
 }
 
@@ -152,7 +142,7 @@ export async function deleteLink(projectId: string, linkId: string): Promise<voi
   const result = await apiClient.DELETE('/projects/{projectId}/links/{linkId}', {
     params: { path: { projectId, linkId } },
   });
-  throwOnError(result.response, result.error, 'Không thể xóa liên kết.');
+  throwOnApiError(result.response, result.error, 'Không thể xóa liên kết.');
 }
 
 export async function fetchMembers(
@@ -162,7 +152,7 @@ export async function fetchMembers(
   const result = await apiClient.GET('/projects/{projectId}/members', {
     params: { path: { projectId }, query: withoutUndefined(params) },
   });
-  throwOnError(result.response, result.error, 'Không thể tải danh sách thành viên.');
+  throwOnApiError(result.response, result.error, 'Không thể tải danh sách thành viên.');
   return result.data as ListResult<ProjectMemberDto>;
 }
 
@@ -181,7 +171,7 @@ export async function addMember(
     params: { path: { projectId } },
     body: withoutUndefined(input),
   });
-  throwOnError(result.response, result.error, 'Không thể thêm thành viên.');
+  throwOnApiError(result.response, result.error, 'Không thể thêm thành viên.');
   return result.data as ProjectMemberDto;
 }
 
@@ -194,7 +184,7 @@ export async function updateMemberRole(
     params: { path: { projectId, userId } },
     body: withoutUndefined(input),
   });
-  throwOnError(result.response, result.error, 'Không thể đổi vai trò thành viên.');
+  throwOnApiError(result.response, result.error, 'Không thể đổi vai trò thành viên.');
   return result.data as ProjectMemberDto;
 }
 
@@ -202,7 +192,7 @@ export async function removeMember(projectId: string, userId: string): Promise<v
   const result = await apiClient.DELETE('/projects/{projectId}/members/{userId}', {
     params: { path: { projectId, userId } },
   });
-  throwOnError(result.response, result.error, 'Không thể gỡ thành viên.');
+  throwOnApiError(result.response, result.error, 'Không thể gỡ thành viên.');
 }
 
 export async function setProjectPic(
@@ -213,7 +203,7 @@ export async function setProjectPic(
     params: { path: { projectId } },
     body: input,
   });
-  throwOnError(result.response, result.error, 'Không thể cập nhật PIC dự án.');
+  throwOnApiError(result.response, result.error, 'Không thể cập nhật PIC dự án.');
   return result.data as ProjectDto;
 }
 
@@ -225,6 +215,6 @@ export async function setProjectQaPositions(
     params: { path: { projectId } },
     body: input,
   });
-  throwOnError(result.response, result.error, 'Không thể cập nhật QA phụ trách dự án.');
+  throwOnApiError(result.response, result.error, 'Không thể cập nhật QA phụ trách dự án.');
   return result.data as ProjectDto;
 }
