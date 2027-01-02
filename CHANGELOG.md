@@ -4,11 +4,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Đặc tả và kế hoạch kỹ thuật Phase 6 (2027-01-02)
+
+- Thêm `docs/specs/phase-6-technical-plan.md`: Home làm lại hoàn toàn dạng inbox queue (chip hàng đợi theo vai trò + dòng “việc tiếp theo”, endpoint `GET /home` tính phía server, xóa lưới thẻ số B3) và các cổng hoàn thiện go-live — Debug center có reset fixture bốn cổng, checklist accessibility, rà bảo mật, đo hiệu năng, provision Admin đầu tiên bằng CLI, diễn tập backup/restore, UAT theo vai trò và runbook cutover.
+
 ### Added — Đặc tả và kế hoạch kỹ thuật Phase 5 (2027-01-02)
 
 - Thêm `docs/specs/phase-5-technical-plan.md`: freeze interface cho hàng đợi Server (scheduler thuần trong domain, migration `0008`, module `server-queue` nối requests bằng hook trong cùng transaction, redaction ở lịch, bằng chứng qua `FileStorage`) và kế hoạch incremental 5A–5G — không big-bang rewrite, merge khi đạt exit gate.
 - Roadmap: mở rộng P5-10 thành chuông thông báo trong ứng dụng (polling 30s, không websocket/email) và liên kết tới kế hoạch Phase 5.
-- Bổ sung D5-12: công cụ chạy thật của QA (GTOP/GMTool/extension) là black-box ngoài MVP — QA vận hành thủ công và xác nhận trên web, adapter extension để sau MVP.
 
 ### Changed — Polish mật độ trang Yêu cầu/Lịch QA: ẩn nội dung phụ sau nút bật, panel ngày dạng sheet trên mobile (2027-01-02)
 

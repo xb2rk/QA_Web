@@ -1,7 +1,7 @@
 # Roadmap & Story — MVP QA Web V2
 
 - **Phiên bản:** 1.2
-- **Trạng thái:** Chốt phạm vi MVP; Phase 0 đạt 2026-12-31, Phase 1 đạt 2026-12-31, Phase 2 đạt thực tế qua Increment 2A–2K (2027-01-02), Phase 3 đạt thực tế qua Increment 3A–3G (2027-01-02), Phase 4 đạt thực tế qua Increment 4A–4D (2027-01-02); Home-lite theo vai trò (một phần P6-01) đã vào cùng đợt, Phase 5 là phase kế tiếp
+- **Trạng thái:** Chốt phạm vi MVP; Phase 0 đạt 2026-12-31, Phase 1 đạt 2026-12-31, Phase 2 đạt thực tế qua Increment 2A–2K (2027-01-02), Phase 3 đạt thực tế qua Increment 3A–3G (2027-01-02), Phase 4 đạt thực tế qua Increment 4A–4D (2027-01-02); Home-lite theo vai trò (một phần P6-01) đã vào cùng đợt, Phase 5 có kế hoạch kỹ thuật theo increment 5A–5G (`specs/phase-5-technical-plan.md`) và là phase kế tiếp
 - **Liên quan:** [SAD](architecture/sad.md), [Bản đồ sản phẩm](product/domain-map.md), [Ma trận quyền](product/access-matrix.md), [Hàng đợi Server](specs/server-queue.md), [Xác thực & phiên](specs/auth-and-sessions.md), [Nền tảng giao diện](specs/ui-foundation.md), [Kế hoạch kỹ thuật Phase 1](specs/phase-1-technical-plan.md)
 
 ## 1. Cách đọc roadmap
@@ -155,6 +155,20 @@ Kế hoạch kỹ thuật và interface freeze của phase: [Đặc tả và k�
 | P5-09 | L | Test đồng thời và checklist UI hàng đợi | Toàn bộ kịch bản mục 12.2–12.3 của đặc tả hàng đợi đạt ở API integration và checklist giao diện thủ công; test hai người đổi thứ tự đồng thời; test bắt đầu muộn; test hoàn tất sớm; test tải bằng chứng và quyền xem |
 | P5-10 | M | Lịch sử lượt và chuông thông báo trong ứng dụng | Chi tiết lượt hiển thị sự kiện theo thời gian; bảng thông báo ghi trong cùng transaction với các thao tác (yêu cầu/phiên/lượt đổi lịch, yêu cầu cấp tài khoản chờ) và chuông ở topbar có badge chưa đọc + đánh dấu đã đọc, đồng bộ bằng polling 30s riêng cho thông báo; không gửi cho chính người thao tác; không websocket/SSE, không gửi email/SeaTalk |
 
+**Cách chia increment (chi tiết + interface freeze ở [kế hoạch kỹ thuật Phase 5](specs/phase-5-technical-plan.md) §5):** story ở bảng trên là mã truy vết ổn định; increment là lát cắt giao hàng đi ngang các story. Mỗi increment có deliverable chạy được, test ở biên mới và chỉ chuyển tiếp khi `pnpm check`/`pnpm build`/integration MySQL thật xanh ở biên đó. Làm việc trên một nhánh `feat/phase-5-…`, merge về `main` một lần khi 5G đạt exit gate.
+
+| Increment | Story | Deliverable chạy được | Cổng kiểm chứng |
+|---|---|---|---|
+| 5A — Nền | P5-02 (nền), P5-01 (nền) | Scheduler thuần trong domain + contracts hàng đợi/thông báo/lịch union + migration `0008` | Unit + property test bất biến I1–I4/I6–I8 với 24 tình huống; chưa có API/UI |
+| 5B — API lõi hàng đợi | P5-01, P5-03, P5-06 (API) | Module `server-queue`: accept nối requests trong cùng transaction, `GET /server-queue`, reorder preview/confirm, vòng đời lượt; trạng thái yêu cầu liên thông | Integration đồng thời: 20 accept không trùng làn, đua version reorder, chặn bắt đầu/hủy sai điều kiện |
+| 5C — Web hàng đợi | P5-04, P5-05, P5-06 (UI), P5-08 (UI) | Trang Hàng đợi + khối lượt trong chi tiết yêu cầu + khung Server trên Lịch + widget Home lượt hôm nay | Kiểm tay 360/768/1440px và bàn phím cho đổi thứ tự/vận hành lượt |
+| 5D — Bằng chứng | P5-07 | `FileStorage` + upload/list/download qua API xác thực; UI trong khối lượt | Integration magic bytes, giới hạn size/số tệp, IDOR, không lộ `storageKey` |
+| 5E — Chuông thông báo | P5-10 | Bảng `notifications` + API đã đọc/chưa đọc + chuông topbar polling 30s (sự kiện lượt ghi từ 5B, bổ sung phiên/yêu cầu/cấp tài khoản) | Integration đúng người nhận + kiểm tay hai tài khoản dev |
+| 5F — Redaction và seed | P5-08 (chốt), một phần P5-09 | Phủ định chéo `/schedule` ↔ `/server-queue` ↔ chi tiết lượt; seed lượt mẫu các trạng thái | Test redaction cả hai DTO; member không thấy làn/version ở bất kỳ response nào |
+| 5G — Nghiệm thu | P5-09 | Chạy trọn ma trận §12.2–12.3 đặc tả hàng đợi, đóng tài liệu/CHANGELOG, đánh dấu gate | **Exit gate Phase 5** đạt → merge nhánh về `main` |
+
+Thứ tự phụ thuộc: 5A → 5B → 5C; 5D và 5E chạy song song được kể từ sau 5B (độc lập với 5C và lẫn nhau); 5F sau 5B+5C; 5G cuối cùng. Chuông thông báo (5E) cố ý tách khỏi lõi hàng đợi để lỗi thông báo không bao giờ chặn được thao tác hàng đợi — thông báo luôn là dữ liệu phụ ghi trong cùng transaction, không phải điều kiện của nghiệp vụ.
+
 **Exit gate Phase 5:**
 
 - Toàn bộ bất biến I1–I12 được chứng minh bằng test tự động.
@@ -166,6 +180,8 @@ Kế hoạch kỹ thuật và interface freeze của phase: [Đặc tả và k�
 ---
 
 ## 9. Phase 6 — Home, hoàn thiện và go-live
+
+Kế hoạch kỹ thuật của phase: [Đặc tả và kế hoạch kỹ thuật Phase 6](specs/phase-6-technical-plan.md) — Home làm lại hoàn toàn dạng inbox queue với endpoint tổng quan phía server; các mảng còn lại rà soát theo checklist đóng băng và diễn tập backup/restore trước UAT/cutover.
 
 | ID | Size | Story | Tiêu chí chấp nhận |
 |---|---|---|---|
