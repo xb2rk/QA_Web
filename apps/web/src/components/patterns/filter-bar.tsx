@@ -2,6 +2,7 @@ import { ChevronDown, SlidersHorizontal, X } from 'lucide-react';
 import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 
 export interface FilterChip {
@@ -15,19 +16,20 @@ export interface FilterBarProps {
   search?: React.ReactNode;
   /** Số bộ lọc đang áp dụng (hiển thị badge trên nút Bộ lọc). */
   activeFilterCount?: number;
-  /** Chip cho từng bộ lọc đang áp dụng, hiện khi panel đóng. */
+  /** Chip cho từng bộ lọc đang áp dụng, hiện dưới toolbar khi popover đóng. */
   activeFilterChips?: readonly FilterChip[];
-  /** Xóa mọi bộ lọc; khi có hàm này panel hiện nút tương ứng. */
+  /** Xóa mọi bộ lọc; khi có hàm này popover hiện nút tương ứng. */
   onResetFilters?: (() => void) | undefined;
-  /** Các control lọc nằm trong panel mở bên dưới toolbar. */
+  /** Các control lọc nằm trong popover neo dưới nút Bộ lọc. */
   children?: React.ReactNode;
   className?: string;
 }
 
 /**
- * Thanh lọc dùng chung mọi màn hình: hàng đầu là Search + nút "Bộ lọc";
- * bấm nút mở panel ngay bên dưới chứa các control dạng lưới, đẩy nội
- * dung phía dưới xuống thay vì dialog hay ép select vào một hàng chật.
+ * Thanh lọc dùng chung: hàng đầu là Search + nút "Bộ lọc"; bấm nút mở
+ * Popover nhỏ neo ngay dưới nút chứa các control xếp dọc gọn, nút
+ * Xóa/Đóng đặt sát ngay dưới control để thao tác ngắn và nhất quán
+ * ở mọi kích thước màn hình.
  */
 export function FilterBar({
   search,
@@ -40,34 +42,75 @@ export function FilterBar({
   const [open, setOpen] = React.useState(false);
   const hasFilters = children !== undefined && children !== null;
 
+  const keepOpenForSelect = (event: {
+    target: EventTarget | null;
+    preventDefault: () => void;
+  }): void => {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('[data-slot="select-content"]')) {
+      event.preventDefault();
+    }
+  };
+
   return (
     <div data-slot="filter-bar" className={cn('space-y-2.5', className)}>
       <div className="flex flex-wrap items-center gap-2.5">
         {search ? <div className="min-w-0 flex-1 sm:flex-none">{search}</div> : null}
         {hasFilters ? (
-          <Button
-            type="button"
-            variant="outline"
-            className={cn(!search && 'flex-1 sm:flex-none')}
-            aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <SlidersHorizontal aria-hidden="true" />
-            Bộ lọc
-            {activeFilterCount > 0 ? (
-              <Badge
-                variant="default"
-                className="px-1.5"
-                aria-label={`${activeFilterCount} bộ lọc đang áp dụng`}
+          <Popover open={open} onOpenChange={setOpen} modal={false}>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                className={cn(!search && 'flex-1 sm:flex-none')}
+                aria-expanded={open}
               >
-                {activeFilterCount}
-              </Badge>
-            ) : null}
-            <ChevronDown
-              aria-hidden="true"
-              className={cn('transition-transform', open && 'rotate-180')}
-            />
-          </Button>
+                <SlidersHorizontal aria-hidden="true" />
+                Bộ lọc
+                {activeFilterCount > 0 ? (
+                  <Badge
+                    variant="default"
+                    className="px-1.5"
+                    aria-label={`${activeFilterCount} bộ lọc đang áp dụng`}
+                  >
+                    {activeFilterCount}
+                  </Badge>
+                ) : null}
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn('transition-transform', open && 'rotate-180')}
+                />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent
+              align="start"
+              side="bottom"
+              sideOffset={6}
+              className="w-[min(92vw,380px)] p-4"
+              onInteractOutside={keepOpenForSelect}
+              onFocusOutside={keepOpenForSelect}
+            >
+              <div className="flex flex-col gap-3">{children}</div>
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
+                {onResetFilters ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    disabled={activeFilterCount === 0}
+                    onClick={onResetFilters}
+                  >
+                    Xóa bộ lọc
+                  </Button>
+                ) : (
+                  <span />
+                )}
+                <Button type="button" size="sm" onClick={() => setOpen(false)}>
+                  Đóng
+                </Button>
+              </div>
+            </PopoverContent>
+          </Popover>
         ) : null}
       </div>
 
@@ -90,27 +133,6 @@ export function FilterBar({
             </li>
           ))}
         </ul>
-      ) : null}
-
-      {hasFilters && open ? (
-        <div className="rounded-panel border border-line bg-surface p-4">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
-          <div className="mt-4 flex justify-end gap-2">
-            {onResetFilters ? (
-              <Button
-                type="button"
-                variant="outline"
-                disabled={activeFilterCount === 0}
-                onClick={onResetFilters}
-              >
-                Xóa bộ lọc
-              </Button>
-            ) : null}
-            <Button type="button" onClick={() => setOpen(false)}>
-              Đóng
-            </Button>
-          </div>
-        </div>
       ) : null}
     </div>
   );

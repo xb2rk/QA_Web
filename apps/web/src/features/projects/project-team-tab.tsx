@@ -223,7 +223,7 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
         cell: ({ row }) => {
           const member = row.original;
           return (
-            <div className="flex min-w-0 sm:min-w-44 items-center gap-3">
+            <div className="flex w-full min-w-0 items-center justify-start gap-3 text-left sm:min-w-44">
               <Avatar className="size-9 shrink-0">
                 <AvatarFallback>{getInitials(member.displayName)}</AvatarFallback>
               </Avatar>
@@ -341,7 +341,7 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
         data={membersQuery.data?.items ?? []}
         getRowId={(member) => member.userId}
         renderMobileRow={(member) => (
-          <div className="flex items-center gap-3">
+          <div className="flex w-full items-center justify-start gap-3 text-left">
             <Avatar className="size-10 shrink-0">
               <AvatarFallback>{getInitials(member.displayName)}</AvatarFallback>
             </Avatar>

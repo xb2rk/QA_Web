@@ -159,7 +159,7 @@ export function AdminUsersPage({
         const user = row.original;
         const isSelf = me?.user.id === user.id;
         return (
-          <div className="flex min-w-0 sm:min-w-44 items-center gap-3">
+          <div className="flex w-full min-w-0 items-center justify-start gap-3 text-left sm:min-w-44">
             <Avatar className="size-9 shrink-0">
               <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
             </Avatar>
@@ -193,6 +193,7 @@ export function AdminUsersPage({
     {
       id: 'createdAt',
       header: 'Ngày tạo',
+      meta: { hideOnTablet: true },
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-muted">
           {formatDateTime(row.original.createdAt)}
@@ -202,6 +203,7 @@ export function AdminUsersPage({
     {
       id: 'lastLogin',
       header: 'Đăng nhập gần nhất',
+      meta: { hideOnTablet: true },
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-muted">
           {row.original.lastLoginAt ? formatDateTime(row.original.lastLoginAt) : 'Chưa đăng nhập'}
@@ -273,10 +275,7 @@ export function AdminUsersPage({
             })
           }
         >
-          <SelectTrigger
-            className="w-full flex-1 sm:w-44 sm:flex-none"
-            aria-label="Lọc theo trạng thái"
-          >
+          <SelectTrigger className="w-full" aria-label="Lọc theo trạng thái">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -295,10 +294,7 @@ export function AdminUsersPage({
             })
           }
         >
-          <SelectTrigger
-            className="w-full flex-1 sm:w-48 sm:flex-none"
-            aria-label="Lọc theo vai trò hệ thống"
-          >
+          <SelectTrigger className="w-full" aria-label="Lọc theo vai trò hệ thống">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -315,7 +311,7 @@ export function AdminUsersPage({
         data={query.data?.items ?? []}
         getRowId={(user) => user.id}
         renderMobileRow={(user) => (
-          <div className="flex items-center gap-3">
+          <div className="flex w-full items-center justify-start gap-3 text-left">
             <Avatar className="size-10 shrink-0">
               <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
             </Avatar>

@@ -13,8 +13,10 @@ import { cn } from '@/lib/utils';
 import { EmptyState } from './empty-state';
 import { ErrorState } from './error-state';
 
-function mobileHiddenClass<TData>(column: { columnDef: ColumnDef<TData> }): string | undefined {
-  const meta = column.columnDef.meta as { hideOnMobile?: boolean } | undefined;
+function hiddenColumnClass<TData>(columnDef: ColumnDef<TData>): string | undefined {
+  const meta = columnDef.meta as { hideOnMobile?: boolean; hideOnTablet?: boolean } | undefined;
+  // Ưu tiên ẩn lâu hơn: `hideOnTablet` ẩn dưới lg (1024px), `hideOnMobile` ẩn dưới sm (768px).
+  if (meta?.hideOnTablet) return 'hidden lg:table-cell';
   return meta?.hideOnMobile ? 'hidden sm:table-cell' : undefined;
 }
 
@@ -112,7 +114,7 @@ export function DataTable<TData>({
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id} className="hover:bg-transparent">
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className={mobileHiddenClass(header.column)}>
+                  <TableHead key={header.id} className={hiddenColumnClass(header.column.columnDef)}>
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
@@ -126,14 +128,7 @@ export function DataTable<TData>({
               Array.from({ length: 5 }, (_, index) => (
                 <TableRow key={`skeleton-${index}`} className="hover:bg-transparent">
                   {columns.map((column, columnIndex) => (
-                    <TableCell
-                      key={columnIndex}
-                      className={
-                        (column.meta as { hideOnMobile?: boolean } | undefined)?.hideOnMobile
-                          ? 'hidden sm:table-cell'
-                          : undefined
-                      }
-                    >
+                    <TableCell key={columnIndex} className={hiddenColumnClass(column)}>
                       <Skeleton className="h-4 w-full max-w-40" />
                     </TableCell>
                   ))}
@@ -154,7 +149,7 @@ export function DataTable<TData>({
               table.getRowModel().rows.map((row) => (
                 <TableRow key={row.id}>
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className={mobileHiddenClass(cell.column)}>
+                    <TableCell key={cell.id} className={hiddenColumnClass(cell.column.columnDef)}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}

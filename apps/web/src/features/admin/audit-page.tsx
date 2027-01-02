@@ -228,10 +228,7 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
             })
           }
         >
-          <SelectTrigger
-            className="w-full flex-1 sm:w-56 sm:flex-none"
-            aria-label="Lọc theo người thực hiện"
-          >
+          <SelectTrigger className="w-full" aria-label="Lọc theo người thực hiện">
             <SelectValue placeholder="Mọi người thực hiện" />
           </SelectTrigger>
           <SelectContent>
@@ -254,10 +251,7 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
             })
           }
         >
-          <SelectTrigger
-            className="w-full flex-1 sm:w-56 sm:flex-none"
-            aria-label="Lọc theo hành động"
-          >
+          <SelectTrigger className="w-full" aria-label="Lọc theo hành động">
             <SelectValue placeholder="Mọi hành động" />
           </SelectTrigger>
           <SelectContent>
@@ -280,10 +274,7 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
             })
           }
         >
-          <SelectTrigger
-            className="w-full flex-1 sm:w-52 sm:flex-none"
-            aria-label="Lọc theo loại đối tượng"
-          >
+          <SelectTrigger className="w-full" aria-label="Lọc theo loại đối tượng">
             <SelectValue placeholder="Mọi loại đối tượng" />
           </SelectTrigger>
           <SelectContent>
@@ -296,11 +287,11 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
           </SelectContent>
         </Select>
 
-        <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm text-muted sm:flex-none sm:flex-row sm:items-center sm:gap-2">
+        <label className="flex min-w-0 flex-col gap-1 text-sm text-muted">
           Từ
           <Input
             type="datetime-local"
-            className="w-full sm:w-48"
+            className="w-full"
             value={params.from ? params.from.slice(0, 16) : ''}
             onChange={(event) =>
               onParamsChange({
@@ -311,11 +302,11 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
             }
           />
         </label>
-        <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm text-muted sm:flex-none sm:flex-row sm:items-center sm:gap-2">
+        <label className="flex min-w-0 flex-col gap-1 text-sm text-muted">
           Đến
           <Input
             type="datetime-local"
-            className="w-full sm:w-48"
+            className="w-full"
             value={params.to ? params.to.slice(0, 16) : ''}
             onChange={(event) =>
               onParamsChange({
@@ -403,20 +394,20 @@ export function AuditPage({ params, onParamsChange }: AuditPageProps) {
               </div>
               <div>
                 <dt className="text-xs font-medium text-muted">Đối tượng</dt>
-                <dd className="mt-0.5 font-mono text-[13px] break-all text-body">
+                <dd className="mt-0.5 font-mono text-meta break-all text-body">
                   {viewing.targetType} / {viewing.targetId}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-muted">Mã yêu cầu</dt>
-                <dd className="mt-0.5 font-mono text-[13px] break-all text-body">
+                <dd className="mt-0.5 font-mono text-meta break-all text-body">
                   {viewing.requestId ?? '—'}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-muted">Dữ liệu kèm theo</dt>
                 <dd>
-                  <pre className="mt-1 max-h-56 overflow-auto rounded-control border border-line bg-soft p-3 text-[13px] break-words whitespace-pre-wrap text-body">
+                  <pre className="mt-1 max-h-56 overflow-auto rounded-control border border-line bg-soft p-3 text-meta break-words whitespace-pre-wrap text-body">
                     {viewing.metadata
                       ? JSON.stringify(viewing.metadata, null, 2)
                       : 'Không có thêm dữ liệu.'}

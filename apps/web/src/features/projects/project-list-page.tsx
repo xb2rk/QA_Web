@@ -165,7 +165,7 @@ export function ProjectListPage({
               onParamsChange({ ...params, includeArchived: value === 'all', page: 1 })
             }
           >
-            <SelectTrigger className="w-full sm:w-48" aria-label="Trạng thái dự án">
+            <SelectTrigger className="w-full" aria-label="Trạng thái dự án">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -301,7 +301,7 @@ export function ProjectListPage({
                       {assignment.person ? (
                         <>
                           <Avatar className="size-6 shrink-0">
-                            <AvatarFallback className="text-[10px]">
+                            <AvatarFallback className="text-xs">
                               {getInitials(assignment.person.displayName)}
                             </AvatarFallback>
                           </Avatar>

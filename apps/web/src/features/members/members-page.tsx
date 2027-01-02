@@ -149,10 +149,11 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
         id: 'member',
         header: 'Thành viên',
         cell: ({ row }) => (
-          <button
+          <Button
             type="button"
+            variant="ghost"
             onClick={() => setViewing(row.original)}
-            className="flex min-w-0 sm:min-w-44 cursor-pointer items-center gap-3 rounded-control text-left focus-visible:outline-2 focus-visible:outline-brand"
+            className="h-auto w-full min-w-0 justify-start gap-3 px-2 py-1.5 text-left sm:min-w-44"
             aria-label={`Xem hồ sơ ${row.original.displayName}`}
           >
             <Avatar className="size-9 shrink-0">
@@ -162,16 +163,15 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
               <span className="block truncate font-medium text-ink">
                 {row.original.displayName}
               </span>
-              <span className="hidden truncate text-xs text-muted min-[420px]:block">
-                {row.original.email}
-              </span>
+              <span className="block truncate text-xs text-muted">{row.original.email}</span>
             </span>
-          </button>
+          </Button>
         ),
       },
       {
         id: 'role',
         header: 'Vai trò hệ thống',
+        meta: { hideOnTablet: true },
         cell: ({ row }) => (
           <Badge variant={row.original.systemRole === 'admin' ? 'default' : 'secondary'}>
             {SYSTEM_ROLE_LABELS[row.original.systemRole]}
@@ -244,7 +244,7 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
             })
           }
         >
-          <SelectTrigger className="w-full sm:w-48" aria-label="Lọc theo vai trò hệ thống">
+          <SelectTrigger className="w-full" aria-label="Lọc theo vai trò hệ thống">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -263,11 +263,12 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
         data={query.data?.items ?? []}
         getRowId={(member) => member.id}
         renderMobileRow={(member) => (
-          <div className="flex items-center gap-3">
-            <button
+          <div className="flex w-full items-center justify-start gap-3 text-left">
+            <Button
               type="button"
+              variant="ghost"
               onClick={() => setViewing(member)}
-              className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-control text-left focus-visible:outline-2 focus-visible:outline-brand"
+              className="h-auto min-w-0 flex-1 justify-start gap-3 px-2 py-1.5 text-left"
               aria-label={`Xem hồ sơ ${member.displayName}`}
             >
               <Avatar className="size-10 shrink-0">
@@ -282,7 +283,7 @@ export function MembersPage({ params, onParamsChange }: MembersPageProps) {
                   </Badge>
                 </span>
               </span>
-            </button>
+            </Button>
             {renderMemberMenu(member)}
           </div>
         )}
