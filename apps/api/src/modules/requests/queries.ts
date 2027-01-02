@@ -1,7 +1,9 @@
+import { randomUUID } from 'node:crypto';
 import { and, asc, desc, eq, inArray, like, notInArray, or, sql, type SQL } from 'drizzle-orm';
 import {
   projectMembers,
   projects,
+  qaSessionEvents,
   qaSessions,
   requestEvents,
   requests,
@@ -315,6 +317,53 @@ export async function insertRequestEvent(
   values: NewRequestEvent,
 ): Promise<void> {
   await db.insert(requestEvents).values(values);
+}
+
+/**
+ * Hủy mọi phiên `scheduled` của yêu cầu trong cùng transaction hủy yêu cầu (Phase 4):
+ * ghi sự kiện `cancelled` cho từng phiên với lý do của yêu cầu. Trả các phiên đã hủy
+ * để service ghi audit tương ứng.
+ */
+export async function cancelScheduledSessions(
+  db: DatabaseExecutor,
+  requestId: string,
+  now: Date,
+  actorUserId: string,
+  reason: string,
+): Promise<{ id: string; assigneeId: string }[]> {
+  const rows = await db
+    .select({ id: qaSessions.id, assigneeId: qaSessions.assigneeId })
+    .from(qaSessions)
+    .where(and(eq(qaSessions.requestId, requestId), eq(qaSessions.status, 'scheduled')))
+    .for('update');
+  const cancelled: { id: string; assigneeId: string }[] = [];
+  for (const row of rows) {
+    const result = await db
+      .update(qaSessions)
+      .set({
+        status: 'cancelled',
+        cancelledAt: now,
+        cancelledBy: actorUserId,
+        cancelReason: reason,
+        revision: sql`${qaSessions.revision} + 1`,
+        updatedAt: now,
+      })
+      .where(and(eq(qaSessions.id, row.id), eq(qaSessions.status, 'scheduled')));
+    if (result[0].affectedRows !== 1) continue;
+    cancelled.push(row);
+    await db.insert(qaSessionEvents).values({
+      id: randomUUID(),
+      qaSessionId: row.id,
+      actorUserId,
+      action: 'cancelled',
+      fromStatus: 'scheduled',
+      toStatus: 'cancelled',
+      changedFields: [],
+      reason,
+      createdAt: now,
+    });
+  }
+  return cancelled;
 }
 
 export async function findUserSummariesByIds(

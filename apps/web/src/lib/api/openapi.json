@@ -15957,6 +15957,4418 @@
         }
       }
     },
+    "/qa-assignees": {
+      "get": {
+        "summary": "List active QA/Admin users assignable to QA sessions",
+        "tags": [
+          "sessions"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "email": {
+                            "type": "string",
+                            "format": "email",
+                            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                          },
+                          "displayName": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "systemRole": {
+                            "type": "string",
+                            "enum": [
+                              "admin",
+                              "qa",
+                              "member"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "email",
+                          "displayName",
+                          "systemRole"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/requests/{requestId}/sessions": {
+      "get": {
+        "summary": "List QA sessions of a request",
+        "tags": [
+          "sessions"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "requestId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "requestId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "projectId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "assignee": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                              },
+                              "displayName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "email",
+                              "displayName"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "startsAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          },
+                          "endsAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "scheduled",
+                              "completed",
+                              "cancelled"
+                            ]
+                          },
+                          "note": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "createdBy": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                              },
+                              "displayName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "email",
+                              "displayName"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "completedAt": {
+                            "nullable": true,
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          },
+                          "completedBy": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                              },
+                              "displayName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "email",
+                              "displayName"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "cancelledAt": {
+                            "nullable": true,
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          },
+                          "cancelledBy": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                              },
+                              "displayName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "email",
+                              "displayName"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "cancelReason": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "requestId",
+                          "projectId",
+                          "assignee",
+                          "startsAt",
+                          "endsAt",
+                          "status",
+                          "note",
+                          "revision",
+                          "createdBy",
+                          "completedAt",
+                          "completedBy",
+                          "cancelledAt",
+                          "cancelledBy",
+                          "cancelReason",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a QA session (schedule:manage, idempotent)",
+        "tags": [
+          "sessions"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "assigneeId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "startsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "endsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "assigneeId",
+                  "startsAt",
+                  "endsAt",
+                  "idempotencyKey"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "requestId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "projectId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "assignee": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "startsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "endsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "scheduled",
+                        "completed",
+                        "cancelled"
+                      ]
+                    },
+                    "note": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "completedAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "completedBy": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "cancelledAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "cancelledBy": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "cancelReason": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "requestId",
+                    "projectId",
+                    "assignee",
+                    "startsAt",
+                    "endsAt",
+                    "status",
+                    "note",
+                    "revision",
+                    "createdBy",
+                    "completedAt",
+                    "completedBy",
+                    "cancelledAt",
+                    "cancelledBy",
+                    "cancelReason",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/qa-sessions/{sessionId}": {
+      "patch": {
+        "summary": "Update a QA session (revision-checked)",
+        "tags": [
+          "sessions"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "assigneeId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "startsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "endsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "note": {
+                    "nullable": true,
+                    "type": "string",
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "expectedRevision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "sessionId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "projectId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "assignee": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "startsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "endsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "scheduled",
+                        "completed",
+                        "cancelled"
+                      ]
+                    },
+                    "note": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "completedAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "completedBy": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "cancelledAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "cancelledBy": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "cancelReason": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "requestId",
+                    "projectId",
+                    "assignee",
+                    "startsAt",
+                    "endsAt",
+                    "status",
+                    "note",
+                    "revision",
+                    "createdBy",
+                    "completedAt",
+                    "completedBy",
+                    "cancelledAt",
+                    "cancelledBy",
+                    "cancelReason",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/qa-sessions/{sessionId}/complete": {
+      "post": {
+        "summary": "Complete a QA session",
+        "tags": [
+          "sessions"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "expectedRevision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "sessionId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "projectId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "assignee": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "startsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "endsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "scheduled",
+                        "completed",
+                        "cancelled"
+                      ]
+                    },
+                    "note": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "completedAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "completedBy": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "cancelledAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "cancelledBy": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "cancelReason": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "requestId",
+                    "projectId",
+                    "assignee",
+                    "startsAt",
+                    "endsAt",
+                    "status",
+                    "note",
+                    "revision",
+                    "createdBy",
+                    "completedAt",
+                    "completedBy",
+                    "cancelledAt",
+                    "cancelledBy",
+                    "cancelReason",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/qa-sessions/{sessionId}/cancel": {
+      "post": {
+        "summary": "Cancel a QA session with a required reason",
+        "tags": [
+          "sessions"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "expectedRevision",
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "sessionId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "projectId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "assignee": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "startsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "endsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "scheduled",
+                        "completed",
+                        "cancelled"
+                      ]
+                    },
+                    "note": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "createdBy": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "completedAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "completedBy": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "cancelledAt": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "cancelledBy": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "displayName": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "email",
+                        "displayName"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "cancelReason": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "requestId",
+                    "projectId",
+                    "assignee",
+                    "startsAt",
+                    "endsAt",
+                    "status",
+                    "note",
+                    "revision",
+                    "createdBy",
+                    "completedAt",
+                    "completedBy",
+                    "cancelledAt",
+                    "cancelledBy",
+                    "cancelReason",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schedule": {
+      "get": {
+        "summary": "List QA sessions in a time range visible to the current user",
+        "tags": [
+          "sessions"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "in": "query",
+            "name": "from",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "in": "query",
+            "name": "to",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "projectId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "assigneeId",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "qa"
+                            ]
+                          },
+                          "requestId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "requestTitle": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "project": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "code": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "assignee": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "email": {
+                                "type": "string",
+                                "format": "email",
+                                "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                              },
+                              "displayName": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "email",
+                              "displayName"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "startsAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          },
+                          "endsAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "scheduled",
+                              "completed",
+                              "cancelled"
+                            ]
+                          },
+                          "note": {
+                            "nullable": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kind",
+                          "requestId",
+                          "requestTitle",
+                          "project",
+                          "assignee",
+                          "startsAt",
+                          "endsAt",
+                          "status",
+                          "note"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to",
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_ACCOUNT_LOCKED",
+                            "AUTH_ACCOUNT_NOT_PROVISIONED",
+                            "AUTH_EMAIL_NOT_VERIFIED",
+                            "AUTH_EMAIL_DOMAIN_NOT_ALLOWED",
+                            "AUTH_IDENTITY_MISMATCH",
+                            "AUTH_STATE_INVALID",
+                            "AUTH_CALLBACK_FAILED",
+                            "AUTH_NOT_CONFIGURED",
+                            "AUTH_ORIGIN_INVALID",
+                            "RATE_LIMITED",
+                            "VALIDATION_ERROR",
+                            "NOT_FOUND",
+                            "INTERNAL_ERROR",
+                            "USER_EMAIL_EXISTS",
+                            "FORBIDDEN",
+                            "PROJECT_CODE_EXISTS",
+                            "PROJECT_ARCHIVED",
+                            "PROJECT_NOT_ARCHIVED",
+                            "PROJECT_REVISION_CONFLICT",
+                            "LAST_MANAGER_REQUIRED",
+                            "LAST_ADMIN_REQUIRED",
+                            "MEMBER_ALREADY_EXISTS",
+                            "USER_NOT_ACTIVE",
+                            "PROJECT_ASSIGNEE_NOT_ELIGIBLE",
+                            "MEMBER_USER_NOT_FOUND",
+                            "ACCESS_REQUEST_PENDING",
+                            "ACCESS_REQUEST_REJECTED",
+                            "ACCESS_REQUEST_NOT_PENDING",
+                            "REQUEST_REVISION_CONFLICT",
+                            "REQUEST_STATE_CONFLICT",
+                            "REQUEST_COMPLETION_INCOMPLETE",
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "requestId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/members": {
       "get": {
         "summary": "List active workspace members (directory)",

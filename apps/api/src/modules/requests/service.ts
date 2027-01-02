@@ -460,6 +460,34 @@ export class RequestsService {
         undefined,
         input.reason,
       );
+      if (row.kind === 'qa') {
+        const cascaded = await queries.cancelScheduledSessions(
+          tx,
+          row.id,
+          now,
+          user.id,
+          input.reason,
+        );
+        for (const session of cascaded) {
+          await writeAuditEvent(
+            tx,
+            {
+              actorUserId: user.id,
+              action: 'qa_session.cancelled',
+              targetType: 'qa_session',
+              targetId: session.id,
+              metadata: {
+                requestId: row.id,
+                projectId: row.projectId,
+                assigneeId: session.assigneeId,
+                cascadeFrom: 'request.cancelled',
+              },
+              requestId: httpRequestId,
+            },
+            now,
+          );
+        }
+      }
     });
     const fresh = await queries.findRequestById(this.db, requestId);
     if (!fresh) throw apiError('NOT_FOUND', 404);

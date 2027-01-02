@@ -4396,6 +4396,1227 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/qa-assignees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List active QA/Admin users assignable to QA sessions */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                                /** @enum {string} */
+                                systemRole: "admin" | "qa" | "member";
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/requests/{requestId}/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List QA sessions of a request */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    requestId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                id: string;
+                                requestId: string;
+                                projectId: string;
+                                assignee: {
+                                    id: string;
+                                    /** Format: email */
+                                    email: string;
+                                    displayName: string;
+                                };
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                /** @enum {string} */
+                                status: "scheduled" | "completed" | "cancelled";
+                                note: string | null;
+                                revision: number;
+                                createdBy: {
+                                    id: string;
+                                    /** Format: email */
+                                    email: string;
+                                    displayName: string;
+                                };
+                                /** Format: date-time */
+                                completedAt: string | null;
+                                completedBy: {
+                                    id: string;
+                                    /** Format: email */
+                                    email: string;
+                                    displayName: string;
+                                } | null;
+                                /** Format: date-time */
+                                cancelledAt: string | null;
+                                cancelledBy: {
+                                    id: string;
+                                    /** Format: email */
+                                    email: string;
+                                    displayName: string;
+                                } | null;
+                                cancelReason: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Create a QA session (schedule:manage, idempotent) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    requestId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        assigneeId: string;
+                        /** Format: date-time */
+                        startsAt: string;
+                        /** Format: date-time */
+                        endsAt: string;
+                        note?: string;
+                        idempotencyKey: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            requestId: string;
+                            projectId: string;
+                            assignee: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            };
+                            /** Format: date-time */
+                            startsAt: string;
+                            /** Format: date-time */
+                            endsAt: string;
+                            /** @enum {string} */
+                            status: "scheduled" | "completed" | "cancelled";
+                            note: string | null;
+                            revision: number;
+                            createdBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            };
+                            /** Format: date-time */
+                            completedAt: string | null;
+                            completedBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            } | null;
+                            /** Format: date-time */
+                            cancelledAt: string | null;
+                            cancelledBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            } | null;
+                            cancelReason: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/qa-sessions/{sessionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update a QA session (revision-checked) */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    sessionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        expectedRevision: number;
+                        /** Format: uuid */
+                        assigneeId?: string;
+                        /** Format: date-time */
+                        startsAt?: string;
+                        /** Format: date-time */
+                        endsAt?: string;
+                        note?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            requestId: string;
+                            projectId: string;
+                            assignee: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            };
+                            /** Format: date-time */
+                            startsAt: string;
+                            /** Format: date-time */
+                            endsAt: string;
+                            /** @enum {string} */
+                            status: "scheduled" | "completed" | "cancelled";
+                            note: string | null;
+                            revision: number;
+                            createdBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            };
+                            /** Format: date-time */
+                            completedAt: string | null;
+                            completedBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            } | null;
+                            /** Format: date-time */
+                            cancelledAt: string | null;
+                            cancelledBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            } | null;
+                            cancelReason: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/qa-sessions/{sessionId}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Complete a QA session */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    sessionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        expectedRevision: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            requestId: string;
+                            projectId: string;
+                            assignee: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            };
+                            /** Format: date-time */
+                            startsAt: string;
+                            /** Format: date-time */
+                            endsAt: string;
+                            /** @enum {string} */
+                            status: "scheduled" | "completed" | "cancelled";
+                            note: string | null;
+                            revision: number;
+                            createdBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            };
+                            /** Format: date-time */
+                            completedAt: string | null;
+                            completedBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            } | null;
+                            /** Format: date-time */
+                            cancelledAt: string | null;
+                            cancelledBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            } | null;
+                            cancelReason: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/qa-sessions/{sessionId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel a QA session with a required reason */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    sessionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        expectedRevision: number;
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id: string;
+                            requestId: string;
+                            projectId: string;
+                            assignee: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            };
+                            /** Format: date-time */
+                            startsAt: string;
+                            /** Format: date-time */
+                            endsAt: string;
+                            /** @enum {string} */
+                            status: "scheduled" | "completed" | "cancelled";
+                            note: string | null;
+                            revision: number;
+                            createdBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            };
+                            /** Format: date-time */
+                            completedAt: string | null;
+                            completedBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            } | null;
+                            /** Format: date-time */
+                            cancelledAt: string | null;
+                            cancelledBy: {
+                                id: string;
+                                /** Format: email */
+                                email: string;
+                                displayName: string;
+                            } | null;
+                            cancelReason: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List QA sessions in a time range visible to the current user */
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                    projectId?: string;
+                    assigneeId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: date-time */
+                            from: string;
+                            /** Format: date-time */
+                            to: string;
+                            items: {
+                                id: string;
+                                /** @enum {string} */
+                                kind: "qa";
+                                requestId: string;
+                                requestTitle: string;
+                                project: {
+                                    id: string;
+                                    code: string;
+                                    name: string;
+                                };
+                                assignee: {
+                                    id: string;
+                                    /** Format: email */
+                                    email: string;
+                                    displayName: string;
+                                };
+                                /** Format: date-time */
+                                startsAt: string;
+                                /** Format: date-time */
+                                endsAt: string;
+                                /** @enum {string} */
+                                status: "scheduled" | "completed" | "cancelled";
+                                note: string | null;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "AUTH_REQUIRED" | "AUTH_ACCOUNT_LOCKED" | "AUTH_ACCOUNT_NOT_PROVISIONED" | "AUTH_EMAIL_NOT_VERIFIED" | "AUTH_EMAIL_DOMAIN_NOT_ALLOWED" | "AUTH_IDENTITY_MISMATCH" | "AUTH_STATE_INVALID" | "AUTH_CALLBACK_FAILED" | "AUTH_NOT_CONFIGURED" | "AUTH_ORIGIN_INVALID" | "RATE_LIMITED" | "VALIDATION_ERROR" | "NOT_FOUND" | "INTERNAL_ERROR" | "USER_EMAIL_EXISTS" | "FORBIDDEN" | "PROJECT_CODE_EXISTS" | "PROJECT_ARCHIVED" | "PROJECT_NOT_ARCHIVED" | "PROJECT_REVISION_CONFLICT" | "LAST_MANAGER_REQUIRED" | "LAST_ADMIN_REQUIRED" | "MEMBER_ALREADY_EXISTS" | "USER_NOT_ACTIVE" | "PROJECT_ASSIGNEE_NOT_ELIGIBLE" | "MEMBER_USER_NOT_FOUND" | "ACCESS_REQUEST_PENDING" | "ACCESS_REQUEST_REJECTED" | "ACCESS_REQUEST_NOT_PENDING" | "REQUEST_REVISION_CONFLICT" | "REQUEST_STATE_CONFLICT" | "REQUEST_COMPLETION_INCOMPLETE" | "REQUEST_CANCEL_BLOCKED" | "REQUEST_NOT_ACCEPTED" | "QA_SESSION_OVERLAP" | "QA_SESSION_REVISION_CONFLICT" | "QA_SESSION_STATE_CONFLICT" | "QA_ASSIGNEE_INVALID" | "QA_SESSION_INVALID_TIME" | "IDEMPOTENCY_KEY_REUSED";
+                                message: string;
+                                requestId: string;
+                                details?: {
+                                    [key: string]: unknown;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/members": {
         parameters: {
             query?: never;

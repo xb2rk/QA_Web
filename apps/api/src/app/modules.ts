@@ -21,6 +21,7 @@ import {
   registerProjectsRoutes,
 } from '../modules/projects/index.js';
 import { registerRequestsRoutes, RequestsService } from '../modules/requests/index.js';
+import { registerSessionsRoutes, SessionsService } from '../modules/sessions/index.js';
 
 export interface ApiModuleDeps {
   env: ApiEnv;
@@ -54,6 +55,10 @@ export function registerApiModules(app: FastifyInstance, deps: ApiModuleDeps): v
   registerRequestsRoutes(app, {
     identityService,
     service: new RequestsService(deps.db, deps.now),
+  });
+  registerSessionsRoutes(app, {
+    identityService,
+    service: new SessionsService(deps.db, deps.now),
   });
   registerUserAdminRoutes(app, {
     identityService,
