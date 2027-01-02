@@ -7,8 +7,9 @@ import type {
   RequestStatus,
 } from '@aether/contracts';
 import type { ColumnDef } from '@tanstack/react-table';
+import { Plus } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
@@ -32,6 +33,7 @@ import { projectsQueryOptions } from '@/features/projects';
 import { REQUEST_PRIORITY_LABELS, REQUEST_STATUS_LABELS } from '@/lib/auth/labels';
 import { ApiRequestError, useSession } from '@/lib/auth/session';
 import { formatDateTime, getInitials } from '@/lib/utils';
+import { canCreateRequest } from './request-actions-model';
 import { requestsQueryOptions, type RequestListScope } from './api';
 import { formatRelativeTimeVI } from './format';
 import {
@@ -138,10 +140,28 @@ export function RequestList({ scope, params, onParamsChange }: RequestListProps)
 
   const statusValue = params.status ?? (params.openOnly ? 'open' : 'all');
 
+  const canCreate = canCreateRequest(me, scope);
+  const createLink = isGlobal ? (
+    <Link to="/requests/new" className={buttonVariants()}>
+      <Plus aria-hidden="true" />
+      Tạo yêu cầu
+    </Link>
+  ) : (
+    <Link
+      to="/projects/$projectId/requests/new"
+      params={{ projectId: scope.type === 'project' ? scope.projectId : '' }}
+      className={buttonVariants()}
+    >
+      <Plus aria-hidden="true" />
+      Tạo yêu cầu
+    </Link>
+  );
+
   const titleCell = (row: RequestListItem) => (
     <Link
       to="/requests/$requestId"
       params={{ requestId: row.id }}
+      search={{ from: isGlobal ? 'global' : 'project' }}
       className="line-clamp-2 font-medium break-words text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
     >
       {row.title}
@@ -258,7 +278,10 @@ export function RequestList({ scope, params, onParamsChange }: RequestListProps)
         <PageHeader
           title="Yêu cầu QA"
           description="Yêu cầu của mọi dự án bạn được phép xem, sắp theo mức ưu tiên."
+          actions={canCreate ? createLink : undefined}
         />
+      ) : canCreate ? (
+        <div className="flex justify-end">{createLink}</div>
       ) : null}
 
       <Tabs
@@ -426,6 +449,8 @@ export function RequestList({ scope, params, onParamsChange }: RequestListProps)
                 >
                   Xóa tìm kiếm và bộ lọc
                 </Button>
+              ) : canCreate ? (
+                createLink
               ) : undefined
             }
           />

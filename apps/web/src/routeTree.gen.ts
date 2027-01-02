@@ -28,10 +28,15 @@ import { Route as AppProjectsIndexRouteImport } from './routes/_app/projects/ind
 import { Route as AppProjectsProjectIdRouteImport } from './routes/_app/projects/$projectId'
 import { Route as AppRequestsIndexRouteImport } from './routes/_app/requests/index'
 import { Route as AppRequestsRequestIdRouteImport } from './routes/_app/requests/$requestId'
+import { Route as AppRequestsNewRouteImport } from './routes/_app/requests/new'
 import { Route as AppProjectsProjectIdIndexRouteImport } from './routes/_app/projects/$projectId/index'
 import { Route as AppProjectsProjectIdLinksRouteImport } from './routes/_app/projects/$projectId/links'
 import { Route as AppProjectsProjectIdRequestsRouteImport } from './routes/_app/projects/$projectId/requests'
 import { Route as AppProjectsProjectIdTeamRouteImport } from './routes/_app/projects/$projectId/team'
+import { Route as AppRequestsRequestIdIndexRouteImport } from './routes/_app/requests/$requestId/index'
+import { Route as AppRequestsRequestIdEditRouteImport } from './routes/_app/requests/$requestId/edit'
+import { Route as AppProjectsProjectIdRequestsIndexRouteImport } from './routes/_app/projects/$projectId/requests/index'
+import { Route as AppProjectsProjectIdRequestsNewRouteImport } from './routes/_app/projects/$projectId/requests/new'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -127,6 +132,11 @@ const AppRequestsRequestIdRoute = AppRequestsRequestIdRouteImport.update({
   path: '/requests/$requestId',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRequestsNewRoute = AppRequestsNewRouteImport.update({
+  id: '/requests/new',
+  path: '/requests/new',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppProjectsProjectIdIndexRoute =
   AppProjectsProjectIdIndexRouteImport.update({
     id: '/',
@@ -151,6 +161,30 @@ const AppProjectsProjectIdTeamRoute =
     path: '/team',
     getParentRoute: () => AppProjectsProjectIdRoute,
   } as any)
+const AppRequestsRequestIdIndexRoute =
+  AppRequestsRequestIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppRequestsRequestIdRoute,
+  } as any)
+const AppRequestsRequestIdEditRoute =
+  AppRequestsRequestIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => AppRequestsRequestIdRoute,
+  } as any)
+const AppProjectsProjectIdRequestsIndexRoute =
+  AppProjectsProjectIdRequestsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppProjectsProjectIdRequestsRoute,
+  } as any)
+const AppProjectsProjectIdRequestsNewRoute =
+  AppProjectsProjectIdRequestsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AppProjectsProjectIdRequestsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -166,15 +200,20 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AppAdminUsersRoute
   '/debug/ui-kit': typeof AppDebugUiKitRoute
   '/projects/$projectId': typeof AppProjectsProjectIdRouteWithChildren
-  '/requests/$requestId': typeof AppRequestsRequestIdRoute
+  '/requests/$requestId': typeof AppRequestsRequestIdRouteWithChildren
+  '/requests/new': typeof AppRequestsNewRoute
   '/admin/': typeof AppAdminIndexRoute
   '/debug/': typeof AppDebugIndexRoute
   '/projects/': typeof AppProjectsIndexRoute
   '/requests/': typeof AppRequestsIndexRoute
   '/projects/$projectId/links': typeof AppProjectsProjectIdLinksRoute
-  '/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRoute
+  '/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRouteWithChildren
   '/projects/$projectId/team': typeof AppProjectsProjectIdTeamRoute
+  '/requests/$requestId/edit': typeof AppRequestsRequestIdEditRoute
   '/projects/$projectId/': typeof AppProjectsProjectIdIndexRoute
+  '/requests/$requestId/': typeof AppRequestsRequestIdIndexRoute
+  '/projects/$projectId/requests/new': typeof AppProjectsProjectIdRequestsNewRoute
+  '/projects/$projectId/requests/': typeof AppProjectsProjectIdRequestsIndexRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -187,15 +226,18 @@ export interface FileRoutesByTo {
   '/admin/system': typeof AppAdminSystemRoute
   '/admin/users': typeof AppAdminUsersRoute
   '/debug/ui-kit': typeof AppDebugUiKitRoute
-  '/requests/$requestId': typeof AppRequestsRequestIdRoute
+  '/requests/new': typeof AppRequestsNewRoute
   '/admin': typeof AppAdminIndexRoute
   '/debug': typeof AppDebugIndexRoute
   '/projects': typeof AppProjectsIndexRoute
   '/requests': typeof AppRequestsIndexRoute
   '/projects/$projectId/links': typeof AppProjectsProjectIdLinksRoute
-  '/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRoute
   '/projects/$projectId/team': typeof AppProjectsProjectIdTeamRoute
+  '/requests/$requestId/edit': typeof AppRequestsRequestIdEditRoute
   '/projects/$projectId': typeof AppProjectsProjectIdIndexRoute
+  '/requests/$requestId': typeof AppRequestsRequestIdIndexRoute
+  '/projects/$projectId/requests/new': typeof AppProjectsProjectIdRequestsNewRoute
+  '/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -213,15 +255,20 @@ export interface FileRoutesById {
   '/_app/admin/users': typeof AppAdminUsersRoute
   '/_app/debug/ui-kit': typeof AppDebugUiKitRoute
   '/_app/projects/$projectId': typeof AppProjectsProjectIdRouteWithChildren
-  '/_app/requests/$requestId': typeof AppRequestsRequestIdRoute
+  '/_app/requests/$requestId': typeof AppRequestsRequestIdRouteWithChildren
+  '/_app/requests/new': typeof AppRequestsNewRoute
   '/_app/admin/': typeof AppAdminIndexRoute
   '/_app/debug/': typeof AppDebugIndexRoute
   '/_app/projects/': typeof AppProjectsIndexRoute
   '/_app/requests/': typeof AppRequestsIndexRoute
   '/_app/projects/$projectId/links': typeof AppProjectsProjectIdLinksRoute
-  '/_app/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRoute
+  '/_app/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRouteWithChildren
   '/_app/projects/$projectId/team': typeof AppProjectsProjectIdTeamRoute
+  '/_app/requests/$requestId/edit': typeof AppRequestsRequestIdEditRoute
   '/_app/projects/$projectId/': typeof AppProjectsProjectIdIndexRoute
+  '/_app/requests/$requestId/': typeof AppRequestsRequestIdIndexRoute
+  '/_app/projects/$projectId/requests/new': typeof AppProjectsProjectIdRequestsNewRoute
+  '/_app/projects/$projectId/requests/': typeof AppProjectsProjectIdRequestsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -240,6 +287,7 @@ export interface FileRouteTypes {
     | '/debug/ui-kit'
     | '/projects/$projectId'
     | '/requests/$requestId'
+    | '/requests/new'
     | '/admin/'
     | '/debug/'
     | '/projects/'
@@ -247,7 +295,11 @@ export interface FileRouteTypes {
     | '/projects/$projectId/links'
     | '/projects/$projectId/requests'
     | '/projects/$projectId/team'
+    | '/requests/$requestId/edit'
     | '/projects/$projectId/'
+    | '/requests/$requestId/'
+    | '/projects/$projectId/requests/new'
+    | '/projects/$projectId/requests/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -260,15 +312,18 @@ export interface FileRouteTypes {
     | '/admin/system'
     | '/admin/users'
     | '/debug/ui-kit'
-    | '/requests/$requestId'
+    | '/requests/new'
     | '/admin'
     | '/debug'
     | '/projects'
     | '/requests'
     | '/projects/$projectId/links'
-    | '/projects/$projectId/requests'
     | '/projects/$projectId/team'
+    | '/requests/$requestId/edit'
     | '/projects/$projectId'
+    | '/requests/$requestId'
+    | '/projects/$projectId/requests/new'
+    | '/projects/$projectId/requests'
   id:
     | '__root__'
     | '/_app'
@@ -286,6 +341,7 @@ export interface FileRouteTypes {
     | '/_app/debug/ui-kit'
     | '/_app/projects/$projectId'
     | '/_app/requests/$requestId'
+    | '/_app/requests/new'
     | '/_app/admin/'
     | '/_app/debug/'
     | '/_app/projects/'
@@ -293,7 +349,11 @@ export interface FileRouteTypes {
     | '/_app/projects/$projectId/links'
     | '/_app/projects/$projectId/requests'
     | '/_app/projects/$projectId/team'
+    | '/_app/requests/$requestId/edit'
     | '/_app/projects/$projectId/'
+    | '/_app/requests/$requestId/'
+    | '/_app/projects/$projectId/requests/new'
+    | '/_app/projects/$projectId/requests/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -436,6 +496,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRequestsRequestIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/requests/new': {
+      id: '/_app/requests/new'
+      path: '/requests/new'
+      fullPath: '/requests/new'
+      preLoaderRoute: typeof AppRequestsNewRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/projects/$projectId/': {
       id: '/_app/projects/$projectId/'
       path: '/'
@@ -463,6 +530,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/projects/$projectId/team'
       preLoaderRoute: typeof AppProjectsProjectIdTeamRouteImport
       parentRoute: typeof AppProjectsProjectIdRoute
+    }
+    '/_app/requests/$requestId/': {
+      id: '/_app/requests/$requestId/'
+      path: '/'
+      fullPath: '/requests/$requestId/'
+      preLoaderRoute: typeof AppRequestsRequestIdIndexRouteImport
+      parentRoute: typeof AppRequestsRequestIdRoute
+    }
+    '/_app/requests/$requestId/edit': {
+      id: '/_app/requests/$requestId/edit'
+      path: '/edit'
+      fullPath: '/requests/$requestId/edit'
+      preLoaderRoute: typeof AppRequestsRequestIdEditRouteImport
+      parentRoute: typeof AppRequestsRequestIdRoute
+    }
+    '/_app/projects/$projectId/requests/': {
+      id: '/_app/projects/$projectId/requests/'
+      path: '/'
+      fullPath: '/projects/$projectId/requests/'
+      preLoaderRoute: typeof AppProjectsProjectIdRequestsIndexRouteImport
+      parentRoute: typeof AppProjectsProjectIdRequestsRoute
+    }
+    '/_app/projects/$projectId/requests/new': {
+      id: '/_app/projects/$projectId/requests/new'
+      path: '/new'
+      fullPath: '/projects/$projectId/requests/new'
+      preLoaderRoute: typeof AppProjectsProjectIdRequestsNewRouteImport
+      parentRoute: typeof AppProjectsProjectIdRequestsRoute
     }
   }
 }
@@ -501,22 +596,53 @@ const AppDebugRouteWithChildren = AppDebugRoute._addFileChildren(
   AppDebugRouteChildren,
 )
 
+interface AppProjectsProjectIdRequestsRouteChildren {
+  AppProjectsProjectIdRequestsNewRoute: typeof AppProjectsProjectIdRequestsNewRoute
+  AppProjectsProjectIdRequestsIndexRoute: typeof AppProjectsProjectIdRequestsIndexRoute
+}
+
+const AppProjectsProjectIdRequestsRouteChildren: AppProjectsProjectIdRequestsRouteChildren =
+  {
+    AppProjectsProjectIdRequestsNewRoute: AppProjectsProjectIdRequestsNewRoute,
+    AppProjectsProjectIdRequestsIndexRoute:
+      AppProjectsProjectIdRequestsIndexRoute,
+  }
+
+const AppProjectsProjectIdRequestsRouteWithChildren =
+  AppProjectsProjectIdRequestsRoute._addFileChildren(
+    AppProjectsProjectIdRequestsRouteChildren,
+  )
+
 interface AppProjectsProjectIdRouteChildren {
   AppProjectsProjectIdLinksRoute: typeof AppProjectsProjectIdLinksRoute
-  AppProjectsProjectIdRequestsRoute: typeof AppProjectsProjectIdRequestsRoute
+  AppProjectsProjectIdRequestsRoute: typeof AppProjectsProjectIdRequestsRouteWithChildren
   AppProjectsProjectIdTeamRoute: typeof AppProjectsProjectIdTeamRoute
   AppProjectsProjectIdIndexRoute: typeof AppProjectsProjectIdIndexRoute
 }
 
 const AppProjectsProjectIdRouteChildren: AppProjectsProjectIdRouteChildren = {
   AppProjectsProjectIdLinksRoute: AppProjectsProjectIdLinksRoute,
-  AppProjectsProjectIdRequestsRoute: AppProjectsProjectIdRequestsRoute,
+  AppProjectsProjectIdRequestsRoute:
+    AppProjectsProjectIdRequestsRouteWithChildren,
   AppProjectsProjectIdTeamRoute: AppProjectsProjectIdTeamRoute,
   AppProjectsProjectIdIndexRoute: AppProjectsProjectIdIndexRoute,
 }
 
 const AppProjectsProjectIdRouteWithChildren =
   AppProjectsProjectIdRoute._addFileChildren(AppProjectsProjectIdRouteChildren)
+
+interface AppRequestsRequestIdRouteChildren {
+  AppRequestsRequestIdEditRoute: typeof AppRequestsRequestIdEditRoute
+  AppRequestsRequestIdIndexRoute: typeof AppRequestsRequestIdIndexRoute
+}
+
+const AppRequestsRequestIdRouteChildren: AppRequestsRequestIdRouteChildren = {
+  AppRequestsRequestIdEditRoute: AppRequestsRequestIdEditRoute,
+  AppRequestsRequestIdIndexRoute: AppRequestsRequestIdIndexRoute,
+}
+
+const AppRequestsRequestIdRouteWithChildren =
+  AppRequestsRequestIdRoute._addFileChildren(AppRequestsRequestIdRouteChildren)
 
 interface AppRouteChildren {
   AppAdminRoute: typeof AppAdminRouteWithChildren
@@ -526,7 +652,8 @@ interface AppRouteChildren {
   AppProfileRoute: typeof AppProfileRoute
   AppIndexRoute: typeof AppIndexRoute
   AppProjectsProjectIdRoute: typeof AppProjectsProjectIdRouteWithChildren
-  AppRequestsRequestIdRoute: typeof AppRequestsRequestIdRoute
+  AppRequestsRequestIdRoute: typeof AppRequestsRequestIdRouteWithChildren
+  AppRequestsNewRoute: typeof AppRequestsNewRoute
   AppProjectsIndexRoute: typeof AppProjectsIndexRoute
   AppRequestsIndexRoute: typeof AppRequestsIndexRoute
 }
@@ -539,7 +666,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppProfileRoute: AppProfileRoute,
   AppIndexRoute: AppIndexRoute,
   AppProjectsProjectIdRoute: AppProjectsProjectIdRouteWithChildren,
-  AppRequestsRequestIdRoute: AppRequestsRequestIdRoute,
+  AppRequestsRequestIdRoute: AppRequestsRequestIdRouteWithChildren,
+  AppRequestsNewRoute: AppRequestsNewRoute,
   AppProjectsIndexRoute: AppProjectsIndexRoute,
   AppRequestsIndexRoute: AppRequestsIndexRoute,
 }

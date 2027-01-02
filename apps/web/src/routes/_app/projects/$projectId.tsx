@@ -3,7 +3,7 @@ import { ProjectDetailLayout } from '@/features/projects';
 import type { ProjectTab } from '@/components/patterns/project-header';
 
 function resolveTab(pathname: string): ProjectTab {
-  if (pathname.endsWith('/requests')) return 'requests';
+  if (pathname.includes('/requests')) return 'requests';
   if (pathname.endsWith('/links')) return 'links';
   if (pathname.endsWith('/team')) return 'team';
   return 'overview';

@@ -1,4 +1,5 @@
 export { RequestDetailPage } from './request-detail';
+export { RequestFormPage } from './request-form';
 export { RequestList } from './request-list';
 export type { RequestListScope } from './api';
 export {
