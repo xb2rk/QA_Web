@@ -81,7 +81,7 @@ export function AppSidebar({
         />
         {collapsed ? <span className="sr-only">{item.title}</span> : <span>{item.title}</span>}
         {!collapsed && item.badge ? (
-          <span className="ml-auto rounded-full bg-mint px-1.5 py-0.5 text-xs leading-none font-semibold text-nav-text">
+          <span className="ml-auto rounded-full bg-mint px-1.5 py-0.5 text-xs leading-none font-semibold text-ink">
             {item.badge}
           </span>
         ) : null}

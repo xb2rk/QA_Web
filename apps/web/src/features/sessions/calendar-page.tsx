@@ -224,7 +224,7 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
                           update({ dateKey: cell.key });
                         }
                       }}
-                      className={`min-h-24 cursor-pointer border-r border-b border-line p-1.5 focus-visible:outline-2 focus-visible:outline-brand ${
+                      className={`min-h-16 cursor-pointer border-r border-b border-line p-1 focus-visible:outline-2 focus-visible:outline-brand sm:min-h-24 sm:p-1.5 ${
                         selected ? 'bg-brand-soft' : cell.isWeekend ? 'bg-soft' : 'bg-surface'
                       } ${cell.inMonth ? '' : 'opacity-50'}`}
                     >
@@ -244,12 +244,24 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
                             search={{ from: 'global' }}
                             title={`${formatVnTime(session.startsAt)} · ${session.requestTitle}`}
                             onClick={(event) => event.stopPropagation()}
-                            className="block truncate rounded-panel bg-hover px-1.5 py-0.5 text-xs font-medium text-body hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"
+                            className="hidden truncate rounded-panel bg-hover px-1.5 py-0.5 text-xs font-medium text-body hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand sm:block"
                           >
-                            {formatVnTime(session.startsAt)} {session.project.code} ·{' '}
-                            {session.requestTitle}
+                            {formatVnTime(session.startsAt)} {session.project.code}
                           </Link>
                         ))}
+                        {cell.sessions.length > 0 ? (
+                          <span
+                            className="flex items-center gap-1 px-1 sm:hidden"
+                            aria-hidden="true"
+                          >
+                            {cell.sessions.slice(0, 3).map((session) => (
+                              <span
+                                key={session.id}
+                                className="size-1.5 rounded-full bg-brand/70"
+                              />
+                            ))}
+                          </span>
+                        ) : null}
                         {cell.sessions.length > 3 ? (
                           <span className="block px-1 text-xs text-muted">
                             +{cell.sessions.length - 3} phiên nữa

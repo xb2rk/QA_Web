@@ -264,7 +264,7 @@ export function RequestDetailPage({ requestId, from = 'global' }: RequestDetailP
         <CardContent>
           <div className="flex flex-wrap gap-x-4 gap-y-3">
             {actions.map((action) => (
-              <div key={action.key} className="flex max-w-64 flex-col gap-1">
+              <div key={action.key} className="flex max-w-64 flex-col items-start gap-1">
                 {action.key === 'edit' && action.enabled ? (
                   <Link
                     to="/requests/$requestId/edit"

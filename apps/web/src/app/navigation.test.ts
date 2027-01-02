@@ -35,6 +35,26 @@ describe('buildMenuSections badges', () => {
     expect(firstItem(fakeRouter(), { '/requests': 3 }).badge).toBe(3);
   });
 
+  it('khớp badge kể cả khi fullPath của route index có dấu / cuối', () => {
+    const router = {
+      routesById: {
+        requests: {
+          id: '_app/requests/',
+          fullPath: '/requests/',
+          options: {
+            staticData: {
+              title: 'Yêu cầu QA',
+              icon: ClipboardList,
+              navGroup: 'Công việc',
+              capability: { anyOf: ['request:read'], systemRoles: ['admin', 'qa'] },
+            },
+          },
+        },
+      },
+    } as unknown as RouterWithRoutesArg;
+    expect(firstItem(router, { '/requests': 7 }).badge).toBe(7);
+  });
+
   it('không gắn badge khi số đếm bằng 0 hoặc không truyền', () => {
     expect(firstItem(fakeRouter(), { '/requests': 0 }).badge).toBeUndefined();
     expect(firstItem(fakeRouter()).badge).toBeUndefined();

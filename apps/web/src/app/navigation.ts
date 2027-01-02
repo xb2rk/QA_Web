@@ -43,7 +43,8 @@ export function buildMenuSections(
     if (!canAccessRoute(data, permissions, systemRole)) continue;
     const to = route.fullPath;
     if (!to || !to.startsWith('/') || to.includes('$')) continue;
-    const badge = badges?.[to];
+    // Route index có fullPath dạng `/requests/` trong khi badge được gắn theo `/requests`.
+    const badge = badges?.[to] ?? badges?.[to.endsWith('/') ? to.slice(0, -1) : `${to}/`];
     items.push({
       id: route.id,
       to: to as RoutePath,

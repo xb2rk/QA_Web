@@ -102,7 +102,7 @@ function HomeWidgets({ me }: { me: MeResponse }) {
     );
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {globalRole && !globalFacetsQuery.isError ? (
         <StatCard
           title="Yêu cầu chờ tiếp nhận"
