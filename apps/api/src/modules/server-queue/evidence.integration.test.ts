@@ -160,9 +160,9 @@ describe.skipIf(!hasTestDb)('server run evidence API integration', () => {
     expect(Buffer.compare(downloaded.rawPayload, PNG_1X1)).toBe(0);
   });
 
-  it('rejects wrong magic bytes, scheduled-run uploads and member uploads', async () => {
+  it('rejects wrong magic bytes and member uploads; cancelled runs accept no evidence', async () => {
     await useApp();
-    const { app, member, qa, runId } = await setupStartedRun('EV2');
+    const { app, member, qa, runId, startedRun } = await setupStartedRun('EV2');
 
     const fakePng = await upload(
       app,
@@ -180,6 +180,21 @@ describe.skipIf(!hasTestDb)('server run evidence API integration', () => {
 
     const list = await call(app, qa, 'GET', `/api/v1/server-runs/${runId}/evidence`);
     expect((list.json() as { items: unknown[] }).items).toHaveLength(0);
+
+    // Tạm dừng rồi hủy lượt: trạng thái cancelled không còn nhận bằng chứng.
+    const blocked = await call(app, qa, 'POST', `/api/v1/server-runs/${runId}/block`, {
+      expectedRevision: startedRun.revision,
+      reason: 'Dừng để kiểm tra cổng bằng chứng',
+    });
+    expect(blocked.statusCode).toBe(200);
+    const cancelled = await call(app, qa, 'POST', `/api/v1/server-runs/${runId}/cancel`, {
+      expectedRevision: (blocked.json() as { run: { revision: number } }).run.revision,
+      reason: 'Hủy lượt kiểm tra bằng chứng',
+    });
+    expect(cancelled.statusCode).toBe(200);
+    const afterCancel = await upload(app, qa, runId, 'screen.png', 'image/png', PNG_1X1);
+    expect(afterCancel.statusCode).toBe(409);
+    expect(apiErrorSchema.parse(afterCancel.json()).error.code).toBe('SERVER_RUN_STATE_CONFLICT');
   });
 
   it('rejects uploads over 15 MiB with EVIDENCE_TOO_LARGE', async () => {

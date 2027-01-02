@@ -157,14 +157,14 @@ QA/Admin thấy lịch mọi dự án. Người có `schedule:read` chỉ thấy
 
 ### 4.4. Hàng đợi Server
 
-Là một phần của Lịch QA, dành cho QA/Admin:
+Trang vận hành riêng `/server-queue` dành cho người có `server_queue:read` (QA/Admin), mở từ menu Công việc và từ dải theo dõi trên Lịch QA. Trang Lịch vẫn là nơi theo dõi tổng thể: khung Server cạnh phiên QA và dải “Server trong ngày” (đang chạy/sắp chạy/chưa có chỗ/đã xong) không kèm làn/vị trí với bất kỳ ai.
 
 | Thành phần | Nội dung |
 |---|---|
-| Bảng hàng đợi | Các ngày trong tầm đặt lịch, hai làn, trục giờ 09:00–24:00 |
+| Bảng hàng đợi | Theo ngày, hai làn, trục giờ 09:00–24:00; mobile dùng danh sách |
 | Thẻ lượt chạy | Tên yêu cầu, dự án, mode, thời lượng, trạng thái, giờ dự kiến |
 | Danh sách chưa xếp | Các lượt chưa có chỗ trong tầm đặt lịch |
-| Kéo đổi thứ tự | Thao tác chuột và phương án bàn phím; mở bản xem trước trước khi lưu |
+| Đổi thứ tự | Nút lên/xuống (chuột, cảm ứng, bàn phím); mở bản xem trước kèm lý do trước khi lưu |
 | Hành động | Bắt đầu, tạm dừng/bị chặn, đưa lại hàng đợi, hoàn tất, hủy, tải bằng chứng |
 
 Chi tiết ở [đặc tả hàng đợi Server](../specs/server-queue.md).

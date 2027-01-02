@@ -468,7 +468,7 @@ Trả về lượt sau khi cập nhật, kèm `queueVersion` và các thay đổ
 
 ### 10.2. Đổi thứ tự
 
-- Người dùng kéo thả hoặc dùng nút “lên”, “xuống”, “chuyển làn” (phương án bàn phím).
+- Người dùng đổi thứ tự bằng nút “lên”, “xuống” (chuột, cảm ứng và bàn phím). Không kéo-thả và không “chuyển làn” trực tiếp: làn là kết quả của scheduler, người dùng chỉ đổi thứ tự ý định (quyết định D5-08 của kế hoạch kỹ thuật Phase 5).
 - Thao tác cục bộ chỉ tạo thứ tự nháp; chưa ghi server.
 - Bấm **Xem trước** gọi API preview với `queueVersion` hiện tại.
 - Hộp thoại xem trước hiển thị:
@@ -479,14 +479,14 @@ Trả về lượt sau khi cập nhật, kèm `queueVersion` và các thay đổ
   - các lượt không còn chỗ trong tầm đặt lịch;
   - lý do (bắt buộc).
 - Bấm **Xác nhận** gọi API confirm. Nếu `409`, hiển thị thông báo, tải lại hàng đợi và bỏ thứ tự nháp; không tự áp dụng lại.
-- Lượt `in_progress` không có tay kéo, không nằm trong danh sách đổi thứ tự.
+- Lượt `in_progress` không có nút đổi thứ tự, không nằm trong danh sách đổi thứ tự.
 
 ### 10.3. Hành động theo trạng thái
 
 | Trạng thái | Hành động hiển thị |
 |---|---|
-| `queued` | Hủy; kéo đổi thứ tự |
-| `scheduled` | Bắt đầu (chỉ bật khi đủ điều kiện), Hủy, kéo đổi thứ tự |
+| `queued` | Hủy; đổi thứ tự bằng nút lên/xuống |
+| `scheduled` | Bắt đầu (chỉ bật khi đủ điều kiện), Hủy, đổi thứ tự bằng nút lên/xuống |
 | `in_progress` | Tạm dừng/bị chặn, Hoàn tất, Tải bằng chứng |
 | `blocked` | Đưa lại hàng đợi, Hủy, Tải bằng chứng |
 | `completed` | Xem/tải bằng chứng, xem lịch sử |

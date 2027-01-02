@@ -268,6 +268,45 @@ describe.skipIf(!hasTestDb)('server queue API integration', () => {
     expect(apiErrorSchema.parse(stale.json()).error.code).toBe('SERVER_QUEUE_VERSION_CHANGED');
   });
 
+  it('two concurrent confirms with the same version: exactly one wins, order is not mixed', async () => {
+    await useApp();
+    const { app, member, qa, projectId } = await setupProject('SQ9');
+    const ids: string[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      const request = await createServerRequest(app, member, projectId, 60);
+      await acceptServer(app, qa, request.id);
+      ids.push((await findRun(app, qa, request.id)).id);
+    }
+    const { queueVersion } = await queueRuns(app, qa);
+    const reversed = [...ids].reverse();
+    const [first, second] = await Promise.all([
+      call(app, qa, 'POST', '/api/v1/server-queue/reorder', {
+        orderedRunIds: reversed,
+        expectedQueueVersion: queueVersion,
+        reason: 'Đua thứ tự một',
+      }),
+      call(app, qa, 'POST', '/api/v1/server-queue/reorder', {
+        orderedRunIds: ids,
+        expectedQueueVersion: queueVersion,
+        reason: 'Đua thứ tự hai',
+      }),
+    ]);
+    const statuses = [first.statusCode, second.statusCode].sort();
+    expect(statuses).toEqual([200, 409]);
+    const loser = first.statusCode === 409 ? first : second;
+    expect(apiErrorSchema.parse(loser.json()).error.code).toBe('SERVER_QUEUE_VERSION_CHANGED');
+
+    const winnerOrder = first.statusCode === 200 ? reversed : ids;
+    const after = await queueRuns(app, qa);
+    expect(after.queueVersion).toBe(queueVersion + 1);
+    expect(
+      after.runs
+        .filter((run) => run.queuePosition !== null)
+        .sort((a, b) => Number(a.queuePosition) - Number(b.queuePosition))
+        .map((run) => run.id),
+    ).toEqual(winnerOrder);
+  });
+
   it('lifecycle: due/head/busy start gates, block frees lane, requeue, complete propagates to request', async () => {
     let currentNow = new Date('2027-01-02T01:00:00.000Z'); // 08:00 giờ Việt Nam
     await useApp(() => currentNow);
@@ -342,6 +381,23 @@ describe.skipIf(!hasTestDb)('server queue API integration', () => {
     const requeuedRun = (requeued.json() as { run: RunJson }).run;
     expect(requeuedRun.status).toBe('scheduled');
     expect(requeuedRun.queuePosition).toBeGreaterThan(secondRun.queuePosition ?? 0);
+
+    // Gửi lại requeue với cùng revision (mất kết nối sau lần gửi đầu): 409, không tạo vị trí trùng.
+    const requeueReplay = await call(
+      app,
+      qa,
+      'POST',
+      `/api/v1/server-runs/${firstRun.id}/requeue`,
+      {
+        expectedRevision: blockedRun.revision,
+      },
+    );
+    expect(requeueReplay.statusCode).toBe(409);
+    expect(apiErrorSchema.parse(requeueReplay.json()).error.code).toBe(
+      'SERVER_RUN_REVISION_CONFLICT',
+    );
+    const runAfterReplay = await findRun(app, qa, first.id);
+    expect(runAfterReplay.queuePosition).toBe(requeuedRun.queuePosition);
 
     // Scheduler tính lại toàn bộ lượt chờ sau khi đưa lại: lượt được xếp theo vị trí cuối
     // nhưng vẫn có thể đủ điều kiện chạy tại giờ dự kiến của chính nó.

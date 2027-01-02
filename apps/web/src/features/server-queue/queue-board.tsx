@@ -140,7 +140,7 @@ function LaneTimeline({
   return (
     <div>
       <p className="mb-1 text-xs font-medium text-muted">Làn {lane}</p>
-      <div className="relative h-24 rounded-panel border border-line bg-surface">
+      <div className="relative h-28 rounded-panel border border-line bg-surface">
         {Array.from({ length: 16 }, (_, hourOffset) => (
           <span
             key={hourOffset}
@@ -162,7 +162,7 @@ function LaneTimeline({
           return (
             <div
               key={run.id}
-              className="absolute top-2 h-16 overflow-hidden rounded-panel border border-line bg-brand-soft px-2 py-1.5"
+              className="absolute top-2 h-20 overflow-hidden rounded-panel border border-line bg-brand-soft px-2 py-1.5"
               style={{
                 left: `${positionPercent(start)}%`,
                 width: `${Math.min(width, 100 - positionPercent(start))}%`,

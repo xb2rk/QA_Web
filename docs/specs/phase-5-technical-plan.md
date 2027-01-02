@@ -1,7 +1,7 @@
 # Đặc tả và kế hoạch kỹ thuật Phase 5 — Yêu cầu Server và hàng đợi đầy đủ
 
 - **Phiên bản:** 1.0
-- **Trạng thái:** Chốt trước khi code (2027-01-02). Đây là tài liệu freeze của Phase 5: implement theo TDD trong từng increment (§5) và không tự đổi interface đã chốt ở §4; đổi quyết định phải sửa bảng §2 và test tương ứng.
+- **Trạng thái:** Đã triển khai 5A–5G, đạt thực tế (2027-01-02), xem kết quả chốt ở §12. Đây là tài liệu freeze của Phase 5: phần triển khai đã tuân thủ interface §4; các điểm lệch thực tế được ghi ở §12 thay vì sửa ngược các quyết định đã chốt.
 - **Liên quan:** [Roadmap Phase 5](../roadmap.md), [Đặc tả Hàng đợi Server](server-queue.md) (nguồn hành vi và chính sách v1 — tài liệu này không quyết định lại chính sách), [Đặc tả yêu cầu & lịch QA](requests-and-qa-schedule.md), [Ma trận quyền](../product/access-matrix.md), [Bản đồ sản phẩm](../product/domain-map.md), [Nền tảng giao diện](ui-foundation.md), [Kế hoạch kỹ thuật Phase 3](phase-3-technical-plan.md), [Kiến trúc](../architecture/sad.md)
 - **Story:** P5-01 … P5-10
 
@@ -273,3 +273,13 @@ Không Playwright/E2E browser như chủ trương đã chốt ở các phase tr�
 ## 11. Ngoài phạm vi Phase 5
 
 Adapter extension/GTOP (§4.7), websocket/SSE, thông báo ngoài (email/SeaTalk), tự động bắt đầu lượt, nhiều lượt cho một yêu cầu, chỉnh sửa policy qua giao diện, driver object storage production, xóa bằng chứng, tải file bằng signed URL, lịch ngày lễ. Mỗi mục muốn làm phải có đặc tả và phase riêng theo roadmap §14.
+
+## 12. Kết quả triển khai (chốt sau 5A–5G)
+
+- **Exit gate đạt ở mức “đạt thực tế”** như các phase trước: bất biến I1–I12 có test tự động (scheduler property test cho I1–I4/I6–I8, deterministic I7; integration đồng thời cho I9–I10; phủ định chéo cho I11 kể cả snapshot lịch sử lượt; event/audit nguyên tử trong cùng transaction cho I12); luồng trọn vẹn tiếp nhận → xếp lịch → đổi thứ tự xem trước/xác nhận → bắt đầu → tạm dừng → đưa lại → bắt đầu lại → hoàn tất → bằng chứng đạt ở API integration. Kiểm tra bằng mắt bằng bàn phím sâu và nghiệm thu nghiệp vụ để ở UAT Phase 6.
+- **D5-08 đã áp dụng thực tế**: đổi thứ tự bằng nút lên/xuống ở cả chuột/cảm ứng/bàn phím, không kéo-thả hay chọn làn trực tiếp; đặc tả Hàng đợi §10.2 và bản đồ sản phẩm đã đồng bộ ở 5G.
+- **Vận hành black-box đúng D5-12**: QA tự chạy công cụ ngoài rồi xác nhận Bắt đầu/Hoàn tất trên web; `actualStartAt/actualEndAt` là mốc xác nhận, UI ghi rõ điều này ở khối lượt và thẻ hàng đợi.
+- **Hai điểm lệch kỹ thuật đã sửa trong phase**: (1) scheduler ban đầu khóa cứng UTC+7 — đã chuyển sang tính theo `policy.timeZone` bằng `Intl` kèm test múi giờ khác trong đợt audit 5E; (2) lịch sử lượt rò snapshot chứa làn cho người chỉ có `request:read` — đã vá redaction đệ quy và có phủ định chéo ở 5F.
+- **Upload bằng chứng chịu tải đúng+rủi ro stream**: tầng đếm kích thước phía service chặn file >15 MiB trước khi plugin multipart kịp cắt âm thầm tại giới hạn; tap dùng async generator để pipeline hủy sạch khi vượt giới hạn hoặc lỗi nguồn.
+- **Không tách package mới**: ranh giới domain thuần/contracts/API theo module/web theo feature giữ nguyên; ứng viên tách duy nhất ghi nhận là tách service bằng chứng khỏi `server-queue/service.ts` trong cùng module khi file lớn hơn nữa (chưa đáng làm ở MVP).
+- **Checklist UI 5G**: Edge headless qua CDP với phiên dev ở 360/768/1440px cho Hàng đợi, Lịch, Home và chi tiết yêu cầu Server — không tràn ngang, không lỗi console, mọi control có tên truy cập được (sau khi gắn nhãn cho ô chọn tệp); sửa một lỗi cắt badge trong khối trục làn phát hiện qua ảnh chụp. Ảnh chụp và script kiểm tra nằm trong `.local/` (không commit).

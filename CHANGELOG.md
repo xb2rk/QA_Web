@@ -4,6 +4,12 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 5 increment 5G: nghiệm thu và đóng gate (2027-01-02)
+
+- **Test bổ sung cho cổng §12.2**: hai xác nhận đổi thứ tự đồng thời cùng phiên bản (đúng một thành công, một `409`, thứ tự cuối là của người thắng); gửi lại `requeue` cùng revision trả 409 không tạo vị trí trùng; tải bằng chứng khi lượt `cancelled` bị từ chối `SERVER_RUN_STATE_CONFLICT`.
+- **Checklist UI**: Edge headless qua CDP với phiên đăng nhập dev ở 360/768/1440px cho trang Hàng đợi, Lịch QA, Home và chi tiết yêu cầu Server — không tràn ngang, không lỗi console, control đều có tên truy cập được; sửa lỗi badge trạng thái bị cắt trong khối trục làn và gắn nhãn cho ô chọn tệp bằng chứng phát hiện qua ảnh chụp.
+- **Tài liệu đóng gate**: sửa mẫu §10.2 đặc tả Hàng đợi theo D5-08 (bỏ kéo-thả/chuyển làn), đồng bộ `domain-map` (route `/server-queue` + dải theo dõi trên Lịch) và `ui-foundation` (pattern Phase 5); roadmap đánh dấu Phase 5 đạt thực tế qua 5A–5G; kế hoạch kỹ thuật Phase 5 thêm mục kết quả triển khai §12.
+
 ### Added — Phase 5 increment 5F: chốt redaction chéo và seed lượt mẫu (2027-01-02)
 
 - **Lỗ rò đã vá**: lịch sử lượt (`GET /server-runs/:id/history`) trước đây trả nguyên snapshot chứa làn/vị trí cho cả người chỉ có `request:read`. Nay snapshot bị lược đệ quy mọi khóa hàng đợi (`lane`/`plannedLane`/`queuePosition`) khi người xem không có `server_queue:read`.

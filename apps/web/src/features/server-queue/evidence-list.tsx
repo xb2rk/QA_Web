@@ -95,6 +95,7 @@ export function EvidenceList({ runId, canUpload, runStatus }: EvidenceListProps)
               id={`evidence-upload-${runId}`}
               type="file"
               accept={ACCEPTED}
+              aria-label="Chọn tệp bằng chứng để tải lên"
               className="sr-only"
               disabled={uploadMutation.isPending || atLimit}
               onChange={onFileChange}

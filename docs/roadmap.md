@@ -1,7 +1,7 @@
 # Roadmap & Story — MVP QA Web V2
 
 - **Phiên bản:** 1.2
-- **Trạng thái:** Chốt phạm vi MVP; Phase 0 đạt 2026-12-31, Phase 1 đạt 2026-12-31, Phase 2 đạt thực tế qua Increment 2A–2K (2027-01-02), Phase 3 đạt thực tế qua Increment 3A–3G (2027-01-02), Phase 4 đạt thực tế qua Increment 4A–4D (2027-01-02); Home-lite theo vai trò (một phần P6-01) đã vào cùng đợt, Phase 5 có kế hoạch kỹ thuật theo increment 5A–5G (`specs/phase-5-technical-plan.md`) và là phase kế tiếp
+- **Trạng thái:** Chốt phạm vi MVP; Phase 0 đạt 2026-12-31, Phase 1 đạt 2026-12-31, Phase 2 đạt thực tế qua Increment 2A–2K (2027-01-02), Phase 3 đạt thực tế qua Increment 3A–3G (2027-01-02), Phase 4 đạt thực tế qua Increment 4A–4D (2027-01-02); Home-lite theo vai trò (một phần P6-01) đã vào cùng đợt, Phase 5 đạt thực tế qua Increment 5A–5G (2027-01-02, xem §8), Phase 6 là phase kế tiếp
 - **Liên quan:** [SAD](architecture/sad.md), [Bản đồ sản phẩm](product/domain-map.md), [Ma trận quyền](product/access-matrix.md), [Hàng đợi Server](specs/server-queue.md), [Xác thực & phiên](specs/auth-and-sessions.md), [Nền tảng giao diện](specs/ui-foundation.md), [Kế hoạch kỹ thuật Phase 1](specs/phase-1-technical-plan.md)
 
 ## 1. Cách đọc roadmap
@@ -148,7 +148,7 @@ Kế hoạch kỹ thuật và interface freeze của phase: [Đặc tả và k�
 | P5-02 | L | Scheduler thuần trong `packages/domain` | Nhận policy, `now`, pending, active; trả placement; phủ toàn bộ 24 tình huống bắt buộc trong đặc tả; có property-based test kiểm tra bất biến I1–I4, I6–I8; không import DB/HTTP |
 | P5-03 | L | Tiếp nhận Server, lưu hàng đợi và version | Tiếp nhận tạo `server_run`, thêm cuối thứ tự, chạy scheduler, lưu làn/giờ; khóa `server_queue_state`; `queueVersion` tăng; nhiều yêu cầu đồng thời không trùng giờ; không có chỗ thì `queued` |
 | P5-04 | L | Bảng hàng đợi Server | Hiển thị theo ngày, 2 làn, trục 09:00–24:00; thẻ lượt đủ thông tin; vạch hiện tại; lượt quá giờ/đang chạy/sắp tới; danh sách chưa xếp; hành động đúng trạng thái; mobile dùng danh sách |
-| P5-05 | L | Kéo đổi thứ tự có xem trước | Thao tác chuột và bàn phím; gọi preview; hộp thoại hiển thị thay đổi trong ngày và ngày sau, lượt bị đẩy, lượt không còn chỗ; xác nhận có lý do; 409 thì tải lại, không tự áp dụng; version không đổi khi preview |
+| P5-05 | L | Đổi thứ tự có xem trước | Nút lên/xuống bằng chuột, cảm ứng và bàn phím (không kéo-thả/chuyển làn trực tiếp theo D5-08); gọi preview; hộp thoại hiển thị thay đổi trong ngày và ngày sau, lượt bị đẩy, lượt không còn chỗ; xác nhận có lý do; 409 thì tải lại, không tự áp dụng; version không đổi khi preview |
 | P5-06 | L | Vòng đời lượt chạy | Bắt đầu đúng điều kiện; từ chối chưa đến giờ/không phải đầu làn/làn bận; tạm dừng có lý do giải phóng làn; đưa lại hàng đợi vào cuối; hoàn tất sớm tính lại lịch; hủy đúng trạng thái; mọi thao tác có revision + audit |
 | P5-07 | M | Bằng chứng thủ công | Tải PNG/JPEG/WebP/PDF ≤ 15 MiB, tối đa 20 tệp/lượt; kiểm magic bytes; lưu object storage; tải qua API có xác thực; không lộ storage key; metadata + audit; lỗi lưu trữ không tạo bản ghi treo |
 | P5-08 | M | Lịch tích hợp Server và redaction | Lịch hiển thị khung Server và dải theo dõi Server trong ngày như bản gốc; QA/Admin thấy đủ ở trang Hàng đợi; người chỉ có `schedule:read` chỉ thấy thời gian/mode/tên, không thấy làn/queue; API lịch tuân thủ redaction; bộ lọc dự án đúng |
@@ -176,6 +176,8 @@ Thứ tự phụ thuộc: 5A → 5B → 5C; 5D và 5E chạy song song được 
 - Không có thao tác nào cho phép hủy hoặc di chuyển lượt đang chạy.
 - Scheduler không phụ thuộc đồng hồ hệ thống hoặc DB.
 - Người chỉ có `schedule:read` không nhận được trường hàng đợi nhạy cảm trong bất kỳ response nào.
+
+**Đạt thực tế (2027-01-02)** qua Increment 5A–5G: scheduler thuần + migration `0008` (5A), API lõi với khóa `server_queue_state` và hook nối requests (5B), trang Hàng đợi + khối lượt + khung Server trên Lịch (5C), bằng chứng qua `FileStorage` (5D), chuông thông báo (5E), chốt redaction chéo gồm lịch sử lượt và seed đủ sáu trạng thái (5F), nghiệm thu với test đua đồng thời thật, gửi lại requeue, cổng bằng chứng khi đã hủy và checklist UI Edge headless 360/768/1440px không tràn ngang (5G). Kiểm chứng tự động bằng unit/property test scheduler (24 tình huống + bất biến) và integration trên MySQL thật; kiểm tra bằng bàn phím sâu và nghiệm thu của người chịu trách nhiệm nghiệp vụ vẫn còn để đóng gate chính thức ở Phase 6 (UAT). Chi tiết kết quả ở `docs/specs/phase-5-technical-plan.md` §12.
 
 ---
 
