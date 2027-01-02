@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
-import { systemRoles, users, type DatabaseExecutor, type SystemRole, type User } from '@aether/db';
+import { systemRoles, type DatabaseExecutor, type SystemRole, type User } from '@aether/db';
 import { AppError } from '../../lib/errors.js';
 import { isEmailAllowed, isValidEmail, normalizeEmail } from '../../lib/validation.js';
-import { findUserByEmail } from './queries.js';
+import { findUserByEmail, insertUser } from './queries.js';
 
 export interface AdminCreateArgs {
   email: string;
@@ -105,6 +105,6 @@ export async function createProvisionedUser(
     lastLoginAt: null,
   };
 
-  await db.insert(users).values(user);
+  await insertUser(db, user);
   return user;
 }

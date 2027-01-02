@@ -4,6 +4,13 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Changed — Hardening nền sau Phase 3: gom predicate quyền toàn cục, chuẩn hoá queries provisioning (2027-01-02)
+
+- **`packages/access`**: thêm `hasGlobalScope` (Admin/QA toàn workspace), `isSystemAdmin` và `canReadArchivedProject` kèm unit test; service requests và member-service chuyển sang dùng predicate thay vì tự so `systemRole` rải rác (kèm gỡ tham số thừa trong helper nội bộ).
+- **Web**: `hasGlobalRole(me)` là điểm gom duy nhất phía giao diện, dùng trong `permissions.ts` và `route-meta.ts` thay cho hai bản hardcode trùng nhau.
+- **Identity**: `createProvisionedUser` ghi user qua `insertUser` trong `queries.ts` đúng khuôn module, bỏ insert trực tiếp khỏi `provisioning.ts`.
+- **README**: ghi rõ cách dựng `TEST_DATABASE_URL` cho MySQL native local (script `setup-local-mysql.ps1` tạo `aether_test`) và cảnh báo không trỏ test DB vào database dev.
+
 ### Added — Phase 3: Yêu cầu QA (tạo/lọc/chi tiết/sửa/hủy/tiếp nhận/hoàn tất + lịch sử) (2027-01-02)
 
 - **Dữ liệu + hợp đồng (3A)**: migration `0006` tạo bảng `requests` (một bảng cho cả hai loại, `CHECK` theo loại và trạng thái kết thúc), `request_events` và `qa_sessions` tối thiểu làm cổng hoàn tất cho Phase 4; contracts discriminated union theo `kind`, danh sách có facet/sort/`mine`/`openOnly`, lịch sử phân trang; bốn mã lỗi `REQUEST_*` 409 và năm audit action `request.*`. Domain thuần chứa máy trạng thái, quy tắc duration Server và chuẩn hoá tìm kiếm tiếng Việt.

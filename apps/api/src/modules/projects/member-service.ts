@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { AccessActor } from '@aether/access';
+import { isSystemAdmin, type AccessActor } from '@aether/access';
 import type {
   AddProjectMemberRequest,
   GrantCapability,
@@ -300,7 +300,7 @@ export class ProjectMemberService {
     projectId: string,
     member: ProjectMember,
   ): Promise<void> {
-    if (actor.systemRole === 'admin') return;
+    if (isSystemAdmin(actor)) return;
     if (member.role !== 'manager') return;
     const count = await queries.countActiveManagers(tx, projectId);
     if (count <= 1) throw apiError('LAST_MANAGER_REQUIRED', 409);

@@ -3,8 +3,11 @@ import {
   CAPABILITIES,
   SYSTEM_ROLE_CAPABILITIES,
   can,
+  canReadArchivedProject,
   getActorCapabilities,
+  isSystemAdmin,
   getProjectCapabilities,
+  hasGlobalScope,
   type AccessActor,
   type ProjectMembership,
 } from './index.js';
@@ -52,6 +55,29 @@ describe('capability registry and role bundles', () => {
       ]),
     );
     expect(SYSTEM_ROLE_CAPABILITIES.member).toEqual(['member:read']);
+  });
+});
+
+describe('global scope predicates', () => {
+  it('hasGlobalScope đúng với Admin/QA hệ thống, sai với member kể cả khi có membership', () => {
+    expect(hasGlobalScope(actor('admin'))).toBe(true);
+    expect(hasGlobalScope(actor('qa'))).toBe(true);
+    expect(hasGlobalScope(actor('member'))).toBe(false);
+    expect(
+      hasGlobalScope(actor('member', [{ projectId: 'p1', role: 'manager', grants: [] }])),
+    ).toBe(false);
+  });
+
+  it('isSystemAdmin chỉ đúng với Admin hệ thống', () => {
+    expect(isSystemAdmin(actor('admin'))).toBe(true);
+    expect(isSystemAdmin(actor('qa'))).toBe(false);
+    expect(isSystemAdmin(actor('member'))).toBe(false);
+  });
+
+  it('canReadArchivedProject chỉ đúng với Admin hệ thống', () => {
+    expect(canReadArchivedProject(actor('admin'))).toBe(true);
+    expect(canReadArchivedProject(actor('qa'))).toBe(false);
+    expect(canReadArchivedProject(actor('member'))).toBe(false);
   });
 });
 

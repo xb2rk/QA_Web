@@ -108,6 +108,21 @@ export function getProjectCapabilities(actor: AccessActor, projectId: string): C
   return sortedCapabilities(granted);
 }
 
+/** Admin/QA hệ thống có phạm vi đọc toàn workspace; membership dự án không tạo phạm vi toàn cục. */
+export function hasGlobalScope(actor: AccessActor): boolean {
+  return actor.systemRole === 'admin' || actor.systemRole === 'qa';
+}
+
+/** Admin hệ thống là vai trò duy nhất được miễn một số chốt bảo vệ (vd quản lý cuối cùng). */
+export function isSystemAdmin(actor: AccessActor): boolean {
+  return actor.systemRole === 'admin';
+}
+
+/** Dự án archived chỉ Admin hệ thống còn đọc được (mọi mutation vẫn bị chặn ở tầng nghiệp vụ). */
+export function canReadArchivedProject(actor: AccessActor): boolean {
+  return isSystemAdmin(actor);
+}
+
 export function can(actor: AccessActor, capability: Capability, target: AccessTarget): boolean {
   if (!targetMatchesScope(CAPABILITY_TARGET_SCOPES[capability], target)) {
     return false;

@@ -75,6 +75,7 @@ pnpm build   # build toàn bộ app/package
 
 - Test integration DB/API cần MySQL 8.4 thật và biến `TEST_DATABASE_URL`, ví dụ:
   `TEST_DATABASE_URL="mysql://root@127.0.0.1:3306/aether_test" pnpm test`. Nếu thiếu biến này, nhóm test DB tự skip.
+- Local Windows không Docker: `scripts/setup-local-mysql.ps1` tạo sẵn database `aether_test` và user `aether` khớp `.env.example`; khi đó đặt `TEST_DATABASE_URL` bằng `DATABASE_URL` thay tên db thành `aether_test`. Test tự `reset + migrate + seed` database đích nên **không bao giờ** trỏ `TEST_DATABASE_URL` vào database dev đang dùng.
 - `pnpm boundaries`: chặn deep import `@aether/<pkg>/src/...` và import file nội bộ của feature/module khác.
 - Không dùng Playwright/E2E browser; giao diện kiểm tra thủ công theo checklist từng phase.
 - CI GitHub Actions: chạy trên `push` vào `master/main`, trên mọi `pull_request`, và `workflow_dispatch`. Job `check` chạy format/lint/boundaries/typecheck/test/build + kiểm tra OpenAPI drift (MySQL 8.4 service). Job `docker` build Docker image bằng Buildx (cache GHA, `load` về máy runner) rồi smoke test đúng stack compose của người dùng: MySQL + migrate + app phải lên, `/health/ready` và `/health/live` trả 200, web ở `/` phục vụ được HTML; log compose được in ra khi fail. Không có `continue-on-error`; lỗi là fail.

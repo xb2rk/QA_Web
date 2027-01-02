@@ -56,6 +56,10 @@ export async function consumeAuthTransaction(
   return transaction ?? null;
 }
 
+export async function insertUser(db: DatabaseExecutor, values: User): Promise<void> {
+  await db.insert(users).values(values);
+}
+
 export async function findUserByEmail(db: DatabaseExecutor, email: string): Promise<User | null> {
   const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
   return user ?? null;

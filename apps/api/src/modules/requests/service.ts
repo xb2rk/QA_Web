@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { can, type AccessActor, type Capability } from '@aether/access';
+import { can, canReadArchivedProject, type AccessActor, type Capability } from '@aether/access';
 import type {
   AcceptRequest,
   CancelRequest,
@@ -67,11 +67,11 @@ export class RequestsService {
     };
   }
 
-  private scopeForGlobal(user: AuthUser, actor: AccessActor): RequestListScope {
+  private scopeForGlobal(actor: AccessActor): RequestListScope {
     const globalReader = can(actor, 'request:read', { scope: 'global' });
     return {
       projectIds: globalReader ? null : actor.memberships.map((item) => item.projectId),
-      includeArchived: user.systemRole === 'admin',
+      includeArchived: canReadArchivedProject(actor),
     };
   }
 
@@ -80,7 +80,7 @@ export class RequestsService {
     if (!can(actor, 'request:read', { scope: 'global' })) {
       throw apiError('FORBIDDEN', 403);
     }
-    const scope = this.scopeForGlobal(user, actor);
+    const scope = this.scopeForGlobal(actor);
     const filter = this.toFilter(user, query);
     const [{ items, total }, facets] = await Promise.all([
       queries.listRequests(this.db, scope, filter),
@@ -103,7 +103,7 @@ export class RequestsService {
     const actor = await this.buildActor(user);
     const project = await queries.findProjectById(this.db, projectId);
     if (!project) throw apiError('NOT_FOUND', 404);
-    if (project.status === 'archived' && user.systemRole !== 'admin') {
+    if (project.status === 'archived' && !canReadArchivedProject(actor)) {
       throw apiError('NOT_FOUND', 404);
     }
     if (!can(actor, 'request:read', { scope: 'project', projectId })) {
@@ -112,7 +112,7 @@ export class RequestsService {
     const globalReader = can(actor, 'request:read', { scope: 'global' });
     const scope: RequestListScope = {
       projectIds: globalReader ? null : actor.memberships.map((item) => item.projectId),
-      includeArchived: user.systemRole === 'admin',
+      includeArchived: canReadArchivedProject(actor),
       forcedProjectId: projectId,
     };
     const filter = this.toFilter(user, query);
@@ -142,7 +142,7 @@ export class RequestsService {
       const project = await queries.lockProjectRow(tx, input.projectId);
       if (!project) throw apiError('NOT_FOUND', 404);
       if (project.status === 'archived') {
-        if (user.systemRole !== 'admin') throw apiError('NOT_FOUND', 404);
+        if (!canReadArchivedProject(actor)) throw apiError('NOT_FOUND', 404);
         throw apiError('PROJECT_ARCHIVED', 409);
       }
       if (!can(actor, 'request:create', { scope: 'project', projectId: input.projectId })) {
@@ -222,7 +222,6 @@ export class RequestsService {
   /** Khóa dòng + kiểm tra hiển thị/quyền/archived dùng chung cho mọi mutation. */
   private async loadLockedForMutation(
     tx: DatabaseExecutor,
-    user: AuthUser,
     actor: AccessActor,
     requestId: string,
     capability: Capability,
@@ -232,7 +231,7 @@ export class RequestsService {
     const project = await queries.findProjectById(tx, row.projectId);
     if (!project) throw apiError('NOT_FOUND', 404);
     if (project.status === 'archived') {
-      if (user.systemRole !== 'admin') throw apiError('NOT_FOUND', 404);
+      if (!canReadArchivedProject(actor)) throw apiError('NOT_FOUND', 404);
       throw apiError('PROJECT_ARCHIVED', 409);
     }
     const target = {
@@ -296,13 +295,7 @@ export class RequestsService {
     const now = this.now();
 
     await this.db.transaction(async (tx) => {
-      const { row } = await this.loadLockedForMutation(
-        tx,
-        user,
-        actor,
-        requestId,
-        'request:update',
-      );
+      const { row } = await this.loadLockedForMutation(tx, actor, requestId, 'request:update');
       this.requireRevision(row, input.expectedRevision);
       if (!isRequestEditable(row.kind, row.status, false)) {
         throw this.stateConflict(row);
@@ -383,13 +376,7 @@ export class RequestsService {
     const actor = await this.buildActor(user);
     const now = this.now();
     await this.db.transaction(async (tx) => {
-      const { row } = await this.loadLockedForMutation(
-        tx,
-        user,
-        actor,
-        requestId,
-        'request:accept',
-      );
+      const { row } = await this.loadLockedForMutation(tx, actor, requestId, 'request:accept');
       this.requireRevision(row, input.expectedRevision);
       if (!canTransitionRequest(row.kind, row.status, 'accept')) throw this.stateConflict(row);
       const applied = await queries.applyRequestMutation(tx, row.id, input.expectedRevision, now, {
@@ -414,13 +401,7 @@ export class RequestsService {
     const actor = await this.buildActor(user);
     const now = this.now();
     await this.db.transaction(async (tx) => {
-      const { row } = await this.loadLockedForMutation(
-        tx,
-        user,
-        actor,
-        requestId,
-        'request:accept',
-      );
+      const { row } = await this.loadLockedForMutation(tx, actor, requestId, 'request:accept');
       this.requireRevision(row, input.expectedRevision);
       if (!canTransitionRequest(row.kind, row.status, 'complete')) throw this.stateConflict(row);
       const counts = await queries.countQaSessionsByStatus(tx, row.id);
@@ -452,13 +433,7 @@ export class RequestsService {
     const actor = await this.buildActor(user);
     const now = this.now();
     await this.db.transaction(async (tx) => {
-      const { row } = await this.loadLockedForMutation(
-        tx,
-        user,
-        actor,
-        requestId,
-        'request:cancel',
-      );
+      const { row } = await this.loadLockedForMutation(tx, actor, requestId, 'request:cancel');
       this.requireRevision(row, input.expectedRevision);
       if (!canTransitionRequest(row.kind, row.status, 'cancel')) throw this.stateConflict(row);
       const counts = await queries.countQaSessionsByStatus(tx, row.id);
@@ -537,10 +512,10 @@ export class RequestsService {
     if (!row) throw apiError('NOT_FOUND', 404);
     const project = await queries.findProjectById(this.db, row.projectId);
     if (!project) throw apiError('NOT_FOUND', 404);
-    if (project.status === 'archived' && user.systemRole !== 'admin') {
+    const actor = await this.buildActor(user);
+    if (project.status === 'archived' && !canReadArchivedProject(actor)) {
       throw apiError('NOT_FOUND', 404);
     }
-    const actor = await this.buildActor(user);
     const canRead = can(actor, 'request:read', {
       scope: 'request',
       projectId: row.projectId,

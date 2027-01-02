@@ -1,5 +1,6 @@
 import type { Capability, MeResponse, SystemRole } from '@aether/contracts';
 import type { LucideIcon } from 'lucide-react';
+import { hasGlobalRole } from '@/lib/auth/permissions';
 
 export type NavGroup = 'Công việc' | 'Tổ chức' | 'Quản trị' | 'Phát triển';
 
@@ -57,7 +58,7 @@ export function canAccessProjectRoute(
       return capability.anyOf.some((required) => project.permissions.includes(required));
     }
     // Không thuộc dự án: chỉ Admin/QA hệ thống được dùng quyền toàn cục.
-    if (me.user.systemRole !== 'admin' && me.user.systemRole !== 'qa') return false;
+    if (!hasGlobalRole(me)) return false;
   }
   return capability.anyOf.some((required) => me.permissions.includes(required));
 }
