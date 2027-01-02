@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { auditActorSummarySchema } from './audit.js';
 import { systemRoleSchema } from './identity.js';
+import { serverModeSchema } from './requests.js';
+import { serverRunStatusSchema } from './server-queue.js';
 
 export const qaSessionStatusSchema = z.enum(['scheduled', 'completed', 'cancelled']);
 export type QaSessionStatus = z.infer<typeof qaSessionStatusSchema>;
@@ -118,9 +120,8 @@ const scheduleProjectSummarySchema = z.object({
   name: z.string().min(1),
 });
 
-export const scheduleItemSchema = z.object({
+export const qaScheduleItemSchema = z.object({
   id: z.string().min(1),
-  // Phase 4 chỉ có phiên QA; Phase 5 thêm khung lượt Server vào cùng danh sách.
   kind: z.literal('qa'),
   requestId: z.string().min(1),
   requestTitle: z.string().min(1),
@@ -131,6 +132,30 @@ export const scheduleItemSchema = z.object({
   status: qaSessionStatusSchema,
   note: z.string().nullable(),
 });
+export type QaScheduleItem = z.infer<typeof qaScheduleItemSchema>;
+
+/**
+ * Khung lượt Server trên lịch: chỉ giờ, mode, trạng thái rút gọn — không làn/vị trí/phiên bản
+ * hàng đợi với bất kỳ người xem lịch nào (bất biến I11); làn chỉ qua `GET /server-queue`.
+ */
+export const serverScheduleItemSchema = z.object({
+  id: z.string().min(1),
+  kind: z.literal('server'),
+  runId: z.string().min(1),
+  requestId: z.string().min(1),
+  requestTitle: z.string().min(1),
+  project: scheduleProjectSummarySchema,
+  startsAt: z.iso.datetime(),
+  endsAt: z.iso.datetime(),
+  mode: serverModeSchema,
+  status: serverRunStatusSchema,
+});
+export type ServerScheduleItem = z.infer<typeof serverScheduleItemSchema>;
+
+export const scheduleItemSchema = z.discriminatedUnion('kind', [
+  qaScheduleItemSchema,
+  serverScheduleItemSchema,
+]);
 export type ScheduleItem = z.infer<typeof scheduleItemSchema>;
 
 export const scheduleResponseSchema = z.object({

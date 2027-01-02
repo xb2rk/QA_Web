@@ -41,6 +41,18 @@ export const API_ERROR_CODES = [
   'QA_ASSIGNEE_INVALID',
   'QA_SESSION_INVALID_TIME',
   'IDEMPOTENCY_KEY_REUSED',
+  'SERVER_RUN_NOT_FOUND',
+  'SERVER_RUN_REVISION_CONFLICT',
+  'SERVER_RUN_STATE_CONFLICT',
+  'SERVER_RUN_NOT_DUE',
+  'SERVER_RUN_NOT_HEAD',
+  'SERVER_LANE_BUSY',
+  'SERVER_QUEUE_VERSION_CHANGED',
+  'QUEUE_ORDER_INVALID',
+  'EVIDENCE_TYPE_NOT_ALLOWED',
+  'EVIDENCE_TOO_LARGE',
+  'EVIDENCE_LIMIT_REACHED',
+  'EVIDENCE_UPLOAD_FAILED',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
@@ -98,6 +110,20 @@ export const apiErrorMessages: Record<ApiErrorCode, string> = {
   QA_SESSION_INVALID_TIME:
     'Thời gian phiên không hợp lệ: phải ở tương lai, 15 phút–8 giờ theo bước 15 phút và không vượt nửa đêm.',
   IDEMPOTENCY_KEY_REUSED: 'Khóa chống gửi trùng đã được dùng với dữ liệu khác.',
+  SERVER_RUN_NOT_FOUND: 'Không tìm thấy lượt Server yêu cầu.',
+  SERVER_RUN_REVISION_CONFLICT:
+    'Lượt Server đã được cập nhật bởi người khác. Vui lòng tải lại thông tin mới nhất.',
+  SERVER_RUN_STATE_CONFLICT: 'Thao tác không hợp lệ với trạng thái hiện tại của lượt Server.',
+  SERVER_RUN_NOT_DUE: 'Chưa đến giờ bắt đầu dự kiến của lượt này.',
+  SERVER_RUN_NOT_HEAD: 'Còn lượt khác trong cùng làn phải được xử lý trước lượt này.',
+  SERVER_LANE_BUSY: 'Làn này đang có lượt Server khác đang chạy.',
+  SERVER_QUEUE_VERSION_CHANGED:
+    'Hàng đợi đã thay đổi bởi người khác. Vui lòng tải lại hàng đợi mới nhất.',
+  QUEUE_ORDER_INVALID: 'Thứ tự hàng đợi không hợp lệ: cần đúng toàn bộ các lượt đang chờ.',
+  EVIDENCE_TYPE_NOT_ALLOWED: 'Loại tệp không được phép hoặc nội dung tệp không khớp định dạng.',
+  EVIDENCE_TOO_LARGE: 'Tệp vượt quá dung lượng tối đa cho phép.',
+  EVIDENCE_LIMIT_REACHED: 'Lượt này đã đủ số tệp bằng chứng tối đa.',
+  EVIDENCE_UPLOAD_FAILED: 'Không lưu được tệp bằng chứng. Vui lòng thử lại sau.',
 };
 
 export const apiErrorSchema = z.object({

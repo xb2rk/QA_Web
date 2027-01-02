@@ -1,4 +1,4 @@
-import type { ScheduleItem } from '@aether/contracts';
+import type { QaScheduleItem } from '@aether/contracts';
 import { describe, expect, it } from 'vitest';
 import {
   buildMonthGrid,
@@ -16,7 +16,7 @@ import {
   vnWallTimeToDate,
 } from './schedule-model';
 
-function item(overrides: Partial<ScheduleItem> = {}): ScheduleItem {
+function item(overrides: Partial<QaScheduleItem> = {}): QaScheduleItem {
   return {
     id: 'session-1',
     kind: 'qa',

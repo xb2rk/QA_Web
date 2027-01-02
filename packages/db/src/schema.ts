@@ -431,6 +431,161 @@ export const qaSessionEvents = mysqlTable(
   ],
 );
 
+export const serverRunStatuses = [
+  'queued',
+  'scheduled',
+  'in_progress',
+  'blocked',
+  'completed',
+  'cancelled',
+] as const;
+export type ServerRunStatus = (typeof serverRunStatuses)[number];
+
+/** Lượt Server (Phase 5): một yêu cầu loại `server` có đúng một lượt; kế hoạch do scheduler tính. */
+export const serverRuns = mysqlTable(
+  'server_runs',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    requestId: char('request_id', { length: 36 })
+      .notNull()
+      .references(() => requests.id),
+    projectId: char('project_id', { length: 36 })
+      .notNull()
+      .references(() => projects.id),
+    mode: mysqlEnum('mode', serverModes).notNull(),
+    durationMinutes: int('duration_minutes').notNull(),
+    status: mysqlEnum('status', serverRunStatuses).notNull().default('queued'),
+    queuePosition: int('queue_position'),
+    plannedLane: int('planned_lane'),
+    plannedStartAt: datetime('planned_start_at', { mode: 'date', fsp: 3 }),
+    plannedEndAt: datetime('planned_end_at', { mode: 'date', fsp: 3 }),
+    actualStartAt: datetime('actual_start_at', { mode: 'date', fsp: 3 }),
+    actualEndAt: datetime('actual_end_at', { mode: 'date', fsp: 3 }),
+    blockedAt: datetime('blocked_at', { mode: 'date', fsp: 3 }),
+    blockedReason: varchar('blocked_reason', { length: 500 }),
+    revision: int('revision').notNull().default(1),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+    updatedAt: datetime('updated_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('server_runs_request_unique').on(table.requestId),
+    index('server_runs_status_position_idx').on(table.status, table.queuePosition),
+    index('server_runs_lane_start_idx').on(table.plannedLane, table.status, table.plannedStartAt),
+    index('server_runs_project_status_idx').on(table.projectId, table.status),
+    check(
+      'server_runs_queue_position_check',
+      sql`((\`status\` IN ('queued','scheduled') AND \`queue_position\` IS NOT NULL) OR (\`status\` NOT IN ('queued','scheduled') AND \`queue_position\` IS NULL))`,
+    ),
+    check('server_runs_lane_check', sql`\`planned_lane\` IS NULL OR \`planned_lane\` IN (1,2)`),
+    check(
+      'server_runs_in_progress_check',
+      sql`\`status\` <> 'in_progress' OR \`actual_start_at\` IS NOT NULL`,
+    ),
+    check(
+      'server_runs_blocked_check',
+      sql`\`status\` <> 'blocked' OR (\`blocked_at\` IS NOT NULL AND \`blocked_reason\` IS NOT NULL)`,
+    ),
+    check(
+      'server_runs_completed_check',
+      sql`\`status\` <> 'completed' OR \`actual_end_at\` IS NOT NULL`,
+    ),
+  ],
+);
+
+/** Trạng thái hàng đợi toàn workspace: khóa dòng này tuần tự hóa mọi thao tác ghi hàng đợi. */
+export const serverQueueState = mysqlTable('server_queue_state', {
+  id: char('id', { length: 36 }).primaryKey(),
+  version: int('version').notNull().default(1),
+  updatedAt: datetime('updated_at', { mode: 'date', fsp: 3 }).notNull(),
+});
+
+export const serverRunEventActions = [
+  'created',
+  'placed',
+  'rescheduled',
+  'unplaced',
+  'reordered',
+  'started',
+  'blocked',
+  'requeued',
+  'completed',
+  'cancelled',
+] as const;
+export type ServerRunEventAction = (typeof serverRunEventActions)[number];
+
+export const serverRunEvents = mysqlTable(
+  'server_run_events',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    runId: char('run_id', { length: 36 })
+      .notNull()
+      .references(() => serverRuns.id),
+    requestId: char('request_id', { length: 36 })
+      .notNull()
+      .references(() => requests.id),
+    // Null = hệ thống (scheduler tự xếp chỗ).
+    actorUserId: char('actor_user_id', { length: 36 }),
+    action: mysqlEnum('action', serverRunEventActions).notNull(),
+    fromStatus: mysqlEnum('from_status', serverRunStatuses),
+    toStatus: mysqlEnum('to_status', serverRunStatuses).notNull(),
+    reason: varchar('reason', { length: 500 }),
+    // Snapshot rút gọn {lane, startsAt, endsAt} trước/sau khi đổi kế hoạch; không nội dung nhạy cảm.
+    snapshot: json('snapshot').$type<Record<string, unknown>>(),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    index('server_run_events_run_created_idx').on(table.runId, table.createdAt, table.id),
+  ],
+);
+
+export const evidenceFiles = mysqlTable(
+  'evidence_files',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    runId: char('run_id', { length: 36 })
+      .notNull()
+      .references(() => serverRuns.id),
+    requestId: char('request_id', { length: 36 })
+      .notNull()
+      .references(() => requests.id),
+    projectId: char('project_id', { length: 36 })
+      .notNull()
+      .references(() => projects.id),
+    // Khóa lưu trữ nội bộ; không bao giờ xuất hiện trong response.
+    storageKey: varchar('storage_key', { length: 255 }).notNull(),
+    filename: varchar('filename', { length: 255 }).notNull(),
+    mimeType: varchar('mime_type', { length: 64 }).notNull(),
+    sizeBytes: int('size_bytes').notNull(),
+    sha256: char('sha256', { length: 64 }).notNull(),
+    uploadedBy: char('uploaded_by', { length: 36 }).notNull(),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('evidence_files_storage_key_unique').on(table.storageKey),
+    index('evidence_files_run_created_idx').on(table.runId, table.createdAt),
+  ],
+);
+
+/** Thông báo trong ứng dụng (Phase 5, P5-10 mở rộng): mỗi dòng cho đúng một người nhận. */
+export const notifications = mysqlTable(
+  'notifications',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    userId: char('user_id', { length: 36 }).notNull(),
+    kind: varchar('kind', { length: 48 }).notNull(),
+    title: varchar('title', { length: 255 }).notNull(),
+    body: varchar('body', { length: 500 }),
+    targetType: varchar('target_type', { length: 32 }).notNull(),
+    targetId: char('target_id', { length: 36 }).notNull(),
+    readAt: datetime('read_at', { mode: 'date', fsp: 3 }),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    index('notifications_user_read_created_idx').on(table.userId, table.readAt, table.createdAt),
+    index('notifications_user_created_idx').on(table.userId, table.createdAt),
+  ],
+);
+
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 export type UserIdentity = typeof userIdentities.$inferSelect;
@@ -456,3 +611,12 @@ export type QaSession = typeof qaSessions.$inferSelect;
 export type NewQaSession = typeof qaSessions.$inferInsert;
 export type QaSessionEvent = typeof qaSessionEvents.$inferSelect;
 export type NewQaSessionEvent = typeof qaSessionEvents.$inferInsert;
+export type ServerRun = typeof serverRuns.$inferSelect;
+export type NewServerRun = typeof serverRuns.$inferInsert;
+export type ServerQueueState = typeof serverQueueState.$inferSelect;
+export type ServerRunEvent = typeof serverRunEvents.$inferSelect;
+export type NewServerRunEvent = typeof serverRunEvents.$inferInsert;
+export type EvidenceFile = typeof evidenceFiles.$inferSelect;
+export type NewEvidenceFile = typeof evidenceFiles.$inferInsert;
+export type Notification = typeof notifications.$inferSelect;
+export type NewNotification = typeof notifications.$inferInsert;

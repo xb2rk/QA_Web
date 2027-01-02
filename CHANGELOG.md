@@ -4,6 +4,13 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 5 increment 5A: nền hàng đợi Server (2027-01-02)
+
+- **Scheduler thuần** (`packages/domain/src/server-queue.ts`): chính sách v1 đóng băng, `scheduleServerQueue` đúng thuật toán đặc tả Hàng đợi §5.3 (không chen lên khi lượt đầu không có chỗ, neo lượt đang chạy, hòa chọn làn 1), máy trạng thái lượt và điều kiện bắt đầu có lý do chặn cụ thể. 24 tình huống bắt buộc + bất biến I1–I4/I6/I8 có unit/property test với `now` cố định.
+- **Contracts**: DTO hàng đợi/loại bỏ đỏ (bản đầy đủ và bản lược bỏ trường hàng đợi), reorder preview/confirm, bằng chứng, thông báo trong ứng dụng, mã lỗi `SERVER_*`/`QUEUE_ORDER_INVALID`/`EVIDENCE_*` và audit action `server_run.*`; item lịch thành union phân biệt theo `kind` — nhánh Server không chứa làn/vị trí (I11).
+- **Migration `0008_phase5_server_queue`**: `server_runs`, `server_queue_state`, `server_run_events`, `evidence_files`, `notifications` kèm CHECK/index theo đặc tả. Lịch web thu hẹp về item QA ở các bề mặt phiên hiện có cho tới 5C.
+- **Kiểm chứng**: unit/property test scheduler và contracts xanh; migration chạy từ DB trống qua integration test DB. Chưa có API/UI hàng đợi (5B–5G); `canTransitionRequest` cho accept `server` mở ở 5B cùng lúc với hook nối requests để nhánh luôn mạch lạc.
+
 ### Added — Đặc tả và kế hoạch kỹ thuật Phase 6 (2027-01-02)
 
 - Thêm `docs/specs/phase-6-technical-plan.md`: Home làm lại hoàn toàn dạng inbox queue (chip hàng đợi theo vai trò + dòng “việc tiếp theo”, endpoint `GET /home` tính phía server, xóa lưới thẻ số B3) và các cổng hoàn thiện go-live — Debug center có reset fixture bốn cổng, checklist accessibility, rà bảo mật, đo hiệu năng, provision Admin đầu tiên bằng CLI, diễn tập backup/restore, UAT theo vai trò và runbook cutover.

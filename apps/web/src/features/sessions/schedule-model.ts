@@ -1,4 +1,6 @@
-import type { ScheduleItem } from '@aether/contracts';
+import type { QaScheduleItem, ScheduleItem } from '@aether/contracts';
+
+export type { QaScheduleItem };
 import { z } from 'zod';
 
 export type ScheduleView = 'month' | 'week' | 'day';
@@ -57,7 +59,9 @@ export function filterScheduleItems(
 ): ScheduleItem[] {
   return items.filter((item) => {
     if (!filter.showCancelled && item.status === 'cancelled') return false;
-    if (filter.assigneeId && item.assignee.id !== filter.assigneeId) return false;
+    if (filter.assigneeId && (item.kind !== 'qa' || item.assignee.id !== filter.assigneeId)) {
+      return false;
+    }
     return true;
   });
 }
@@ -72,6 +76,7 @@ export interface ScheduleAssigneeOption {
 export function collectAssignees(items: readonly ScheduleItem[]): ScheduleAssigneeOption[] {
   const byId = new Map<string, ScheduleAssigneeOption>();
   for (const item of items) {
+    if (item.kind !== 'qa') continue;
     if (!byId.has(item.assignee.id)) byId.set(item.assignee.id, { ...item.assignee });
   }
   return [...byId.values()].sort((a, b) => a.displayName.localeCompare(b.displayName, 'vi'));
@@ -235,10 +240,10 @@ export interface MonthCell {
   key: string;
   inMonth: boolean;
   isWeekend: boolean;
-  sessions: ScheduleItem[];
+  sessions: QaScheduleItem[];
 }
 
-export function buildMonthGrid(anchorKey: string, items: ScheduleItem[]): MonthCell[][] {
+export function buildMonthGrid(anchorKey: string, items: readonly ScheduleItem[]): MonthCell[][] {
   const { year, month } = parseDateKey(anchorKey);
   const firstOfMonth = toDateKey({ year, month, day: 1 });
   const gridStart = startOfWeekKey(firstOfMonth);
@@ -268,11 +273,12 @@ export function buildMonthGrid(anchorKey: string, items: ScheduleItem[]): MonthC
   return weeks;
 }
 
-/** Gán phiên vào ngày bắt đầu theo giờ Việt Nam (phiên không vượt nửa đêm nên không cần tách khoảng). */
-export function sessionsByVnDate(items: ScheduleItem[]): Map<string, ScheduleItem[]> {
-  const grouped = new Map<string, ScheduleItem[]>();
+/** Gán phiên QA vào ngày bắt đầu theo giờ Việt Nam (phiên không vượt nửa đêm nên không cần tách khoảng). Khung Server (Phase 5) đến ở increment 5C. */
+export function sessionsByVnDate(items: readonly ScheduleItem[]): Map<string, QaScheduleItem[]> {
+  const grouped = new Map<string, QaScheduleItem[]>();
   const sorted = [...items].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   for (const item of sorted) {
+    if (item.kind !== 'qa') continue;
     const key = vietnamDateKey(new Date(item.startsAt));
     const list = grouped.get(key) ?? [];
     list.push(item);

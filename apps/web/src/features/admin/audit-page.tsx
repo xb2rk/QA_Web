@@ -70,6 +70,17 @@ const ACTION_LABELS: Record<
   'qa_session.updated': 'Cập nhật phiên QA',
   'qa_session.completed': 'Hoàn tất phiên QA',
   'qa_session.cancelled': 'Hủy phiên QA',
+  'server_run.created': 'Tạo lượt Server',
+  'server_run.placed': 'Xếp lượt Server vào lịch',
+  'server_run.rescheduled': 'Đổi lịch lượt Server',
+  'server_run.unplaced': 'Lượt Server mất chỗ trong lịch',
+  'server_run.reordered': 'Đổi thứ tự hàng đợi Server',
+  'server_run.started': 'Bắt đầu lượt Server',
+  'server_run.blocked': 'Tạm dừng lượt Server',
+  'server_run.requeued': 'Đưa lượt Server lại hàng đợi',
+  'server_run.completed': 'Hoàn tất lượt Server',
+  'server_run.cancelled': 'Hủy lượt Server',
+  'evidence.uploaded': 'Tải bằng chứng lượt Server',
 };
 
 export interface AuditPageProps {

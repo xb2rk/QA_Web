@@ -3,6 +3,11 @@ import { createDatabase } from './client.js';
 
 // Phải liệt kê đủ mọi bảng do migration tạo (kiểm tra khi thêm migration mới).
 const TABLES = [
+  'evidence_files',
+  'server_run_events',
+  'server_runs',
+  'server_queue_state',
+  'notifications',
   'qa_session_events',
   'qa_sessions',
   'request_events',

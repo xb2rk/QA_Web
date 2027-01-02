@@ -34,6 +34,17 @@ export const auditActionSchema = z.enum([
   'qa_session.updated',
   'qa_session.completed',
   'qa_session.cancelled',
+  'server_run.created',
+  'server_run.placed',
+  'server_run.rescheduled',
+  'server_run.unplaced',
+  'server_run.reordered',
+  'server_run.started',
+  'server_run.blocked',
+  'server_run.requeued',
+  'server_run.completed',
+  'server_run.cancelled',
+  'evidence.uploaded',
 ]);
 
 export type AuditAction = z.infer<typeof auditActionSchema>;

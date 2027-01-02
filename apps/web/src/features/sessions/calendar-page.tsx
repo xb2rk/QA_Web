@@ -1,4 +1,3 @@
-import type { ScheduleItem } from '@aether/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -39,6 +38,7 @@ import {
   shiftAnchorKey,
   startOfWeekKey,
   todayKey,
+  type QaScheduleItem,
   type ScheduleSearch,
   type ScheduleView,
 } from './schedule-model';
@@ -55,7 +55,7 @@ function dayShortLabel(key: string): string {
   return `${day}/${month}/${year}`;
 }
 
-function SessionRow({ item }: { item: ScheduleItem }) {
+function SessionRow({ item }: { item: QaScheduleItem }) {
   return (
     <div className="rounded-panel border border-line px-3 py-2.5">
       <div className="flex flex-wrap items-center gap-2">
@@ -81,7 +81,7 @@ function SessionRow({ item }: { item: ScheduleItem }) {
   );
 }
 
-function DayPanelSessions({ sessions }: { sessions: ScheduleItem[] }) {
+function DayPanelSessions({ sessions }: { sessions: QaScheduleItem[] }) {
   if (sessions.length === 0) {
     return <p className="text-sm text-muted">Không có phiên QA nào trong ngày này.</p>;
   }
