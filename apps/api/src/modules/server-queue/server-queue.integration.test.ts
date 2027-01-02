@@ -479,6 +479,75 @@ describe.skipIf(!hasTestDb)('server queue API integration', () => {
     expect(byRequestOutsider.statusCode).toBe(404);
   });
 
+  it('cross-surface redaction: member sees no lane/position/version anywhere, QA only via the queue board', async () => {
+    await useApp();
+    const { app, member, qa, projectId } = await setupProject('SQ8');
+    const request = await createServerRequest(app, member, projectId, 60);
+    await acceptServer(app, qa, request.id);
+    const run = await findRun(app, qa, request.id);
+
+    const from = vnTime(-1, 0).toISOString();
+    const to = vnTime(4, 0).toISOString();
+
+    // /server-queue và reorder: member 403, QA thấy lane (đối chứng dương).
+    const memberQueue = await call(
+      app,
+      member,
+      'GET',
+      `/api/v1/server-queue?from=${from}&to=${to}`,
+    );
+    expect(memberQueue.statusCode).toBe(403);
+    const memberPreview = await call(app, member, 'POST', '/api/v1/server-queue/reorder/preview', {
+      orderedRunIds: [run.id],
+    });
+    expect(memberPreview.statusCode).toBe(403);
+    const memberConfirm = await call(app, member, 'POST', '/api/v1/server-queue/reorder', {
+      orderedRunIds: [run.id],
+      expectedQueueVersion: 1,
+      reason: 'Đổi thứ tự thử',
+    });
+    expect(memberConfirm.statusCode).toBe(403);
+
+    const qaQueue = await call(app, qa, 'GET', `/api/v1/server-queue?from=${from}&to=${to}`);
+    expect(qaQueue.statusCode).toBe(200);
+    expect(qaQueue.body).toContain('"plannedLane"');
+    expect(qaQueue.body).toContain('"queueVersion"');
+
+    // /schedule: cả member lẫn QA đều không thấy trường hàng đợi trong toàn bộ body.
+    for (const token of [member, qa]) {
+      const schedule = await call(app, token, 'GET', `/api/v1/schedule?from=${from}&to=${to}`);
+      expect(schedule.statusCode).toBe(200);
+      expect(schedule.body).not.toContain('"plannedLane"');
+      expect(schedule.body).not.toContain('"queuePosition"');
+      expect(schedule.body).not.toContain('"queueVersion"');
+      const frames = (schedule.json() as { items: Record<string, unknown>[] }).items.filter(
+        (item) => item.kind === 'server',
+      );
+      expect(frames).toHaveLength(1);
+      expect(frames[0]).not.toHaveProperty('assignee');
+    }
+
+    // Lịch sử lượt: snapshot của QA có làn, của member bị lược bỏ cả lane lẫn queuePosition.
+    const qaHistory = await call(app, qa, 'GET', `/api/v1/server-runs/${run.id}/history`);
+    expect(qaHistory.statusCode).toBe(200);
+    expect(qaHistory.body).toContain('"lane"');
+    const memberHistory = await call(app, member, 'GET', `/api/v1/server-runs/${run.id}/history`);
+    expect(memberHistory.statusCode).toBe(200);
+    expect(memberHistory.body).not.toContain('"lane"');
+    expect(memberHistory.body).not.toContain('queuePosition');
+    expect(memberHistory.body).not.toContain('plannedLane');
+
+    // Ngoài phạm vi dự án: history trả 404 như chi tiết.
+    const outsider = await devLogin(app, 'viewer@garena.vn');
+    const outsiderHistory = await call(
+      app,
+      outsider,
+      'GET',
+      `/api/v1/server-runs/${run.id}/history`,
+    );
+    expect(outsiderHistory.statusCode).toBe(404);
+  });
+
   it('cancel is blocked while running and works from queued/scheduled in both directions', async () => {
     let currentNow = new Date('2027-01-02T01:00:00.000Z');
     await useApp(() => currentNow);

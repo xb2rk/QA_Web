@@ -9,6 +9,8 @@ import {
   requests,
   resetDatabase,
   seedDevDatabase,
+  serverQueueState,
+  serverRuns,
   sessions,
   userIdentities,
   users,
@@ -206,6 +208,25 @@ describe.skipIf(!hasTestDb)('database foundation', () => {
       expect(seededRequests.some((row) => row.status === 'completed')).toBe(true);
       const seededSessions = await connection.db.select().from(qaSessions);
       expect(seededSessions.some((row) => row.status === 'completed')).toBe(true);
+
+      // Seed Phase 5 (5F): lượt mẫu đủ sáu trạng thái, vị trí chờ liên tục, không nhân đôi khi seed lại.
+      const seededRuns = await connection.db.select().from(serverRuns);
+      expect(seededRuns).toHaveLength(6);
+      expect([...new Set(seededRuns.map((row) => row.status))].sort()).toEqual([
+        'blocked',
+        'cancelled',
+        'completed',
+        'in_progress',
+        'queued',
+        'scheduled',
+      ]);
+      expect(
+        seededRuns
+          .filter((row) => row.queuePosition !== null)
+          .map((row) => row.queuePosition)
+          .sort((a, b) => Number(a) - Number(b)),
+      ).toEqual([1, 2]);
+      expect(await connection.db.select().from(serverQueueState)).toHaveLength(1);
     } finally {
       await connection.close();
     }

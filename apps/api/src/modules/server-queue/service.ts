@@ -101,6 +101,27 @@ function snapshotOfPlacement(placement: DomainPlacement | null): PlacementSnapsh
   };
 }
 
+const QUEUE_SNAPSHOT_REDACTED_KEYS = new Set(['lane', 'plannedLane', 'queuePosition']);
+
+/** Xóa đệ quy khóa hàng đợi khỏi snapshot sự kiện cho người không có `server_queue:read`. */
+function redactQueueSnapshot(value: unknown): Record<string, unknown> | null {
+  const stripped = stripQueueKeys(value);
+  if (!stripped || typeof stripped !== 'object' || Array.isArray(stripped)) return null;
+  if (Object.keys(stripped).length === 0) return null;
+  return stripped as Record<string, unknown>;
+}
+
+function stripQueueKeys(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(stripQueueKeys);
+  if (!value || typeof value !== 'object') return value;
+  const result: Record<string, unknown> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (QUEUE_SNAPSHOT_REDACTED_KEYS.has(key)) continue;
+    result[key] = stripQueueKeys(entry);
+  }
+  return result;
+}
+
 function toPlacementDto(placement: DomainPlacement): ServerRunPlacement {
   return {
     runId: placement.runId,
@@ -1294,7 +1315,7 @@ export class ServerQueueService implements ServerQueueHooks {
     const actor = await this.buildActor(user);
     const run = await queries.findRunById(this.db, runId);
     if (!run) throw apiError('SERVER_RUN_NOT_FOUND', 404);
-    await this.visibleRun(actor, run);
+    const { full } = await this.visibleRun(actor, run);
     const { items, total } = await queries.listRunEvents(
       this.db,
       runId,
@@ -1313,7 +1334,8 @@ export class ServerQueueService implements ServerQueueHooks {
         toStatus: item.toStatus as ServerRunHistoryResponse['items'][number]['toStatus'],
         actor: item.actorUserId ? (summaries.get(item.actorUserId) ?? null) : null,
         reason: item.reason,
-        snapshot: item.snapshot,
+        // Snapshot chứa làn/vị trí: chỉ người có server_queue:read mới thấy (I11).
+        snapshot: full ? item.snapshot : redactQueueSnapshot(item.snapshot),
         createdAt: item.createdAt.toISOString(),
       })),
       total,

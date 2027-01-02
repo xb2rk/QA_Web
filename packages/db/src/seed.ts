@@ -8,11 +8,15 @@ import {
   qaSessions,
   requestEvents,
   requests,
+  serverQueueState,
+  serverRunEvents,
+  serverRuns,
   users,
   type RequestKind,
   type RequestPriority,
   type RequestStatus,
   type ServerMode,
+  type ServerRunStatus,
   type SystemRole,
 } from './schema.js';
 
@@ -156,6 +160,7 @@ export async function seedDevDatabase(
     }
 
     await seedDemoRequests(connection.db, { projectId, qaId, memberId, now });
+    await seedServerRuns(connection.db, { projectId, qaId, memberId, now });
     await seedSecondDemoProject(connection.db, { adminId, memberId, now });
   } finally {
     await connection.close();
@@ -475,6 +480,466 @@ async function seedDemoRequests(
       createdAt: session.startsAt,
       updatedAt: session.completedAt ?? session.startsAt,
     });
+  }
+}
+
+/** Khóa singleton hàng đợi dùng chung với API (`QUEUE_STATE_ID` ở module server-queue). */
+const SERVER_QUEUE_STATE_SEED_ID = '00000000-0000-4000-8000-000000000001';
+
+const VN_DAY_FORMAT = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+/** Mốc giờ tường Việt Nam (UTC+7 cố định) cho một ngày cách `now` số ngày. */
+function vnSeedTime(now: Date, dayOffset: number, hourVN: number, minuteVN = 0): Date {
+  const [year, month, day] = VN_DAY_FORMAT.format(now).split('-').map(Number);
+  const base = new Date(Date.UTC(year!, month! - 1, day! + dayOffset, hourVN - 7, minuteVN));
+  return base;
+}
+
+function floorToFiveMinutes(date: Date): Date {
+  return new Date(Math.floor(date.getTime() / 300_000) * 300_000);
+}
+
+interface SeedRunEventSpec {
+  action: (typeof serverRunEvents.$inferInsert)['action'];
+  fromStatus: ServerRunStatus | null;
+  toStatus: ServerRunStatus;
+  actorUserId: string | null;
+  reason?: string | null;
+  snapshot?: Record<string, unknown> | null;
+  at: Date;
+}
+
+interface SeedServerRunSpec {
+  title: string;
+  description: string;
+  priority: RequestPriority;
+  mode: ServerMode;
+  durationMinutes: number;
+  requesterId: string;
+  requestStatus: RequestStatus;
+  requestRevision: number;
+  acceptedAt: Date | null;
+  completedAt: Date | null;
+  cancelledAt: Date | null;
+  cancelReason: string | null;
+  runStatus: ServerRunStatus;
+  runRevision: number;
+  queuePosition: number | null;
+  plannedLane: number | null;
+  plannedStartAt: Date | null;
+  plannedEndAt: Date | null;
+  actualStartAt: Date | null;
+  actualEndAt: Date | null;
+  blockedAt: Date | null;
+  blockedReason: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  events: SeedRunEventSpec[];
+}
+
+/**
+ * Lượt Server mẫu đủ sáu trạng thái trên DEMO cho nghiệm thu Phase 5 (5F):
+ * scheduled (vị trí 1) → queued (vị trí 2) liên tục, cộng in_progress/blocked/completed/cancelled.
+ * Idempotent theo tiêu đề trong DEMO; chạy lại không nhân đôi.
+ */
+async function seedServerRuns(
+  db: SeedDatabase,
+  ids: { projectId: string; qaId: string; memberId: string; now: Date },
+): Promise<void> {
+  const { projectId, qaId, memberId, now } = ids;
+  await db
+    .insert(serverQueueState)
+    .values({ id: SERVER_QUEUE_STATE_SEED_ID, version: 1, updatedAt: now })
+    .onDuplicateKeyUpdate({ set: { id: SERVER_QUEUE_STATE_SEED_ID } });
+
+  const hoursAgo = (hours: number) => new Date(now.getTime() - hours * 3_600_000);
+  const tomorrow0900 = vnSeedTime(now, 1, 9);
+  const tomorrow0930 = new Date(tomorrow0900.getTime() + 30 * 60_000);
+  const yesterday1000 = vnSeedTime(now, -1, 10);
+  const yesterday1100 = new Date(yesterday1000.getTime() + 3_600_000);
+  const today1100 = vnSeedTime(now, 0, 11);
+  const today1130 = new Date(today1100.getTime() + 30 * 60_000);
+  const runningStart = floorToFiveMinutes(new Date(now.getTime() - 15 * 60_000));
+  const runningEnd = new Date(runningStart.getTime() + 360 * 60_000);
+  const blockedStart = floorToFiveMinutes(hoursAgo(3));
+  const blockedAt = floorToFiveMinutes(hoursAgo(2));
+  const cancelledAt = hoursAgo(1);
+
+  const snapshot = (lane: number, startsAt: Date, endsAt: Date) => ({
+    lane,
+    startsAt: startsAt.toISOString(),
+    endsAt: endsAt.toISOString(),
+  });
+  const createdEvent = (at: Date): SeedRunEventSpec => ({
+    action: 'created',
+    fromStatus: null,
+    toStatus: 'queued',
+    actorUserId: qaId,
+    at,
+  });
+  const placedEvent = (lane: number, startsAt: Date, endsAt: Date, at: Date): SeedRunEventSpec => ({
+    action: 'placed',
+    fromStatus: 'queued',
+    toStatus: 'scheduled',
+    actorUserId: qaId,
+    snapshot: { after: snapshot(lane, startsAt, endsAt) },
+    at,
+  });
+
+  const specs: SeedServerRunSpec[] = [
+    {
+      title: 'Server mẫu — đã xếp lịch',
+      description: 'Lượt draft đã được scheduler xếp vào làn 1 ngày mai.',
+      priority: 'normal',
+      mode: 'draft',
+      durationMinutes: 30,
+      requesterId: memberId,
+      requestStatus: 'accepted',
+      requestRevision: 2,
+      acceptedAt: hoursAgo(4),
+      completedAt: null,
+      cancelledAt: null,
+      cancelReason: null,
+      runStatus: 'scheduled',
+      runRevision: 1,
+      queuePosition: 1,
+      plannedLane: 1,
+      plannedStartAt: tomorrow0900,
+      plannedEndAt: tomorrow0930,
+      actualStartAt: null,
+      actualEndAt: null,
+      blockedAt: null,
+      blockedReason: null,
+      createdAt: hoursAgo(4),
+      updatedAt: hoursAgo(4),
+      events: [createdEvent(hoursAgo(4)), placedEvent(1, tomorrow0900, tomorrow0930, hoursAgo(4))],
+    },
+    {
+      title: 'Server mẫu — chưa có chỗ',
+      description: 'Lượt đã tiếp nhận nhưng chưa có chỗ trong tầm đặt lịch.',
+      priority: 'low',
+      mode: 'draft',
+      durationMinutes: 60,
+      requesterId: memberId,
+      requestStatus: 'accepted',
+      requestRevision: 2,
+      acceptedAt: hoursAgo(3),
+      completedAt: null,
+      cancelledAt: null,
+      cancelReason: null,
+      runStatus: 'queued',
+      runRevision: 1,
+      queuePosition: 2,
+      plannedLane: null,
+      plannedStartAt: null,
+      plannedEndAt: null,
+      actualStartAt: null,
+      actualEndAt: null,
+      blockedAt: null,
+      blockedReason: null,
+      createdAt: hoursAgo(3),
+      updatedAt: hoursAgo(3),
+      events: [createdEvent(hoursAgo(3))],
+    },
+    {
+      title: 'Server mẫu — đang chạy',
+      description: 'Lượt test 360 phút đang chạy trên làn 2 (mốc xác nhận trên web).',
+      priority: 'high',
+      mode: 'test',
+      durationMinutes: 360,
+      requesterId: memberId,
+      requestStatus: 'accepted',
+      requestRevision: 2,
+      acceptedAt: hoursAgo(6),
+      completedAt: null,
+      cancelledAt: null,
+      cancelReason: null,
+      runStatus: 'in_progress',
+      runRevision: 2,
+      queuePosition: null,
+      plannedLane: 2,
+      plannedStartAt: runningStart,
+      plannedEndAt: runningEnd,
+      actualStartAt: runningStart,
+      actualEndAt: null,
+      blockedAt: null,
+      blockedReason: null,
+      createdAt: hoursAgo(6),
+      updatedAt: runningStart,
+      events: [
+        createdEvent(hoursAgo(6)),
+        placedEvent(2, runningStart, runningEnd, hoursAgo(6)),
+        {
+          action: 'started',
+          fromStatus: 'scheduled',
+          toStatus: 'in_progress',
+          actorUserId: qaId,
+          snapshot: { after: snapshot(2, runningStart, runningEnd) },
+          at: runningStart,
+        },
+      ],
+    },
+    {
+      title: 'Server mẫu — tạm dừng',
+      description: 'Lượt bị chặn giữa chừng vì Dev chưa trả hàng; cần đưa lại hàng đợi.',
+      priority: 'normal',
+      mode: 'draft',
+      durationMinutes: 60,
+      requesterId: qaId,
+      requestStatus: 'accepted',
+      requestRevision: 2,
+      acceptedAt: hoursAgo(5),
+      completedAt: null,
+      cancelledAt: null,
+      cancelReason: null,
+      runStatus: 'blocked',
+      runRevision: 3,
+      queuePosition: null,
+      plannedLane: null,
+      plannedStartAt: null,
+      plannedEndAt: null,
+      actualStartAt: blockedStart,
+      actualEndAt: null,
+      blockedAt,
+      blockedReason: 'Dev chưa trả hàng (dữ liệu mẫu).',
+      createdAt: hoursAgo(5),
+      updatedAt: blockedAt,
+      events: [
+        createdEvent(hoursAgo(5)),
+        placedEvent(1, blockedStart, new Date(blockedStart.getTime() + 3_600_000), hoursAgo(5)),
+        {
+          action: 'started',
+          fromStatus: 'scheduled',
+          toStatus: 'in_progress',
+          actorUserId: qaId,
+          at: blockedStart,
+        },
+        {
+          action: 'blocked',
+          fromStatus: 'in_progress',
+          toStatus: 'blocked',
+          actorUserId: qaId,
+          reason: 'Dev chưa trả hàng (dữ liệu mẫu).',
+          at: blockedAt,
+        },
+      ],
+    },
+    {
+      title: 'Server mẫu — đã hoàn tất',
+      description: 'Lượt đã chạy xong hôm qua và yêu cầu liên quan đã hoàn tất.',
+      priority: 'normal',
+      mode: 'draft',
+      durationMinutes: 60,
+      requesterId: memberId,
+      requestStatus: 'completed',
+      requestRevision: 3,
+      acceptedAt: hoursAgo(30),
+      completedAt: yesterday1100,
+      cancelledAt: null,
+      cancelReason: null,
+      runStatus: 'completed',
+      runRevision: 3,
+      queuePosition: null,
+      plannedLane: null,
+      plannedStartAt: null,
+      plannedEndAt: null,
+      actualStartAt: yesterday1000,
+      actualEndAt: yesterday1100,
+      blockedAt: null,
+      blockedReason: null,
+      createdAt: hoursAgo(30),
+      updatedAt: yesterday1100,
+      events: [
+        createdEvent(hoursAgo(30)),
+        placedEvent(1, yesterday1000, yesterday1100, hoursAgo(30)),
+        {
+          action: 'started',
+          fromStatus: 'scheduled',
+          toStatus: 'in_progress',
+          actorUserId: qaId,
+          at: yesterday1000,
+        },
+        {
+          action: 'completed',
+          fromStatus: 'in_progress',
+          toStatus: 'completed',
+          actorUserId: qaId,
+          snapshot: { before: snapshot(1, yesterday1000, yesterday1100) },
+          at: yesterday1100,
+        },
+      ],
+    },
+    {
+      title: 'Server mẫu — đã hủy',
+      description: 'Lượt đã hủy kèm lý do; yêu cầu liên quan ở trạng thái đã hủy.',
+      priority: 'low',
+      mode: 'draft',
+      durationMinutes: 30,
+      requesterId: memberId,
+      requestStatus: 'cancelled',
+      requestRevision: 3,
+      acceptedAt: hoursAgo(8),
+      completedAt: null,
+      cancelledAt,
+      cancelReason: 'Không còn nhu cầu lượt mẫu này.',
+      runStatus: 'cancelled',
+      runRevision: 2,
+      queuePosition: null,
+      plannedLane: null,
+      plannedStartAt: null,
+      plannedEndAt: null,
+      actualStartAt: null,
+      actualEndAt: null,
+      blockedAt: null,
+      blockedReason: null,
+      createdAt: hoursAgo(8),
+      updatedAt: cancelledAt,
+      events: [
+        createdEvent(hoursAgo(8)),
+        placedEvent(1, today1100, today1130, hoursAgo(8)),
+        {
+          action: 'cancelled',
+          fromStatus: 'scheduled',
+          toStatus: 'cancelled',
+          actorUserId: qaId,
+          reason: 'Không còn nhu cầu lượt mẫu này.',
+          snapshot: { before: snapshot(1, today1100, today1130) },
+          at: cancelledAt,
+        },
+      ],
+    },
+  ];
+
+  for (const spec of specs) {
+    const [existingRequest] = await db
+      .select({ id: requests.id })
+      .from(requests)
+      .where(and(eq(requests.projectId, projectId), eq(requests.title, spec.title)))
+      .limit(1);
+    if (existingRequest) continue;
+
+    const requestId = randomUUID();
+    const runId = randomUUID();
+    await db.insert(requests).values({
+      id: requestId,
+      projectId,
+      kind: 'server',
+      title: spec.title,
+      description: spec.description,
+      priority: spec.priority,
+      requesterId: spec.requesterId,
+      status: spec.requestStatus,
+      revision: spec.requestRevision,
+      estimatedMinutes: null,
+      mode: spec.mode,
+      durationMinutes: spec.durationMinutes,
+      acceptedAt: spec.acceptedAt,
+      acceptedBy: spec.acceptedAt ? qaId : null,
+      completedAt: spec.completedAt,
+      completedBy: spec.completedAt ? qaId : null,
+      cancelledAt: spec.cancelledAt,
+      cancelledBy: spec.cancelledAt ? qaId : null,
+      cancelReason: spec.cancelReason,
+      createdAt: spec.createdAt,
+      updatedAt: spec.updatedAt,
+    });
+    await db.insert(requestEvents).values([
+      {
+        id: randomUUID(),
+        requestId,
+        actorUserId: spec.requesterId,
+        action: 'created',
+        fromStatus: null,
+        toStatus: 'submitted',
+        changedFields: [],
+        reason: null,
+        createdAt: spec.createdAt,
+      },
+      ...(spec.acceptedAt
+        ? [
+            {
+              id: randomUUID(),
+              requestId,
+              actorUserId: qaId,
+              action: 'accepted' as const,
+              fromStatus: 'submitted' as const,
+              toStatus: 'accepted' as const,
+              changedFields: [],
+              reason: null,
+              createdAt: spec.acceptedAt,
+            },
+          ]
+        : []),
+      ...(spec.completedAt
+        ? [
+            {
+              id: randomUUID(),
+              requestId,
+              actorUserId: qaId,
+              action: 'completed' as const,
+              fromStatus: 'accepted' as const,
+              toStatus: 'completed' as const,
+              changedFields: [],
+              reason: null,
+              createdAt: spec.completedAt,
+            },
+          ]
+        : []),
+      ...(spec.cancelledAt
+        ? [
+            {
+              id: randomUUID(),
+              requestId,
+              actorUserId: qaId,
+              action: 'cancelled' as const,
+              fromStatus: 'accepted' as const,
+              toStatus: 'cancelled' as const,
+              changedFields: [],
+              reason: spec.cancelReason,
+              createdAt: spec.cancelledAt,
+            },
+          ]
+        : []),
+    ]);
+
+    await db.insert(serverRuns).values({
+      id: runId,
+      requestId,
+      projectId,
+      mode: spec.mode,
+      durationMinutes: spec.durationMinutes,
+      status: spec.runStatus,
+      queuePosition: spec.queuePosition,
+      plannedLane: spec.plannedLane,
+      plannedStartAt: spec.plannedStartAt,
+      plannedEndAt: spec.plannedEndAt,
+      actualStartAt: spec.actualStartAt,
+      actualEndAt: spec.actualEndAt,
+      blockedAt: spec.blockedAt,
+      blockedReason: spec.blockedReason,
+      revision: spec.runRevision,
+      createdAt: spec.createdAt,
+      updatedAt: spec.updatedAt,
+    });
+    for (const event of spec.events) {
+      await db.insert(serverRunEvents).values({
+        id: randomUUID(),
+        runId,
+        requestId,
+        actorUserId: event.actorUserId,
+        action: event.action,
+        fromStatus: event.fromStatus,
+        toStatus: event.toStatus,
+        reason: event.reason ?? null,
+        snapshot: event.snapshot ?? null,
+        createdAt: event.at,
+      });
+    }
   }
 }
 

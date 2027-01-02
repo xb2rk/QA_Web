@@ -4,6 +4,13 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 5 increment 5F: chốt redaction chéo và seed lượt mẫu (2027-01-02)
+
+- **Lỗ rò đã vá**: lịch sử lượt (`GET /server-runs/:id/history`) trước đây trả nguyên snapshot chứa làn/vị trí cho cả người chỉ có `request:read`. Nay snapshot bị lược đệ quy mọi khóa hàng đợi (`lane`/`plannedLane`/`queuePosition`) khi người xem không có `server_queue:read`.
+- **Phủ định chéo**: member bị `403` ở `GET /server-queue` và cả hai endpoint đổi thứ tự; body `/schedule` của cả member lẫn QA đều không chứa `plannedLane`/`queuePosition`/`queueVersion` (lane chỉ qua bảng Hàng đợi); lịch sử lượt của member không chứa snapshot hàng đợi trong khi QA vẫn thấy; người ngoài phạm vi nhận `404` ở chi tiết, lịch sử và khối lượt theo yêu cầu.
+- **Seed 5F**: thêm sáu lượt mẫu đủ trạng thái (`scheduled` vị trí 1, `queued` vị trí 2, `in_progress`, `blocked`, `completed`, `cancelled`) kèm yêu cầu/sự kiện tương ứng trên DEMO và dòng singleton `server_queue_state`, idempotent theo tiêu đề (chạy lại không nhân đôi, kể cả trên DB đã seed từ Phase 3).
+- **Kiểm chứng**: integration test phủ định chéo mới và khẳng định seed trong test DB (đủ sáu trạng thái, vị trí chờ `[1,2]`, một dòng queue state).
+
 ### Added — Phase 5 increment 5E: chuông thông báo trong ứng dụng + audit/refactor 5A–5D (2027-01-02)
 
 - **API thông báo**: module `notifications` mới (`GET /notifications` với `unreadCount`, `POST /notifications/:id/read`, `POST /notifications/read-all`); chỉ dữ liệu của chính người dùng, đánh dấu của người khác trả 404.
