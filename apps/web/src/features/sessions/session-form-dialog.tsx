@@ -23,6 +23,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { FormField } from '@/components/patterns/form-field';
 import { ApiRequestError } from '@/lib/api/client';
 import { createSession, qaAssigneesQueryOptions, updateSession } from './api';
+import { vnInputValue, vnWallTimeToDate } from './schedule-model';
 
 export interface SessionFormDialogProps {
   open: boolean;
@@ -40,32 +41,39 @@ interface SessionFormValues {
   note: string;
 }
 
-function pad(value: number): string {
-  return String(value).padStart(2, '0');
-}
-
-/** ISO → giá trị `datetime-local` theo giờ máy người dùng. */
-function toLocalInputValue(iso: string): string {
-  const date = new Date(iso);
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+/** Lỗi theo trường từ `details.fieldErrors` của API, ánh xạ tên trường hợp đồng sang khóa trong form. */
+function apiFieldErrors(error: unknown): Record<string, string> {
+  if (!(error instanceof ApiRequestError)) return {};
+  const fieldErrors = error.details?.fieldErrors;
+  if (!fieldErrors || typeof fieldErrors !== 'object' || Array.isArray(fieldErrors)) return {};
+  const result: Record<string, string> = {};
+  for (const [field, messages] of Object.entries(fieldErrors)) {
+    if (Array.isArray(messages) && typeof messages[0] === 'string' && messages[0].length > 0) {
+      const key =
+        field === 'startsAt' ? 'startsAtLocal' : field === 'endsAt' ? 'endsAtLocal' : field;
+      result[key] = messages[0];
+    }
+  }
+  return result;
 }
 
 function initialValues(session: QaSession | null): SessionFormValues {
   if (session) {
     return {
       assigneeId: session.assignee.id,
-      startsAtLocal: toLocalInputValue(session.startsAt),
-      endsAtLocal: toLocalInputValue(session.endsAt),
+      startsAtLocal: vnInputValue(session.startsAt),
+      endsAtLocal: vnInputValue(session.endsAt),
       note: session.note ?? '',
     };
   }
-  const start = new Date(Date.now() + 24 * 3_600_000);
-  start.setMinutes(0, 0, 0);
-  const end = new Date(start.getTime() + 2 * 3_600_000);
+  const startValue = `${vnInputValue(new Date(Date.now() + 24 * 3_600_000).toISOString()).slice(0, 14)}00`;
+  const endValue = vnInputValue(
+    new Date(vnWallTimeToDate(startValue).getTime() + 2 * 3_600_000).toISOString(),
+  );
   return {
     assigneeId: '',
-    startsAtLocal: toLocalInputValue(start.toISOString()),
-    endsAtLocal: toLocalInputValue(end.toISOString()),
+    startsAtLocal: startValue,
+    endsAtLocal: endValue,
     note: '',
   };
 }
@@ -110,8 +118,8 @@ function SessionFormContent({
 
   const mutation = useMutation({
     mutationFn: async (formValues: SessionFormValues) => {
-      const startsAt = new Date(formValues.startsAtLocal);
-      const endsAt = new Date(formValues.endsAtLocal);
+      const startsAt = vnWallTimeToDate(formValues.startsAtLocal);
+      const endsAt = vnWallTimeToDate(formValues.endsAtLocal);
       if (isEdit && session) {
         const payload = updateQaSessionSchema.parse({
           expectedRevision: session.revision,
@@ -137,6 +145,12 @@ function SessionFormContent({
       onOpenChange(false);
     },
     onError: (error) => {
+      const fieldErrors = apiFieldErrors(error);
+      if (Object.keys(fieldErrors).length > 0) {
+        setFieldErrors(fieldErrors);
+        setSubmitError(null);
+        return;
+      }
       setSubmitError(
         error instanceof ApiRequestError ? error.message : 'Đã có lỗi xảy ra. Vui lòng thử lại.',
       );
@@ -149,8 +163,9 @@ function SessionFormContent({
     setFieldErrors({});
     try {
       // Validate phía máy bằng chính schema hợp đồng trước khi gửi (bắt cả trường hợp đã bị khóa).
-      const startsAt = new Date(values.startsAtLocal);
-      const endsAt = new Date(values.endsAtLocal);
+      // Giá trị nhập được hiểu theo giờ Việt Nam để khớp quy tắc nửa đêm của API ở mọi múi giờ máy.
+      const startsAt = vnWallTimeToDate(values.startsAtLocal);
+      const endsAt = vnWallTimeToDate(values.endsAtLocal);
       if (Number.isNaN(startsAt.getTime()) || Number.isNaN(endsAt.getTime())) {
         setFieldErrors({
           startsAtLocal: 'Vui lòng chọn giờ bắt đầu và kết thúc hợp lệ.',
@@ -207,7 +222,7 @@ function SessionFormContent({
         <DialogDescription>
           {isCompleted
             ? 'Phiên đã hoàn tất chỉ sửa được ghi chú.'
-            : 'Thời lượng 15 phút–8 giờ theo bước 15 phút, không vượt nửa đêm giờ Việt Nam.'}
+            : 'Nhập theo giờ Việt Nam. Thời lượng 15 phút–8 giờ theo bước 15 phút, không vượt nửa đêm.'}
         </DialogDescription>
       </DialogHeader>
 

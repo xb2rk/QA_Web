@@ -93,6 +93,7 @@
   --animate-login-fade-up: page-in 250ms ease-out 60ms both;
   --animate-slide-in-left: slide-in-left 220ms ease-out;
   --animate-slide-in-right: slide-in-right 220ms ease-out;
+  --animate-slide-in-bottom: slide-in-bottom 220ms ease-out;
 
   @keyframes fade-in {
     from {
@@ -129,6 +130,15 @@
     }
     to {
       transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-bottom {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
     }
   }
 }

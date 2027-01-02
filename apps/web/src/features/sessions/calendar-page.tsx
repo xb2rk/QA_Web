@@ -2,8 +2,10 @@ import type { ScheduleItem } from '@aether/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
@@ -11,7 +13,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ErrorState } from '@/components/patterns/error-state';
 import { PageHeader } from '@/components/patterns/page-header';
@@ -25,6 +29,8 @@ import {
   addDaysKey,
   buildMonthGrid,
   buildRange,
+  collectAssignees,
+  filterScheduleItems,
   formatDayTitle,
   formatMonthTitle,
   formatVnTime,
@@ -75,9 +81,23 @@ function SessionRow({ item }: { item: ScheduleItem }) {
   );
 }
 
+function DayPanelSessions({ sessions }: { sessions: ScheduleItem[] }) {
+  if (sessions.length === 0) {
+    return <p className="text-sm text-muted">Không có phiên QA nào trong ngày này.</p>;
+  }
+  return (
+    <>
+      {sessions.map((session) => (
+        <SessionRow key={session.id} item={session} />
+      ))}
+    </>
+  );
+}
+
 export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) {
   const { me } = useSession();
   const globalRole = hasGlobalRole(me);
+  const [mobileDayOpen, setMobileDayOpen] = React.useState(false);
   const projectsQuery = useQuery({
     ...projectsQueryOptions({ page: 1, pageSize: 100, includeArchived: false }),
     enabled: globalRole,
@@ -93,7 +113,12 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
   );
 
   const items = query.data?.items ?? [];
-  const byDate = sessionsByVnDate(items);
+  const visibleItems = filterScheduleItems(items, {
+    showCancelled: schedule.showCancelled ?? false,
+    assigneeId: schedule.assigneeId,
+  });
+  const assigneeOptions = collectAssignees(items);
+  const byDate = sessionsByVnDate(visibleItems);
   const selectedSessions = byDate.get(schedule.dateKey) ?? [];
 
   const projectOptions = globalRole ? (projectsQuery.data?.items ?? []) : (me?.projects ?? []);
@@ -103,6 +128,12 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
 
   const shift = (delta: number) =>
     update({ dateKey: shiftAnchorKey(schedule.dateKey, schedule.view, delta) });
+
+  /** Chọn ngày ở lưới tháng: desktop cập nhật panel bên cạnh; dưới lg mở bottom-sheet nội dung ngày đó. */
+  const selectDay = (key: string) => {
+    update({ dateKey: key });
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) setMobileDayOpen(true);
+  };
 
   const title =
     schedule.view === 'month'
@@ -177,6 +208,36 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
             ))}
           </SelectContent>
         </Select>
+
+        <Select
+          value={schedule.assigneeId ?? 'all'}
+          onValueChange={(value) =>
+            update(value === 'all' ? { assigneeId: undefined } : { assigneeId: value })
+          }
+        >
+          <SelectTrigger className="w-full sm:w-56" aria-label="Người phụ trách">
+            <SelectValue placeholder="Tất cả người phụ trách" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Tất cả người phụ trách</SelectItem>
+            {assigneeOptions.map((assignee) => (
+              <SelectItem key={assignee.id} value={assignee.id}>
+                {assignee.displayName} — {assignee.email}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <div className="flex items-center gap-2">
+          <Switch
+            id="calendar-show-cancelled"
+            checked={schedule.showCancelled ?? false}
+            onCheckedChange={(checked) => update({ showCancelled: checked })}
+          />
+          <Label htmlFor="calendar-show-cancelled" className="text-sm font-normal text-body">
+            Hiện phiên đã hủy
+          </Label>
+        </div>
       </div>
 
       <h2 className="text-lg font-semibold text-ink">{title}</h2>
@@ -196,98 +257,112 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
           onRetry={() => void query.refetch()}
         />
       ) : schedule.view === 'month' ? (
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="overflow-hidden rounded-panel border border-line">
-            <div className="grid grid-cols-7 border-b border-line bg-soft">
-              {WEEKDAY_LABELS.map((label) => (
-                <div key={label} className="px-2 py-1.5 text-center text-xs font-medium text-muted">
-                  {label}
+        <>
+          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+            <div className="overflow-hidden rounded-panel border border-line">
+              <div className="grid grid-cols-7 border-b border-line bg-soft">
+                {WEEKDAY_LABELS.map((label) => (
+                  <div
+                    key={label}
+                    className="px-2 py-1.5 text-center text-xs font-medium text-muted"
+                  >
+                    {label}
+                  </div>
+                ))}
+              </div>
+              {buildMonthGrid(schedule.dateKey, visibleItems).map((week, weekIndex) => (
+                <div key={weekIndex} className="grid grid-cols-7">
+                  {week.map((cell) => {
+                    const selected = cell.key === schedule.dateKey;
+                    const isToday = cell.key === todayKey();
+                    return (
+                      <div
+                        key={cell.key}
+                        className={`min-h-16 border-r border-b border-line p-1 sm:min-h-24 sm:p-1.5 ${
+                          selected ? 'bg-brand-soft' : cell.isWeekend ? 'bg-soft' : 'bg-surface'
+                        } ${cell.inMonth ? '' : 'opacity-50'}`}
+                      >
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          aria-pressed={selected}
+                          aria-label={`Chọn ngày ${cell.key}, có ${cell.sessions.length} phiên`}
+                          onClick={() => selectDay(cell.key)}
+                          className="h-11 w-full justify-start gap-1.5 px-1.5 hover:bg-hover sm:h-8"
+                        >
+                          <span
+                            className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
+                              isToday ? 'bg-brand text-white' : 'text-body'
+                            }`}
+                          >
+                            {Number(cell.key.slice(8))}
+                          </span>
+                          {cell.sessions.length > 0 ? (
+                            <span className="flex items-center gap-1 sm:hidden" aria-hidden="true">
+                              {cell.sessions.slice(0, 3).map((session) => (
+                                <span
+                                  key={session.id}
+                                  className="size-1.5 rounded-full bg-brand/70"
+                                />
+                              ))}
+                            </span>
+                          ) : null}
+                        </Button>
+                        <div className="mt-1 space-y-1 px-0.5 pb-0.5">
+                          {cell.sessions.slice(0, 3).map((session) => (
+                            <Link
+                              key={session.id}
+                              to="/requests/$requestId"
+                              params={{ requestId: session.requestId }}
+                              search={{ from: 'global' }}
+                              title={`${formatVnTime(session.startsAt)} · ${session.requestTitle}`}
+                              className="hidden truncate rounded-panel bg-hover px-1.5 py-0.5 text-xs font-medium text-body hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand sm:block"
+                            >
+                              {formatVnTime(session.startsAt)} {session.project.code}
+                            </Link>
+                          ))}
+                          {cell.sessions.length > 3 ? (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => selectDay(cell.key)}
+                              className="hidden h-7 px-1.5 text-xs text-muted hover:bg-hover hover:text-body sm:inline-flex"
+                            >
+                              +{cell.sessions.length - 3} phiên nữa
+                            </Button>
+                          ) : null}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               ))}
             </div>
-            {buildMonthGrid(schedule.dateKey, items).map((week, weekIndex) => (
-              <div key={weekIndex} className="grid grid-cols-7">
-                {week.map((cell) => {
-                  const selected = cell.key === schedule.dateKey;
-                  const isToday = cell.key === todayKey();
-                  return (
-                    <div
-                      key={cell.key}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Chọn ngày ${cell.key}, có ${cell.sessions.length} phiên`}
-                      aria-pressed={selected}
-                      onClick={() => update({ dateKey: cell.key })}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter' || event.key === ' ') {
-                          event.preventDefault();
-                          update({ dateKey: cell.key });
-                        }
-                      }}
-                      className={`min-h-16 cursor-pointer border-r border-b border-line p-1 focus-visible:outline-2 focus-visible:outline-brand sm:min-h-24 sm:p-1.5 ${
-                        selected ? 'bg-brand-soft' : cell.isWeekend ? 'bg-soft' : 'bg-surface'
-                      } ${cell.inMonth ? '' : 'opacity-50'}`}
-                    >
-                      <span
-                        className={`inline-flex size-6 items-center justify-center rounded-full text-xs font-medium ${
-                          isToday ? 'bg-brand text-white' : 'text-body'
-                        }`}
-                      >
-                        {Number(cell.key.slice(8))}
-                      </span>
-                      <div className="mt-1 space-y-1">
-                        {cell.sessions.slice(0, 3).map((session) => (
-                          <Link
-                            key={session.id}
-                            to="/requests/$requestId"
-                            params={{ requestId: session.requestId }}
-                            search={{ from: 'global' }}
-                            title={`${formatVnTime(session.startsAt)} · ${session.requestTitle}`}
-                            onClick={(event) => event.stopPropagation()}
-                            className="hidden truncate rounded-panel bg-hover px-1.5 py-0.5 text-xs font-medium text-body hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand sm:block"
-                          >
-                            {formatVnTime(session.startsAt)} {session.project.code}
-                          </Link>
-                        ))}
-                        {cell.sessions.length > 0 ? (
-                          <span
-                            className="flex items-center gap-1 px-1 sm:hidden"
-                            aria-hidden="true"
-                          >
-                            {cell.sessions.slice(0, 3).map((session) => (
-                              <span
-                                key={session.id}
-                                className="size-1.5 rounded-full bg-brand/70"
-                              />
-                            ))}
-                          </span>
-                        ) : null}
-                        {cell.sessions.length > 3 ? (
-                          <span className="block px-1 text-xs text-muted">
-                            +{cell.sessions.length - 3} phiên nữa
-                          </span>
-                        ) : null}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
+
+            <Card className="hidden lg:block">
+              <CardHeader>
+                <CardTitle className="text-base">{formatDayTitle(schedule.dateKey)}</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <DayPanelSessions sessions={selectedSessions} />
+              </CardContent>
+            </Card>
           </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">{formatDayTitle(schedule.dateKey)}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              {selectedSessions.length === 0 ? (
-                <p className="text-sm text-muted">Không có phiên QA nào trong ngày này.</p>
-              ) : (
-                selectedSessions.map((session) => <SessionRow key={session.id} item={session} />)
-              )}
-            </CardContent>
-          </Card>
-        </div>
+          <Sheet open={mobileDayOpen} onOpenChange={setMobileDayOpen}>
+            <SheetContent side="bottom" className="px-4 pt-5 pb-4">
+              <SheetTitle className="text-base">{formatDayTitle(schedule.dateKey)}</SheetTitle>
+              <SheetDescription className="sr-only">
+                Danh sách phiên QA trong ngày đã chọn.
+              </SheetDescription>
+              <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
+                <DayPanelSessions sessions={selectedSessions} />
+              </div>
+            </SheetContent>
+          </Sheet>
+        </>
       ) : schedule.view === 'week' ? (
         <div className="grid gap-3 md:grid-cols-7">
           {Array.from({ length: 7 }, (_, index) => {
@@ -297,12 +372,21 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
             return (
               <div
                 key={key}
-                className={`rounded-panel border border-line p-3 ${isWeekendKey(key) ? 'bg-soft' : 'bg-surface'}`}
+                className={`rounded-panel border border-line p-3 ${
+                  isToday ? 'ring-1 ring-brand' : ''
+                } ${isWeekendKey(key) ? 'bg-soft' : 'bg-surface'}`}
               >
-                <p className="text-sm font-semibold text-body">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-label={`Xem ngày ${key}`}
+                  onClick={() => update({ view: 'day', dateKey: key })}
+                  className="-mx-1 mb-2 h-auto w-[calc(100%+8px)] justify-start px-1 py-1 text-sm font-semibold text-body hover:bg-hover"
+                >
                   {WEEKDAY_LABELS[index]} {dayShortLabel(key)}
                   {isToday ? ' · Hôm nay' : ''}
-                </p>
+                </Button>
                 <div className="mt-2 space-y-2">
                   {daySessions.length === 0 ? (
                     <p className="text-xs text-muted">Không có phiên</p>
@@ -317,11 +401,7 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
       ) : (
         <Card>
           <CardContent className="space-y-2 pt-4">
-            {selectedSessions.length === 0 ? (
-              <p className="text-sm text-muted">Không có phiên QA nào trong ngày này.</p>
-            ) : (
-              selectedSessions.map((session) => <SessionRow key={session.id} item={session} />)
-            )}
+            <DayPanelSessions sessions={selectedSessions} />
           </CardContent>
         </Card>
       )}

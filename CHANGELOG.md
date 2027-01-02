@@ -4,6 +4,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Changed — Polish mật độ trang Yêu cầu/Lịch QA: ẩn nội dung phụ sau nút bật, panel ngày dạng sheet trên mobile (2027-01-02)
+
+- **Lịch QA**: phiên đã hủy ẩn mặc định (toggle “Hiện phiên đã hủy” trên URL); thêm bộ lọc người phụ trách suy từ dữ liệu đã tải; màn nhỏ mở liên kết trần mặc định view tuần thay vì lưới tháng bị bóp; dưới `lg`, chọn ngày ở lưới tháng mở panel ngày dạng bottom-sheet (`Sheet` thêm mặt `bottom`) thay vì cột panel nằm dưới lưới; ô ngày không còn phần tử click lồng liên kết (nút chọn ngày + chip phiên tách riêng, “+N phiên nữa” bấm được); header ngày ở view tuần bấm sang view ngày và ngày hôm nay có viền nhấn.
+- **Chi tiết yêu cầu**: lịch sử thay đổi thu gọn sau nút “Hiện lịch sử” (chỉ tải khi mở) thay vì luôn trải dài cuối trang; bỏ đoạn chú thích hệ thống dưới khối hành động.
+- **Danh sách phiên QA**: phiên đã hủy ẩn sau nút “Hiện N phiên đã hủy”; tổng thời lượng tách đã hoàn tất/đang xếp cạnh ước lượng yêu cầu.
+- **Form xếp phiên**: giờ nhập hiểu theo `Asia/Ho_Chi_Minh` thay vì múi giờ máy (khớp quy tắc nửa đêm phía API ở mọi máy); lỗi API theo trường (`details.fieldErrors`) hiện cạnh trường thay vì banner chung.
+- **Kiểm chứng**: unit test mới cho model lịch (mặc định view tuần ở màn nhỏ, lọc phiên/người phụ trách, chuyển đổi giờ Việt Nam hai chiều); `pnpm check`/`pnpm build` xanh. Ý tưởng bottom-sheet, tự động tuần ở màn nhỏ và ẩn phiên đã hủy tham khảo tinh thần bản archived, không chép mã.
+
 ### Added — Home-lite theo vai trò và badge chờ tiếp nhận trên menu (B3, một phần P6-01) (2027-01-02)
 
 - **Widget Home theo vai trò**: QA/Admin thấy số yêu cầu chờ tiếp nhận, đang xử lý và của mình đang mở (từ facet danh sách thật, kèm link lọc sẵn); quản lý dự án thấy số chờ tiếp nhận cộng dồn ở các dự án phụ trách; thành viên thấy yêu cầu của mình đang mở cộng dồn theo dự án tham gia; mọi người có quyền xem lịch thấy số phiên QA hôm nay. Widget lỗi tải thì ẩn thay vì hiện số liệu giả.

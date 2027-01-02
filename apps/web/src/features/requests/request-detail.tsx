@@ -1,7 +1,7 @@
 import { cancelRequestSchema, type RequestHistoryAction } from '@aether/contracts';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { ArrowLeft, Copy } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronUp, Copy } from 'lucide-react';
 import * as React from 'react';
 import { toast } from 'sonner';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -65,9 +65,10 @@ export function RequestDetailPage({ requestId, from = 'global' }: RequestDetailP
   const { me } = useSession();
   const queryClient = useQueryClient();
   const query = useQuery(requestQueryOptions(requestId));
+  const [historyExpanded, setHistoryExpanded] = React.useState(false);
   const historyQuery = useInfiniteQuery({
     ...requestHistoryInfiniteOptions(requestId),
-    enabled: query.isSuccess,
+    enabled: query.isSuccess && historyExpanded,
   });
 
   const [cancelOpen, setCancelOpen] = React.useState(false);
@@ -295,10 +296,6 @@ export function RequestDetailPage({ requestId, from = 'global' }: RequestDetailP
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-muted">
-            Nút bị khóa luôn kèm lý do nhìn thấy được; hệ thống kiểm tra lại quyền và trạng thái ở
-            từng thao tác phía máy chủ.
-          </p>
         </CardContent>
       </Card>
 
@@ -358,74 +355,92 @@ export function RequestDetailPage({ requestId, from = 'global' }: RequestDetailP
       {request.kind === 'qa' ? <QaSessionList request={request} /> : null}
 
       <Card>
-        <CardHeader>
+        <CardHeader className="flex-row items-center justify-between gap-3">
           <CardTitle>Lịch sử thay đổi</CardTitle>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            aria-expanded={historyExpanded}
+            onClick={() => setHistoryExpanded((value) => !value)}
+          >
+            {historyExpanded ? 'Ẩn lịch sử' : 'Hiện lịch sử'}
+            {historyExpanded ? (
+              <ChevronUp aria-hidden="true" />
+            ) : (
+              <ChevronDown aria-hidden="true" />
+            )}
+          </Button>
         </CardHeader>
-        <CardContent>
-          {historyQuery.isPending ? (
-            <div className="space-y-2" aria-label="Đang tải lịch sử">
-              <Skeleton className="h-8 w-full" />
-              <Skeleton className="h-8 w-2/3" />
-            </div>
-          ) : historyQuery.isError ? (
-            <ErrorState
-              title="Không tải được lịch sử"
-              message="Đã có lỗi khi tải lịch sử yêu cầu. Vui lòng thử lại."
-              onRetry={() => void historyQuery.refetch()}
-            />
-          ) : historyItems.length === 0 ? (
-            <p className="text-sm text-muted">Chưa có sự kiện lịch sử nào.</p>
-          ) : (
-            <ol className="space-y-4">
-              {historyItems.map((item) => (
-                <li key={item.id} className="flex gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-1.5 size-2 shrink-0 rounded-full bg-brand"
-                  />
-                  <div className="min-w-0 space-y-1 text-sm">
-                    <p className="text-body">
-                      <span className="font-medium">{HISTORY_ACTION_LABELS[item.action]}</span>
-                      {item.actor ? (
-                        <span className="text-muted"> · {item.actor.displayName}</span>
-                      ) : null}
-                    </p>
-                    <p className="text-xs text-muted">
-                      {formatDateTime(item.createdAt)}
-                      {item.fromStatus && item.fromStatus !== item.toStatus
-                        ? ` · ${REQUEST_STATUS_LABELS[item.fromStatus]} → ${REQUEST_STATUS_LABELS[item.toStatus]}`
-                        : ''}
-                    </p>
-                    {item.changedFields.length > 0 ? (
-                      <p className="text-xs text-muted">
-                        Đã sửa:{' '}
-                        {item.changedFields.map((field) => FIELD_LABELS[field] ?? field).join(', ')}
+        {historyExpanded ? (
+          <CardContent>
+            {historyQuery.isPending ? (
+              <div className="space-y-2" aria-label="Đang tải lịch sử">
+                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-8 w-2/3" />
+              </div>
+            ) : historyQuery.isError ? (
+              <ErrorState
+                title="Không tải được lịch sử"
+                message="Đã có lỗi khi tải lịch sử yêu cầu. Vui lòng thử lại."
+                onRetry={() => void historyQuery.refetch()}
+              />
+            ) : historyItems.length === 0 ? (
+              <p className="text-sm text-muted">Chưa có sự kiện lịch sử nào.</p>
+            ) : (
+              <ol className="space-y-4">
+                {historyItems.map((item) => (
+                  <li key={item.id} className="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 size-2 shrink-0 rounded-full bg-brand"
+                    />
+                    <div className="min-w-0 space-y-1 text-sm">
+                      <p className="text-body">
+                        <span className="font-medium">{HISTORY_ACTION_LABELS[item.action]}</span>
+                        {item.actor ? (
+                          <span className="text-muted"> · {item.actor.displayName}</span>
+                        ) : null}
                       </p>
-                    ) : null}
-                    {item.reason ? (
-                      <blockquote className="border-l-2 border-line pl-3 text-body">
-                        {item.reason}
-                      </blockquote>
-                    ) : null}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          )}
-          {historyQuery.hasNextPage ? (
-            <div className="mt-4">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                loading={historyQuery.isFetchingNextPage}
-                onClick={() => void historyQuery.fetchNextPage()}
-              >
-                Tải thêm lịch sử
-              </Button>
-            </div>
-          ) : null}
-        </CardContent>
+                      <p className="text-xs text-muted">
+                        {formatDateTime(item.createdAt)}
+                        {item.fromStatus && item.fromStatus !== item.toStatus
+                          ? ` · ${REQUEST_STATUS_LABELS[item.fromStatus]} → ${REQUEST_STATUS_LABELS[item.toStatus]}`
+                          : ''}
+                      </p>
+                      {item.changedFields.length > 0 ? (
+                        <p className="text-xs text-muted">
+                          Đã sửa:{' '}
+                          {item.changedFields
+                            .map((field) => FIELD_LABELS[field] ?? field)
+                            .join(', ')}
+                        </p>
+                      ) : null}
+                      {item.reason ? (
+                        <blockquote className="border-l-2 border-line pl-3 text-body">
+                          {item.reason}
+                        </blockquote>
+                      ) : null}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {historyQuery.hasNextPage ? (
+              <div className="mt-4">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  loading={historyQuery.isFetchingNextPage}
+                  onClick={() => void historyQuery.fetchNextPage()}
+                >
+                  Tải thêm lịch sử
+                </Button>
+              </div>
+            ) : null}
+          </CardContent>
+        ) : null}
       </Card>
 
       <Dialog

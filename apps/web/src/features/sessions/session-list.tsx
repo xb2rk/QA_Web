@@ -25,6 +25,13 @@ import { formatDateTime, getInitials } from '@/lib/utils';
 import { cancelSession, completeSession, sessionsQueryOptions } from './api';
 import { SessionFormDialog } from './session-form-dialog';
 
+function formatDuration(totalMinutes: number): string {
+  if (totalMinutes >= 60) {
+    return `${Math.floor(totalMinutes / 60)} giờ ${Math.round(totalMinutes % 60)} phút`;
+  }
+  return `${Math.round(totalMinutes)} phút`;
+}
+
 function formatTimeRange(session: QaSession): string {
   const start = new Date(session.startsAt);
   const end = new Date(session.endsAt);
@@ -47,6 +54,7 @@ export function QaSessionList({ request }: QaSessionListProps) {
   const [formOpen, setFormOpen] = React.useState(false);
   const [editing, setEditing] = React.useState<QaSession | null>(null);
   const [cancelling, setCancelling] = React.useState<QaSession | null>(null);
+  const [showCancelled, setShowCancelled] = React.useState(false);
   const [cancelReason, setCancelReason] = React.useState('');
   const [cancelError, setCancelError] = React.useState<string | null>(null);
 
@@ -112,17 +120,19 @@ export function QaSessionList({ request }: QaSessionListProps) {
   };
 
   const sessions = query.data?.items ?? [];
-  const totalMinutes = sessions
-    .filter((session) => session.status !== 'cancelled')
-    .reduce(
+  const cancelledSessions = sessions.filter((session) => session.status === 'cancelled');
+  const visibleSessions = showCancelled
+    ? sessions
+    : sessions.filter((session) => session.status !== 'cancelled');
+  const minutesOf = (items: QaSession[]) =>
+    items.reduce(
       (sum, session) =>
         sum + (new Date(session.endsAt).getTime() - new Date(session.startsAt).getTime()) / 60_000,
       0,
     );
-  const totalLabel =
-    totalMinutes >= 60
-      ? `${Math.floor(totalMinutes / 60)} giờ ${Math.round(totalMinutes % 60)} phút`
-      : `${Math.round(totalMinutes)} phút`;
+  const completedMinutes = minutesOf(sessions.filter((s) => s.status === 'completed'));
+  const scheduledMinutes = minutesOf(sessions.filter((s) => s.status === 'scheduled'));
+  const totalLabel = formatDuration(completedMinutes + scheduledMinutes);
 
   return (
     <Card>
@@ -144,7 +154,10 @@ export function QaSessionList({ request }: QaSessionListProps) {
       <CardContent>
         {sessions.length > 0 ? (
           <p className="mb-3 text-sm text-muted">
-            Tổng thời lượng các phiên: <span className="font-medium text-body">{totalLabel}</span>
+            Tổng thời lượng: <span className="font-medium text-body">{totalLabel}</span>
+            {completedMinutes > 0 && scheduledMinutes > 0
+              ? ` (đã hoàn tất ${formatDuration(completedMinutes)} · đang xếp ${formatDuration(scheduledMinutes)})`
+              : ''}
             {request.estimatedMinutes != null
               ? ` · Ước lượng yêu cầu: ${request.estimatedMinutes} phút`
               : ' · Yêu cầu chưa có ước lượng thời gian'}
@@ -169,9 +182,11 @@ export function QaSessionList({ request }: QaSessionListProps) {
                 ? 'Chưa xếp phiên nào. QA phụ trách xếp phiên đầu tiên khi có quyền quản lý lịch.'
                 : 'Chưa có phiên nào. Yêu cầu cần được tiếp nhận trước khi xếp phiên QA.'}
           </p>
+        ) : visibleSessions.length === 0 ? (
+          <p className="text-sm text-muted">Mọi phiên của yêu cầu này đã hủy và đang bị ẩn.</p>
         ) : (
           <ul className="space-y-3">
-            {sessions.map((session) => (
+            {visibleSessions.map((session) => (
               <li
                 key={session.id}
                 className="flex flex-wrap items-start justify-between gap-3 rounded-panel border border-line px-3 py-2.5"
@@ -254,6 +269,19 @@ export function QaSessionList({ request }: QaSessionListProps) {
             ))}
           </ul>
         )}
+        {cancelledSessions.length > 0 ? (
+          <div className="mt-3">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              aria-expanded={showCancelled}
+              onClick={() => setShowCancelled((value) => !value)}
+            >
+              {showCancelled ? 'Ẩn phiên đã hủy' : `Hiện ${cancelledSessions.length} phiên đã hủy`}
+            </Button>
+          </div>
+        ) : null}
       </CardContent>
 
       <SessionFormDialog

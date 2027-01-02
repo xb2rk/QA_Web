@@ -15,24 +15,103 @@ export interface ScheduleSearch {
   view: ScheduleView;
   dateKey: string;
   projectId?: string | undefined;
+  assigneeId?: string | undefined;
+  /** Mặc định ẩn phiên đã hủy để lịch bớt nhiễu; bật bằng toggle trên trang. */
+  showCancelled?: boolean | undefined;
 }
 
 const parsedSearchSchema = z.object({
   view: scheduleViewSchema.optional().catch(undefined),
   date: dateKeySchema.optional().catch(undefined),
   projectId: z.uuid().optional().catch(undefined),
+  assigneeId: z.uuid().optional().catch(undefined),
+  cancelled: z.enum(['1']).optional().catch(undefined),
 });
 
 export function parseScheduleSearch(
   search: Record<string, unknown>,
   todayKey: string,
+  options: { preferWeekOnSmall?: boolean | undefined } = {},
 ): ScheduleSearch {
   const parsed = parsedSearchSchema.parse(search);
   return {
-    view: parsed.view ?? 'month',
+    // Màn nhỏ mở liên kết trần (chưa có view trên URL) mặc định về tuần: lưới tháng
+    // bị bóp ở 360px, còn tuần đọc được ngay. Đã có view tường minh thì giữ nguyên.
+    view: parsed.view ?? (options.preferWeekOnSmall ? 'week' : 'month'),
     dateKey: parsed.date ?? todayKey,
     ...(parsed.projectId ? { projectId: parsed.projectId } : {}),
+    ...(parsed.assigneeId ? { assigneeId: parsed.assigneeId } : {}),
+    ...(parsed.cancelled ? { showCancelled: true } : {}),
   };
+}
+
+export interface ScheduleItemFilter {
+  showCancelled?: boolean | undefined;
+  assigneeId?: string | undefined;
+}
+
+/** Lọc phiên đã tải cho trang lịch: ẩn phiên đã hủy mặc định + lọc người phụ trách phía máy. */
+export function filterScheduleItems(
+  items: readonly ScheduleItem[],
+  filter: ScheduleItemFilter,
+): ScheduleItem[] {
+  return items.filter((item) => {
+    if (!filter.showCancelled && item.status === 'cancelled') return false;
+    if (filter.assigneeId && item.assignee.id !== filter.assigneeId) return false;
+    return true;
+  });
+}
+
+export interface ScheduleAssigneeOption {
+  id: string;
+  email: string;
+  displayName: string;
+}
+
+/** Danh sách người phụ trách suy từ dữ liệu lịch đã tải (dùng cho bộ lọc, không cần quyền quản lý lịch). */
+export function collectAssignees(items: readonly ScheduleItem[]): ScheduleAssigneeOption[] {
+  const byId = new Map<string, ScheduleAssigneeOption>();
+  for (const item of items) {
+    if (!byId.has(item.assignee.id)) byId.set(item.assignee.id, { ...item.assignee });
+  }
+  return [...byId.values()].sort((a, b) => a.displayName.localeCompare(b.displayName, 'vi'));
+}
+
+const VN_INPUT_FORMAT = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
+/** ISO → giá trị `datetime-local` theo giờ Việt Nam, bất kể múi giờ của máy người dùng. */
+export function vnInputValue(iso: string): string {
+  const parts = new Map(VN_INPUT_FORMAT.formatToParts(new Date(iso)).map((p) => [p.type, p.value]));
+  return `${parts.get('year')}-${parts.get('month')}-${parts.get('day')}T${parts.get('hour')}:${parts.get('minute')}`;
+}
+
+/** Giá trị `datetime-local` nhập theo giờ Việt Nam → Date đúng (Việt Nam không có DST, UTC+7 cố định). */
+export function vnWallTimeToDate(value: string): Date {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(value);
+  if (!match) return new Date(Number.NaN);
+  const [, yearRaw, monthRaw, dayRaw, hourRaw, minuteRaw, secondRaw] = match;
+  const dateKey = `${yearRaw}-${monthRaw}-${dayRaw}`;
+  const hour = Number(hourRaw);
+  const minute = Number(minuteRaw);
+  if (!isValidDateKey(dateKey) || hour > 23 || minute > 59) return new Date(Number.NaN);
+  return new Date(
+    Date.UTC(
+      Number(yearRaw),
+      Number(monthRaw) - 1,
+      Number(dayRaw),
+      hour - 7,
+      minute,
+      Number(secondRaw ?? '0'),
+    ),
+  );
 }
 
 export function isValidDateKey(value: string): boolean {

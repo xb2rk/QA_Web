@@ -10,7 +10,7 @@ export const SheetTitle = DialogPrimitive.Title;
 export const SheetDescription = DialogPrimitive.Description;
 
 export interface SheetContentProps extends React.ComponentProps<typeof DialogPrimitive.Content> {
-  side?: 'left' | 'right';
+  side?: 'left' | 'right' | 'bottom';
 }
 
 export function SheetContent({ className, children, side = 'right', ...props }: SheetContentProps) {
@@ -23,10 +23,13 @@ export function SheetContent({ className, children, side = 'right', ...props }: 
       <DialogPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          'fixed inset-y-0 z-50 flex h-full w-72 max-w-[85vw] flex-col gap-4 bg-surface shadow-panel focus:outline-none',
-          side === 'left'
-            ? 'left-0 border-r border-line animate-slide-in-left'
-            : 'right-0 border-l border-line animate-slide-in-right',
+          'fixed z-50 flex flex-col gap-4 bg-surface shadow-panel focus:outline-none',
+          side === 'left' &&
+            'inset-y-0 left-0 h-full w-72 max-w-[85vw] border-r border-line animate-slide-in-left',
+          side === 'right' &&
+            'inset-y-0 right-0 h-full w-72 max-w-[85vw] border-l border-line animate-slide-in-right',
+          side === 'bottom' &&
+            'inset-x-0 bottom-0 max-h-[85dvh] w-full rounded-t-panel border-t border-line animate-slide-in-bottom',
           className,
         )}
         {...props}

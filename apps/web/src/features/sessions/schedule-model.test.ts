@@ -3,12 +3,17 @@ import { describe, expect, it } from 'vitest';
 import {
   buildMonthGrid,
   buildRange,
+  collectAssignees,
+  filterScheduleItems,
   formatVnTime,
   isValidDateKey,
+  parseScheduleSearch,
   shiftAnchorKey,
   startOfWeekKey,
   vietnamDateKey,
   vnDayStartISO,
+  vnInputValue,
+  vnWallTimeToDate,
 } from './schedule-model';
 
 function item(overrides: Partial<ScheduleItem> = {}): ScheduleItem {
@@ -103,6 +108,69 @@ describe('buildRange', () => {
     const range = buildRange('day', '2027-02-03');
     expect(range.fromKey).toBe('2027-02-03');
     expect(range.toKey).toBe('2027-02-04');
+  });
+});
+
+describe('parseScheduleSearch', () => {
+  it('mặc định tháng, trừ màn nhỏ mở liên kết trần thì về tuần', () => {
+    expect(parseScheduleSearch({}, '2027-02-15').view).toBe('month');
+    expect(parseScheduleSearch({}, '2027-02-15', { preferWeekOnSmall: true }).view).toBe('week');
+    expect(
+      parseScheduleSearch({ view: 'month' }, '2027-02-15', { preferWeekOnSmall: true }).view,
+    ).toBe('month');
+  });
+
+  it('đọc bộ lọc người phụ trách và cờ hiện phiên đã hủy từ URL, bỏ giá trị rác', () => {
+    const parsed = parseScheduleSearch(
+      { assigneeId: '11111111-1111-4111-8111-111111111111', cancelled: '1' },
+      '2027-02-15',
+    );
+    expect(parsed.assigneeId).toBe('11111111-1111-4111-8111-111111111111');
+    expect(parsed.showCancelled).toBe(true);
+    const junk = parseScheduleSearch({ assigneeId: 'nope', cancelled: 'yes' }, '2027-02-15');
+    expect(junk.assigneeId).toBeUndefined();
+    expect(junk.showCancelled).toBeUndefined();
+  });
+});
+
+describe('filterScheduleItems / collectAssignees', () => {
+  const scheduled = item();
+  const cancelled = item({ id: 'session-2', status: 'cancelled' });
+  const otherAssignee = item({
+    id: 'session-3',
+    assignee: { id: 'user-qa-2', email: 'qa2@garena.vn', displayName: 'QA Hai' },
+  });
+
+  it('ẩn phiên đã hủy mặc định và lọc theo người phụ trách khi có', () => {
+    expect(filterScheduleItems([scheduled, cancelled], {})).toEqual([scheduled]);
+    expect(filterScheduleItems([scheduled, cancelled], { showCancelled: true })).toHaveLength(2);
+    expect(filterScheduleItems([scheduled, otherAssignee], { assigneeId: 'user-qa-2' })).toEqual([
+      otherAssignee,
+    ]);
+  });
+
+  it('gom người phụ trách duy nhất đã sắp xếp theo tên', () => {
+    expect(collectAssignees([otherAssignee, scheduled, scheduled]).map((a) => a.id)).toEqual([
+      'user-qa',
+      'user-qa-2',
+    ]);
+  });
+});
+
+describe('vnInputValue / vnWallTimeToDate', () => {
+  it('chuyển ISO sang giờ Việt Nam dạng datetime-local bất kể múi giờ máy', () => {
+    expect(vnInputValue('2027-01-31T18:30:00.000Z')).toBe('2027-02-01T01:30');
+    expect(vnInputValue('2027-02-01T02:00:00.000Z')).toBe('2027-02-01T09:00');
+  });
+
+  it('hiểu giá trị nhập là giờ Việt Nam (UTC+7)', () => {
+    expect(vnWallTimeToDate('2027-02-01T09:00').toISOString()).toBe('2027-02-01T02:00:00.000Z');
+    expect(vnWallTimeToDate('2027-02-01T01:30').toISOString()).toBe('2027-01-31T18:30:00.000Z');
+  });
+
+  it('trả Date không hợp lệ cho giá trị rác hoặc ngày không tồn tại', () => {
+    expect(Number.isNaN(vnWallTimeToDate('2027-02-30T09:00').getTime())).toBe(true);
+    expect(Number.isNaN(vnWallTimeToDate('09:00').getTime())).toBe(true);
   });
 });
 
