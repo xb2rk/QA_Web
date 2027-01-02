@@ -364,7 +364,10 @@ export const requestEvents = mysqlTable(
 export const qaSessionStatuses = ['scheduled', 'completed', 'cancelled'] as const;
 export type QaSessionStatus = (typeof qaSessionStatuses)[number];
 
-/** Phiên QA tối thiểu ở Phase 3 (D3-02): chỉ phục vụ cổng hoàn tất yêu cầu; API phiên thuộc Phase 4. */
+/**
+ * Phiên QA: tạo tối thiểu ở Phase 3 làm cổng hoàn tất yêu cầu (D3-02), Phase 4 bổ sung
+ * khóa idempotency + bảng sự kiện bằng migration 0007 (không sửa migration cũ).
+ */
 export const qaSessions = mysqlTable(
   'qa_sessions',
   {
@@ -386,6 +389,8 @@ export const qaSessions = mysqlTable(
     cancelledAt: datetime('cancelled_at', { mode: 'date', fsp: 3 }),
     cancelledBy: char('cancelled_by', { length: 36 }),
     cancelReason: varchar('cancel_reason', { length: 500 }),
+    idempotencyKey: varchar('idempotency_key', { length: 80 }),
+    payloadHash: char('payload_hash', { length: 64 }),
     revision: int('revision').notNull().default(1),
     createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
     updatedAt: datetime('updated_at', { mode: 'date', fsp: 3 }).notNull(),
@@ -398,7 +403,31 @@ export const qaSessions = mysqlTable(
       table.endsAt,
     ),
     index('qa_sessions_request_status_idx').on(table.requestId, table.status),
+    uniqueIndex('qa_sessions_creator_idempotency_unique').on(table.createdBy, table.idempotencyKey),
     check('qa_sessions_time_check', sql`\`starts_at\` < \`ends_at\``),
+  ],
+);
+
+export const qaSessionEventActions = ['created', 'updated', 'completed', 'cancelled'] as const;
+export type QaSessionEventAction = (typeof qaSessionEventActions)[number];
+
+export const qaSessionEvents = mysqlTable(
+  'qa_session_events',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    qaSessionId: char('qa_session_id', { length: 36 })
+      .notNull()
+      .references(() => qaSessions.id),
+    actorUserId: char('actor_user_id', { length: 36 }),
+    action: mysqlEnum('action', qaSessionEventActions).notNull(),
+    fromStatus: mysqlEnum('from_status', qaSessionStatuses),
+    toStatus: mysqlEnum('to_status', qaSessionStatuses).notNull(),
+    changedFields: json('changed_fields'),
+    reason: varchar('reason', { length: 500 }),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    index('qa_session_events_session_created_idx').on(table.qaSessionId, table.createdAt, table.id),
   ],
 );
 
@@ -425,3 +454,5 @@ export type RequestEvent = typeof requestEvents.$inferSelect;
 export type NewRequestEvent = typeof requestEvents.$inferInsert;
 export type QaSession = typeof qaSessions.$inferSelect;
 export type NewQaSession = typeof qaSessions.$inferInsert;
+export type QaSessionEvent = typeof qaSessionEvents.$inferSelect;
+export type NewQaSessionEvent = typeof qaSessionEvents.$inferInsert;

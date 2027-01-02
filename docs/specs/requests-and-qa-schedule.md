@@ -261,3 +261,16 @@ Quy ước danh sách:
 - Người có `schedule:read` chỉ thấy dữ liệu lịch của dự án được cấp và không thấy trường hàng đợi Server bị cấm.
 - Lịch tháng/tuần/ngày hiển thị đúng múi giờ và giữ nguyên bộ lọc khi đổi view.
 - Hoàn tất phiên cuối cùng cho phép QA hoàn tất yêu cầu; nếu còn phiên `scheduled`, hoàn tất yêu cầu trả 409.
+
+---
+
+## 5. Annex triển khai Phase 4 (2027-01-02)
+
+Phần này ghi cách triển khai của Phase 4 trên nền đặc tả §2–§4 ở trên; khi hai nơi lệch nhau, đặc tả hành vi ở §2 thắng, annex quyết định cách làm và các điểm hai nguồn còn mâu thuẫn.
+
+- **Increment:** 4A contracts/domain/migration `0007` (`qa_session_events`, cột `idempotency_key`/`payload_hash` trên `qa_sessions`) → 4B API module `sessions` + cascade hủy phiên khi hủy yêu cầu QA → 4C web phiên trên trang chi tiết yêu cầu → 4D trang Lịch (tháng/tuần/ngày) + menu theo quyền.
+- **Máy trạng thái phiên** đặt ở `packages/domain` (`canTransitionQaSession`, validate khung giờ gồm cả biên kết thúc đúng nửa đêm và ngày theo `Asia/Ho_Chi_Minh`); API và giao diện dùng chung, API là nơi quyết định cuối.
+- **Đồng thời:** tạo/đổi lịch khóa dòng người phụ trách (`SELECT ... FOR UPDATE`), đổi người khóa cả cũ lẫn mới theo thứ tự id tăng dần; idempotency-key chống tạo đôi được kiểm tra trong cùng transaction sau khi khóa người tạo, payload hash phân biệt dùng lại khóa với dữ liệu khác (`IDEMPOTENCY_KEY_REUSED`).
+- **Lịch:** tuần bắt đầu thứ Hai; xem tháng/tuần/ngày chuyển đổi giữ `projectId` và ngày neo trên URL; truy vấn tối đa 93 ngày. Ngày lễ/nghỉ chưa có trong MVP (đưa vào đợt nguồn lực sau MVP như bản cũ đã xếp loại), cuối tuần chỉ là lớp hiển thị.
+- **Hủy yêu cầu QA đang `accepted`** hủy mọi phiên `scheduled` trong cùng transaction, ghi sự kiện phiên và audit từng phiên; phiên `completed` vẫn chặn hủy như Phase 3.
+- **Khung Server trên lịch** chưa xuất hiện ở Phase 4 (lượt chạy thuộc Phase 5); schema lịch đã chừa `kind` để Phase 5 thêm mà không đổi cấu trúc response.

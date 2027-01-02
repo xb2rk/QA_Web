@@ -13,4 +13,14 @@ export {
   type RequestTransitionAction,
   type ServerMode,
 } from './requests.js';
+export {
+  canEditQaSessionNote,
+  canTransitionQaSession,
+  getQaSessionTimeError,
+  qaSessionStatuses,
+  qaSessionTimesOverlap,
+  QA_SESSION_INVALID_TIME,
+  type QaSessionStatus,
+  type QaSessionTransitionAction,
+} from './sessions.js';
 export { normalizeSearchText } from './text.js';

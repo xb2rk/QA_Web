@@ -4,6 +4,7 @@ import type {
   ProjectQaPosition,
   ProjectRole,
   ProjectStatus,
+  QaSessionStatus,
   RequestKind,
   RequestPriority,
   RequestStatus,
@@ -53,6 +54,12 @@ export const REQUEST_PRIORITY_LABELS: Record<RequestPriority, string> = {
 export const SERVER_MODE_LABELS: Record<ServerMode, string> = {
   test: 'Test (360 phút)',
   draft: 'Draft',
+};
+
+export const QA_SESSION_STATUS_LABELS: Record<QaSessionStatus, string> = {
+  scheduled: 'Đã xếp lịch',
+  completed: 'Đã hoàn tất',
+  cancelled: 'Đã hủy',
 };
 
 export const USER_STATUS_LABELS: Record<UserStatus, string> = {

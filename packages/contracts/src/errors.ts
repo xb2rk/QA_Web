@@ -34,6 +34,13 @@ export const API_ERROR_CODES = [
   'REQUEST_STATE_CONFLICT',
   'REQUEST_COMPLETION_INCOMPLETE',
   'REQUEST_CANCEL_BLOCKED',
+  'REQUEST_NOT_ACCEPTED',
+  'QA_SESSION_OVERLAP',
+  'QA_SESSION_REVISION_CONFLICT',
+  'QA_SESSION_STATE_CONFLICT',
+  'QA_ASSIGNEE_INVALID',
+  'QA_SESSION_INVALID_TIME',
+  'IDEMPOTENCY_KEY_REUSED',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
@@ -81,6 +88,16 @@ export const apiErrorMessages: Record<ApiErrorCode, string> = {
   REQUEST_COMPLETION_INCOMPLETE:
     'Chưa thể hoàn tất: cần có phiên đã hoàn tất và không còn phiên đang xếp lịch.',
   REQUEST_CANCEL_BLOCKED: 'Không thể hủy yêu cầu trong trạng thái hiện tại.',
+  REQUEST_NOT_ACCEPTED: 'Yêu cầu chưa được tiếp nhận nên chưa xếp được phiên QA.',
+  QA_SESSION_OVERLAP: 'Người phụ trách đã có phiên trùng giờ với khoảng thời gian này.',
+  QA_SESSION_REVISION_CONFLICT:
+    'Phiên QA đã được cập nhật bởi người khác. Vui lòng tải lại thông tin mới nhất.',
+  QA_SESSION_STATE_CONFLICT: 'Thao tác không hợp lệ với trạng thái hiện tại của phiên QA.',
+  QA_ASSIGNEE_INVALID:
+    'Người phụ trách phải là tài khoản đang hoạt động có vai trò QA hoặc Quản trị viên.',
+  QA_SESSION_INVALID_TIME:
+    'Thời gian phiên không hợp lệ: phải ở tương lai, 15 phút–8 giờ theo bước 15 phút và không vượt nửa đêm.',
+  IDEMPOTENCY_KEY_REUSED: 'Khóa chống gửi trùng đã được dùng với dữ liệu khác.',
 };
 
 export const apiErrorSchema = z.object({

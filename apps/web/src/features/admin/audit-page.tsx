@@ -66,6 +66,10 @@ const ACTION_LABELS: Record<
   'request.accepted': 'Tiếp nhận yêu cầu',
   'request.completed': 'Hoàn tất yêu cầu',
   'request.cancelled': 'Hủy yêu cầu',
+  'qa_session.created': 'Tạo phiên QA',
+  'qa_session.updated': 'Cập nhật phiên QA',
+  'qa_session.completed': 'Hoàn tất phiên QA',
+  'qa_session.cancelled': 'Hủy phiên QA',
 };
 
 export interface AuditPageProps {

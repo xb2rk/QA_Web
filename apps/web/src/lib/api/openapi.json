@@ -104,7 +104,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -209,7 +216,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -365,7 +379,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -442,7 +463,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -766,7 +794,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -1089,7 +1124,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -1166,7 +1208,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -1243,7 +1292,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -1320,7 +1376,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -1627,7 +1690,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -1704,7 +1774,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -2040,7 +2117,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -2117,7 +2201,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -2194,7 +2285,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -2271,7 +2369,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -2348,7 +2453,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -2655,7 +2767,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -2732,7 +2851,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -2809,7 +2935,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -2886,7 +3019,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -3193,7 +3333,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -3270,7 +3417,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -3347,7 +3501,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -3424,7 +3585,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -3646,7 +3814,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -3723,7 +3898,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -3923,7 +4105,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4000,7 +4189,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4077,7 +4273,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4154,7 +4357,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4231,7 +4441,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4438,7 +4655,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4515,7 +4739,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4592,7 +4823,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4669,7 +4907,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4746,7 +4991,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4865,7 +5117,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -4942,7 +5201,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -5019,7 +5285,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -5096,7 +5369,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -5173,7 +5453,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -5423,7 +5710,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -5500,7 +5794,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -5720,7 +6021,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -5797,7 +6105,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -5874,7 +6189,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -5951,7 +6273,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6028,7 +6357,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6252,7 +6588,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6329,7 +6672,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6406,7 +6756,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6483,7 +6840,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6560,7 +6924,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6679,7 +7050,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6756,7 +7134,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6833,7 +7218,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6910,7 +7302,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -6987,7 +7386,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -7211,7 +7617,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -7288,7 +7701,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -7365,7 +7785,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -7442,7 +7869,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -7519,7 +7953,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -7847,7 +8288,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -7924,7 +8372,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -8001,7 +8456,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -8078,7 +8540,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -8155,7 +8624,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -8489,7 +8965,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -8566,7 +9049,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -8643,7 +9133,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -8720,7 +9217,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -8797,7 +9301,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -9250,7 +9761,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -9327,7 +9845,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -9404,7 +9929,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -9481,7 +10013,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -9558,7 +10097,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -10016,7 +10562,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -10093,7 +10646,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -10170,7 +10730,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -10247,7 +10814,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -10324,7 +10898,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -10681,7 +11262,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -10758,7 +11346,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -10835,7 +11430,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -10912,7 +11514,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -10989,7 +11598,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -11401,7 +12017,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -11478,7 +12101,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -11555,7 +12185,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -11632,7 +12269,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -11709,7 +12353,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -12087,7 +12738,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -12164,7 +12822,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -12241,7 +12906,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -12318,7 +12990,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -12395,7 +13074,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -12773,7 +13459,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -12850,7 +13543,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -12927,7 +13627,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -13004,7 +13711,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -13081,7 +13795,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -13465,7 +14186,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -13542,7 +14270,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -13619,7 +14354,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -13696,7 +14438,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -13773,7 +14522,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -14028,7 +14784,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -14105,7 +14868,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -14182,7 +14952,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -14259,7 +15036,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -14336,7 +15120,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -14788,7 +15579,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -14865,7 +15663,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -14942,7 +15747,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -15019,7 +15831,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -15096,7 +15915,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -15299,7 +16125,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -15499,7 +16332,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -15576,7 +16416,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -15830,7 +16677,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -15907,7 +16761,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -16117,7 +16978,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -16194,7 +17062,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -16271,7 +17146,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -16348,7 +17230,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -16425,7 +17314,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -16632,7 +17528,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -16709,7 +17612,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -16786,7 +17696,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -16863,7 +17780,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -16940,7 +17864,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -17121,7 +18052,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -17198,7 +18136,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -17275,7 +18220,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -17352,7 +18304,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -17586,7 +18545,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -17663,7 +18629,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -17848,7 +18821,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -17925,7 +18905,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18002,7 +18989,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18079,7 +19073,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18156,7 +19157,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18315,7 +19323,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18392,7 +19407,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18469,7 +19491,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18546,7 +19575,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18705,7 +19741,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18782,7 +19825,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18859,7 +19909,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -18972,7 +20029,11 @@
                 "request.updated",
                 "request.accepted",
                 "request.completed",
-                "request.cancelled"
+                "request.cancelled",
+                "qa_session.created",
+                "qa_session.updated",
+                "qa_session.completed",
+                "qa_session.cancelled"
               ]
             },
             "in": "query",
@@ -19173,7 +20234,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -19250,7 +20318,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -19522,7 +20597,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -19686,7 +20768,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -19763,7 +20852,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -19840,7 +20936,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
@@ -19917,7 +21020,14 @@
                             "REQUEST_REVISION_CONFLICT",
                             "REQUEST_STATE_CONFLICT",
                             "REQUEST_COMPLETION_INCOMPLETE",
-                            "REQUEST_CANCEL_BLOCKED"
+                            "REQUEST_CANCEL_BLOCKED",
+                            "REQUEST_NOT_ACCEPTED",
+                            "QA_SESSION_OVERLAP",
+                            "QA_SESSION_REVISION_CONFLICT",
+                            "QA_SESSION_STATE_CONFLICT",
+                            "QA_ASSIGNEE_INVALID",
+                            "QA_SESSION_INVALID_TIME",
+                            "IDEMPOTENCY_KEY_REUSED"
                           ]
                         },
                         "message": {
