@@ -52,7 +52,12 @@ export function CommandPalette({ open, onClose, me }: CommandPaletteProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const items = useMemo<PaletteItem[]>(() => {
-    const sections = buildMenuSections(router, me.permissions, webEnv.VITE_ENABLE_DEBUG);
+    const sections = buildMenuSections(
+      router,
+      me.permissions,
+      webEnv.VITE_ENABLE_DEBUG,
+      me.user.systemRole,
+    );
     const result: PaletteItem[] = sections.flatMap((section) =>
       section.items.map((item) => ({
         id: item.id,
@@ -78,7 +83,7 @@ export function CommandPalette({ open, onClose, me }: CommandPaletteProps) {
     }
 
     return result;
-  }, [router, me.permissions]);
+  }, [router, me.permissions, me.user.systemRole]);
 
   const filtered = useMemo(() => {
     const term = foldText(query.trim());

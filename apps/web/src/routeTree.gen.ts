@@ -26,6 +26,8 @@ import { Route as AppDebugIndexRouteImport } from './routes/_app/debug/index'
 import { Route as AppDebugUiKitRouteImport } from './routes/_app/debug/ui-kit'
 import { Route as AppProjectsIndexRouteImport } from './routes/_app/projects/index'
 import { Route as AppProjectsProjectIdRouteImport } from './routes/_app/projects/$projectId'
+import { Route as AppRequestsIndexRouteImport } from './routes/_app/requests/index'
+import { Route as AppRequestsRequestIdRouteImport } from './routes/_app/requests/$requestId'
 import { Route as AppProjectsProjectIdIndexRouteImport } from './routes/_app/projects/$projectId/index'
 import { Route as AppProjectsProjectIdLinksRouteImport } from './routes/_app/projects/$projectId/links'
 import { Route as AppProjectsProjectIdRequestsRouteImport } from './routes/_app/projects/$projectId/requests'
@@ -115,6 +117,16 @@ const AppProjectsProjectIdRoute = AppProjectsProjectIdRouteImport.update({
   path: '/projects/$projectId',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRequestsIndexRoute = AppRequestsIndexRouteImport.update({
+  id: '/requests/',
+  path: '/requests/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRequestsRequestIdRoute = AppRequestsRequestIdRouteImport.update({
+  id: '/requests/$requestId',
+  path: '/requests/$requestId',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppProjectsProjectIdIndexRoute =
   AppProjectsProjectIdIndexRouteImport.update({
     id: '/',
@@ -154,9 +166,11 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AppAdminUsersRoute
   '/debug/ui-kit': typeof AppDebugUiKitRoute
   '/projects/$projectId': typeof AppProjectsProjectIdRouteWithChildren
+  '/requests/$requestId': typeof AppRequestsRequestIdRoute
   '/admin/': typeof AppAdminIndexRoute
   '/debug/': typeof AppDebugIndexRoute
   '/projects/': typeof AppProjectsIndexRoute
+  '/requests/': typeof AppRequestsIndexRoute
   '/projects/$projectId/links': typeof AppProjectsProjectIdLinksRoute
   '/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRoute
   '/projects/$projectId/team': typeof AppProjectsProjectIdTeamRoute
@@ -173,9 +187,11 @@ export interface FileRoutesByTo {
   '/admin/system': typeof AppAdminSystemRoute
   '/admin/users': typeof AppAdminUsersRoute
   '/debug/ui-kit': typeof AppDebugUiKitRoute
+  '/requests/$requestId': typeof AppRequestsRequestIdRoute
   '/admin': typeof AppAdminIndexRoute
   '/debug': typeof AppDebugIndexRoute
   '/projects': typeof AppProjectsIndexRoute
+  '/requests': typeof AppRequestsIndexRoute
   '/projects/$projectId/links': typeof AppProjectsProjectIdLinksRoute
   '/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRoute
   '/projects/$projectId/team': typeof AppProjectsProjectIdTeamRoute
@@ -197,9 +213,11 @@ export interface FileRoutesById {
   '/_app/admin/users': typeof AppAdminUsersRoute
   '/_app/debug/ui-kit': typeof AppDebugUiKitRoute
   '/_app/projects/$projectId': typeof AppProjectsProjectIdRouteWithChildren
+  '/_app/requests/$requestId': typeof AppRequestsRequestIdRoute
   '/_app/admin/': typeof AppAdminIndexRoute
   '/_app/debug/': typeof AppDebugIndexRoute
   '/_app/projects/': typeof AppProjectsIndexRoute
+  '/_app/requests/': typeof AppRequestsIndexRoute
   '/_app/projects/$projectId/links': typeof AppProjectsProjectIdLinksRoute
   '/_app/projects/$projectId/requests': typeof AppProjectsProjectIdRequestsRoute
   '/_app/projects/$projectId/team': typeof AppProjectsProjectIdTeamRoute
@@ -221,9 +239,11 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/debug/ui-kit'
     | '/projects/$projectId'
+    | '/requests/$requestId'
     | '/admin/'
     | '/debug/'
     | '/projects/'
+    | '/requests/'
     | '/projects/$projectId/links'
     | '/projects/$projectId/requests'
     | '/projects/$projectId/team'
@@ -240,9 +260,11 @@ export interface FileRouteTypes {
     | '/admin/system'
     | '/admin/users'
     | '/debug/ui-kit'
+    | '/requests/$requestId'
     | '/admin'
     | '/debug'
     | '/projects'
+    | '/requests'
     | '/projects/$projectId/links'
     | '/projects/$projectId/requests'
     | '/projects/$projectId/team'
@@ -263,9 +285,11 @@ export interface FileRouteTypes {
     | '/_app/admin/users'
     | '/_app/debug/ui-kit'
     | '/_app/projects/$projectId'
+    | '/_app/requests/$requestId'
     | '/_app/admin/'
     | '/_app/debug/'
     | '/_app/projects/'
+    | '/_app/requests/'
     | '/_app/projects/$projectId/links'
     | '/_app/projects/$projectId/requests'
     | '/_app/projects/$projectId/team'
@@ -398,6 +422,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProjectsProjectIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/requests/': {
+      id: '/_app/requests/'
+      path: '/requests'
+      fullPath: '/requests/'
+      preLoaderRoute: typeof AppRequestsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/requests/$requestId': {
+      id: '/_app/requests/$requestId'
+      path: '/requests/$requestId'
+      fullPath: '/requests/$requestId'
+      preLoaderRoute: typeof AppRequestsRequestIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/projects/$projectId/': {
       id: '/_app/projects/$projectId/'
       path: '/'
@@ -488,7 +526,9 @@ interface AppRouteChildren {
   AppProfileRoute: typeof AppProfileRoute
   AppIndexRoute: typeof AppIndexRoute
   AppProjectsProjectIdRoute: typeof AppProjectsProjectIdRouteWithChildren
+  AppRequestsRequestIdRoute: typeof AppRequestsRequestIdRoute
   AppProjectsIndexRoute: typeof AppProjectsIndexRoute
+  AppRequestsIndexRoute: typeof AppRequestsIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -499,7 +539,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppProfileRoute: AppProfileRoute,
   AppIndexRoute: AppIndexRoute,
   AppProjectsProjectIdRoute: AppProjectsProjectIdRouteWithChildren,
+  AppRequestsRequestIdRoute: AppRequestsRequestIdRoute,
   AppProjectsIndexRoute: AppProjectsIndexRoute,
+  AppRequestsIndexRoute: AppRequestsIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

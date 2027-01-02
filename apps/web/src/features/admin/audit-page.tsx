@@ -61,6 +61,11 @@ const ACTION_LABELS: Record<
   'project_member_grant.revoked': 'Thu hồi quyền xem lịch',
   'project.pic_changed': 'Đổi PIC dự án',
   'project.qa_positions_changed': 'Đổi QA phụ trách',
+  'request.created': 'Tạo yêu cầu',
+  'request.updated': 'Sửa yêu cầu',
+  'request.accepted': 'Tiếp nhận yêu cầu',
+  'request.completed': 'Hoàn tất yêu cầu',
+  'request.cancelled': 'Hủy yêu cầu',
 };
 
 export interface AuditPageProps {

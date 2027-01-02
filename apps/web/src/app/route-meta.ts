@@ -1,4 +1,4 @@
-import type { Capability, MeResponse } from '@aether/contracts';
+import type { Capability, MeResponse, SystemRole } from '@aether/contracts';
 import type { LucideIcon } from 'lucide-react';
 
 export type NavGroup = 'Công việc' | 'Tổ chức' | 'Quản trị' | 'Phát triển';
@@ -10,7 +10,7 @@ export interface RouteStaticData {
   showInNav?: boolean;
   debugOnly?: boolean;
   headerHidden?: boolean;
-  capability?: { anyOf: Capability[]; projectParam?: string };
+  capability?: { anyOf: Capability[]; projectParam?: string; systemRoles?: SystemRole[] };
 }
 
 declare module '@tanstack/react-router' {
@@ -22,9 +22,15 @@ declare module '@tanstack/react-router' {
 export function canAccessRoute(
   staticData: RouteStaticData | undefined,
   permissions: readonly Capability[],
+  systemRole?: SystemRole | null,
 ): boolean {
   const capability = staticData?.capability;
   if (!capability) return true;
+  // Route toàn cục (ví dụ danh sách yêu cầu): hợp nhất quyền theo dự án không đủ,
+  // chỉ vai trò hệ thống được phép mới thấy.
+  if (capability.systemRoles && (!systemRole || !capability.systemRoles.includes(systemRole))) {
+    return false;
+  }
   return capability.anyOf.some((required) => permissions.includes(required));
 }
 
@@ -39,6 +45,9 @@ export function canAccessProjectRoute(
 ): boolean {
   const capability = staticData?.capability;
   if (!capability) return true;
+  if (capability.systemRoles && !capability.systemRoles.includes(me.user.systemRole)) {
+    return false;
+  }
   if (capability.projectParam) {
     const projectId = params?.[capability.projectParam];
     const project = projectId ? me.projects.find((item) => item.id === projectId) : undefined;

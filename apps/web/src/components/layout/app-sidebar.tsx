@@ -25,7 +25,12 @@ export function AppSidebar({
   className,
 }: AppSidebarProps) {
   const router = useRouter();
-  const sections = buildMenuSections(router, me.permissions, webEnv.VITE_ENABLE_DEBUG);
+  const sections = buildMenuSections(
+    router,
+    me.permissions,
+    webEnv.VITE_ENABLE_DEBUG,
+    me.user.systemRole,
+  );
   const mainSections = sections.filter((section) => section.label !== 'Phát triển');
   const debugSection = sections.find((section) => section.label === 'Phát triển');
 

@@ -4,6 +4,10 @@ import type {
   ProjectQaPosition,
   ProjectRole,
   ProjectStatus,
+  RequestKind,
+  RequestPriority,
+  RequestStatus,
+  ServerMode,
   SystemRole,
   UserStatus,
 } from '@aether/contracts';
@@ -25,6 +29,30 @@ export const PROJECT_LINK_KIND_LABELS: Record<ProjectLinkKind, string> = {
   spreadsheet: 'Bảng tính',
   wiki: 'Wiki / Tài liệu',
   other: 'Liên kết khác',
+};
+
+export const REQUEST_KIND_LABELS: Record<RequestKind, string> = {
+  qa: 'QA',
+  server: 'Server',
+};
+
+export const REQUEST_STATUS_LABELS: Record<RequestStatus, string> = {
+  submitted: 'Chờ tiếp nhận',
+  accepted: 'Đang xử lý',
+  completed: 'Đã hoàn tất',
+  cancelled: 'Đã hủy',
+};
+
+export const REQUEST_PRIORITY_LABELS: Record<RequestPriority, string> = {
+  low: 'Thấp',
+  normal: 'Bình thường',
+  high: 'Cao',
+  urgent: 'Khẩn cấp',
+};
+
+export const SERVER_MODE_LABELS: Record<ServerMode, string> = {
+  test: 'Test (360 phút)',
+  draft: 'Draft',
 };
 
 export const USER_STATUS_LABELS: Record<UserStatus, string> = {

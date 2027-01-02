@@ -1,4 +1,4 @@
-import type { Capability } from '@aether/contracts';
+import type { Capability, SystemRole } from '@aether/contracts';
 import type { AnyRouter } from '@tanstack/react-router';
 import type { LucideIcon } from 'lucide-react';
 import type { FileRoutesByTo } from '@/routeTree.gen';
@@ -29,6 +29,7 @@ export function buildMenuSections(
   router: RouterWithRoutes,
   permissions: readonly Capability[],
   debugEnabled: boolean,
+  systemRole?: SystemRole | null,
 ): MenuSection[] {
   const items: Array<NavItem & { group: NavGroup }> = [];
 
@@ -36,7 +37,7 @@ export function buildMenuSections(
     const data = route.options.staticData as RouteStaticData | undefined;
     if (!data?.title || !data.navGroup || !data.icon || data.showInNav === false) continue;
     if (data.debugOnly && !debugEnabled) continue;
-    if (!canAccessRoute(data, permissions)) continue;
+    if (!canAccessRoute(data, permissions, systemRole)) continue;
     const to = route.fullPath;
     if (!to || !to.startsWith('/') || to.includes('$')) continue;
     items.push({
