@@ -20,6 +20,7 @@ import {
   ProjectsService,
   registerProjectsRoutes,
 } from '../modules/projects/index.js';
+import { registerRequestsRoutes, RequestsService } from '../modules/requests/index.js';
 
 export interface ApiModuleDeps {
   env: ApiEnv;
@@ -49,6 +50,10 @@ export function registerApiModules(app: FastifyInstance, deps: ApiModuleDeps): v
   registerProjectsRoutes(app, {
     identityService,
     service: new ProjectsService(deps.db, deps.now),
+  });
+  registerRequestsRoutes(app, {
+    identityService,
+    service: new RequestsService(deps.db, deps.now),
   });
   registerUserAdminRoutes(app, {
     identityService,

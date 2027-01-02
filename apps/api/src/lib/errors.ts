@@ -30,8 +30,8 @@ export function authError(code: ApiErrorCode, statusCode: number, message?: stri
 }
 
 /** Tạo lỗi nghiệp vụ với thông điệp mặc định theo mã trong contracts. */
-export function apiError(code: ApiErrorCode, statusCode: number): AppError {
-  return new AppError(code, apiErrorMessages[code], statusCode);
+export function apiError(code: ApiErrorCode, statusCode: number, details?: ErrorDetails): AppError {
+  return new AppError(code, apiErrorMessages[code], statusCode, details);
 }
 
 /** Nhận diện lỗi trùng khóa duy nhất của MySQL kể cả khi bị Drizzle bọc trong cause. */
