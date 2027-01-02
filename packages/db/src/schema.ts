@@ -1,5 +1,7 @@
+import { sql } from 'drizzle-orm';
 import {
   char,
+  check,
   datetime,
   index,
   int,
@@ -260,6 +262,146 @@ export const projectQaPositionAssignments = mysqlTable(
   ],
 );
 
+export const requestKinds = ['qa', 'server'] as const;
+export type RequestKind = (typeof requestKinds)[number];
+
+export const requestStatuses = ['submitted', 'accepted', 'completed', 'cancelled'] as const;
+export type RequestStatus = (typeof requestStatuses)[number];
+
+export const requestPriorities = ['low', 'normal', 'high', 'urgent'] as const;
+export type RequestPriority = (typeof requestPriorities)[number];
+
+export const serverModes = ['test', 'draft'] as const;
+export type ServerMode = (typeof serverModes)[number];
+
+export const requests = mysqlTable(
+  'requests',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    projectId: char('project_id', { length: 36 })
+      .notNull()
+      .references(() => projects.id),
+    kind: mysqlEnum('kind', requestKinds).notNull(),
+    title: varchar('title', { length: 160 }).notNull(),
+    description: text('description').notNull().default(''),
+    priority: mysqlEnum('priority', requestPriorities).notNull().default('normal'),
+    // Tham chiếu mềm sang users (khác module): kiểm tra tồn tại ở service.
+    requesterId: char('requester_id', { length: 36 }).notNull(),
+    status: mysqlEnum('status', requestStatuses).notNull().default('submitted'),
+    revision: int('revision').notNull().default(1),
+    estimatedMinutes: int('estimated_minutes'),
+    mode: mysqlEnum('mode', serverModes),
+    durationMinutes: int('duration_minutes'),
+    acceptedAt: datetime('accepted_at', { mode: 'date', fsp: 3 }),
+    acceptedBy: char('accepted_by', { length: 36 }),
+    completedAt: datetime('completed_at', { mode: 'date', fsp: 3 }),
+    completedBy: char('completed_by', { length: 36 }),
+    cancelledAt: datetime('cancelled_at', { mode: 'date', fsp: 3 }),
+    cancelledBy: char('cancelled_by', { length: 36 }),
+    cancelReason: varchar('cancel_reason', { length: 500 }),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+    updatedAt: datetime('updated_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    index('requests_project_status_priority_idx').on(
+      table.projectId,
+      table.status,
+      table.priority,
+      table.createdAt,
+    ),
+    index('requests_status_kind_priority_idx').on(
+      table.status,
+      table.kind,
+      table.priority,
+      table.createdAt,
+    ),
+    index('requests_requester_created_idx').on(table.requesterId, table.createdAt),
+    index('requests_status_created_idx').on(table.status, table.createdAt),
+    check(
+      'requests_kind_fields_check',
+      sql`(\`kind\` = 'qa' AND \`mode\` IS NULL AND \`duration_minutes\` IS NULL) OR (\`kind\` = 'server' AND \`estimated_minutes\` IS NULL AND \`mode\` IS NOT NULL AND \`duration_minutes\` IS NOT NULL)`,
+    ),
+    check(
+      'requests_completed_check',
+      sql`\`status\` <> 'completed' OR (\`completed_at\` IS NOT NULL AND \`completed_by\` IS NOT NULL AND \`cancelled_at\` IS NULL)`,
+    ),
+    check(
+      'requests_cancelled_check',
+      sql`\`status\` <> 'cancelled' OR (\`cancelled_at\` IS NOT NULL AND \`cancelled_by\` IS NOT NULL AND \`cancel_reason\` IS NOT NULL)`,
+    ),
+  ],
+);
+
+export const requestEventActions = [
+  'created',
+  'updated',
+  'accepted',
+  'completed',
+  'cancelled',
+] as const;
+export type RequestEventAction = (typeof requestEventActions)[number];
+
+export const requestEvents = mysqlTable(
+  'request_events',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    requestId: char('request_id', { length: 36 })
+      .notNull()
+      .references(() => requests.id),
+    actorUserId: char('actor_user_id', { length: 36 }),
+    action: mysqlEnum('action', requestEventActions).notNull(),
+    fromStatus: mysqlEnum('from_status', requestStatuses),
+    toStatus: mysqlEnum('to_status', requestStatuses).notNull(),
+    changedFields: json('changed_fields'),
+    reason: varchar('reason', { length: 500 }),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    index('request_events_request_created_idx').on(table.requestId, table.createdAt, table.id),
+  ],
+);
+
+export const qaSessionStatuses = ['scheduled', 'completed', 'cancelled'] as const;
+export type QaSessionStatus = (typeof qaSessionStatuses)[number];
+
+/** Phiên QA tối thiểu ở Phase 3 (D3-02): chỉ phục vụ cổng hoàn tất yêu cầu; API phiên thuộc Phase 4. */
+export const qaSessions = mysqlTable(
+  'qa_sessions',
+  {
+    id: char('id', { length: 36 }).primaryKey(),
+    requestId: char('request_id', { length: 36 })
+      .notNull()
+      .references(() => requests.id),
+    projectId: char('project_id', { length: 36 })
+      .notNull()
+      .references(() => projects.id),
+    assigneeId: char('assignee_id', { length: 36 }).notNull(),
+    startsAt: datetime('starts_at', { mode: 'date', fsp: 3 }).notNull(),
+    endsAt: datetime('ends_at', { mode: 'date', fsp: 3 }).notNull(),
+    status: mysqlEnum('status', qaSessionStatuses).notNull().default('scheduled'),
+    note: varchar('note', { length: 1000 }),
+    createdBy: char('created_by', { length: 36 }).notNull(),
+    completedAt: datetime('completed_at', { mode: 'date', fsp: 3 }),
+    completedBy: char('completed_by', { length: 36 }),
+    cancelledAt: datetime('cancelled_at', { mode: 'date', fsp: 3 }),
+    cancelledBy: char('cancelled_by', { length: 36 }),
+    cancelReason: varchar('cancel_reason', { length: 500 }),
+    revision: int('revision').notNull().default(1),
+    createdAt: datetime('created_at', { mode: 'date', fsp: 3 }).notNull(),
+    updatedAt: datetime('updated_at', { mode: 'date', fsp: 3 }).notNull(),
+  },
+  (table) => [
+    index('qa_sessions_assignee_status_time_idx').on(
+      table.assigneeId,
+      table.status,
+      table.startsAt,
+      table.endsAt,
+    ),
+    index('qa_sessions_request_status_idx').on(table.requestId, table.status),
+    check('qa_sessions_time_check', sql`\`starts_at\` < \`ends_at\``),
+  ],
+);
+
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 export type UserIdentity = typeof userIdentities.$inferSelect;
@@ -277,3 +419,9 @@ export type ProjectQaPositionAssignment = typeof projectQaPositionAssignments.$i
 export type NewProjectQaPositionAssignment = typeof projectQaPositionAssignments.$inferInsert;
 export type AccessRequest = typeof accessRequests.$inferSelect;
 export type NewAccessRequest = typeof accessRequests.$inferInsert;
+export type Request = typeof requests.$inferSelect;
+export type NewRequest = typeof requests.$inferInsert;
+export type RequestEvent = typeof requestEvents.$inferSelect;
+export type NewRequestEvent = typeof requestEvents.$inferInsert;
+export type QaSession = typeof qaSessions.$inferSelect;
+export type NewQaSession = typeof qaSessions.$inferInsert;

@@ -30,6 +30,10 @@ export const API_ERROR_CODES = [
   'ACCESS_REQUEST_PENDING',
   'ACCESS_REQUEST_REJECTED',
   'ACCESS_REQUEST_NOT_PENDING',
+  'REQUEST_REVISION_CONFLICT',
+  'REQUEST_STATE_CONFLICT',
+  'REQUEST_COMPLETION_INCOMPLETE',
+  'REQUEST_CANCEL_BLOCKED',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
@@ -71,6 +75,12 @@ export const apiErrorMessages: Record<ApiErrorCode, string> = {
   ACCESS_REQUEST_REJECTED:
     'Yêu cầu cấp tài khoản trước đây đã bị từ chối. Liên hệ Quản trị viên nếu cần hỗ trợ.',
   ACCESS_REQUEST_NOT_PENDING: 'Yêu cầu này đã được xử lý trước đó.',
+  REQUEST_REVISION_CONFLICT:
+    'Yêu cầu đã được cập nhật bởi người khác. Vui lòng tải lại thông tin mới nhất.',
+  REQUEST_STATE_CONFLICT: 'Thao tác không hợp lệ với trạng thái hiện tại của yêu cầu.',
+  REQUEST_COMPLETION_INCOMPLETE:
+    'Chưa thể hoàn tất: cần có phiên đã hoàn tất và không còn phiên đang xếp lịch.',
+  REQUEST_CANCEL_BLOCKED: 'Không thể hủy yêu cầu trong trạng thái hiện tại.',
 };
 
 export const apiErrorSchema = z.object({

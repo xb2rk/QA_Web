@@ -1,1 +1,16 @@
 export { generateProjectCode, resolveUniqueProjectCode } from './projects.js';
+export {
+  canEditServerFields,
+  canTransitionRequest,
+  getServerDurationError,
+  isRequestEditable,
+  requestKinds,
+  requestStatuses,
+  serverModes,
+  SERVER_DURATION_ERROR,
+  type RequestKind,
+  type RequestStatus,
+  type RequestTransitionAction,
+  type ServerMode,
+} from './requests.js';
+export { normalizeSearchText } from './text.js';

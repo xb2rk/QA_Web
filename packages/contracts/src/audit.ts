@@ -25,6 +25,11 @@ export const auditActionSchema = z.enum([
   'project_member_grant.revoked',
   'project.pic_changed',
   'project.qa_positions_changed',
+  'request.created',
+  'request.updated',
+  'request.accepted',
+  'request.completed',
+  'request.cancelled',
 ]);
 
 export type AuditAction = z.infer<typeof auditActionSchema>;

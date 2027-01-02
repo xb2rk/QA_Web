@@ -15,6 +15,7 @@ Bộ tài liệu này là nguồn tham chiếu cho MVP của QA Web V2 và cho c
 | [Đặc tả nền tảng giao diện](specs/ui-foundation.md) | Token Aether, layout, shadcn/Radix, component nền, responsive và accessibility |
 | [Kế hoạch kỹ thuật Phase 1](specs/phase-1-technical-plan.md) | Batch 1A–1E, cấu trúc repo, lệnh, DB/API/web, test nhẹ và CI |
 | [Kế hoạch kỹ thuật Phase 2](specs/phase-2-technical-plan.md) | Increment 0 + 2A–2E, schema dự án/thành viên, API quản trị, web theo dự án, ma trận kiểm thử Phase 2 |
+| [Đặc tả & kế hoạch kỹ thuật Phase 3](specs/phase-3-technical-plan.md) | Đặc tả black-box yêu cầu QA, interface freeze (contracts/domain/API/web), increment 3A–3G, ma trận kiểm thử Phase 3 |
 | [Thiết kế Phase 2](superpowers/specs/2027-01-01-phase-2-design.md) | Cách tiếp cận đã chọn, so sánh routing theo tính năng, quyết định D1–D8 |
 | [Roadmap & story](roadmap.md) | Phase, story, tiêu chí chấp nhận, Definition of Ready/Done và phase gate |
 | [ADR](adr/README.md) | Các quyết định kiến trúc đã chốt và hệ quả |

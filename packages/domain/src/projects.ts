@@ -2,12 +2,7 @@ const FALLBACK_CODE = 'PROJECT';
 const MAX_INITIALS = 6;
 const MAX_UNIQUE_ATTEMPTS = 1000;
 
-function stripDiacritics(value: string): string {
-  return value
-    .replace(/[đĐ]/g, (ch) => (ch === 'đ' ? 'd' : 'D'))
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '');
-}
+import { stripDiacritics } from './text.js';
 
 /**
  * Sinh mã dự án từ tên: bỏ dấu, viết hoa, lấy chữ đầu của mỗi từ

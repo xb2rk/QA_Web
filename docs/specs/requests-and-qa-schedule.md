@@ -68,7 +68,7 @@ Không có trường “ngày mong muốn” trong MVP. Hệ thống tự xếp 
 | Hành động | Từ | Đến | Ai | Điều kiện |
 |---|---|---|---|---|
 | Tạo | — | `submitted` | Người có `request:create` | Dự án đang hoạt động |
-| Tiếp nhận | `submitted` | `accepted` | QA, Admin | Yêu cầu hợp lệ; với loại `server` phát sinh thao tác xếp hàng |
+| Tiếp nhận | `submitted` | `accepted` | QA, Admin | Yêu cầu hợp lệ. Ở Phase 3 chỉ áp dụng loại `qa`; tiếp nhận loại `server` (phát sinh xếp hàng) thuộc Phase 5 — xem quyết định D3-01 trong [đặc tả Phase 3](phase-3-technical-plan.md) |
 | Hoàn tất loại `qa` | `accepted` | `completed` | QA, Admin | Có ít nhất một phiên `completed` và không còn phiên `scheduled` |
 | Hủy | `submitted` | `cancelled` | Người có `request:cancel` | Lý do bắt buộc |
 | Hủy loại `qa` | `accepted` | `cancelled` | Người có `request:cancel` | Không có phiên `completed`; mọi phiên `scheduled` bị hủy theo |
@@ -195,7 +195,7 @@ Tiền tố: `/api/v1`. Tất cả request/response dùng Zod schema trong `pack
 | `POST /requests` | `request:create` | Tạo yêu cầu |
 | `GET /requests/:id` | `request:read` theo phạm vi bản ghi | Chi tiết |
 | `PATCH /requests/:id` | `request:update` theo phạm vi bản ghi | Sửa; body có `expectedRevision` |
-| `POST /requests/:id/accept` | `request:accept` | Tiếp nhận; body `{ expectedRevision }` |
+| `POST /requests/:id/accept` | `request:accept` | Tiếp nhận (Phase 3 chỉ loại `qa`; gọi cho loại `server` trả 409 `REQUEST_STATE_CONFLICT`); body `{ expectedRevision }` |
 | `POST /requests/:id/complete` | `request:accept` | Hoàn tất yêu cầu QA; body `{ expectedRevision }` |
 | `POST /requests/:id/cancel` | `request:cancel` theo phạm vi | Hủy; body `{ expectedRevision, reason }` |
 | `GET /requests/:id/history` | `request:read` theo phạm vi | Lịch sử nhìn thấy được |
