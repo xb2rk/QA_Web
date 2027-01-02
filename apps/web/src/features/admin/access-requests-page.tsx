@@ -193,7 +193,23 @@ export function AccessRequestsPage({ params, onParamsChange }: AccessRequestsPag
         một yêu cầu sẽ cấp tài khoản tương ứng.
       </p>
 
-      <FilterBar>
+      <FilterBar
+        activeFilterCount={params.status ? 1 : 0}
+        activeFilterChips={
+          params.status
+            ? [
+                {
+                  key: 'status',
+                  label:
+                    STATUS_FILTERS.find((option) => option.value === params.status)?.label ??
+                    params.status,
+                  onRemove: () => onParamsChange({ ...params, status: undefined, page: 1 }),
+                },
+              ]
+            : []
+        }
+        onResetFilters={() => onParamsChange({ ...params, status: undefined, page: 1 })}
+      >
         <Select
           value={effectiveStatus}
           onValueChange={(value) =>
@@ -204,7 +220,7 @@ export function AccessRequestsPage({ params, onParamsChange }: AccessRequestsPag
             })
           }
         >
-          <SelectTrigger className="w-48" aria-label="Lọc theo trạng thái yêu cầu">
+          <SelectTrigger className="w-full" aria-label="Lọc theo trạng thái yêu cầu">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

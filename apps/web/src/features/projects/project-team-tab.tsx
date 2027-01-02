@@ -308,33 +308,40 @@ export function ProjectTeamTab({ projectId, params, onParamsChange }: ProjectTea
         </p>
       ) : null}
 
-      <FilterBar>
-        <SearchInput
-          value={params.search ?? ''}
-          placeholder="Tìm theo tên hoặc email…"
-          className="w-full sm:w-80"
-          onSearch={(search) => onParamsChange({ ...params, search: search || undefined, page: 1 })}
-        />
-        <span className="flex-1" />
-        {canAssign ? (
-          <Button
-            variant="outline"
-            onClick={() => {
-              setAssignmentsError(null);
-              setAssignmentsOpen(true);
-            }}
-          >
-            <ShieldCheck aria-hidden="true" />
-            Phân công PIC/QA
-          </Button>
-        ) : null}
-        {canManage ? (
-          <Button onClick={() => setAddOpen(true)}>
-            <UserPlus aria-hidden="true" />
-            Thêm thành viên
-          </Button>
-        ) : null}
-      </FilterBar>
+      <FilterBar
+        search={
+          <SearchInput
+            value={params.search ?? ''}
+            placeholder="Tìm theo tên hoặc email…"
+            className="w-full sm:w-80"
+            onSearch={(search) =>
+              onParamsChange({ ...params, search: search || undefined, page: 1 })
+            }
+          />
+        }
+        actions={
+          <>
+            {canAssign ? (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setAssignmentsError(null);
+                  setAssignmentsOpen(true);
+                }}
+              >
+                <ShieldCheck aria-hidden="true" />
+                Phân công PIC/QA
+              </Button>
+            ) : null}
+            {canManage ? (
+              <Button onClick={() => setAddOpen(true)}>
+                <UserPlus aria-hidden="true" />
+                Thêm thành viên
+              </Button>
+            ) : null}
+          </>
+        }
+      />
 
       <DataTable
         columns={columns}

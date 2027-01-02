@@ -115,15 +115,40 @@ export function ProjectLinksTab({ projectId }: { projectId: string }) {
         </p>
       ) : null}
 
-      <FilterBar>
+      <FilterBar
+        activeFilterCount={kindFilter === 'all' ? 0 : 1}
+        activeFilterChips={
+          kindFilter === 'all'
+            ? []
+            : [
+                {
+                  key: 'kind',
+                  label: PROJECT_LINK_KIND_LABELS[kindFilter],
+                  onRemove: () => setKindFilter('all'),
+                },
+              ]
+        }
+        onResetFilters={() => setKindFilter('all')}
+        actions={
+          canManageLinks ? (
+            <Button
+              onClick={() => {
+                setEditingLink(null);
+                setLinkError(null);
+                setLinkDialogOpen(true);
+              }}
+            >
+              <Plus aria-hidden="true" />
+              Thêm liên kết
+            </Button>
+          ) : undefined
+        }
+      >
         <Select
           value={kindFilter}
           onValueChange={(value) => setKindFilter(value as ProjectLinkKind | 'all')}
         >
-          <SelectTrigger
-            className="w-full min-w-0 flex-1 sm:w-52 sm:flex-none"
-            aria-label="Lọc theo loại liên kết"
-          >
+          <SelectTrigger className="w-full" aria-label="Lọc theo loại liên kết">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -135,19 +160,6 @@ export function ProjectLinksTab({ projectId }: { projectId: string }) {
             ))}
           </SelectContent>
         </Select>
-        <span className="flex-1" />
-        {canManageLinks ? (
-          <Button
-            onClick={() => {
-              setEditingLink(null);
-              setLinkError(null);
-              setLinkDialogOpen(true);
-            }}
-          >
-            <Plus aria-hidden="true" />
-            Thêm liên kết
-          </Button>
-        ) : null}
       </FilterBar>
 
       {linksQuery.isPending ? (

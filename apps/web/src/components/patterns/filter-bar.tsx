@@ -22,6 +22,8 @@ export interface FilterBarProps {
   onResetFilters?: (() => void) | undefined;
   /** Các control lọc nằm trong popover neo dưới nút Bộ lọc. */
   children?: React.ReactNode;
+  /** Hành động chính của trang (ví dụ Thêm thành viên) — luôn hiện trên toolbar, không nằm trong bộ lọc. */
+  actions?: React.ReactNode;
   className?: string;
 }
 
@@ -37,6 +39,7 @@ export function FilterBar({
   activeFilterChips = [],
   onResetFilters,
   children,
+  actions,
   className,
 }: FilterBarProps) {
   const [open, setOpen] = React.useState(false);
@@ -112,6 +115,7 @@ export function FilterBar({
             </PopoverContent>
           </Popover>
         ) : null}
+        {actions ? <div className="flex flex-wrap items-center gap-2.5">{actions}</div> : null}
       </div>
 
       {!open && activeFilterChips.length > 0 ? (
