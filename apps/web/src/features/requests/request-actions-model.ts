@@ -44,6 +44,7 @@ function disabled(key: RequestActionKey, reason: string): RequestActionState {
 export function getRequestActions(
   request: RequestDetail,
   me: MeResponse | null,
+  options: { hasInProgressServerRun?: boolean | undefined } = {},
 ): RequestActionState[] {
   if (!me) {
     return (Object.keys(ACTION_LABELS) as RequestActionKey[]).map((key) =>
@@ -68,6 +69,9 @@ export function getRequestActions(
   const editAction = (): RequestActionState => {
     if (TERMINAL_STATUSES.has(request.status)) {
       return disabled('edit', 'Yêu cầu đã kết thúc nên không sửa được nữa.');
+    }
+    if (options.hasInProgressServerRun) {
+      return disabled('edit', 'Lượt Server đang chạy nên không sửa được yêu cầu.');
     }
     if (!hasProjectPermission(me, request.project.id, 'request:update')) {
       return disabled('edit', NO_PERMISSION_REASON);
@@ -98,12 +102,6 @@ export function getRequestActions(
   };
 
   const acceptAction = (): RequestActionState => {
-    if (request.kind === 'server') {
-      return disabled(
-        'accept',
-        'Tiếp nhận yêu cầu Server và xếp hàng đợi thuộc giai đoạn hàng đợi Server (Phase 5).',
-      );
-    }
     if (!canTransitionRequest(request.kind, request.status, 'accept')) {
       return disabled('accept', 'Chỉ tiếp nhận được yêu cầu đang chờ tiếp nhận.');
     }
@@ -117,7 +115,7 @@ export function getRequestActions(
     if (request.kind === 'server') {
       return disabled(
         'complete',
-        'Yêu cầu Server hoàn tất khi lượt chạy kết thúc ở giai đoạn hàng đợi (Phase 5).',
+        'Yêu cầu Server hoàn tất khi lượt chạy kết thúc trên bảng Hàng đợi.',
       );
     }
     if (!canTransitionRequest(request.kind, request.status, 'complete')) {

@@ -4,6 +4,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 5 increment 5C: web hàng đợi, khối lượt và lịch tích hợp Server (2027-01-02)
+
+- **Trang Hàng đợi Server** (`/server-queue`, theo quyền `server_queue:read`): trục hai làn 09:00–24:00 giờ Việt Nam theo ngày với vạch hiện tại, khu đang chạy/tạm dừng/đang chờ/đã kết thúc; mobile hiện danh sách thay trục ngang. Đổi thứ tự bằng nút lên/xuống tạo thứ tự nháp, xem trước thay đổi (được xếp chỗ/đổi giờ/mất chỗ) rồi xác nhận kèm lý do; xung đột phiên bản thì bỏ nháp và tải lại. Lý do chặn Bắt đầu (chưa đến giờ/làn bận/chưa đầu làn) suy từ dữ liệu hàng đợi và hiện cạnh nút.
+- **Khối Lượt Server trong chi tiết yêu cầu**: trạng thái, làn/vị trí (chỉ khi có `server_queue:read`), giờ dự kiến/thực tế kèm ghi chú mốc xác nhận trên web, hành động vòng đời dùng chung với bảng hàng đợi, lịch sử lượt thu gọn sau nút bật. Nút Tiếp nhận của yêu cầu `server` mở khóa; sửa yêu cầu bị khóa khi lượt đang chạy.
+- **Lịch QA tích hợp Server**: khung Server trên lưới tháng (chip có chữ “Server”), panel ngày và view tuần gộp theo giờ bắt đầu; dải “Server trong ngày” đầu trang Lịch theo mẫu ServerMonitor của bản gốc (đang chạy/sắp chạy/chưa có chỗ/đã xong) với nút mở bảng Hàng đợi cho người có quyền. API `/schedule` trả khung Server đã redaction (không làn/vị trí với mọi người xem lịch).
+- **Home**: widget “Lượt Server hôm nay” cho người có `server_queue:read`; widget phiên QA hôm nay chỉ đếm lượt QA.
+- **Kiểm chứng**: unit test model hàng đợi (thứ tự nháp, cổng bắt đầu, gom nhóm theo dõi) và cập nhật test hành động yêu cầu; integration bổ sung cho khung Server trên lịch và lấy lượt theo yêu cầu theo quyền. Chưa kiểm chứng bằng mắt trên trình duyệt thật ở lượt này — checklist 360/768/1440 cho bảng Hàng đợi để ở 5G.
+
 ### Added — Phase 5 increment 5B: API lõi hàng đợi Server (2027-01-02)
 
 - **Module `server-queue`** (`apps/api/src/modules/server-queue/`): mọi thao tác ghi khóa dòng `server_queue_state` trước rồi chạy scheduler thuần trong cùng transaction; ghi event + audit nguyên tử, lượt bị dời gián tiếp không tăng revision.

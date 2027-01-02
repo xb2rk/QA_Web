@@ -4,6 +4,7 @@ import type {
   RequestKind,
   RequestPriority,
   RequestStatus,
+  ServerRunStatus,
   UserStatus,
 } from '@aether/contracts';
 import { AlertTriangle, ArrowDown, ArrowUp, FlaskConical, Minus, Server } from 'lucide-react';
@@ -14,6 +15,7 @@ import {
   REQUEST_KIND_LABELS,
   REQUEST_PRIORITY_LABELS,
   REQUEST_STATUS_LABELS,
+  SERVER_RUN_STATUS_LABELS,
   USER_STATUS_LABELS,
 } from '@/lib/auth/labels';
 
@@ -88,5 +90,23 @@ const QA_SESSION_STATUS_VARIANTS: Record<QaSessionStatus, 'warning' | 'success' 
 export function QaSessionStatusBadge({ status }: { status: QaSessionStatus }) {
   return (
     <Badge variant={QA_SESSION_STATUS_VARIANTS[status]}>{QA_SESSION_STATUS_LABELS[status]}</Badge>
+  );
+}
+
+const SERVER_RUN_STATUS_VARIANTS: Record<
+  ServerRunStatus,
+  'secondary' | 'warning' | 'info' | 'danger' | 'success'
+> = {
+  queued: 'secondary',
+  scheduled: 'warning',
+  in_progress: 'info',
+  blocked: 'danger',
+  completed: 'success',
+  cancelled: 'danger',
+};
+
+export function ServerRunStatusBadge({ status }: { status: ServerRunStatus }) {
+  return (
+    <Badge variant={SERVER_RUN_STATUS_VARIANTS[status]}>{SERVER_RUN_STATUS_LABELS[status]}</Badge>
   );
 }

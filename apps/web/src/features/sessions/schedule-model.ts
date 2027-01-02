@@ -1,6 +1,6 @@
-import type { QaScheduleItem, ScheduleItem } from '@aether/contracts';
+import type { QaScheduleItem, ScheduleItem, ServerScheduleItem } from '@aether/contracts';
 
-export type { QaScheduleItem };
+export type { QaScheduleItem, ServerScheduleItem };
 import { z } from 'zod';
 
 export type ScheduleView = 'month' | 'week' | 'day';
@@ -241,6 +241,7 @@ export interface MonthCell {
   inMonth: boolean;
   isWeekend: boolean;
   sessions: QaScheduleItem[];
+  serverRuns: ServerScheduleItem[];
 }
 
 export function buildMonthGrid(anchorKey: string, items: readonly ScheduleItem[]): MonthCell[][] {
@@ -255,6 +256,7 @@ export function buildMonthGrid(anchorKey: string, items: readonly ScheduleItem[]
   const gridEnd = addDaysKey(startOfWeekKey(lastOfMonth), 6);
 
   const byDate = sessionsByVnDate(items);
+  const serverByDate = serverRunsByVnDate(items);
   const weeks: MonthCell[][] = [];
   let current = gridStart;
   while (current <= gridEnd) {
@@ -265,6 +267,7 @@ export function buildMonthGrid(anchorKey: string, items: readonly ScheduleItem[]
         inMonth: current >= firstOfMonth && current <= lastOfMonth,
         isWeekend: isWeekendKey(current),
         sessions: byDate.get(current) ?? [],
+        serverRuns: serverByDate.get(current) ?? [],
       });
       current = addDaysKey(current, 1);
     }
@@ -273,7 +276,23 @@ export function buildMonthGrid(anchorKey: string, items: readonly ScheduleItem[]
   return weeks;
 }
 
-/** Gán phiên QA vào ngày bắt đầu theo giờ Việt Nam (phiên không vượt nửa đêm nên không cần tách khoảng). Khung Server (Phase 5) đến ở increment 5C. */
+/** Gán khung lượt Server vào ngày bắt đầu theo giờ Việt Nam (lượt không vượt nửa đêm). */
+export function serverRunsByVnDate(
+  items: readonly ScheduleItem[],
+): Map<string, ServerScheduleItem[]> {
+  const grouped = new Map<string, ServerScheduleItem[]>();
+  const sorted = [...items].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  for (const item of sorted) {
+    if (item.kind !== 'server') continue;
+    const key = vietnamDateKey(new Date(item.startsAt));
+    const list = grouped.get(key) ?? [];
+    list.push(item);
+    grouped.set(key, list);
+  }
+  return grouped;
+}
+
+/** Gán phiên QA vào ngày bắt đầu theo giờ Việt Nam (phiên không vượt nửa đêm nên không cần tách khoảng). */
 export function sessionsByVnDate(items: readonly ScheduleItem[]): Map<string, QaScheduleItem[]> {
   const grouped = new Map<string, QaScheduleItem[]>();
   const sorted = [...items].sort((a, b) => a.startsAt.localeCompare(b.startsAt));

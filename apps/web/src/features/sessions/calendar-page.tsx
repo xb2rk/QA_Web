@@ -18,8 +18,10 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ErrorState } from '@/components/patterns/error-state';
 import { PageHeader } from '@/components/patterns/page-header';
-import { QaSessionStatusBadge } from '@/components/patterns/status-badge';
+import { QaSessionStatusBadge, ServerRunStatusBadge } from '@/components/patterns/status-badge';
 import { projectsQueryOptions } from '@/features/projects';
+import { ServerDayStrip } from '@/features/server-queue';
+import { SERVER_MODE_LABELS } from '@/lib/auth/labels';
 import { ApiRequestError } from '@/lib/api/client';
 import { hasGlobalRole } from '@/lib/auth/permissions';
 import { useSession } from '@/lib/auth/session';
@@ -34,6 +36,7 @@ import {
   formatMonthTitle,
   formatVnTime,
   isWeekendKey,
+  serverRunsByVnDate,
   sessionsByVnDate,
   shiftAnchorKey,
   startOfWeekKey,
@@ -41,6 +44,7 @@ import {
   type QaScheduleItem,
   type ScheduleSearch,
   type ScheduleView,
+  type ServerScheduleItem,
 } from './schedule-model';
 
 export interface CalendarPageProps {
@@ -55,14 +59,18 @@ function dayShortLabel(key: string): string {
   return `${day}/${month}/${year}`;
 }
 
-function SessionRow({ item }: { item: QaScheduleItem }) {
+function ScheduleEntryRow({ item }: { item: QaScheduleItem | ServerScheduleItem }) {
   return (
     <div className="rounded-panel border border-line px-3 py-2.5">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-medium text-body">
           {formatVnTime(item.startsAt)}–{formatVnTime(item.endsAt)}
         </span>
-        <QaSessionStatusBadge status={item.status} />
+        {item.kind === 'qa' ? (
+          <QaSessionStatusBadge status={item.status} />
+        ) : (
+          <ServerRunStatusBadge status={item.status} />
+        )}
       </div>
       <Link
         to="/requests/$requestId"
@@ -74,22 +82,37 @@ function SessionRow({ item }: { item: QaScheduleItem }) {
         {item.requestTitle}
       </Link>
       <p className="mt-0.5 text-xs text-muted">
-        {item.project.code} · {item.assignee.displayName}
-        {item.note ? ` · ${item.note}` : ''}
+        {item.kind === 'qa'
+          ? `${item.project.code} · ${item.assignee.displayName}${item.note ? ` · ${item.note}` : ''}`
+          : `${item.project.code} · Server · ${SERVER_MODE_LABELS[item.mode]}`}
       </p>
     </div>
   );
 }
 
-function DayPanelSessions({ sessions }: { sessions: QaScheduleItem[] }) {
-  if (sessions.length === 0) {
-    return <p className="text-sm text-muted">Không có phiên QA nào trong ngày này.</p>;
+function DayPanelSessions({
+  sessions,
+  serverRuns,
+}: {
+  sessions: QaScheduleItem[];
+  serverRuns: ServerScheduleItem[];
+}) {
+  if (sessions.length === 0 && serverRuns.length === 0) {
+    return <p className="text-sm text-muted">Không có mục nào trong ngày này.</p>;
   }
   return (
     <>
       {sessions.map((session) => (
-        <SessionRow key={session.id} item={session} />
+        <ScheduleEntryRow key={session.id} item={session} />
       ))}
+      {serverRuns.length > 0 ? (
+        <>
+          <h3 className="pt-1 text-sm font-semibold text-ink">Lượt Server ({serverRuns.length})</h3>
+          {serverRuns.map((run) => (
+            <ScheduleEntryRow key={run.id} item={run} />
+          ))}
+        </>
+      ) : null}
     </>
   );
 }
@@ -119,7 +142,9 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
   });
   const assigneeOptions = collectAssignees(items);
   const byDate = sessionsByVnDate(visibleItems);
+  const serverByDate = serverRunsByVnDate(visibleItems);
   const selectedSessions = byDate.get(schedule.dateKey) ?? [];
+  const selectedServerRuns = serverByDate.get(schedule.dateKey) ?? [];
 
   const projectOptions = globalRole ? (projectsQuery.data?.items ?? []) : (me?.projects ?? []);
 
@@ -146,8 +171,10 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
     <div className="space-y-4">
       <PageHeader
         title="Lịch QA"
-        description="Phiên QA đã xếp lịch của các dự án bạn được phép xem, theo giờ Việt Nam."
+        description="Phiên QA và lượt Server của các dự án bạn được phép xem, theo giờ Việt Nam."
       />
+
+      <ServerDayStrip dateKey={schedule.dateKey} items={visibleItems} />
 
       <div className="flex flex-wrap items-center gap-2">
         <Tabs
@@ -275,6 +302,10 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
                   {week.map((cell) => {
                     const selected = cell.key === schedule.dateKey;
                     const isToday = cell.key === todayKey();
+                    const entries = [
+                      ...cell.sessions.map((item) => ({ kind: 'qa' as const, item })),
+                      ...cell.serverRuns.map((item) => ({ kind: 'server' as const, item })),
+                    ].sort((a, b) => a.item.startsAt.localeCompare(b.item.startsAt));
                     return (
                       <div
                         key={cell.key}
@@ -287,7 +318,7 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
                           variant="ghost"
                           size="sm"
                           aria-pressed={selected}
-                          aria-label={`Chọn ngày ${cell.key}, có ${cell.sessions.length} phiên`}
+                          aria-label={`Chọn ngày ${cell.key}, có ${entries.length} mục`}
                           onClick={() => selectDay(cell.key)}
                           className="h-11 w-full justify-start gap-1.5 px-1.5 hover:bg-hover sm:h-8"
                         >
@@ -298,31 +329,32 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
                           >
                             {Number(cell.key.slice(8))}
                           </span>
-                          {cell.sessions.length > 0 ? (
+                          {entries.length > 0 ? (
                             <span className="flex items-center gap-1 sm:hidden" aria-hidden="true">
-                              {cell.sessions.slice(0, 3).map((session) => (
+                              {entries.slice(0, 3).map((entry) => (
                                 <span
-                                  key={session.id}
-                                  className="size-1.5 rounded-full bg-brand/70"
+                                  key={entry.item.id}
+                                  className={`size-1.5 rounded-full ${entry.kind === 'server' ? 'bg-ink/70' : 'bg-brand/70'}`}
                                 />
                               ))}
                             </span>
                           ) : null}
                         </Button>
                         <div className="mt-1 space-y-1 px-0.5 pb-0.5">
-                          {cell.sessions.slice(0, 3).map((session) => (
+                          {entries.slice(0, 3).map((entry) => (
                             <Link
-                              key={session.id}
+                              key={entry.item.id}
                               to="/requests/$requestId"
-                              params={{ requestId: session.requestId }}
+                              params={{ requestId: entry.item.requestId }}
                               search={{ from: 'global' }}
-                              title={`${formatVnTime(session.startsAt)} · ${session.requestTitle}`}
-                              className="hidden truncate rounded-panel bg-hover px-1.5 py-0.5 text-xs font-medium text-body hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand sm:block"
+                              title={`${entry.kind === 'server' ? 'Server · ' : ''}${formatVnTime(entry.item.startsAt)} · ${entry.item.requestTitle}`}
+                              className={`hidden truncate rounded-panel px-1.5 py-0.5 text-xs font-medium text-body hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand sm:block ${entry.kind === 'server' ? 'bg-brand-soft' : 'bg-hover'}`}
                             >
-                              {formatVnTime(session.startsAt)} {session.project.code}
+                              {entry.kind === 'server' ? 'Server · ' : ''}
+                              {formatVnTime(entry.item.startsAt)} {entry.item.project.code}
                             </Link>
                           ))}
-                          {cell.sessions.length > 3 ? (
+                          {entries.length > 3 ? (
                             <Button
                               type="button"
                               variant="ghost"
@@ -330,7 +362,7 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
                               onClick={() => selectDay(cell.key)}
                               className="hidden h-7 px-1.5 text-xs text-muted hover:bg-hover hover:text-body sm:inline-flex"
                             >
-                              +{cell.sessions.length - 3} phiên nữa
+                              +{entries.length - 3} mục nữa
                             </Button>
                           ) : null}
                         </div>
@@ -346,7 +378,7 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
                 <CardTitle className="text-base">{formatDayTitle(schedule.dateKey)}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <DayPanelSessions sessions={selectedSessions} />
+                <DayPanelSessions sessions={selectedSessions} serverRuns={selectedServerRuns} />
               </CardContent>
             </Card>
           </div>
@@ -358,7 +390,7 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
                 Danh sách phiên QA trong ngày đã chọn.
               </SheetDescription>
               <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
-                <DayPanelSessions sessions={selectedSessions} />
+                <DayPanelSessions sessions={selectedSessions} serverRuns={selectedServerRuns} />
               </div>
             </SheetContent>
           </Sheet>
@@ -368,6 +400,10 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
           {Array.from({ length: 7 }, (_, index) => {
             const key = addDaysKey(startOfWeekKey(schedule.dateKey), index);
             const daySessions = byDate.get(key) ?? [];
+            const dayServerRuns = serverByDate.get(key) ?? [];
+            const dayEntries = [...daySessions, ...dayServerRuns].sort((a, b) =>
+              a.startsAt.localeCompare(b.startsAt),
+            );
             const isToday = key === todayKey();
             return (
               <div
@@ -388,10 +424,10 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
                   {isToday ? ' · Hôm nay' : ''}
                 </Button>
                 <div className="mt-2 space-y-2">
-                  {daySessions.length === 0 ? (
-                    <p className="text-xs text-muted">Không có phiên</p>
+                  {dayEntries.length === 0 ? (
+                    <p className="text-xs text-muted">Không có mục</p>
                   ) : (
-                    daySessions.map((session) => <SessionRow key={session.id} item={session} />)
+                    dayEntries.map((entry) => <ScheduleEntryRow key={entry.id} item={entry} />)
                   )}
                 </div>
               </div>
@@ -401,7 +437,7 @@ export function CalendarPage({ schedule, onScheduleChange }: CalendarPageProps) 
       ) : (
         <Card>
           <CardContent className="space-y-2 pt-4">
-            <DayPanelSessions sessions={selectedSessions} />
+            <DayPanelSessions sessions={selectedSessions} serverRuns={selectedServerRuns} />
           </CardContent>
         </Card>
       )}

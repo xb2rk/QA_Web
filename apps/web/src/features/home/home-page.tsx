@@ -14,6 +14,7 @@ import {
   requestsQueryOptions,
 } from '@/features/requests';
 import { addDaysKey, scheduleQueryOptions, todayKey, vnDayStartISO } from '@/features/sessions';
+import { serverQueueQueryOptions } from '@/features/server-queue';
 import { hasGlobalRole, hasPermission } from '@/lib/auth/permissions';
 import { useSession } from '@/lib/auth/session';
 
@@ -89,6 +90,17 @@ function HomeWidgets({ me }: { me: MeResponse }) {
       to: vnDayStartISO(addDaysKey(today, 1)),
     }),
   );
+  const canReadQueue = hasPermission(me, 'server_queue:read');
+  const serverTodayQuery = useQuery({
+    ...serverQueueQueryOptions({
+      from: vnDayStartISO(today),
+      to: vnDayStartISO(addDaysKey(today, 1)),
+    }),
+    enabled: canReadQueue,
+  });
+  const serverTodayCount = serverTodayQuery.data?.runs.filter(
+    (run) => run.status === 'scheduled' || run.status === 'in_progress',
+  ).length;
 
   const listSearch = (
     partial: Partial<typeof DEFAULT_REQUEST_LIST_PARAMS> & { status?: 'submitted' | 'accepted' },
@@ -192,10 +204,30 @@ function HomeWidgets({ me }: { me: MeResponse }) {
         )
       ) : null}
 
+      {canReadQueue && !serverTodayQuery.isError ? (
+        <StatCard
+          title="Lượt Server hôm nay"
+          count={serverTodayQuery.isPending ? undefined : serverTodayCount}
+          description="Đã xếp lịch hoặc đang chạy hôm nay, theo giờ Việt Nam."
+        >
+          <Link
+            to="/server-queue"
+            search={{ date: today }}
+            className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            Mở bảng Hàng đợi <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
+        </StatCard>
+      ) : null}
+
       {!scheduleTodayQuery.isError ? (
         <StatCard
           title="Phiên QA hôm nay"
-          count={scheduleTodayQuery.isPending ? undefined : scheduleTodayQuery.data?.items.length}
+          count={
+            scheduleTodayQuery.isPending
+              ? undefined
+              : scheduleTodayQuery.data?.items.filter((item) => item.kind === 'qa').length
+          }
           description="Theo lịch giờ Việt Nam, trong phạm vi bạn được xem."
         >
           <Link

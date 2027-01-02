@@ -18,6 +18,7 @@ import { Route as AppDebugRouteImport } from './routes/_app/debug'
 import { Route as AppForbiddenRouteImport } from './routes/_app/forbidden'
 import { Route as AppMembersRouteImport } from './routes/_app/members'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
+import { Route as AppServerQueueRouteImport } from './routes/_app/server-queue'
 import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
 import { Route as AppAdminAccessRequestsRouteImport } from './routes/_app/admin/access-requests'
 import { Route as AppAdminAuditRouteImport } from './routes/_app/admin/audit'
@@ -81,6 +82,11 @@ const AppMembersRoute = AppMembersRouteImport.update({
 const AppProfileRoute = AppProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppServerQueueRoute = AppServerQueueRouteImport.update({
+  id: '/server-queue',
+  path: '/server-queue',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
@@ -201,6 +207,7 @@ export interface FileRoutesByFullPath {
   '/forbidden': typeof AppForbiddenRoute
   '/members': typeof AppMembersRoute
   '/profile': typeof AppProfileRoute
+  '/server-queue': typeof AppServerQueueRoute
   '/admin/access-requests': typeof AppAdminAccessRequestsRoute
   '/admin/audit': typeof AppAdminAuditRoute
   '/admin/system': typeof AppAdminSystemRoute
@@ -228,6 +235,7 @@ export interface FileRoutesByTo {
   '/forbidden': typeof AppForbiddenRoute
   '/members': typeof AppMembersRoute
   '/profile': typeof AppProfileRoute
+  '/server-queue': typeof AppServerQueueRoute
   '/': typeof AppIndexRoute
   '/admin/access-requests': typeof AppAdminAccessRequestsRoute
   '/admin/audit': typeof AppAdminAuditRoute
@@ -257,6 +265,7 @@ export interface FileRoutesById {
   '/_app/forbidden': typeof AppForbiddenRoute
   '/_app/members': typeof AppMembersRoute
   '/_app/profile': typeof AppProfileRoute
+  '/_app/server-queue': typeof AppServerQueueRoute
   '/_app/': typeof AppIndexRoute
   '/_app/admin/access-requests': typeof AppAdminAccessRequestsRoute
   '/_app/admin/audit': typeof AppAdminAuditRoute
@@ -290,6 +299,7 @@ export interface FileRouteTypes {
     | '/forbidden'
     | '/members'
     | '/profile'
+    | '/server-queue'
     | '/admin/access-requests'
     | '/admin/audit'
     | '/admin/system'
@@ -317,6 +327,7 @@ export interface FileRouteTypes {
     | '/forbidden'
     | '/members'
     | '/profile'
+    | '/server-queue'
     | '/'
     | '/admin/access-requests'
     | '/admin/audit'
@@ -345,6 +356,7 @@ export interface FileRouteTypes {
     | '/_app/forbidden'
     | '/_app/members'
     | '/_app/profile'
+    | '/_app/server-queue'
     | '/_app/'
     | '/_app/admin/access-requests'
     | '/_app/admin/audit'
@@ -436,6 +448,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/server-queue': {
+      id: '/_app/server-queue'
+      path: '/server-queue'
+      fullPath: '/server-queue'
+      preLoaderRoute: typeof AppServerQueueRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/admin/': {
@@ -670,6 +689,7 @@ interface AppRouteChildren {
   AppForbiddenRoute: typeof AppForbiddenRoute
   AppMembersRoute: typeof AppMembersRoute
   AppProfileRoute: typeof AppProfileRoute
+  AppServerQueueRoute: typeof AppServerQueueRoute
   AppIndexRoute: typeof AppIndexRoute
   AppProjectsProjectIdRoute: typeof AppProjectsProjectIdRouteWithChildren
   AppRequestsRequestIdRoute: typeof AppRequestsRequestIdRouteWithChildren
@@ -685,6 +705,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppForbiddenRoute: AppForbiddenRoute,
   AppMembersRoute: AppMembersRoute,
   AppProfileRoute: AppProfileRoute,
+  AppServerQueueRoute: AppServerQueueRoute,
   AppIndexRoute: AppIndexRoute,
   AppProjectsProjectIdRoute: AppProjectsProjectIdRouteWithChildren,
   AppRequestsRequestIdRoute: AppRequestsRequestIdRouteWithChildren,

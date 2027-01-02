@@ -542,10 +542,15 @@ export class SessionsService {
       this.db,
       rows.map((row) => row.assigneeId),
     );
-    return {
-      from: query.from,
-      to: query.to,
-      items: rows.map((row) => ({
+    const serverRows = await queries.listScheduleServerRuns(this.db, {
+      projectIds: globalReader ? null : readableProjectIds,
+      includeArchived: canReadArchivedProject(actor),
+      forcedProjectId: query.projectId,
+      from: new Date(query.from),
+      to: new Date(query.to),
+    });
+    const items: ScheduleResponse['items'] = [
+      ...rows.map((row) => ({
         id: row.id,
         kind: 'qa' as const,
         requestId: row.requestId,
@@ -557,6 +562,23 @@ export class SessionsService {
         status: row.status,
         note: row.note,
       })),
+      ...serverRows.map((row) => ({
+        id: row.id,
+        kind: 'server' as const,
+        runId: row.id,
+        requestId: row.requestId,
+        requestTitle: row.requestTitle,
+        project: { id: row.projectId, code: row.projectCode, name: row.projectName },
+        startsAt: row.startsAt.toISOString(),
+        endsAt: row.endsAt.toISOString(),
+        mode: row.mode,
+        status: row.status,
+      })),
+    ].sort((a, b) => a.startsAt.localeCompare(b.startsAt) || a.id.localeCompare(b.id));
+    return {
+      from: query.from,
+      to: query.to,
+      items,
     };
   }
 }

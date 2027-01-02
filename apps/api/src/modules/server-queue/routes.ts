@@ -108,6 +108,22 @@ export function registerServerQueueRoutes(app: FastifyInstance, deps: ServerQueu
   );
 
   typedApp.get(
+    '/api/v1/requests/:id/server-run',
+    {
+      schema: {
+        tags: ['server-queue'],
+        summary: 'Server run of a request; queue fields stripped without server_queue:read',
+        params: runIdParamsSchema,
+        response: { 200: serverRunDetailSchema, ...errorResponses },
+      },
+    },
+    async (request) => {
+      const user = await requireUser(request);
+      return deps.service.getRunByRequest(user, request.params.id);
+    },
+  );
+
+  typedApp.get(
     '/api/v1/server-runs/:id/history',
     {
       schema: {

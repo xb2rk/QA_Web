@@ -9,6 +9,7 @@ import type {
   RequestPriority,
   RequestStatus,
   ServerMode,
+  ServerRunStatus,
   SystemRole,
   UserStatus,
 } from '@aether/contracts';
@@ -58,6 +59,15 @@ export const SERVER_MODE_LABELS: Record<ServerMode, string> = {
 
 export const QA_SESSION_STATUS_LABELS: Record<QaSessionStatus, string> = {
   scheduled: 'Đã xếp lịch',
+  completed: 'Đã hoàn tất',
+  cancelled: 'Đã hủy',
+};
+
+export const SERVER_RUN_STATUS_LABELS: Record<ServerRunStatus, string> = {
+  queued: 'Chờ xếp chỗ',
+  scheduled: 'Đã xếp lịch',
+  in_progress: 'Đang chạy',
+  blocked: 'Tạm dừng',
   completed: 'Đã hoàn tất',
   cancelled: 'Đã hủy',
 };

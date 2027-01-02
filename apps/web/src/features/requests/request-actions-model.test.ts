@@ -104,7 +104,7 @@ describe('getRequestActions', () => {
     expect(action(me, request, 'cancel').enabled).toBe(true);
   });
 
-  it('yêu cầu server đang submitted không tiếp nhận/hoàn tất được ở Phase 3, có lý do', () => {
+  it('yêu cầu server đang submitted tiếp nhận được (tạo lượt), hoàn tất qua bảng Hàng đợi', () => {
     const me = makeMe();
     const request = makeRequest({
       kind: 'server',
@@ -112,11 +112,19 @@ describe('getRequestActions', () => {
       mode: 'test',
       durationMinutes: 360,
     });
-    const accept = action(me, request, 'accept');
-    expect(accept.enabled).toBe(false);
-    expect(accept.reason).toContain('Server');
+    expect(action(me, request, 'accept').enabled).toBe(true);
     expect(action(me, request, 'complete').enabled).toBe(false);
+    expect(action(me, request, 'complete').reason).toContain('Hàng đợi');
     expect(action(me, request, 'cancel').enabled).toBe(true);
+  });
+
+  it('khóa sửa khi lượt Server đang chạy', () => {
+    const me = makeMe();
+    const request = makeRequest({ kind: 'server', mode: 'draft', durationMinutes: 60 });
+    const actions = getRequestActions(request, me, { hasInProgressServerRun: true });
+    const edit = actions.find((item) => item.key === 'edit');
+    expect(edit?.enabled).toBe(false);
+    expect(edit?.reason).toContain('đang chạy');
   });
 
   it('thành viên thường chỉ sửa/hủy yêu cầu của mình khi còn submitted', () => {

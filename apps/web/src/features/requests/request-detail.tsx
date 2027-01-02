@@ -24,6 +24,7 @@ import {
   RequestStatusBadge,
 } from '@/components/patterns/status-badge';
 import { QaSessionList } from '@/features/sessions';
+import { ServerRunBlock, serverRunByRequestQueryOptions } from '@/features/server-queue';
 import { ApiRequestError } from '@/lib/api/client';
 import { REQUEST_STATUS_LABELS, SERVER_MODE_LABELS } from '@/lib/auth/labels';
 import { useSession } from '@/lib/auth/session';
@@ -69,6 +70,10 @@ export function RequestDetailPage({ requestId, from = 'global' }: RequestDetailP
   const historyQuery = useInfiniteQuery({
     ...requestHistoryInfiniteOptions(requestId),
     enabled: query.isSuccess && historyExpanded,
+  });
+  const serverRunQuery = useQuery({
+    ...serverRunByRequestQueryOptions(requestId),
+    enabled: query.isSuccess && query.data.kind === 'server',
   });
 
   const [cancelOpen, setCancelOpen] = React.useState(false);
@@ -166,7 +171,9 @@ export function RequestDetailPage({ requestId, from = 'global' }: RequestDetailP
   }
 
   const request = query.data;
-  const actions = getRequestActions(request, me);
+  const actions = getRequestActions(request, me, {
+    hasInProgressServerRun: serverRunQuery.data?.status === 'in_progress',
+  });
   const kindDetail =
     request.kind === 'qa'
       ? request.estimatedMinutes
@@ -352,7 +359,11 @@ export function RequestDetailPage({ requestId, from = 'global' }: RequestDetailP
         </CardContent>
       </Card>
 
-      {request.kind === 'qa' ? <QaSessionList request={request} /> : null}
+      {request.kind === 'qa' ? (
+        <QaSessionList request={request} />
+      ) : (
+        <ServerRunBlock request={request} />
+      )}
 
       <Card>
         <CardHeader className="flex-row items-center justify-between gap-3">

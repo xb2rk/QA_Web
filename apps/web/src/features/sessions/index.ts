@@ -1,6 +1,14 @@
 export { QaSessionList } from './session-list';
 export { CalendarPage } from './calendar-page';
-export { addDaysKey, parseScheduleSearch, todayKey, vnDayStartISO } from './schedule-model';
+export {
+  addDaysKey,
+  dateKeySchema,
+  formatDayTitle,
+  formatVnTime,
+  parseScheduleSearch,
+  todayKey,
+  vnDayStartISO,
+} from './schedule-model';
 export { SessionFormDialog } from './session-form-dialog';
 export {
   fetchSchedule,

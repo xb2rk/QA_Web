@@ -1231,6 +1231,32 @@ export class ServerQueueService implements ServerQueueHooks {
     return full ? this.toRunDto(run) : this.toRunPublicDto(run);
   }
 
+  /** Lượt của một yêu cầu cho khối chi tiết: đầy đủ với `server_queue:read`, lược bỏ trường hàng đợi nếu chỉ có `request:read`. */
+  async getRunByRequest(user: AuthUser, requestId: string): Promise<ServerRunDetail> {
+    const actor = await this.buildActor(user);
+    const requestRow = await queries.findRequestById(this.db, requestId);
+    if (!requestRow) throw apiError('NOT_FOUND', 404);
+    const project = await queries.findProjectById(this.db, requestRow.projectId);
+    if (!project) throw apiError('NOT_FOUND', 404);
+    if (project.status === 'archived' && !canReadArchivedProject(actor)) {
+      throw apiError('NOT_FOUND', 404);
+    }
+    const full = can(actor, 'server_queue:read', { scope: 'global' });
+    if (!full) {
+      const readable = can(actor, 'request:read', {
+        scope: 'request',
+        projectId: requestRow.projectId,
+        ownerId: requestRow.requesterId,
+        status: requestRow.status,
+      });
+      if (!readable) throw apiError('NOT_FOUND', 404);
+    }
+    const run = await queries.findRunByRequestId(this.db, requestId);
+    if (!run) throw apiError('SERVER_RUN_NOT_FOUND', 404);
+    const runWithTitle = await queries.findRunById(this.db, run.id);
+    return full ? this.toRunDto(runWithTitle!) : this.toRunPublicDto(runWithTitle!);
+  }
+
   async getRunHistory(
     user: AuthUser,
     runId: string,

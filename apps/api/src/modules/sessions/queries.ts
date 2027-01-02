@@ -1,9 +1,10 @@
-import { and, asc, eq, inArray, lt, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, inArray, lt, ne, or, sql } from 'drizzle-orm';
 import {
   projects,
   qaSessionEvents,
   qaSessions,
   requests,
+  serverRuns,
   users,
   type DatabaseExecutor,
   type NewQaSession,
@@ -11,6 +12,8 @@ import {
   type Project,
   type QaSession,
   type Request,
+  type ServerRun,
+  type ServerRunStatus,
   type User,
 } from '@aether/db';
 
@@ -244,6 +247,88 @@ export async function listScheduleSessions(
     .where(and(...conditions))
     .orderBy(asc(qaSessions.startsAt), asc(qaSessions.id));
   return rows;
+}
+
+export interface ScheduleServerRunRow {
+  id: string;
+  requestId: string;
+  requestTitle: string;
+  projectId: string;
+  projectCode: string;
+  projectName: string;
+  mode: ServerRun['mode'];
+  status: ServerRunStatus;
+  startsAt: Date;
+  endsAt: Date;
+}
+
+/**
+ * Khung lượt Server cho lịch (Phase 5): chỉ lượt có khung giờ thật (`scheduled`/`in_progress`
+ * theo giờ dự kiến, `completed` theo giờ thực tế) — không làn/vị trí ở bất kỳ DTO nào (I11).
+ * Bộ lọc người phụ trách không áp cho lượt Server (lượt không có người phụ trách).
+ */
+export async function listScheduleServerRuns(
+  db: DatabaseExecutor,
+  scope: ScheduleScope,
+): Promise<ScheduleServerRunRow[]> {
+  const plannedOverlap = and(
+    inArray(serverRuns.status, ['scheduled', 'in_progress']),
+    lt(serverRuns.plannedStartAt, scope.to),
+    gt(serverRuns.plannedEndAt, scope.from),
+  );
+  const actualOverlap = and(
+    eq(serverRuns.status, 'completed'),
+    lt(serverRuns.actualStartAt, scope.to),
+    gt(serverRuns.actualEndAt, scope.from),
+  );
+  const conditions = [or(plannedOverlap, actualOverlap)];
+  if (scope.forcedProjectId) {
+    conditions.push(eq(serverRuns.projectId, scope.forcedProjectId));
+  } else if (scope.projectIds) {
+    conditions.push(inArray(serverRuns.projectId, [...scope.projectIds]));
+  }
+  if (!scope.includeArchived) {
+    conditions.push(eq(projects.status, 'active'));
+  }
+  const rows = await db
+    .select({
+      id: serverRuns.id,
+      requestId: serverRuns.requestId,
+      requestTitle: requests.title,
+      projectId: serverRuns.projectId,
+      projectCode: projects.code,
+      projectName: projects.name,
+      mode: serverRuns.mode,
+      status: serverRuns.status,
+      plannedStartAt: serverRuns.plannedStartAt,
+      plannedEndAt: serverRuns.plannedEndAt,
+      actualStartAt: serverRuns.actualStartAt,
+      actualEndAt: serverRuns.actualEndAt,
+    })
+    .from(serverRuns)
+    .innerJoin(requests, eq(requests.id, serverRuns.requestId))
+    .innerJoin(projects, eq(projects.id, serverRuns.projectId))
+    .where(and(...conditions))
+    .orderBy(asc(serverRuns.plannedStartAt), asc(serverRuns.actualStartAt), asc(serverRuns.id));
+  return rows.flatMap((row) => {
+    const startsAt = row.plannedStartAt ?? row.actualStartAt;
+    const endsAt = row.plannedEndAt ?? row.actualEndAt;
+    if (!startsAt || !endsAt) return [];
+    return [
+      {
+        id: row.id,
+        requestId: row.requestId,
+        requestTitle: row.requestTitle,
+        projectId: row.projectId,
+        projectCode: row.projectCode,
+        projectName: row.projectName,
+        mode: row.mode,
+        status: row.status,
+        startsAt,
+        endsAt,
+      },
+    ];
+  });
 }
 
 export async function findUserSummariesByIds(

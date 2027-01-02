@@ -432,6 +432,53 @@ describe.skipIf(!hasTestDb)('server queue API integration', () => {
     expect(apiErrorSchema.parse(notHead.json()).error.code).toBe('SERVER_RUN_NOT_HEAD');
   });
 
+  it('schedule carries redacted server frames and run-by-request respects visibility', async () => {
+    await useApp();
+    const { app, member, qa, projectId } = await setupProject('SQ7');
+    const request = await createServerRequest(app, member, projectId, 60);
+    await acceptServer(app, qa, request.id);
+    const run = await findRun(app, qa, request.id);
+
+    const from = vnTime(-1, 0).toISOString();
+    const to = vnTime(4, 0).toISOString();
+    const memberSchedule = await call(app, member, 'GET', `/api/v1/schedule?from=${from}&to=${to}`);
+    expect(memberSchedule.statusCode).toBe(200);
+    const memberItems = (memberSchedule.json() as { items: Record<string, unknown>[] }).items;
+    const frame = memberItems.find((item) => item.kind === 'server');
+    expect(frame).toMatchObject({ runId: run.id, mode: 'draft', status: 'scheduled' });
+    expect(frame).not.toHaveProperty('plannedLane');
+    expect(frame).not.toHaveProperty('queuePosition');
+    expect(frame).not.toHaveProperty('lane');
+
+    const qaSchedule = await call(app, qa, 'GET', `/api/v1/schedule?from=${from}&to=${to}`);
+    const qaFrame = (qaSchedule.json() as { items: Record<string, unknown>[] }).items.find(
+      (item) => item.kind === 'server',
+    );
+    expect(qaFrame).not.toHaveProperty('plannedLane');
+
+    const byRequestQa = await call(app, qa, 'GET', `/api/v1/requests/${request.id}/server-run`);
+    expect(byRequestQa.statusCode).toBe(200);
+    expect(serverRunSchema.parse(byRequestQa.json()).plannedLane).not.toBeNull();
+
+    const byRequestMember = await call(
+      app,
+      member,
+      'GET',
+      `/api/v1/requests/${request.id}/server-run`,
+    );
+    expect(byRequestMember.statusCode).toBe(200);
+    expect(byRequestMember.json()).not.toHaveProperty('plannedLane');
+
+    const outsider = await devLogin(app, 'viewer@garena.vn');
+    const byRequestOutsider = await call(
+      app,
+      outsider,
+      'GET',
+      `/api/v1/requests/${request.id}/server-run`,
+    );
+    expect(byRequestOutsider.statusCode).toBe(404);
+  });
+
   it('cancel is blocked while running and works from queued/scheduled in both directions', async () => {
     let currentNow = new Date('2027-01-02T01:00:00.000Z');
     await useApp(() => currentNow);
