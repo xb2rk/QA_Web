@@ -23,6 +23,7 @@ import {
   RequestPriorityBadge,
   RequestStatusBadge,
 } from '@/components/patterns/status-badge';
+import { QaSessionList } from '@/features/sessions';
 import { ApiRequestError } from '@/lib/api/client';
 import { REQUEST_STATUS_LABELS, SERVER_MODE_LABELS } from '@/lib/auth/labels';
 import { useSession } from '@/lib/auth/session';
@@ -353,6 +354,8 @@ export function RequestDetailPage({ requestId, from = 'global' }: RequestDetailP
           </div>
         </CardContent>
       </Card>
+
+      {request.kind === 'qa' ? <QaSessionList request={request} /> : null}
 
       <Card>
         <CardHeader>

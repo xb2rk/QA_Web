@@ -1,5 +1,6 @@
 import type {
   ProjectStatus,
+  QaSessionStatus,
   RequestKind,
   RequestPriority,
   RequestStatus,
@@ -9,6 +10,7 @@ import { AlertTriangle, ArrowDown, ArrowUp, FlaskConical, Minus, Server } from '
 import { Badge } from '@/components/ui/badge';
 import {
   PROJECT_STATUS_LABELS,
+  QA_SESSION_STATUS_LABELS,
   REQUEST_KIND_LABELS,
   REQUEST_PRIORITY_LABELS,
   REQUEST_STATUS_LABELS,
@@ -74,5 +76,17 @@ export function RequestKindBadge({ kind }: { kind: RequestKind }) {
       <Icon aria-hidden="true" className="size-3" />
       {REQUEST_KIND_LABELS[kind]}
     </Badge>
+  );
+}
+
+const QA_SESSION_STATUS_VARIANTS: Record<QaSessionStatus, 'warning' | 'success' | 'danger'> = {
+  scheduled: 'warning',
+  completed: 'success',
+  cancelled: 'danger',
+};
+
+export function QaSessionStatusBadge({ status }: { status: QaSessionStatus }) {
+  return (
+    <Badge variant={QA_SESSION_STATUS_VARIANTS[status]}>{QA_SESSION_STATUS_LABELS[status]}</Badge>
   );
 }
