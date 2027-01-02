@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PROJECT_QA_POSITION_LABELS, PROJECT_ROLE_LABELS } from '@/lib/auth/labels';
 import { buttonVariants } from '@/components/ui/button';
+import { DEFAULT_REQUEST_LIST_PARAMS, requestListSearchFromParams } from '@/features/requests';
 import { hasPermission } from '@/lib/auth/permissions';
 import { useSession } from '@/lib/auth/session';
 
@@ -108,7 +109,20 @@ export function HomePage() {
 
       <div className="flex items-start gap-3 rounded-panel border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-muted">
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-        <p>Hàng đợi yêu cầu QA toàn workspace sẽ mở ở giai đoạn tiếp theo.</p>
+        <p>
+          Mở mục{' '}
+          <Link
+            to="/requests"
+            search={requestListSearchFromParams(DEFAULT_REQUEST_LIST_PARAMS, {
+              includeProjectSearch: true,
+            })}
+            className="font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            Yêu cầu QA
+          </Link>{' '}
+          ở menu bên trái (hoặc tab Yêu cầu trong từng dự án) để tạo và theo dõi các yêu cầu kiểm
+          thử thuộc phạm vi của bạn.
+        </p>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 # Roadmap & Story — MVP QA Web V2
 
 - **Phiên bản:** 1.2
-- **Trạng thái:** Chốt phạm vi MVP; Phase 0 đạt 2026-12-31, Phase 1 đạt 2026-12-31, Phase 2 đạt thực tế qua Increment 2A–2K (2027-01-02); đang chuẩn bị Phase 3
+- **Trạng thái:** Chốt phạm vi MVP; Phase 0 đạt 2026-12-31, Phase 1 đạt 2026-12-31, Phase 2 đạt thực tế qua Increment 2A–2K (2027-01-02), Phase 3 đạt thực tế qua Increment 3A–3G (2027-01-02); đang chuẩn bị Phase 4
 - **Liên quan:** [SAD](architecture/sad.md), [Bản đồ sản phẩm](product/domain-map.md), [Ma trận quyền](product/access-matrix.md), [Hàng đợi Server](specs/server-queue.md), [Xác thực & phiên](specs/auth-and-sessions.md), [Nền tảng giao diện](specs/ui-foundation.md), [Kế hoạch kỹ thuật Phase 1](specs/phase-1-technical-plan.md)
 
 ## 1. Cách đọc roadmap
@@ -111,6 +111,8 @@ Batch triển khai: **1A** repo/tooling/CI + tài liệu nền → **1B** DB/aut
 - Quản lý dự án chỉ thao tác được yêu cầu trong dự án mình.
 - Không có đường nào sửa `status` trực tiếp hoặc vượt revision.
 - Loại yêu cầu Server mới chỉ dừng ở `submitted`/hủy; tiếp nhận Server được bàn giao cho P5-03.
+
+**Đạt thực tế (2027-01-02)** qua Increment 3A–3G: migration 0006 + contracts/domain (3A), API đọc/tạo/sửa/tiếp nhận/hoàn tất/hủy với revision và cổng phiên tối thiểu (3B–3C), web danh sách dùng chung + form tạo/sửa + chi tiết/lịch sử/hành động (3D–3F), seed mẫu và test phân quyền (3G). Kiểm chứng tự động bằng integration test trên MySQL thật; checklist UI thủ công 360/768/1440 còn để nghiệm thu của người chịu trách nhiệm nghiệp vụ (xem CHANGELOG). Quyết định triển khai hoàn thiện ở `docs/specs/phase-3-technical-plan.md` mục 11.
 
 ---
 

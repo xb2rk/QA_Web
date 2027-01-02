@@ -163,12 +163,12 @@ Thứ tự trong DOM:
 - Không bịa dữ liệu nghiệp vụ trong gallery; dữ liệu demo chỉ được phép ở Debug UI Kit và phải ghi rõ là minh họa giao diện.
 - Pattern nghiệp vụ nặng chỉ được thêm khi có màn hình dùng thật: `DataTable`, `FilterBar`, `ProjectHeader`… đã vào dùng thật từ Phase 2 (mục 6.4); `DetailDrawer` nghiệp vụ vẫn defer tới phase có màn hình chi tiết tương ứng.
 
-### 6.2. Component đang dùng thật (Phase 1–2)
+### 6.2. Component đang dùng thật (Phase 1–3)
 
 | Nhóm | Thành phần | Dùng ở |
 |---|---|---|
-| Primitive | `Button`, `Input`, `Textarea`, `Label`, `Card`, `Badge`, `Avatar`, `Separator`, `Skeleton`, `Tooltip`, `DropdownMenu`, `Dialog`, `Sheet`, `Tabs`, `Select`, `Checkbox`, `Switch`, `Popover`, `AlertDialog`, `Table`, `Sonner/Toaster` | Mọi màn hình nghiệp vụ Phase 1–2; trạng thái tương tác theo §3.3 |
-| Pattern | `PageHeader`, `FormField`, `EmptyState`, `ErrorState`, `DataTable`, `FilterBar`, `SearchInput`, `Pagination`, `StatusBadge`, `ConfirmDialog`, `ProjectHeader` | Danh sách dự án/thành viên/tài khoản/nhật ký, chi tiết dự án, dialog hồ sơ |
+| Primitive | `Button`, `Input`, `Textarea`, `Label`, `Card`, `Badge`, `Avatar`, `Separator`, `Skeleton`, `Tooltip`, `DropdownMenu`, `Dialog`, `Sheet`, `Tabs`, `Select`, `Checkbox`, `Switch`, `Popover`, `AlertDialog`, `Table`, `Sonner/Toaster` | Mọi màn hình nghiệp vụ Phase 1–3; trạng thái tương tác theo §3.3. Phase 3 chọn loại yêu cầu bằng cặp thẻ `Button` có `aria-pressed` thay vì thêm primitive `RadioGroup` mới |
+| Pattern | `PageHeader`, `FormField`, `EmptyState`, `ErrorState`, `DataTable`, `FilterBar`, `SearchInput`, `Pagination`, `StatusBadge`, `ConfirmDialog`, `ProjectHeader` | Danh sách dự án/thành viên/tài khoản/nhật ký, chi tiết dự án, dialog hồ sơ; Phase 3: danh sách/form/chi tiết yêu cầu với `RequestKindBadge`/`RequestStatusBadge`/`RequestPriorityBadge` |
 | Layout | `AppShell`, `AppSidebar`, `AppHeader`, `AppFooter`, `AuthLayout`, `BrandLockup`, `CommandPalette` | Toàn app |
 
 UI Kit (`/debug/ui-kit`) chỉ trưng các thành phần trong bảng này ở trạng thái minh họa; không thêm primitive chỉ để trưng gallery (các primitive từng gỡ ở 2E như `Slider`/`Progress`/`Toggle`/`RadioGroup` chỉ thêm lại khi có màn hình dùng thật).

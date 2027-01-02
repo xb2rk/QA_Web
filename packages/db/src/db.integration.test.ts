@@ -1,10 +1,12 @@
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 import {
   createDatabase,
   migrateDatabase,
   projectMembers,
   projects,
+  qaSessions,
+  requests,
   resetDatabase,
   seedDevDatabase,
   sessions,
@@ -196,6 +198,35 @@ describe.skipIf(!hasTestDb)('database foundation', () => {
         'member',
         'qa',
       ]);
+
+      // Seed Phase 3: request mẫu ở DEMO + DEMO2, seed lần hai không nhân đôi.
+      const seededRequests = await connection.db.select().from(requests);
+      expect(seededRequests.length).toBeGreaterThanOrEqual(8);
+      expect(seededRequests.some((row) => row.kind === 'server')).toBe(true);
+      expect(seededRequests.some((row) => row.status === 'completed')).toBe(true);
+      const seededSessions = await connection.db.select().from(qaSessions);
+      expect(seededSessions.some((row) => row.status === 'completed')).toBe(true);
+    } finally {
+      await connection.close();
+    }
+  });
+
+  it('database collation ignores Vietnamese diacritics so LIKE search works accent-free (D3-08)', async () => {
+    await resetDatabase(testUrl);
+    await migrateDatabase(testUrl);
+    const connection = createDatabase(testUrl);
+    try {
+      const raw: unknown = await connection.db.execute(
+        sql`SELECT @@collation_database AS collation`,
+      );
+      const rows: unknown[] = Array.isArray(raw) ? raw : [];
+      // mysql2 qua drizzle trả [rows, fields]; bóc lớp rows nếu gặp tuple.
+      const first: unknown = Array.isArray(rows[0]) ? rows[0][0] : rows[0];
+      const collation =
+        first && typeof first === 'object' && 'collation' in first
+          ? String((first as Record<string, unknown>).collation)
+          : '';
+      expect(collation).toBe('utf8mb4_0900_ai_ci');
     } finally {
       await connection.close();
     }

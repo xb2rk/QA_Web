@@ -1,7 +1,7 @@
 # Đặc tả và kế hoạch kỹ thuật Phase 3 — Yêu cầu QA
 
 - **Phiên bản:** 1.0
-- **Trạng thái:** Bản đặc tả + kế hoạch để duyệt trước khi triển khai (2027-01-02); chưa có code Phase 3. Khi một quyết định trong tài liệu này được duyệt, nó thắng các đoạn mâu thuẫn đã chỉ rõ ở §2 và phải được đồng bộ ngược vào tài liệu nguồn ở các increment tương ứng (§10).
+- **Trạng thái:** Đã triển khai 3A–3G (2027-01-02), xem kết quả chốt ở §11. Khi một quyết định trong tài liệu này được duyệt, nó thắng các đoạn mâu thuẫn đã chỉ rõ ở §2 và phải được đồng bộ ngược vào tài liệu nguồn ở các increment tương ứng (§10).
 - **Liên quan:** [Roadmap Phase 3](../roadmap.md), [Đặc tả yêu cầu & lịch QA](requests-and-qa-schedule.md), [Ma trận quyền](../product/access-matrix.md), [Bản đồ sản phẩm](../product/domain-map.md), [Nền tảng giao diện](ui-foundation.md), [Kế hoạch kỹ thuật Phase 2](phase-2-technical-plan.md), [Kiến trúc](../architecture/sad.md)
 - **Story:** P3-01 … P3-08
 
@@ -259,6 +259,15 @@ Không Playwright/E2E browser, không snapshot tràn lan, không coverage gate t
 - Ở 3E: `ui-foundation` — primitive `RadioGroup` vào danh mục đang dùng thật.
 - Ở 3G: `domain-map` nếu tên route vỏ mỏng khác với bản đồ đã vẽ; `CHANGELOG`; trạng thái roadmap.
 
-## 11. Ngoài phạm vi Phase 3 (không làm, không dựng khung)
+## 11. Kết quả triển khai (chốt sau 3A–3G)
+
+- **D3-08 đã kiểm chứng:** collation của database là `utf8mb4_0900_ai_ci` (accent-insensitive), tìm không dấu chạy bằng `LIKE` như thiết kế; có integration test ghim collation để phát hiện sớm nếu môi trường lệch.
+- **Lệch D3-04 có chủ đích:** chi tiết/sửa là route canonical duy nhất `/requests/$requestId`, link từ tab dự án truyền `?from=project` để nút quay lại về đúng danh sách của dự án; không dựng route vỏ mỏng trùng lặp. Riêng tạo mới giữ hai điểm vào (toàn cục có bộ chọn dự án, trong dự án preset cố định).
+- **Không thêm primitive `RadioGroup`:** chọn loại yêu cầu ở form bằng cặp thẻ `Button` có `aria-pressed` (đã có trong design system), tránh thêm phụ thuộc chỉ cho một màn hình.
+- **Facet `byStatus` không hiện đếm trong dropdown trạng thái:** với ngữ nghĩa facet hiện tại (tính sau `openOnly`), đếm theo trạng thái cụ thể dễ gây hiểu lầm; tab theo loại vẫn hiện đếm đúng tập đang xem. Cân nhắc lại khi có API facet độc lập.
+- **Đường ống lỗi web được viết lại trước 3E/3F:** `ApiRequestError` ở `lib/api/client.ts` mang thêm `details`, một helper `throwOnApiError` dùng chung cho mọi feature (xoá 4 bản copy), `session.ts` re-export để không vỡ import cũ.
+- **Seed 3G:** dự án DEMO có 7 yêu cầu mẫu đủ loại/trạng thái kèm phiên `completed`/`scheduled` làm fixture cho cổng hoàn tất; thêm dự án DEMO2 với một yêu cầu để đối chiếu phạm vi toàn cục. Seed idempotent và chỉ chạy ở môi trường dev/test.
+
+## 12. Ngoài phạm vi Phase 3 (không làm, không dựng khung)
 
 Phiên QA API/UI và cascade hủy phiên (Phase 4); lượt chạy, hàng đợi, bằng chứng (Phase 5); Home widget và badge đếm trên menu (Phase 6); tìm kiếm yêu cầu trong Command Palette; thao tác hàng loạt; nháp tự lưu; export; bình luận; gán QA vào request; “ngày mong muốn”; mở lại yêu cầu kết thúc; idempotency khóa cho tạo yêu cầu. Mỗi mục muốn làm phải có đặc tả và phase riêng theo roadmap §14.
