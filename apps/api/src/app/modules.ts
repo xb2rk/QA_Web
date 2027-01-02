@@ -17,6 +17,10 @@ import {
   type IdentityProvider,
 } from '../modules/identity/index.js';
 import {
+  NotificationsService,
+  registerNotificationsRoutes,
+} from '../modules/notifications/index.js';
+import {
   loadAccessibleProjects,
   ProjectsService,
   registerProjectsRoutes,
@@ -82,6 +86,10 @@ export function registerApiModules(app: FastifyInstance, deps: ApiModuleDeps): v
   registerAccessRoutes(app, {
     identityService,
     accessService,
+  });
+  registerNotificationsRoutes(app, {
+    identityService,
+    service: new NotificationsService(deps.db, deps.now),
   });
   registerDebugRoutes(app, {
     env: deps.env,

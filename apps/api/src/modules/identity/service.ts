@@ -5,6 +5,7 @@ import type { Database, SystemRole, User, UserStatus } from '@aether/db';
 import { writeAuditEvent } from '../../lib/audit.js';
 import { createOpaqueToken, generateAuthSecrets, sha256Hex } from '../../lib/auth-crypto.js';
 import { AppError, authError, isUniqueViolation } from '../../lib/errors.js';
+import { notifyUsers } from '../../lib/notifications.js';
 import {
   isEmailAllowed,
   isValidEmail,
@@ -446,6 +447,15 @@ export class IdentityService {
           },
           input.now,
         );
+        await notifyUsers(this.db, {
+          userIds: await queries.listAdminUserIds(this.db),
+          kind: 'access_request_pending',
+          title: 'Có yêu cầu cấp tài khoản chờ duyệt',
+          body: input.email,
+          targetType: 'access_request',
+          targetId: requestIdValue,
+          now: input.now,
+        });
       } catch (error) {
         // Hai lần đăng nhập đồng thời: hàng chờ của lần kia đã tạo yêu cầu.
         if (!isUniqueViolation(error)) throw error;
@@ -475,6 +485,15 @@ export class IdentityService {
         },
         input.now,
       );
+      await notifyUsers(this.db, {
+        userIds: await queries.listAdminUserIds(this.db),
+        kind: 'access_request_pending',
+        title: 'Có yêu cầu cấp tài khoản chờ duyệt',
+        body: input.email,
+        targetType: 'access_request',
+        targetId: existing.id,
+        now: input.now,
+      });
     } else {
       await queries.updateAccessRequest(this.db, existing.id, {
         displayName,

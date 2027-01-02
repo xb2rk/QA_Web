@@ -252,14 +252,10 @@ export function registerServerQueueRoutes(app: FastifyInstance, deps: ServerQueu
           fieldErrors: { file: ['Vui lòng chọn tệp bằng chứng.'] },
         });
       }
-      let truncated = false;
-      data.file.on('limit', () => {
-        truncated = true;
-      });
       const created = await deps.service.uploadEvidence(
         user,
         request.params.id,
-        { filename: data.filename, stream: data.file, wasTruncated: () => truncated },
+        { filename: data.filename, stream: data.file },
         request.id,
       );
       return reply.status(201).send(created);

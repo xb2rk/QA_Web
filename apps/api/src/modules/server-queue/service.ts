@@ -26,6 +26,7 @@ import type {
   Database,
   DatabaseExecutor,
   EvidenceFile,
+  Request as RequestRow,
   ServerQueueState,
   ServerRun,
   ServerRunEventAction,
@@ -75,7 +76,6 @@ export interface ServerQueueHooks {
     tx: DatabaseExecutor,
     ctx: ServerQueueHookContext & { reason: string },
   ): Promise<ServerRun | null>;
-  getRunForRequest(tx: DatabaseExecutor, requestId: string): Promise<ServerRun | null>;
 }
 
 type PlacementSnapshot = {
@@ -461,10 +461,6 @@ export class ServerQueueService implements ServerQueueHooks {
 
   async lockQueueState(tx: DatabaseExecutor, now: Date): Promise<ServerQueueState> {
     return queries.lockQueueState(tx, now);
-  }
-
-  async getRunForRequest(tx: DatabaseExecutor, requestId: string): Promise<ServerRun | null> {
-    return queries.findRunByRequestId(tx, requestId);
   }
 
   async acceptServerRun(tx: DatabaseExecutor, ctx: ServerQueueHookContext): Promise<ServerRun> {
@@ -1086,44 +1082,13 @@ export class ServerQueueService implements ServerQueueHooks {
 
       const requestRow = await queries.lockRequestById(tx, run.requestId);
       if (requestRow) {
-        await queries.updateRequestById(
-          tx,
-          requestRow.id,
-          {
-            status: 'completed',
-            completedAt: now,
-            completedBy: user.id,
-            revision: requestRow.revision + 1,
-          },
-          now,
-        );
-        await queries.insertRequestEvent(tx, {
-          id: randomUUID(),
-          requestId: requestRow.id,
+        await this.recordRequestTransition(tx, {
+          requestRow,
           actorUserId: user.id,
-          action: 'completed',
-          fromStatus: requestRow.status,
-          toStatus: 'completed',
-          changedFields: null,
-          reason: null,
-          createdAt: now,
-        });
-        await writeAuditEvent(
-          tx,
-          {
-            actorUserId: user.id,
-            action: 'request.completed',
-            targetType: 'request',
-            targetId: requestRow.id,
-            metadata: {
-              kind: requestRow.kind,
-              fromStatus: requestRow.status,
-              toStatus: 'completed',
-            },
-            requestId: httpRequestId,
-          },
           now,
-        );
+          httpRequestId,
+          toStatus: 'completed',
+        });
         await this.notifyRequester(tx, {
           requesterId: requestRow.requesterId,
           actorUserId: user.id,
@@ -1185,45 +1150,14 @@ export class ServerQueueService implements ServerQueueHooks {
         now,
         httpRequestId,
       });
-      await queries.updateRequestById(
-        tx,
-        requestRow.id,
-        {
-          status: 'cancelled',
-          cancelledAt: now,
-          cancelledBy: user.id,
-          cancelReason: input.reason,
-          revision: requestRow.revision + 1,
-        },
-        now,
-      );
-      await queries.insertRequestEvent(tx, {
-        id: randomUUID(),
-        requestId: requestRow.id,
+      await this.recordRequestTransition(tx, {
+        requestRow,
         actorUserId: user.id,
-        action: 'cancelled',
-        fromStatus: requestRow.status,
-        toStatus: 'cancelled',
-        changedFields: null,
-        reason: input.reason,
-        createdAt: now,
-      });
-      await writeAuditEvent(
-        tx,
-        {
-          actorUserId: user.id,
-          action: 'request.cancelled',
-          targetType: 'request',
-          targetId: requestRow.id,
-          metadata: {
-            kind: requestRow.kind,
-            fromStatus: requestRow.status,
-            toStatus: 'cancelled',
-          },
-          requestId: httpRequestId,
-        },
         now,
-      );
+        httpRequestId,
+        toStatus: 'cancelled',
+        reason: input.reason,
+      });
       await this.notifyRequester(tx, {
         requesterId: requestRow.requesterId,
         actorUserId: user.id,
@@ -1236,6 +1170,64 @@ export class ServerQueueService implements ServerQueueHooks {
       });
       return this.actionResponse(result.run, result.queueVersion, result.placements);
     });
+  }
+
+  /** Chuyển trạng thái yêu cầu kèm sự kiện + audit trong tx của lượt (hoàn tất/hủy từ bảng Hàng đợi). */
+  private async recordRequestTransition(
+    tx: DatabaseExecutor,
+    input: {
+      requestRow: RequestRow;
+      actorUserId: string;
+      now: Date;
+      httpRequestId: string;
+      toStatus: 'completed' | 'cancelled';
+      reason?: string;
+    },
+  ): Promise<void> {
+    const { requestRow } = input;
+    await queries.updateRequestById(
+      tx,
+      requestRow.id,
+      {
+        status: input.toStatus,
+        revision: requestRow.revision + 1,
+        ...(input.toStatus === 'completed'
+          ? { completedAt: input.now, completedBy: input.actorUserId }
+          : {
+              cancelledAt: input.now,
+              cancelledBy: input.actorUserId,
+              cancelReason: input.reason ?? null,
+            }),
+      },
+      input.now,
+    );
+    await queries.insertRequestEvent(tx, {
+      id: randomUUID(),
+      requestId: requestRow.id,
+      actorUserId: input.actorUserId,
+      action: input.toStatus,
+      fromStatus: requestRow.status,
+      toStatus: input.toStatus,
+      changedFields: null,
+      reason: input.reason ?? null,
+      createdAt: input.now,
+    });
+    await writeAuditEvent(
+      tx,
+      {
+        actorUserId: input.actorUserId,
+        action: `request.${input.toStatus}`,
+        targetType: 'request',
+        targetId: requestRow.id,
+        metadata: {
+          kind: requestRow.kind,
+          fromStatus: requestRow.status,
+          toStatus: input.toStatus,
+        },
+        requestId: input.httpRequestId,
+      },
+      input.now,
+    );
   }
 
   private async visibleRun(
@@ -1371,7 +1363,7 @@ export class ServerQueueService implements ServerQueueHooks {
   async uploadEvidence(
     user: AuthUser,
     runId: string,
-    file: { filename: string; stream: Readable; wasTruncated?: () => boolean },
+    file: { filename: string; stream: Readable },
     httpRequestId: string,
   ): Promise<EvidenceFileDto> {
     const actor = await this.buildActor(user);
@@ -1413,12 +1405,6 @@ export class ServerQueueService implements ServerQueueHooks {
         throw apiError('EVIDENCE_TOO_LARGE', 400);
       }
       throw error;
-    }
-
-    // Plugin multipart cắt file đúng tại giới hạn thay vì báo lỗi: phát hiện qua cờ truncated.
-    if (file.wasTruncated?.()) {
-      await this.storage.delete(storageKey);
-      throw apiError('EVIDENCE_TOO_LARGE', 400);
     }
 
     const mimeType = detectEvidenceMime(head);

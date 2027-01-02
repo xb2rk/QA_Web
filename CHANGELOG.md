@@ -4,6 +4,14 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 5 increment 5E: chuông thông báo trong ứng dụng + audit/refactor 5A–5D (2027-01-02)
+
+- **API thông báo**: module `notifications` mới (`GET /notifications` với `unreadCount`, `POST /notifications/:id/read`, `POST /notifications/read-all`); chỉ dữ liệu của chính người dùng, đánh dấu của người khác trả 404.
+- **Điểm ghi thông báo** (trong cùng transaction của nghiệp vụ, không tự báo cho người thao tác): yêu cầu mới → QA/Admin có quyền tiếp nhận; tiếp nhận/hoàn tất/hủy yêu cầu → người tạo; phiên được giao/đổi lịch/đổi người/hủy (kể cả hủy dây chuyền khi hủy yêu cầu) → người phụ trách; yêu cầu cấp tài khoản chờ duyệt → Admin; các sự kiện lượt Server đã ghi từ 5B. Thông báo phiên trỏ về yêu cầu chứa phiên để điều hướng được tới đúng nơi xem.
+- **Web**: chuông ở topbar với badge chưa đọc (99+), mở panel là đánh dấu đã đọc toàn bộ, bấm mục điều hướng tới yêu cầu/lượt Server/trang Quản trị yêu cầu truy cập; đồng bộ bằng polling 30s riêng cho query thông báo (không websocket/SSE, không động vào chính sách refetch toàn cục).
+- **Audit/refactor trên phần 5A–5D** (không tách package mới — ranh giới domain/contracts/api/web hiện tại vẫn đúng): scheduler tôn trọng `policy.timeZone` bằng Intl thay vì khóa cứng UTC+7 (thêm test múi giờ New York; sửa lỗi formatter lẫn giờ làm hỏng khóa ngày khi lần đầu chuyển đổi); bỏ hook chết `getRunForRequest` và cờ `wasTruncated` thừa sau khi tầng đếm kích thước chặn được file quá cỡ; gom khối ghi chuyển đổi trạng thái yêu cầu ở complete/cancel lượt thành một helper `recordRequestTransition`.
+- **Kiểm chứng**: integration thông báo (đúng người nhận cho yêu cầu/phiên, cách ly đánh dấu đã đọc, 401 khi chưa đăng nhập) và toàn bộ test cũ xanh trên MySQL thật. Chưa kiểm chứng chuông bằng mắt trên trình duyệt thật — để ở checklist 5G.
+
 ### Added — Phase 5 increment 5D: bằng chứng lượt Server (2027-01-02)
 
 - **Lưu trữ**: interface `FileStorage` trong `apps/api/src/lib/storage.ts` với driver local (thư mục git-ignore từ `STORAGE_LOCAL_DIR`); composition root tiêm driver, service không biết đường dẫn đĩa. Thêm `@fastify/multipart`.

@@ -18,6 +18,7 @@ import {
 } from '@aether/domain';
 import { writeAuditEvent } from '../../lib/audit.js';
 import { apiError, type AppError } from '../../lib/errors.js';
+import { notifyUsers } from '../../lib/notifications.js';
 import type { AuthUser } from '../identity/index.js';
 import { loadAccessibleProjects } from '../projects/index.js';
 import * as queries from './queries.js';
@@ -327,6 +328,17 @@ export class SessionsService {
         httpRequestId,
         now,
       });
+      if (input.assigneeId !== user.id) {
+        await notifyUsers(tx, {
+          userIds: [input.assigneeId],
+          kind: 'session_assigned',
+          title: 'Bạn được xếp một phiên QA',
+          body: request.title,
+          targetType: 'request',
+          targetId: request.id,
+          now,
+        });
+      }
     });
 
     return this.getSessionDetail(sessionId);
@@ -418,6 +430,28 @@ export class SessionsService {
         httpRequestId,
         now,
       });
+      const scheduleChanged = changedFields.some((field) =>
+        ['assigneeId', 'startsAt', 'endsAt'].includes(field),
+      );
+      if (scheduleChanged) {
+        const requestRow = await queries.findRequestById(tx, row.requestId);
+        const notifyAssignee = async (assigneeId: string, body: string | null): Promise<void> => {
+          if (assigneeId === user.id) return;
+          await notifyUsers(tx, {
+            userIds: [assigneeId],
+            kind: 'session_rescheduled',
+            title: 'Lịch phiên QA đã thay đổi',
+            body,
+            targetType: 'request',
+            targetId: row.requestId,
+            now,
+          });
+        };
+        await notifyAssignee(mergedAssigneeId, requestRow?.title ?? null);
+        if (mergedAssigneeId !== row.assigneeId) {
+          await notifyAssignee(row.assigneeId, 'Bạn không còn phụ trách phiên này');
+        }
+      }
     });
 
     return this.getSessionDetail(sessionId);
@@ -510,6 +544,18 @@ export class SessionsService {
         httpRequestId,
         now,
       });
+      if (row.assigneeId !== user.id) {
+        const requestRow = await queries.findRequestById(tx, row.requestId);
+        await notifyUsers(tx, {
+          userIds: [row.assigneeId],
+          kind: 'session_cancelled',
+          title: 'Phiên QA đã bị hủy',
+          body: requestRow?.title ?? null,
+          targetType: 'request',
+          targetId: row.requestId,
+          now,
+        });
+      }
     });
 
     return this.getSessionDetail(sessionId);

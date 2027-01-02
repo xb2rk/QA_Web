@@ -258,6 +258,15 @@ export async function lockProjectRow(
   return row ?? null;
 }
 
+/** Người dùng đang hoạt động có quyền tiếp nhận toàn cục (QA/Admin) để báo yêu cầu mới. */
+export async function listAcceptorUserIds(db: DatabaseExecutor): Promise<string[]> {
+  const rows = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(and(eq(users.status, 'active'), inArray(users.systemRole, ['qa', 'admin'])));
+  return rows.map((row) => row.id);
+}
+
 export async function insertRequest(db: DatabaseExecutor, values: NewRequest): Promise<void> {
   await db.insert(requests).values(values);
 }

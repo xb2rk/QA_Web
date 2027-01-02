@@ -20,6 +20,15 @@ type NewAuthTransaction = typeof authTransactions.$inferInsert;
 type NewSession = typeof sessions.$inferInsert;
 type NewUserIdentity = typeof userIdentities.$inferInsert;
 
+/** Admin đang hoạt động để báo yêu cầu cấp tài khoản mới. */
+export async function listAdminUserIds(db: DatabaseExecutor): Promise<string[]> {
+  const rows = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(and(eq(users.status, 'active'), eq(users.systemRole, 'admin')));
+  return rows.map((row) => row.id);
+}
+
 export async function insertAuthTransaction(
   db: DatabaseExecutor,
   values: NewAuthTransaction,

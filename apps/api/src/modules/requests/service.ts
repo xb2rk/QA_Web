@@ -28,6 +28,7 @@ import {
 } from '@aether/domain';
 import { writeAuditEvent } from '../../lib/audit.js';
 import { apiError, type AppError } from '../../lib/errors.js';
+import { notifyUsers } from '../../lib/notifications.js';
 import type { AuthUser } from '../identity/index.js';
 import type { ServerQueueHooks } from '../server-queue/index.js';
 import { loadAccessibleProjects } from '../projects/index.js';
@@ -208,6 +209,16 @@ export class RequestsService {
         },
         now,
       );
+      const acceptorIds = await queries.listAcceptorUserIds(tx);
+      await notifyUsers(tx, {
+        userIds: acceptorIds.filter((acceptorId) => acceptorId !== user.id),
+        kind: 'request_created',
+        title: 'Yêu cầu mới cần tiếp nhận',
+        body: `${project.code} · ${input.title}`,
+        targetType: 'request',
+        targetId: id,
+        now,
+      });
     });
 
     const row = await queries.findRequestById(this.db, id);
@@ -405,6 +416,17 @@ export class RequestsService {
       });
       if (!applied) this.requireRevision(row, input.expectedRevision);
       await this.recordEventAndAudit(tx, user, httpRequestId, now, row, 'accepted');
+      if (row.kind === 'qa' && row.requesterId !== user.id) {
+        await notifyUsers(tx, {
+          userIds: [row.requesterId],
+          kind: 'request_accepted',
+          title: 'Yêu cầu đã được tiếp nhận',
+          body: row.title,
+          targetType: 'request',
+          targetId: row.id,
+          now,
+        });
+      }
       if (isServer && queueState && this.serverQueueHooks) {
         await this.serverQueueHooks.acceptServerRun(tx, {
           queueState,
@@ -446,6 +468,17 @@ export class RequestsService {
       });
       if (!applied) this.requireRevision(row, input.expectedRevision);
       await this.recordEventAndAudit(tx, user, httpRequestId, now, row, 'completed');
+      if (row.requesterId !== user.id) {
+        await notifyUsers(tx, {
+          userIds: [row.requesterId],
+          kind: 'request_completed',
+          title: 'Yêu cầu đã hoàn tất',
+          body: row.title,
+          targetType: 'request',
+          targetId: row.id,
+          now,
+        });
+      }
     });
     const fresh = await queries.findRequestById(this.db, requestId);
     if (!fresh) throw apiError('NOT_FOUND', 404);
@@ -505,6 +538,17 @@ export class RequestsService {
         undefined,
         input.reason,
       );
+      if (row.kind === 'qa' && row.requesterId !== user.id) {
+        await notifyUsers(tx, {
+          userIds: [row.requesterId],
+          kind: 'request_cancelled',
+          title: 'Yêu cầu đã bị hủy',
+          body: row.title,
+          targetType: 'request',
+          targetId: row.id,
+          now,
+        });
+      }
       if (row.kind === 'qa') {
         const cascaded = await queries.cancelScheduledSessions(
           tx,
@@ -531,6 +575,17 @@ export class RequestsService {
             },
             now,
           );
+          if (session.assigneeId !== user.id) {
+            await notifyUsers(tx, {
+              userIds: [session.assigneeId],
+              kind: 'session_cancelled',
+              title: 'Phiên QA đã bị hủy theo yêu cầu',
+              body: row.title,
+              targetType: 'request',
+              targetId: row.id,
+              now,
+            });
+          }
         }
       }
     });

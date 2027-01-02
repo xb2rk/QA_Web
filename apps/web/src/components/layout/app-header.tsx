@@ -14,6 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { NotificationBell } from '@/features/notifications';
 import { useLogout } from '@/lib/auth/use-logout';
 import { getInitials } from '@/lib/utils';
 import { CommandPalette } from './command-palette';
@@ -97,6 +98,8 @@ export function AppHeader({ me, onOpenMobileNav }: AppHeaderProps) {
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
+        <NotificationBell />
+
         {!import.meta.env.PROD ? (
           <Badge variant="outline" className="shrink-0 border-brand/30 bg-brand-tint text-brand">
             DEV

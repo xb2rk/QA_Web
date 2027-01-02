@@ -45,3 +45,8 @@ export const notificationListResponseSchema = z.object({
   unreadCount: z.number().int().min(0),
 });
 export type NotificationListResponse = z.infer<typeof notificationListResponseSchema>;
+
+export const notificationReadResponseSchema = z.object({
+  ok: z.literal(true),
+});
+export type NotificationReadResponse = z.infer<typeof notificationReadResponseSchema>;

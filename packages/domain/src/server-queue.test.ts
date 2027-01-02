@@ -3,6 +3,7 @@ import {
   canTransitionServerRun,
   getServerRunStartBlock,
   scheduleServerQueue,
+  SERVER_QUEUE_POLICY,
   type PendingServerRun,
   type ServerRunPlacement,
 } from './server-queue.js';
@@ -349,6 +350,17 @@ describe('scheduleServerQueue — các tình huống bắt buộc của đặc t
       lane: 2,
       startsAt: vnAt(18, 5),
     });
+  });
+
+  it('25. Policy đổi múi giờ thì cửa sổ ngày tính theo múi giờ đó, không khóa cứng UTC+7', () => {
+    const result = scheduleServerQueue({
+      // 13:00Z ngày 02/01/2027 = 08:00 EST (America/New_York, UTC-5) — trước cửa sổ 09:00.
+      now: new Date('2027-01-02T13:00:00.000Z'),
+      policy: { ...SERVER_QUEUE_POLICY, timeZone: 'America/New_York' },
+      pending: [run('a', 30, 1)],
+      active: [],
+    });
+    expect(result.placements[0]?.startsAt.toISOString()).toBe('2027-01-02T14:00:00.000Z');
   });
 
   it('24. Không có pending: kết quả rỗng', () => {

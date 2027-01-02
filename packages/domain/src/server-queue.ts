@@ -115,13 +115,6 @@ export interface ScheduleServerQueueResult {
   unplacedRunIds: string[];
 }
 
-const VN_DAY_FORMAT = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Asia/Ho_Chi_Minh',
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-});
-
 interface DateKeyParts {
   year: number;
   month: number;
@@ -149,20 +142,82 @@ function addDaysToKey(key: string, days: number): string {
   });
 }
 
-/**
- * Mốc nửa đêm địa phương (UTC+7 cố định, Việt Nam không DST) của khóa ngày:
- * lấy phần ngày bằng Intl theo múi giờ chính sách, rồi neo UTC theo lệch cố định đó —
- * cùng kỹ thuật `vnDayStartISO` phía web đang dùng, không phụ thuộc múi giờ máy.
- */
+const dayFormatters = new Map<string, Intl.DateTimeFormat>();
+
+/** Formatter chỉ ngày → chuỗi khóa `yyyy-mm-dd` (thêm giờ vào sẽ phá định dạng khóa). */
+function dayFormatter(timeZone: string): Intl.DateTimeFormat {
+  const cacheKey = `${timeZone}|date`;
+  const cached = dayFormatters.get(cacheKey);
+  if (cached) return cached;
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+  dayFormatters.set(cacheKey, formatter);
+  return formatter;
+}
+
+/** Formatter đầy đủ giờ để suy độ lệch múi giờ trong `zonedWallTimeToUtcMs`. */
+function wallFormatter(timeZone: string): Intl.DateTimeFormat {
+  const cacheKey = `${timeZone}|wall`;
+  const cached = dayFormatters.get(cacheKey);
+  if (cached) return cached;
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  });
+  dayFormatters.set(cacheKey, formatter);
+  return formatter;
+}
+
+/** Đổi giờ tường (wall time) trong múi giờ chính sách sang mốc UTC bằng Intl (kể cả DST nếu có). */
+function zonedWallTimeToUtcMs(
+  parts: DateKeyParts & { hour: number; minute: number; second: number },
+  timeZone: string,
+): number {
+  const targetAsUtc = Date.UTC(
+    parts.year,
+    parts.month - 1,
+    parts.day,
+    parts.hour,
+    parts.minute,
+    parts.second,
+  );
+  let utcMs = targetAsUtc;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const seen = new Map<string, number>();
+    for (const part of wallFormatter(timeZone).formatToParts(new Date(utcMs))) {
+      if (part.type !== 'literal') seen.set(part.type, Number(part.value));
+    }
+    const wallAsUtc = Date.UTC(
+      seen.get('year')!,
+      seen.get('month')! - 1,
+      seen.get('day')!,
+      seen.get('hour')!,
+      seen.get('minute')!,
+      seen.get('second')!,
+    );
+    utcMs = targetAsUtc - (wallAsUtc - utcMs);
+  }
+  return utcMs;
+}
+
+/** Mốc nửa đêm địa phương theo múi giờ chính sách của khóa ngày, bất kể múi giờ máy (I7). */
 function localDayStartMs(key: string, policy: ServerQueuePolicy): number {
-  void policy;
   const { year, month, day } = parseDateKey(key);
-  return Date.UTC(year, month - 1, day, -7);
+  return zonedWallTimeToUtcMs({ year, month, day, hour: 0, minute: 0, second: 0 }, policy.timeZone);
 }
 
 function localDateKey(date: Date, policy: ServerQueuePolicy): string {
-  void policy;
-  return VN_DAY_FORMAT.format(date);
+  return dayFormatter(policy.timeZone).format(date);
 }
 
 function roundUpToGrid(ms: number, gridMinutes: number): number {
