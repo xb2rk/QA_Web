@@ -1,9 +1,12 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
+import type { Readable } from 'node:stream';
 import { can, canReadArchivedProject, type AccessActor } from '@aether/access';
 import type {
   BlockServerRun,
   CancelServerRun,
   CompleteServerRun,
+  EvidenceFile as EvidenceFileDto,
+  EvidenceListResponse,
   NotificationKind,
   NotificationTargetType,
   QueueReorderChange,
@@ -22,6 +25,7 @@ import type {
 import type {
   Database,
   DatabaseExecutor,
+  EvidenceFile,
   ServerQueueState,
   ServerRun,
   ServerRunEventAction,
@@ -38,6 +42,7 @@ import {
 import { writeAuditEvent } from '../../lib/audit.js';
 import { apiError, type AppError } from '../../lib/errors.js';
 import { notifyUsers } from '../../lib/notifications.js';
+import { LocalFileStorage, type FileStorage } from '../../lib/storage.js';
 import type { AuthUser } from '../identity/index.js';
 import { loadAccessibleProjects } from '../projects/index.js';
 import * as queries from './queries.js';
@@ -105,10 +110,42 @@ function toPlacementDto(placement: DomainPlacement): ServerRunPlacement {
   };
 }
 
+export const EVIDENCE_MAX_BYTES = 15 * 1024 * 1024;
+export const EVIDENCE_MAX_COUNT_PER_RUN = 20;
+
+const EVIDENCE_UPLOAD_STATUSES: readonly ServerRunStatus[] = [
+  'in_progress',
+  'blocked',
+  'completed',
+];
+
+function detectEvidenceMime(head: Buffer): string | null {
+  const png = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  if (png.every((byte, index) => head[index] === byte)) return 'image/png';
+  if (head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff) return 'image/jpeg';
+  if (
+    head.length >= 12 &&
+    head.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    head.subarray(8, 12).toString('ascii') === 'WEBP'
+  ) {
+    return 'image/webp';
+  }
+  if (head.subarray(0, 5).toString('ascii') === '%PDF-') return 'application/pdf';
+  return null;
+}
+
+function sanitizeEvidenceFilename(name: string): string {
+  const base = name.split(/[\\/]/).pop() ?? '';
+  const cleaned = base.replace(/["\r\n]/g, '_').trim();
+  if (!cleaned || cleaned === '.' || cleaned === '..') return 'evidence';
+  return cleaned.slice(0, 255);
+}
+
 export class ServerQueueService implements ServerQueueHooks {
   constructor(
     private readonly db: Database,
     private readonly now: () => Date,
+    private readonly storage: FileStorage = new LocalFileStorage('.local/storage'),
   ) {}
 
   private async buildActor(user: AuthUser): Promise<AccessActor> {
@@ -1290,6 +1327,182 @@ export class ServerQueueService implements ServerQueueHooks {
       total,
       page: query.page,
       pageSize: query.pageSize,
+    };
+  }
+
+  private toEvidenceDto(
+    row: EvidenceFile,
+    uploadedBy: { id: string; email: string; displayName: string },
+  ): EvidenceFileDto {
+    return {
+      id: row.id,
+      runId: row.runId,
+      requestId: row.requestId,
+      projectId: row.projectId,
+      filename: row.filename,
+      mimeType: row.mimeType,
+      sizeBytes: row.sizeBytes,
+      sha256: row.sha256,
+      uploadedBy,
+      createdAt: row.createdAt.toISOString(),
+    };
+  }
+
+  async listEvidence(user: AuthUser, runId: string): Promise<EvidenceListResponse> {
+    const actor = await this.buildActor(user);
+    const run = await queries.findRunById(this.db, runId);
+    if (!run) throw apiError('SERVER_RUN_NOT_FOUND', 404);
+    await this.visibleRun(actor, run);
+    const rows = await queries.listEvidenceByRun(this.db, runId);
+    const summaries = await queries.findUserSummariesByIds(
+      this.db,
+      rows.map((row) => row.uploadedBy),
+    );
+    return {
+      items: rows.map((row) =>
+        this.toEvidenceDto(
+          row,
+          summaries.get(row.uploadedBy) ?? { id: row.uploadedBy, email: '', displayName: '' },
+        ),
+      ),
+    };
+  }
+
+  async uploadEvidence(
+    user: AuthUser,
+    runId: string,
+    file: { filename: string; stream: Readable; wasTruncated?: () => boolean },
+    httpRequestId: string,
+  ): Promise<EvidenceFileDto> {
+    const actor = await this.buildActor(user);
+    this.assertQueueManage(actor);
+    const now = this.now();
+    const existingRun = await queries.findRunById(this.db, runId);
+    if (!existingRun) throw apiError('SERVER_RUN_NOT_FOUND', 404);
+    if (!EVIDENCE_UPLOAD_STATUSES.includes(existingRun.status)) {
+      throw this.runStateConflict(existingRun);
+    }
+
+    const evidenceId = randomUUID();
+    const storageKey = `${runId}/${evidenceId}`;
+    const hash = createHash('sha256');
+    let size = 0;
+    let head = Buffer.alloc(0);
+    // Tap dạng async generator: pipeline hủy mọi tầng sạch sẽ khi vượt giới hạn
+    // hoặc stream nguồn lỗi (không dùng pipe() thủ công vì không chuyển tiếp lỗi).
+    const tapped = async function* tappedChunks(): AsyncGenerator<Buffer> {
+      for await (const chunk of file.stream) {
+        const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk as Uint8Array);
+        size += buffer.length;
+        if (size > EVIDENCE_MAX_BYTES) {
+          throw apiError('EVIDENCE_TOO_LARGE', 400);
+        }
+        hash.update(buffer);
+        if (head.length < 12) {
+          head = Buffer.concat([head, buffer.subarray(0, 12 - head.length)]);
+        }
+        yield buffer;
+      }
+    };
+
+    try {
+      await this.storage.save(storageKey, tapped());
+    } catch (error) {
+      await this.storage.delete(storageKey);
+      if ((error as { code?: string }).code === 'FST_REQ_FILE_TOO_LARGE') {
+        throw apiError('EVIDENCE_TOO_LARGE', 400);
+      }
+      throw error;
+    }
+
+    // Plugin multipart cắt file đúng tại giới hạn thay vì báo lỗi: phát hiện qua cờ truncated.
+    if (file.wasTruncated?.()) {
+      await this.storage.delete(storageKey);
+      throw apiError('EVIDENCE_TOO_LARGE', 400);
+    }
+
+    const mimeType = detectEvidenceMime(head);
+    if (!mimeType) {
+      await this.storage.delete(storageKey);
+      throw apiError('EVIDENCE_TYPE_NOT_ALLOWED', 400);
+    }
+
+    const filename = sanitizeEvidenceFilename(file.filename);
+    const sha256 = hash.digest('hex');
+    try {
+      return await this.db.transaction(async (tx) => {
+        const run = await queries.lockRunById(tx, runId);
+        if (!run) throw apiError('SERVER_RUN_NOT_FOUND', 404);
+        if (!EVIDENCE_UPLOAD_STATUSES.includes(run.status)) {
+          throw this.runStateConflict(run);
+        }
+        const currentCount = await queries.countEvidenceByRun(tx, runId);
+        if (currentCount >= EVIDENCE_MAX_COUNT_PER_RUN) {
+          throw apiError('EVIDENCE_LIMIT_REACHED', 409, { currentCount });
+        }
+        await queries.insertEvidence(tx, {
+          id: evidenceId,
+          runId,
+          requestId: run.requestId,
+          projectId: run.projectId,
+          storageKey,
+          filename,
+          mimeType,
+          sizeBytes: size,
+          sha256,
+          uploadedBy: user.id,
+          createdAt: now,
+        });
+        await writeAuditEvent(
+          tx,
+          {
+            actorUserId: user.id,
+            action: 'evidence.uploaded',
+            targetType: 'evidence_file',
+            targetId: evidenceId,
+            metadata: { runId, requestId: run.requestId, mimeType, sizeBytes: size },
+            requestId: httpRequestId,
+          },
+          now,
+        );
+        return this.toEvidenceDto(
+          {
+            id: evidenceId,
+            runId,
+            requestId: run.requestId,
+            projectId: run.projectId,
+            storageKey,
+            filename,
+            mimeType,
+            sizeBytes: size,
+            sha256,
+            uploadedBy: user.id,
+            createdAt: now,
+          },
+          { id: user.id, email: user.email, displayName: user.displayName },
+        );
+      });
+    } catch (error) {
+      await this.storage.delete(storageKey);
+      throw error;
+    }
+  }
+
+  async downloadEvidence(
+    user: AuthUser,
+    evidenceId: string,
+  ): Promise<{ stream: Readable; filename: string; mimeType: string; sizeBytes: number }> {
+    const actor = await this.buildActor(user);
+    const evidence = await queries.findEvidenceById(this.db, evidenceId);
+    if (!evidence) throw apiError('NOT_FOUND', 404);
+    const run = await queries.findRunById(this.db, evidence.runId);
+    if (!run) throw apiError('SERVER_RUN_NOT_FOUND', 404);
+    await this.visibleRun(actor, run);
+    return {
+      stream: this.storage.createReadStream(evidence.storageKey),
+      filename: evidence.filename,
+      mimeType: evidence.mimeType,
+      sizeBytes: evidence.sizeBytes,
     };
   }
 }

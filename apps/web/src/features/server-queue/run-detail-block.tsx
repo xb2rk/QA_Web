@@ -14,6 +14,7 @@ import { useSession } from '@/lib/auth/session';
 import { formatVnTime } from '@/features/sessions';
 import { formatDateTime } from '@/lib/utils';
 import { serverRunByRequestQueryOptions, serverRunHistoryQueryOptions } from './api';
+import { EvidenceList } from './evidence-list';
 import { formatDurationMinutes } from './queue-model';
 import { RunActions } from './run-actions';
 
@@ -153,6 +154,8 @@ export function ServerRunBlock({ request }: { request: RequestDetail }) {
                 tiếp theo”.
               </p>
             ) : null}
+
+            <EvidenceList runId={run.id} canUpload={canManage} runStatus={run.status} />
 
             <div>
               <Button

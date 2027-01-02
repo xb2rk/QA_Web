@@ -2,6 +2,7 @@ import type { ApiEnv } from '@aether/config';
 import type { Database } from '@aether/db';
 import type { FastifyInstance } from 'fastify';
 import { FixedWindowRateLimiter } from '../lib/rate-limit.js';
+import { LocalFileStorage } from '../lib/storage.js';
 import { AccessService, registerAccessRoutes } from '../modules/access/index.js';
 import {
   AuditService,
@@ -53,7 +54,11 @@ export function registerApiModules(app: FastifyInstance, deps: ApiModuleDeps): v
     identityService,
     service: new ProjectsService(deps.db, deps.now),
   });
-  const serverQueueService = new ServerQueueService(deps.db, deps.now);
+  const serverQueueService = new ServerQueueService(
+    deps.db,
+    deps.now,
+    new LocalFileStorage(deps.env.STORAGE_LOCAL_DIR),
+  );
   registerRequestsRoutes(app, {
     identityService,
     service: new RequestsService(deps.db, deps.now, serverQueueService),

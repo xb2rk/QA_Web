@@ -1,8 +1,11 @@
+import multipart from '@fastify/multipart';
 import {
   apiErrorSchema,
   blockServerRunSchema,
   cancelServerRunSchema,
   completeServerRunSchema,
+  evidenceFileSchema,
+  evidenceListResponseSchema,
   paginationQuerySchema,
   queueReorderResultSchema,
   reorderConfirmSchema,
@@ -18,8 +21,9 @@ import {
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { z } from 'zod';
+import { apiError } from '../../lib/errors.js';
 import type { AuthUser, IdentityService } from '../identity/index.js';
-import type { ServerQueueService } from './service.js';
+import { EVIDENCE_MAX_BYTES, type ServerQueueService } from './service.js';
 
 export interface ServerQueueRouteDeps {
   identityService: IdentityService;
@@ -27,6 +31,7 @@ export interface ServerQueueRouteDeps {
 }
 
 const runIdParamsSchema = z.object({ id: z.string().min(1) });
+const evidenceIdParamsSchema = z.object({ id: z.string().min(1) });
 
 const errorResponses = {
   400: apiErrorSchema,
@@ -37,6 +42,11 @@ const errorResponses = {
 } as const;
 
 export function registerServerQueueRoutes(app: FastifyInstance, deps: ServerQueueRouteDeps): void {
+  void app.register(multipart, {
+    // Đặt cao hơn giới hạn nghiệp vụ 1 byte: tầng đếm trong service chặn >MAX trước
+    // khi plugin kịp cắt âm thầm đúng tại MAX (xem uploadEvidence).
+    limits: { fileSize: EVIDENCE_MAX_BYTES + 1, files: 1 },
+  });
   const typedApp = app.withTypeProvider<ZodTypeProvider>();
 
   async function requireUser(request: FastifyRequest): Promise<AuthUser> {
@@ -205,6 +215,82 @@ export function registerServerQueueRoutes(app: FastifyInstance, deps: ServerQueu
     async (request) => {
       const user = await requireUser(request);
       return deps.service.completeRun(user, request.params.id, request.body, request.id);
+    },
+  );
+
+  typedApp.get(
+    '/api/v1/server-runs/:id/evidence',
+    {
+      schema: {
+        tags: ['server-queue'],
+        summary: 'List evidence files of a server run',
+        params: runIdParamsSchema,
+        response: { 200: evidenceListResponseSchema, ...errorResponses },
+      },
+    },
+    async (request) => {
+      const user = await requireUser(request);
+      return deps.service.listEvidence(user, request.params.id);
+    },
+  );
+
+  typedApp.post(
+    '/api/v1/server-runs/:id/evidence',
+    {
+      schema: {
+        tags: ['server-queue'],
+        summary: 'Upload an evidence file (multipart, server_queue:manage)',
+        params: runIdParamsSchema,
+        response: { 201: evidenceFileSchema, ...errorResponses },
+      },
+    },
+    async (request, reply) => {
+      const user = await requireUser(request);
+      const data = await request.file();
+      if (!data) {
+        throw apiError('VALIDATION_ERROR', 400, {
+          fieldErrors: { file: ['Vui lòng chọn tệp bằng chứng.'] },
+        });
+      }
+      let truncated = false;
+      data.file.on('limit', () => {
+        truncated = true;
+      });
+      const created = await deps.service.uploadEvidence(
+        user,
+        request.params.id,
+        { filename: data.filename, stream: data.file, wasTruncated: () => truncated },
+        request.id,
+      );
+      return reply.status(201).send(created);
+    },
+  );
+
+  typedApp.get(
+    '/api/v1/evidence/:id/download',
+    {
+      schema: {
+        tags: ['server-queue'],
+        summary: 'Download an evidence file through the authenticated API',
+        params: evidenceIdParamsSchema,
+        response: { ...errorResponses },
+      },
+    },
+    async (request, reply) => {
+      const user = await requireUser(request);
+      const { stream, filename, mimeType, sizeBytes } = await deps.service.downloadEvidence(
+        user,
+        request.params.id,
+      );
+      // Tải nhị phân ngoài schema JSON của route có kiểu.
+      reply.hijack();
+      reply.raw.writeHead(200, {
+        'content-type': mimeType,
+        'content-length': sizeBytes,
+        'content-disposition': `attachment; filename*=UTF-8''${encodeURIComponent(filename)}`,
+      });
+      stream.pipe(reply.raw);
+      return reply;
     },
   );
 

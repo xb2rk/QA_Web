@@ -1,5 +1,6 @@
 import { and, asc, count, desc, eq, gt, inArray, isNull, lt, or, sql } from 'drizzle-orm';
 import {
+  evidenceFiles,
   projects,
   requestEvents,
   requests,
@@ -8,6 +9,8 @@ import {
   serverRuns,
   users,
   type DatabaseExecutor,
+  type EvidenceFile,
+  type NewEvidenceFile,
   type NewServerRun,
   type NewServerRunEvent,
   type ServerQueueState,
@@ -355,6 +358,41 @@ export interface UserSummaryRef {
   id: string;
   email: string;
   displayName: string;
+}
+
+export async function insertEvidence(tx: DatabaseExecutor, values: NewEvidenceFile): Promise<void> {
+  await tx.insert(evidenceFiles).values(values);
+}
+
+export async function listEvidenceByRun(
+  db: DatabaseExecutor,
+  runId: string,
+): Promise<EvidenceFile[]> {
+  return db
+    .select()
+    .from(evidenceFiles)
+    .where(eq(evidenceFiles.runId, runId))
+    .orderBy(desc(evidenceFiles.createdAt), desc(evidenceFiles.id));
+}
+
+export async function countEvidenceByRun(db: DatabaseExecutor, runId: string): Promise<number> {
+  const [row] = await db
+    .select({ total: count() })
+    .from(evidenceFiles)
+    .where(eq(evidenceFiles.runId, runId));
+  return row?.total ?? 0;
+}
+
+export async function findEvidenceById(
+  db: DatabaseExecutor,
+  evidenceId: string,
+): Promise<EvidenceFile | null> {
+  const [row] = await db
+    .select()
+    .from(evidenceFiles)
+    .where(eq(evidenceFiles.id, evidenceId))
+    .limit(1);
+  return row ?? null;
 }
 
 export async function findUserSummariesByIds(

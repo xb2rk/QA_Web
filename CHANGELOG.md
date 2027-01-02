@@ -4,6 +4,13 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 5 increment 5D: bằng chứng lượt Server (2027-01-02)
+
+- **Lưu trữ**: interface `FileStorage` trong `apps/api/src/lib/storage.ts` với driver local (thư mục git-ignore từ `STORAGE_LOCAL_DIR`); composition root tiêm driver, service không biết đường dẫn đĩa. Thêm `@fastify/multipart`.
+- **API**: upload multipart (`POST /server-runs/:id/evidence`, chỉ người có `server_queue:manage`, khi lượt `in_progress`/`blocked`/`completed`), danh sách và tải xuống qua API xác thực đều theo quyền đọc yêu cầu. Kiểm tra magic bytes PNG/JPEG/WebP/PDF, tối đa 15 MiB/tệp và 20 tệp/lượt; ghi file trước rồi insert metadata trong transaction (lỗi thì xóa file, không tạo bản ghi treo); audit `evidence.uploaded`; `storageKey` không xuất hiện trong response.
+- **Web**: mục Bằng chứng trong khối Lượt Server — danh sách (tên, dung lượng, người tải, thời điểm), tải xuống qua blob có xác thực, tải lên bằng nút chọn tệp với kiểm tra nhanh dung lượng/số lượng phía client (máy chủ là nơi quyết định).
+- **Kiểm chứng**: integration MySQL thật cho upload hợp lệ + tải lại byte-identical, sai magic bytes, vượt 15 MiB (bắt cả trường hợp plugin cắt âm thầm tại giới hạn), tệp thứ 21, quyền tải lên và IDOR tải xuống.
+
 ### Added — Phase 5 increment 5C: web hàng đợi, khối lượt và lịch tích hợp Server (2027-01-02)
 
 - **Trang Hàng đợi Server** (`/server-queue`, theo quyền `server_queue:read`): trục hai làn 09:00–24:00 giờ Việt Nam theo ngày với vạch hiện tại, khu đang chạy/tạm dừng/đang chờ/đã kết thúc; mobile hiện danh sách thay trục ngang. Đổi thứ tự bằng nút lên/xuống tạo thứ tự nháp, xem trước thay đổi (được xếp chỗ/đổi giờ/mất chỗ) rồi xác nhận kèm lý do; xung đột phiên bản thì bỏ nháp và tải lại. Lý do chặn Bắt đầu (chưa đến giờ/làn bận/chưa đầu làn) suy từ dữ liệu hàng đợi và hiện cạnh nút.

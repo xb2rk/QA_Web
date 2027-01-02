@@ -1,4 +1,6 @@
 import type {
+  EvidenceFile,
+  EvidenceListResponse,
   QueueReorderResult,
   ReorderConfirm,
   ServerQueueResponse,
@@ -7,7 +9,16 @@ import type {
   ServerRunHistoryResponse,
 } from '@aether/contracts';
 import { queryOptions } from '@tanstack/react-query';
-import { apiClient, throwOnApiError, withoutUndefined } from '@/lib/api/client';
+import {
+  ApiRequestError,
+  apiBaseUrl,
+  apiClient,
+  getApiErrorCode,
+  getApiErrorDetails,
+  getApiErrorMessage,
+  throwOnApiError,
+  withoutUndefined,
+} from '@/lib/api/client';
 
 export const serverQueueQueryKey = ['server-queue'] as const;
 export const serverRunByRequestQueryKey = (requestId: string) =>
@@ -136,6 +147,68 @@ export async function previewReorder(orderedRunIds: string[]): Promise<QueueReor
   });
   throwOnApiError(result.response, result.error, 'Không thể xem trước thứ tự hàng đợi.');
   return result.data as QueueReorderResult;
+}
+
+export const evidenceQueryKey = (runId: string) => ['evidence', runId] as const;
+
+export async function fetchEvidence(runId: string): Promise<EvidenceListResponse> {
+  const result = await apiClient.GET('/server-runs/{id}/evidence', {
+    params: { path: { id: runId } },
+  });
+  throwOnApiError(result.response, result.error, 'Không thể tải danh sách bằng chứng.');
+  return result.data as EvidenceListResponse;
+}
+
+export function evidenceQueryOptions(runId: string) {
+  return queryOptions({
+    queryKey: evidenceQueryKey(runId),
+    queryFn: () => fetchEvidence(runId),
+  });
+}
+
+async function throwRawFetchError(response: Response, fallback: string): Promise<never> {
+  const body: unknown = await response.json().catch(() => null);
+  throw new ApiRequestError(
+    getApiErrorMessage(body, fallback),
+    response.status,
+    getApiErrorCode(body),
+    getApiErrorDetails(body),
+  );
+}
+
+/**
+ * Upload bằng chứng qua multipart thật. Route không khai báo body schema JSON
+ * (Fastify multipart nằm ngoài lớp Zod của route) nên dùng fetch trực tiếp thay vì
+ * generated client; lỗi vẫn được chuẩn hoá về ApiRequestError như các đường còn lại.
+ */
+export async function uploadEvidence(runId: string, file: File): Promise<EvidenceFile> {
+  const form = new FormData();
+  form.append('file', file);
+  const response = await fetch(`${apiBaseUrl}/server-runs/${runId}/evidence`, {
+    method: 'POST',
+    body: form,
+  });
+  if (!response.ok) {
+    await throwRawFetchError(response, 'Không thể tải bằng chứng lên.');
+  }
+  return (await response.json()) as EvidenceFile;
+}
+
+/** Tải bằng chứng về máy qua blob có xác thực; không bao giờ dùng URL công khai. */
+export async function downloadEvidence(evidenceId: string, filename: string): Promise<void> {
+  const response = await fetch(`${apiBaseUrl}/evidence/${evidenceId}/download`);
+  if (!response.ok) {
+    await throwRawFetchError(response, 'Không thể tải bằng chứng xuống.');
+  }
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
 }
 
 export async function confirmReorder(body: ReorderConfirm): Promise<QueueReorderResult> {

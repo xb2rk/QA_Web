@@ -19,6 +19,7 @@
     "@aether/domain": "workspace:*",
     "@fastify/cookie": "catalog:",
     "@fastify/helmet": "catalog:",
+    "@fastify/multipart": "^10.1.10",
     "@fastify/static": "catalog:",
     "@fastify/swagger": "catalog:",
     "drizzle-orm": "catalog:",
