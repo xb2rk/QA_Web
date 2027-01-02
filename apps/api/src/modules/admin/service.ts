@@ -1,7 +1,8 @@
-import { can, type AccessActor } from '@aether/access';
-import { apiErrorMessages, type AuditListQuery, type AuditLogEntry } from '@aether/contracts';
+import { can } from '@aether/access';
+import type { AuditListQuery, AuditLogEntry } from '@aether/contracts';
 import type { Database } from '@aether/db';
-import { AppError } from '../../lib/errors.js';
+import { toGlobalActor } from '../../lib/actor.js';
+import { apiError } from '../../lib/errors.js';
 import type { AuthUser } from '../identity/index.js';
 import * as queries from './queries.js';
 
@@ -12,13 +13,8 @@ export class AuditService {
     actorUser: AuthUser,
     query: AuditListQuery,
   ): Promise<{ items: AuditLogEntry[]; total: number; page: number; pageSize: number }> {
-    const actor: AccessActor = {
-      userId: actorUser.id,
-      systemRole: actorUser.systemRole,
-      memberships: [],
-    };
-    if (!can(actor, 'audit:read', { scope: 'global' })) {
-      throw new AppError('FORBIDDEN', apiErrorMessages.FORBIDDEN, 403);
+    if (!can(toGlobalActor(actorUser), 'audit:read', { scope: 'global' })) {
+      throw apiError('FORBIDDEN', 403);
     }
 
     const { items, total } = await queries.listAuditEntries(this.db, {

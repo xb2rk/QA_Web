@@ -1,11 +1,11 @@
 import {
   getActorCapabilities,
   getProjectCapabilities,
-  type AccessActor,
   type ProjectGrant,
   type ProjectRole,
 } from '@aether/access';
 import type { MeResponse, ProjectQaPosition, ProjectStatus } from '@aether/contracts';
+import { toAccessActor } from '../../lib/actor.js';
 import type { AuthUser } from '../identity/index.js';
 
 export interface AccessibleProject {
@@ -27,15 +27,14 @@ export class AccessService {
 
   async getMe(user: AuthUser): Promise<MeResponse> {
     const projects = await this.loadProjects(user.id);
-    const actor: AccessActor = {
-      userId: user.id,
-      systemRole: user.systemRole,
-      memberships: projects.map((project) => ({
+    const actor = toAccessActor(
+      user,
+      projects.map((project) => ({
         projectId: project.id,
         role: project.role,
         grants: project.grants,
       })),
-    };
+    );
 
     return {
       user: {

@@ -58,16 +58,17 @@ export function LinkFormDialog({
     defaultValues: { title: '', url: '', kind: 'other', sortOrder: '0' },
   });
 
+  const { reset } = form;
+
   React.useEffect(() => {
     if (!open) return;
-    form.reset({
+    reset({
       title: initial?.title ?? '',
       url: initial?.url ?? '',
       kind: initial?.kind ?? 'other',
       sortOrder: String(initial?.sortOrder ?? 0),
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, initial]);
+  }, [open, initial, reset]);
 
   const { errors } = form.formState;
   const kindValue = useWatch({ control: form.control, name: 'kind' });

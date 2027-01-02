@@ -1,10 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { auditEvents, userIdentities, users } from '@aether/db';
+import { accessRequests, auditEvents, userIdentities, users } from '@aether/db';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   createTestApp,
   getCookieLine,
   getCookieValue,
+  getSetCookies,
   hasTestDb,
   makeProductionEnv,
   type TestAppContext,
@@ -98,7 +99,10 @@ describe.skipIf(!hasTestDb)('identity auth integration', () => {
     expect(callback.statusCode).toBe(302);
     expect(callback.headers.location).toBe('/requests?status=open');
 
-    const sessionCookieLine = getCookieLine(callback.headers, 'qa_session');
+    // Phản hồi có thêm các cookie xóa phiên cũ ở path /api, /v1... — chọn đúng dòng phiên chính.
+    const sessionCookieLine = getSetCookies(callback.headers).find((line) =>
+      /Max-Age=3600/.test(line),
+    );
     expect(sessionCookieLine).toMatch(/HttpOnly/i);
     expect(sessionCookieLine).toMatch(/SameSite=Lax/i);
     expect(sessionCookieLine).toMatch(/Path=\//);
@@ -158,7 +162,7 @@ describe.skipIf(!hasTestDb)('identity auth integration', () => {
     );
   });
 
-  it('does not create an account for an unprovisioned email', async () => {
+  it('creates a pending access request instead of an account for an unprovisioned email', async () => {
     const { app, provider, connection } = await useApp();
     provider!.claims = {
       issuer: 'https://accounts.google.com',
@@ -171,14 +175,18 @@ describe.skipIf(!hasTestDb)('identity auth integration', () => {
     const callback = await finishGoogleLogin(app, start.state, start.stateCookie);
 
     expect(callback.statusCode).toBe(302);
-    expect(callback.headers.location).toBe('/login?error=AUTH_ACCOUNT_NOT_PROVISIONED');
+    expect(callback.headers.location).toBe('/login?error=ACCESS_REQUEST_PENDING');
     expect(getCookieValue(callback.headers, 'qa_session')).toBeNull();
 
     const storedUsers = await connection.db.select().from(users);
     expect(storedUsers.some((user) => user.email === 'stranger@garena.vn')).toBe(false);
 
+    const requests = await connection.db.select().from(accessRequests);
+    expect(requests).toHaveLength(1);
+    expect(requests[0]).toMatchObject({ email: 'stranger@garena.vn', status: 'pending' });
+
     const audits = await connection.db.select().from(auditEvents);
-    expect(audits.map((event) => event.action)).toContain('auth.login_failed');
+    expect(audits.map((event) => event.action)).toContain('user.access_requested');
   });
 
   it('rejects wrong, expired, and reused OIDC state', async () => {

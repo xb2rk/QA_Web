@@ -8,6 +8,22 @@
   --font-sans:
     'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 
+  /*
+   * Hệ breakpoint chuẩn của app (mọi `sm:` trong component hiểu theo đây):
+   * dưới 768px = mobile (thẻ thay bảng, một cột, vùng chạm 44px),
+   * từ 768px = tablet trở lên (bảng, lưới 2 cột), từ 1024px (`lg:`) = desktop có sidebar.
+   * Đặt lại mốc `sm` về 768px để toàn bộ class sẵn có dùng một mốc duy nhất.
+   */
+  --breakpoint-sm: 48rem;
+
+  /* Cỡ chữ metadata 13px (đầu bảng, chú thích kỹ thuật) — token duy nhất, không dùng `text-[13px]`. */
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.45;
+
+  /* Cỡ lockup thương hiệu ở sidebar/trang phụ (28px). */
+  --text-brandmark: 1.75rem;
+  --text-brandmark--line-height: 1.15;
+
   /* Thương hiệu + nền + chữ */
   --color-brand: #08756e;
   --color-brand-pressed: #075f59;

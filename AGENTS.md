@@ -41,6 +41,15 @@ pnpm format
 
 Chỉ chạy một lệnh dev mỗi lần. Không chạy thêm watcher API trùng cổng.
 
+## CodeGraph (cgc)
+
+- Repo đã index vào CodeGraphContext (database nằm ngoài repo ở `~/.codegraphcontext`, không commit artifact). OpenCode đã cấu hình MCP server `codegraph` chạy `cgc.exe` toàn cục — LLM dùng trực tiếp tool MCP trong phiên, không cần gọi CLI.
+- Tool chính: `find_code` (định vị hàm/class theo tên hoặc mô tả), `analyze_code_relationships` (`find_callers`/`find_callees` để rà impact trước khi sửa hoặc rename code dùng chung), `execute_cypher_query` (fallback cho quan hệ nhiều bước; schema gồm `Repository`/`File`/`Function`/`Class` và quan hệ `CONTAINS`/`CALLS`/`IMPORTS`/`INHERITS`).
+- Ưu tiên CodeGraph hơn grep khi câu hỏi là "ai gọi hàm này" hay "sửa chỗ này ảnh hưởng đâu"; vẫn dùng grep/`rg` cho chuỗi literal, khóa cấu hình và danh sách exhaustive.
+- Sau thay đổi lớn (tách module, rename hàng loạt) phải cập nhật index: gọi MCP `add_code_to_graph` với `repo_path` của repo, hoặc CLI `cgc update`. Lưu ý: MCP server đang giữ khóa ghi database — nếu CLI báo `storage locked`, tắt tiến trình `cgc mcp start` cũ rồi chạy lại; trên Windows đặt `PYTHONIOENCODING=utf-8` khi chạy `cgc` để tránh lỗi charmap với tiếng Việt.
+- CLI cho người dùng: `cgc index .` (index lại từ đầu), `cgc update`, `cgc stats`, `cgc list`, `cgc report` (god nodes/complexity), `cgc visualize`, `cgc doctor`.
+- CodeGraph không thay `pnpm boundaries` (ranh giới module vẫn do script kiểm) và không thay đặc tả trong `docs/`: graph là bản đồ code, đặc tả mới là nguồn của thiết kế.
+
 ## Trước khi báo xong
 
 - Chạy `pnpm check` và `pnpm build` (khi có thay đổi code).

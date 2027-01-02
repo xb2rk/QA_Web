@@ -8,8 +8,9 @@ Aether là nền tảng vận hành QA nội bộ, viết lại hoàn toàn từ
 - **Phase 1A:** đã dựng monorepo, tooling, CI nhẹ và ba đặc tả nền.
 - **Phase 1B:** MySQL + Drizzle migration, đăng nhập Google OIDC + dev login, session cookie `qa_session`, logout, khóa tài khoản, `admin:create`, test API với MySQL thật.
 - **Phase 1C:** access engine + ma trận quyền có test, `/api/v1/me` trả quyền hiệu lực, contract Zod dùng chung, OpenAPI và client web sinh tự động (`openapi-fetch`).
-- **Phase 1D:** đã hoàn tất làm lại theo hướng Aether Heritage sau audit (Batch 0–3), chờ commit/nghiệm thu người dùng: nhận diện AetherMark + lockup + phong cảnh login, system UI/Segoe UI, file-based routes + guard `beforeLoad`, AppShell/sidebar/header/footer, Home/403/404, Debug hub + UI Kit gọn, header search + hồ sơ; xem [đặc tả giao diện](docs/specs/ui-foundation.md) và [plan audit/làm lại](docs/superpowers/plans/2026-12-31-phase-1d-ui-foundation-rebuild.md).
+- **Phase 1D:** đã hoàn tất làm lại theo hướng Aether Heritage sau audit (Batch 0–3): nhận diện AetherMark + lockup + phong cảnh login, system UI/Segoe UI, file-based routes + guard `beforeLoad`, AppShell/sidebar/header/footer, Home/403/404, Debug hub + UI Kit gọn, header search + hồ sơ; xem [đặc tả giao diện](docs/specs/ui-foundation.md) và [plan audit/làm lại](docs/superpowers/plans/2026-12-31-phase-1d-ui-foundation-rebuild.md).
 - **Phase 1E:** có Dockerfile multi-stage (API phục vụ `apps/web/dist` cùng origin), Docker Compose local (`mysql` + `app`), log JSON Fastify/Pino có request id và redaction, CI GitHub Actions chuyên nghiệp (check + Docker build). Xem [roadmap](docs/roadmap.md) và [kế hoạch kỹ thuật Phase 1](docs/specs/phase-1-technical-plan.md).
+- **Phase 2 (2A–2K):** dự án/thành viên/link/phân công PIC-QA/grant `/schedule:read`, quản trị tài khoản + nhật ký kiểm toán, `GET /members` + trang `/profile`, yêu cầu cấp tài khoản tự phục vụ (2I), bộ lọc panel thống nhất + DataTable thẻ mobile + header dự án gọn (2H–2K). Xem [kế hoạch kỹ thuật Phase 2](docs/specs/phase-2-technical-plan.md) và [CHANGELOG](CHANGELOG.md). Đang chuẩn bị Phase 3 (Yêu cầu QA).
 
 ## Yêu cầu
 
@@ -32,7 +33,7 @@ pnpm dev
 - API: http://127.0.0.1:3001 (`GET /health/live`, `GET /health/ready`)
 - Vite proxy `/api` sang API local.
 
-Nếu dùng MySQL native thay Docker: tạo database `aether`, trỏ `DATABASE_URL` trong `.env` tới MySQL đó rồi chạy `pnpm db:migrate`. `pnpm db:reset` xoá sạch dữ liệu và migrate lại, chỉ dùng ở local/test. Ở local có thể để trống `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` và dùng dev login (`POST /api/v1/debug/auth/login` với `Origin: http://localhost:3000` và body `{ "email": "admin@garena.vn" }`); tài khoản seed gồm `admin@garena.vn`, `qa@garena.vn`, `member@garena.vn`.
+Nếu dùng MySQL native thay Docker: tạo database `aether`, trỏ `DATABASE_URL` trong `.env` tới MySQL đó rồi chạy `pnpm db:migrate`. `pnpm db:reset` xoá sạch dữ liệu và migrate lại, chỉ dùng ở local/test. Ở local có thể để trống `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` và dùng dev login (`POST /api/v1/debug/auth/login` với `Origin: http://localhost:3000` và body `{ "email": "admin@garena.vn" }`); tài khoản seed gồm `admin@garena.vn`, `qa@garena.vn`, `member@garena.vn`, `viewer@garena.vn` (kèm dự án mẫu `DEMO`).
 
 ### Docker local (SPA + API cùng origin)
 
@@ -55,7 +56,7 @@ pnpm --filter @aether/api admin:create -- \
   --role admin
 ```
 
-Chi tiết endpoint, cookie và mã lỗi xem [đặc tả xác thực & phiên](docs/specs/auth-and-sessions.md). `/api/v1/me` trả `user`, danh sách `permissions` hiệu lực và `projects` (theo membership; hiện rỗng cho tới Phase 2). OpenAPI JSON ở `GET /api/v1/openapi.json` chỉ bật khi `OPENAPI_ENABLED=true` và ngoài production.
+Chi tiết endpoint, cookie và mã lỗi xem [đặc tả xác thực & phiên](docs/specs/auth-and-sessions.md). `/api/v1/me` trả `user`, danh sách `permissions` hiệu lực và `projects` theo membership thật (kèm mã, trạng thái, vai trò trong dự án, grant và cờ PIC/QA). OpenAPI JSON ở `GET /api/v1/openapi.json` chỉ bật khi `OPENAPI_ENABLED=true` và ngoài production.
 
 Sinh lại OpenAPI và client web sau khi đổi contract API:
 

@@ -26,7 +26,7 @@ export function AetherMark({ className, accent = 'brand' }: AetherMarkProps) {
 
 const sizeClasses = {
   sm: 'text-lg',
-  md: 'text-[28px]',
+  md: 'text-brandmark',
   lg: 'text-[clamp(40px,10vw,58px)] lg:text-[clamp(52px,5.6vw,100px)]',
 } as const;
 

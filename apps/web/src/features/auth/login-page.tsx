@@ -148,7 +148,7 @@ export function LoginPage({ errorCode, redirectTo }: LoginPageProps) {
               <Wrench className="size-4 text-muted" aria-hidden="true" />
               Công cụ phát triển
             </div>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-meta leading-relaxed text-muted">
               Đăng nhập nhanh bằng tài khoản đã provision ở local/test.
             </p>
             {devError ? (

@@ -29,6 +29,11 @@ export function authError(code: ApiErrorCode, statusCode: number, message?: stri
   return new AppError(code, message ?? apiErrorMessages[code], statusCode);
 }
 
+/** Tạo lỗi nghiệp vụ với thông điệp mặc định theo mã trong contracts. */
+export function apiError(code: ApiErrorCode, statusCode: number): AppError {
+  return new AppError(code, apiErrorMessages[code], statusCode);
+}
+
 /** Nhận diện lỗi trùng khóa duy nhất của MySQL kể cả khi bị Drizzle bọc trong cause. */
 export function isUniqueViolation(error: unknown): boolean {
   let current: unknown = error;

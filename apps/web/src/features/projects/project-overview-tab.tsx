@@ -38,7 +38,7 @@ function AssignmentRow({
       {personName ? (
         <>
           <Avatar className="size-7 shrink-0">
-            <AvatarFallback className="text-[11px]">{getInitials(personName)}</AvatarFallback>
+            <AvatarFallback className="text-xs">{getInitials(personName)}</AvatarFallback>
           </Avatar>
           <span className="min-w-0 truncate text-sm font-medium text-ink">
             {personName}

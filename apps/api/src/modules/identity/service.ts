@@ -13,7 +13,7 @@ import {
 } from '../../lib/validation.js';
 import { getSessionTokens } from './cookies.js';
 import type { IdentityProvider } from './provider.js';
-import * as repository from './repository.js';
+import * as queries from './queries.js';
 
 const AUTH_TRANSACTION_TTL_MS = 10 * 60 * 1000;
 const SESSION_TOUCH_INTERVAL_MS = 5 * 60 * 1000;
@@ -83,7 +83,7 @@ export class IdentityService {
     const now = this.now();
     const secrets = generateAuthSecrets();
 
-    await repository.insertAuthTransaction(this.db, {
+    await queries.insertAuthTransaction(this.db, {
       id: randomUUID(),
       stateHash: sha256Hex(secrets.state),
       nonce: secrets.nonce,
@@ -131,11 +131,7 @@ export class IdentityService {
       });
     }
 
-    const transaction = await repository.consumeAuthTransaction(
-      this.db,
-      sha256Hex(input.state),
-      now,
-    );
+    const transaction = await queries.consumeAuthTransaction(this.db, sha256Hex(input.state), now);
     if (!transaction) {
       return this.failLogin('AUTH_STATE_INVALID', {
         requestId: input.requestId,
@@ -190,15 +186,10 @@ export class IdentityService {
     }
 
     let user: User;
-    const identity = await repository.findIdentity(
-      this.db,
-      'google',
-      claims.issuer,
-      claims.subject,
-    );
+    const identity = await queries.findIdentity(this.db, 'google', claims.issuer, claims.subject);
 
     if (identity) {
-      const foundUser = await repository.findUserById(this.db, identity.userId);
+      const foundUser = await queries.findUserById(this.db, identity.userId);
       if (!foundUser) {
         return this.failLogin('AUTH_CALLBACK_FAILED', {
           requestId: input.requestId,
@@ -213,7 +204,7 @@ export class IdentityService {
       }
       user = foundUser;
     } else {
-      const foundUser = await repository.findUserByEmail(this.db, email);
+      const foundUser = await queries.findUserByEmail(this.db, email);
       if (!foundUser) {
         return this.handleUnprovisionedLogin({
           email,
@@ -223,7 +214,7 @@ export class IdentityService {
         });
       }
 
-      const existingIdentity = await repository.findIdentityByUserAndProvider(
+      const existingIdentity = await queries.findIdentityByUserAndProvider(
         this.db,
         foundUser.id,
         'google',
@@ -242,7 +233,7 @@ export class IdentityService {
         });
       }
 
-      await repository.insertIdentity(this.db, {
+      await queries.insertIdentity(this.db, {
         id: randomUUID(),
         userId: foundUser.id,
         provider: 'google',
@@ -273,7 +264,7 @@ export class IdentityService {
     }
 
     const now = this.now();
-    const row = await repository.findSessionWithUserByTokenHash(this.db, sha256Hex(token));
+    const row = await queries.findSessionWithUserByTokenHash(this.db, sha256Hex(token));
 
     if (!row || row.session.revokedAt || row.session.expiresAt.getTime() <= now.getTime()) {
       throw authError('AUTH_REQUIRED', 401);
@@ -287,7 +278,7 @@ export class IdentityService {
       !row.session.lastSeenAt ||
       now.getTime() - row.session.lastSeenAt.getTime() > SESSION_TOUCH_INTERVAL_MS
     ) {
-      await repository.touchSession(this.db, row.session.id, now);
+      await queries.touchSession(this.db, row.session.id, now);
     }
 
     return toAuthUser(row.user);
@@ -319,14 +310,14 @@ export class IdentityService {
       return;
     }
 
-    const session = await repository.findSessionByTokenHash(this.db, sha256Hex(token));
+    const session = await queries.findSessionByTokenHash(this.db, sha256Hex(token));
     if (!session) {
       return;
     }
 
     const now = this.now();
     if (!session.revokedAt) {
-      await repository.revokeSession(this.db, session.id, now);
+      await queries.revokeSession(this.db, session.id, now);
     }
 
     await writeAuditEvent(
@@ -349,7 +340,7 @@ export class IdentityService {
   ): Promise<AuthUser> {
     const now = this.now();
     await this.db.transaction(async (tx) => {
-      await repository.updateUserFields(tx, user.id, { displayName }, now);
+      await queries.updateUserFields(tx, user.id, { displayName }, now);
       await writeAuditEvent(
         tx,
         {
@@ -364,7 +355,7 @@ export class IdentityService {
       );
     });
 
-    const updated = await repository.findUserById(this.db, user.id);
+    const updated = await queries.findUserById(this.db, user.id);
     if (!updated) throw new AppError('NOT_FOUND', 'Không tìm thấy tài khoản của bạn.', 404);
     return toAuthUser(updated);
   }
@@ -388,7 +379,7 @@ export class IdentityService {
       throw authError('AUTH_EMAIL_DOMAIN_NOT_ALLOWED', 403);
     }
 
-    const user = await repository.findUserByEmail(this.db, email);
+    const user = await queries.findUserByEmail(this.db, email);
     if (!user) {
       throw authError('AUTH_ACCOUNT_NOT_PROVISIONED', 403);
     }
@@ -419,7 +410,7 @@ export class IdentityService {
     now: Date;
   }): Promise<never> {
     const displayName = input.claimsName?.trim() || input.email.split('@')[0] || input.email;
-    const existing = await repository.findAccessRequestByEmail(this.db, input.email);
+    const existing = await queries.findAccessRequestByEmail(this.db, input.email);
     const rejectionCooldownMs = 7 * 24 * 60 * 60 * 1000;
 
     if (
@@ -432,7 +423,7 @@ export class IdentityService {
     if (!existing) {
       const requestIdValue = randomUUID();
       try {
-        await repository.insertAccessRequest(this.db, {
+        await queries.insertAccessRequest(this.db, {
           id: requestIdValue,
           email: input.email,
           displayName,
@@ -464,7 +455,7 @@ export class IdentityService {
 
     if (existing.status === 'rejected' || existing.status === 'approved') {
       const previousStatus = existing.status;
-      await repository.updateAccessRequest(this.db, existing.id, {
+      await queries.updateAccessRequest(this.db, existing.id, {
         displayName,
         status: 'pending',
         requestCount: existing.requestCount + 1,
@@ -485,7 +476,7 @@ export class IdentityService {
         input.now,
       );
     } else {
-      await repository.updateAccessRequest(this.db, existing.id, {
+      await queries.updateAccessRequest(this.db, existing.id, {
         displayName,
         requestCount: existing.requestCount + 1,
         now: input.now,
@@ -506,7 +497,7 @@ export class IdentityService {
     const token = createOpaqueToken(32);
     const sessionId = randomUUID();
 
-    await repository.insertSession(this.db, {
+    await queries.insertSession(this.db, {
       id: sessionId,
       userId: user.id,
       tokenHash: sha256Hex(token),
@@ -517,7 +508,7 @@ export class IdentityService {
       userAgent: input.userAgent ? input.userAgent.slice(0, 512) : null,
     });
 
-    await repository.updateLastLogin(this.db, user.id, input.now);
+    await queries.updateLastLogin(this.db, user.id, input.now);
     await writeAuditEvent(
       this.db,
       {

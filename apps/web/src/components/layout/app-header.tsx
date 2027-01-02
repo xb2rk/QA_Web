@@ -70,7 +70,7 @@ export function AppHeader({ me, onOpenMobileNav }: AppHeaderProps) {
             <Search className="size-4 shrink-0" aria-hidden="true" />
             <span className="truncate">Tìm trang, công cụ…</span>
           </span>
-          <kbd className="shrink-0 rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-muted">
+          <kbd className="shrink-0 rounded border border-line bg-surface px-1.5 py-0.5 text-xs font-semibold text-muted">
             Ctrl K
           </kbd>
         </Button>

@@ -34,7 +34,7 @@ export function DebugOverviewTab() {
             <InfoRow label="Tên" value={me.user.displayName} />
             <InfoRow
               label="Email"
-              value={<span className="break-all font-mono text-[13px]">{me.user.email}</span>}
+              value={<span className="break-all font-mono text-meta">{me.user.email}</span>}
             />
             <InfoRow
               label="Vai trò"
@@ -110,7 +110,7 @@ export function DebugOverviewTab() {
                     {group.items.map((permission) => (
                       <span
                         key={permission}
-                        className="inline-flex rounded-md border border-line bg-soft px-2 py-0.5 font-mono text-[11px] text-body"
+                        className="inline-flex rounded-md border border-line bg-soft px-2 py-0.5 font-mono text-xs text-body"
                       >
                         {permission}
                       </span>

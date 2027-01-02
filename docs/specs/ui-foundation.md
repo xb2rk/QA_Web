@@ -1,7 +1,7 @@
 # Đặc tả nền tảng giao diện
 
-- **Phiên bản:** 1.1
-- **Trạng thái:** Đã audit và chốt lại hướng ở Batch 0 (2026-12-31); code Phase 1D đang làm lại theo đặc tả này, **chưa nghiệm thu**
+- **Phiên bản:** 1.2
+- **Trạng thái:** Đã áp dụng cho Phase 1D–2K; bản 1.2 (2027-01-02) đồng bộ với code sau Phase 2 (breakpoint chuẩn 768px, token `text-meta`, danh mục pattern Phase 2)
 - **Liên quan:** [Bản đồ sản phẩm](../product/domain-map.md), [Ma trận quyền](../product/access-matrix.md), [Kế hoạch kỹ thuật Phase 1](phase-1-technical-plan.md), [Kế hoạch audit/làm lại 1D](../superpowers/plans/2026-12-31-phase-1d-ui-foundation-rebuild.md)
 
 ## 1. Mục tiêu và phạm vi
@@ -73,8 +73,8 @@ Nguồn duy nhất là CSS variables/Tailwind theme trong `apps/web/src/styles`.
 ### 3.2. Chữ, khoảng cách, bo góc
 
 - Font: **system UI** — `'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif`. Không self-host Inter, không gọi Google Fonts.
-- Gốc `16px`. Nội dung app `15px/1.5`; control/bảng `14px`; metadata `13px`; không dùng chữ dưới `12px`.
-- Heading: trang `24px`, phụ `18–20px`, hero đăng nhập `clamp(34px, 2.6vw, 40px)`. Lockup Aether: sidebar `27–30px`, trang đăng nhập `clamp(52px, 5.6vw, 100px)`, tracking âm chặt (`-0.045em` đến `-0.056em`).
+- Gốc `16px`. Nội dung app `15px/1.5`; control/bảng `14px`; metadata `13px` qua token `text-meta`. Không dùng chữ arbitrary dạng `text-[…px]` cho chữ thường (chỉ fluid `clamp(...)` của hero đăng nhập và lockup lớn là ngoại lệ có chủ đích); không dùng chữ dưới `12px` (`text-xs` là mốc nhỏ nhất).
+- Heading: trang `text-2xl` (24px) → `sm:text-3xl` (30px), phụ `18–20px` (`text-lg`/`text-xl`), hero đăng nhập `clamp(34px, 2.6vw, 40px)`. Lockup Aether: sidebar token `text-brandmark` (28px), trang đăng nhập `clamp(52px, 5.6vw, 100px)`, tracking âm chặt (`-0.045em` đến `-0.056em`).
 - Khoảng cách theo đơn vị 4px; padding trang desktop 24px, mobile 16px; gap khối 16/24px.
 - Radius control `8px`, panel `12px`.
 - Shadow panel `0 8px 28px rgb(24 45 59 / 0.08)` — chỉ dùng cho card nổi/dialog/popover, không lạm dụng.
@@ -105,6 +105,8 @@ Nguồn duy nhất là CSS variables/Tailwind theme trong `apps/web/src/styles`.
 
 Breakpoint kiểm tra thủ công bắt buộc: **360px, 768px, 1440px**, thêm zoom 200%.
 
+Hệ breakpoint chuẩn nằm ở token `--breakpoint-sm: 48rem` trong `styles/theme.css`: mọi class `sm:`/`max-sm:` hiểu theo mốc **768px** — dưới 768px là mobile (hàng thẻ thay bảng, lưới một cột, vùng chạm 44px), từ 768px là tablet (bảng, lưới hai cột), sidebar xuất hiện từ `lg` (1024px). Không tự đặt thêm mốc px lẻ trong component.
+
 ### 4.2. AppShell
 
 Thứ tự trong DOM:
@@ -128,7 +130,7 @@ Thứ tự trong DOM:
 - Sticky, cao 60px, nền surface, viền dưới.
 - Trái: nút menu mobile; ô tìm kiếm dạng control (desktop) hoặc nút icon (mobile) mở **Command palette** (`Ctrl/Cmd+K`); vùng vị trí hiện tại chỉ hiện khi có tiêu đề tổ tiên khác tiêu đề trang, **không lặp `<h1>` và không có fallback “Nền tảng QA nội bộ”**.
 - Command palette tìm kiếm không dấu trên các trang/công cụ có thật đang được phép (Phase 1: Tổng quan, Debug, UI Kit); chưa bịa dữ liệu hồ sơ/dự án — sẽ nối dữ liệu thật ở phase có nghiệp vụ.
-- Phải: badge môi trường `DEV` (hoặc `STAGING` khi có) ngoài production; `UserMenu` (avatar chữ cái, tên, email, mục **Hồ sơ của bạn** mở dialog thông tin tài khoản/quyền/dự án thật từ `/me`, và **Đăng xuất**). Không còn shortcut “Tổng quan” trong menu tài khoản.
+- Phải: badge môi trường `DEV` (hoặc `STAGING` khi có) ngoài production; `UserMenu` (avatar chữ cái, tên, email, mục **Hồ sơ của bạn** mở trang `/profile` với thông tin tài khoản/quyền/dự án thật từ `/me`, và **Đăng xuất**). Không còn shortcut “Tổng quan” trong menu tài khoản.
 
 **Footer:**
 
@@ -159,29 +161,25 @@ Thứ tự trong DOM:
 
 - Dùng shadcn/ui thật trên Radix; mỗi primitive có đủ default/hover/active/focus-visible/disabled/loading (nếu áp dụng) và nhãn accessibility.
 - Không bịa dữ liệu nghiệp vụ trong gallery; dữ liệu demo chỉ được phép ở Debug UI Kit và phải ghi rõ là minh họa giao diện.
-- Pattern nghiệp vụ nặng (`DataTable` TanStack Table, `FilterBar` có state thật, `DetailDrawer` nghiệp vụ, `ProjectHeader`) vẫn defer tới phase có màn hình dùng thật (dự kiến Phase 2/3).
+- Pattern nghiệp vụ nặng chỉ được thêm khi có màn hình dùng thật: `DataTable`, `FilterBar`, `ProjectHeader`… đã vào dùng thật từ Phase 2 (mục 6.4); `DetailDrawer` nghiệp vụ vẫn defer tới phase có màn hình chi tiết tương ứng.
 
-### 6.2. Giữ ở Phase 1D (theo màn hình thật + UI Kit gallery được chủ sở hữu phê duyệt)
-
-> Ghi chú (2026-12-31): chủ sở hữu yêu cầu “Gallery đầy đủ nhất” cho `/debug/ui-kit`. Các primitive dưới đây được phép tồn tại ở Phase 1D như gallery debug-only; khi vào màn hình nghiệp vụ phải tái dùng, không viết bản thứ hai.
+### 6.2. Component đang dùng thật (Phase 1–2)
 
 | Nhóm | Thành phần | Dùng ở |
 |---|---|---|
-| Primitive | `Button`, `Input`, `Label`, `Card`, `Badge`, `Avatar`, `Separator`, `Skeleton`, `Tooltip`, `DropdownMenu`, `Dialog`, `Sheet`, `Tabs`, `Sonner/Toaster` | Login, AppShell, Command palette, Hồ sơ, Debug hub |
-| Primitive (gallery) | `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `Progress`, `Toggle`, `Popover`, `AlertDialog` | UI Kit gallery (debug-only); sẵn sàng cho form Phase 2+ |
-| Pattern hiển thị (gallery) | Bảng HTML tokenized, Breadcrumb, Pagination mẫu | UI Kit gallery (debug-only); Phase 2+ sẽ nâng cấp thành pattern có dữ liệu thật |
-| Pattern | `FormField`, `PageHeader`, `EmptyState`, `ErrorState` | Login, Home, 403/404 |
-| Layout | `AppShell`, `AppSidebar`, `AppHeader`, `AppFooter`, `AuthLayout`, `BrandLockup`, `CommandPalette`, `ProfileDialog` | Toàn app |
+| Primitive | `Button`, `Input`, `Textarea`, `Label`, `Card`, `Badge`, `Avatar`, `Separator`, `Skeleton`, `Tooltip`, `DropdownMenu`, `Dialog`, `Sheet`, `Tabs`, `Select`, `Checkbox`, `Switch`, `Popover`, `AlertDialog`, `Table`, `Sonner/Toaster` | Mọi màn hình nghiệp vụ Phase 1–2; trạng thái tương tác theo §3.3 |
+| Pattern | `PageHeader`, `FormField`, `EmptyState`, `ErrorState`, `DataTable`, `FilterBar`, `SearchInput`, `Pagination`, `StatusBadge`, `ConfirmDialog`, `ProjectHeader` | Danh sách dự án/thành viên/tài khoản/nhật ký, chi tiết dự án, dialog hồ sơ |
+| Layout | `AppShell`, `AppSidebar`, `AppHeader`, `AppFooter`, `AuthLayout`, `BrandLockup`, `CommandPalette` | Toàn app |
 
-### 6.3. Defer (gỡ khỏi Phase 1D, thêm lại khi có màn hình dùng)
+UI Kit (`/debug/ui-kit`) chỉ trưng các thành phần trong bảng này ở trạng thái minh họa; không thêm primitive chỉ để trưng gallery (các primitive từng gỡ ở 2E như `Slider`/`Progress`/`Toggle`/`RadioGroup` chỉ thêm lại khi có màn hình dùng thật).
+
+### 6.3. Defer (chưa có màn hình dùng)
 
 | Thành phần | Dự kiến dùng đầu tiên |
 |---|---|
-| `Select`, `Textarea`, `Checkbox`, `RadioGroup`, `Switch`, `Popover` | Form/chi tiết ở Phase 2–3 |
-| `DataTable` + `@tanstack/react-table`, `FilterBar`, `SearchInput`, `Pagination`, `Table` | Danh sách dự án/yêu cầu/thành viên (Phase 2–3) |
-| `ConfirmDialog`/`AlertDialog`, `DetailDrawer`, `StatusBadge` | Thao tác trạng thái/chi tiết (Phase 3–5) |
-| `ProjectHeader` | Trang dự án (Phase 2) |
-| `Breadcrumb` | Chỉ thêm nếu header cần breadcrumb nhiều cấp; Phase 1 dùng nhãn vị trí gọn |
+| `DetailDrawer` nghiệp vụ | Chi tiết yêu cầu/lượt chạy (Phase 3–5) |
+| `Breadcrumb` | Chỉ thêm nếu header cần breadcrumb nhiều cấp; hiện dùng nhãn vị trí gọn |
+| `RadioGroup`, `Slider`, `Progress`, `Toggle` | Khi có màn hình dùng thật tương ứng (Phase 3+) |
 
 ### 6.4. Pattern Phase 1
 
@@ -191,6 +189,12 @@ Thứ tự trong DOM:
 | `FormField` | Label, hint, lỗi nối `aria-describedby`, dấu bắt buộc |
 | `EmptyState` | Icon, tiêu đề, mô tả, hành động gợi ý; hỗ trợ `titleAs` cho 404 |
 | `ErrorState` | Thông điệp lỗi, nút thử lại |
+| `DataTable` | TanStack Table với skeleton/rỗng/lỗi; dưới 768px render hàng thẻ qua `renderMobileRow`, cột phụ ẩn qua `hideOnMobile` (dưới 768px) hoặc `hideOnTablet` (dưới 1024px) để bảng vừa viewport tablet |
+| `FilterBar` + `SearchInput` | Ô tìm debounce 300ms; nút Bộ lọc mở panel chứa lưới select bên dưới, chip từng điều kiện gỡ riêng khi panel đóng |
+| `Pagination` | Phân trang theo trang trên URL, `aria-live` báo tổng mục |
+| `StatusBadge` | Nhãn trạng thái, mỗi trạng thái một cặp màu token riêng (không chỉ dựa vào màu) |
+| `ConfirmDialog` | Xác nhận thao tác nguy hiểm/không hoàn tác trên `AlertDialog` |
+| `ProjectHeader` | Đầu trang dự án: mã + tên + trạng thái, tab hiện có, tóm tắt phân công PIC/QA |
 
 ## 7. Route, menu và guard
 
@@ -281,3 +285,4 @@ Checklist cũ bị đánh dấu sai đã được đặt lại. Chỉ tick khi �
 - [x] Chỉ giữ component/pattern thực sự dùng; đã gỡ dependency thừa; không còn code cho đủ danh sách.
 - [x] Kiểm tra thủ công 360/768/1440 + zoom 200%, bàn phím, `prefers-reduced-motion`; không tràn ngang.
 - [x] `pnpm check`, `pnpm build`, `pnpm openapi:generate` sạch; tài liệu/CHANGELOG khớp thực tế.
+- [x] (2027-01-02) Dialog không tràn màn hình thấp (`max-h` theo `dvh` + cuộn dọc); vùng chạm 44px dưới 768px cho cả nút phụ (gỡ chip lọc, xóa tìm kiếm, nút phân trang cỡ `sm`); cỡ chữ theo thang/token, không chữ dưới 12px; breakpoint chuẩn 768px qua `--breakpoint-sm`.

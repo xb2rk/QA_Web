@@ -18,8 +18,8 @@ import {
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { z } from 'zod';
-import type { AuthUser, IdentityService } from './service.js';
-import type { UserAdminService } from './users.js';
+import type { AuthUser, IdentityService } from '../identity/index.js';
+import type { UserAdminService } from './user-service.js';
 
 export interface UserAdminRouteDeps {
   identityService: IdentityService;

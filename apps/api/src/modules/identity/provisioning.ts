@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { systemRoles, users, type DatabaseExecutor, type SystemRole, type User } from '@aether/db';
 import { AppError } from '../../lib/errors.js';
 import { isEmailAllowed, isValidEmail, normalizeEmail } from '../../lib/validation.js';
-import { findUserByEmail } from './repository.js';
+import { findUserByEmail } from './queries.js';
 
 export interface AdminCreateArgs {
   email: string;

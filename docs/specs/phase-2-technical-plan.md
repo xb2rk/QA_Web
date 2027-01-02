@@ -1,7 +1,7 @@
 # Kế hoạch kỹ thuật Phase 2 — Dự án, thành viên, quản trị
 
-- **Phiên bản:** 1.0
-- **Trạng thái:** Bản thảo chờ duyệt, 2027-01-01 — Increment 0, 2A, 2B đã triển khai cùng ngày (hardening server/header/boundary; contracts nền + `DatabaseExecutor` kèm test rollback; auth thử mọi `qa_session` trong header Cookie; session stale 5s + refetch-on-focus; baseline bundle JS chính 710.772 B; migration `0001`, contracts dự án/user, sinh mã trong domain, `/me` dùng loader membership thật; 2C đã triển khai API dự án/link/thành viên/grant + test đồng thời quản lý cuối; 2D đã triển khai phân công PIC/QA + quản trị tài khoản + audit; 2E đã triển khai giao diện web đầy đủ; 2F tinh gọn điều hướng/danh sách và thêm trang `/profile`)
+- **Phiên bản:** 1.1
+- **Trạng thái:** Đã triển khai Increment 0, 2A–2K (2027-01-01/02): hardening nền; contracts + `DatabaseExecutor`; API dự án/link/thành viên/grant/phân công + quản trị tài khoản/audit (2C–2D); giao diện web đầy đủ (2E); tinh gọn điều hướng, trang `/profile`, siết eligibility phân công (2F–2G); bảng thẻ mobile, yêu cầu cấp tài khoản tự phục vụ (2H–2I); tab Liên kết + bộ lọc panel thống nhất + header dự án gọn (2J–2K). Bản 1.1 (2027-01-02) đồng bộ trạng thái sau đợt dọn dẹp module (xem CHANGELOG).
 - **Liên quan:** [Thiết kế Phase 2](../superpowers/specs/2027-01-01-phase-2-design.md), [Roadmap Phase 2](../roadmap.md), [Ma trận quyền](../product/access-matrix.md), [Bản đồ sản phẩm](../product/domain-map.md), [SAD](../architecture/sad.md), [Kế hoạch kỹ thuật Phase 1](phase-1-technical-plan.md), [Nền tảng giao diện](ui-foundation.md), [Xác thực & phiên](auth-and-sessions.md)
 
 ## 1. Mục tiêu và cách chia increment

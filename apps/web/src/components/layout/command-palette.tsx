@@ -171,16 +171,15 @@ export function CommandPalette({ open, onClose, me }: CommandPaletteProps) {
                       {item.group}
                     </p>
                   ) : null}
-                  <button
+                  <div
                     id={`palette-item-${item.id}`}
-                    type="button"
                     role="option"
                     tabIndex={-1}
                     aria-selected={active}
                     onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => selectItem(item)}
                     className={cn(
-                      'flex w-full cursor-pointer items-center gap-3 rounded-control px-3 py-2 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+                      'flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-control px-3 py-2 text-left transition-colors duration-150',
                       active ? 'bg-hover' : 'hover:bg-soft',
                     )}
                   >
@@ -194,7 +193,7 @@ export function CommandPalette({ open, onClose, me }: CommandPaletteProps) {
                     <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
                       {item.label}
                     </span>
-                  </button>
+                  </div>
                 </div>
               );
             })

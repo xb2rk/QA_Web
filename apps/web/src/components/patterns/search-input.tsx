@@ -1,5 +1,6 @@
 import { Search, X } from 'lucide-react';
 import * as React from 'react';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
@@ -53,17 +54,19 @@ export function SearchInput({
         className="h-10 pr-9 pl-9 [&::-webkit-search-cancel-button]:hidden"
       />
       {draft ? (
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           aria-label="Xóa tìm kiếm"
           onClick={() => {
             setDraft('');
             onSearch('');
           }}
-          className="absolute top-1/2 right-2 flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
+          className="absolute top-1/2 right-1 size-8 -translate-y-1/2 rounded-full text-muted max-sm:size-11"
         >
-          <X className="size-4" aria-hidden="true" />
-        </button>
+          <X aria-hidden="true" />
+        </Button>
       ) : null}
     </div>
   );

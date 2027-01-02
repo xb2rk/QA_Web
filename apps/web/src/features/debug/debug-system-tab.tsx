@@ -184,7 +184,7 @@ export function DebugSystemTab() {
           <MetaRow
             label="API base"
             value={
-              <span className="break-all font-mono text-[13px]">{webEnv.VITE_API_BASE_URL}</span>
+              <span className="break-all font-mono text-meta">{webEnv.VITE_API_BASE_URL}</span>
             }
           />
           <div className="flex flex-wrap items-center justify-between gap-3 py-3">

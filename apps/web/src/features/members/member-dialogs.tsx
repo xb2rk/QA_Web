@@ -97,7 +97,7 @@ export function MemberProfileDialog({ user, onOpenChange }: MemberProfileDialogP
                         onClick={() => onOpenChange(false)}
                       >
                         <span className="min-w-0 flex-1">
-                          <span className="block text-[11px] font-semibold tracking-[0.08em] text-muted">
+                          <span className="block text-xs font-semibold tracking-[0.08em] text-muted">
                             {project.code}
                           </span>
                           <span className="block font-medium break-words text-ink">

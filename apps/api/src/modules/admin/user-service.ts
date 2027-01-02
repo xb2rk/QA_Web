@@ -1,38 +1,43 @@
-import { can, type AccessActor, type Capability } from '@aether/access';
+import { can, type Capability } from '@aether/access';
 import type { ApiEnv } from '@aether/config';
-import {
-  apiErrorMessages,
-  type AccessRequestDto,
-  type AccessRequestListQuery,
-  type AccessRequestStatus,
-  type AdminUserDto,
-  type ApiErrorCode,
-  type ApproveAccessRequestRequest,
-  type MemberDirectoryDetail,
-  type MemberDirectoryEntry,
-  type PaginationQuery,
-  type ProvisionUserRequest,
-  type RejectAccessRequestRequest,
-  type SystemRole,
-  type UpdateAdminUserRequest,
-  type UserStatus,
+import type {
+  AccessRequestDto,
+  AccessRequestListQuery,
+  AccessRequestStatus,
+  AdminUserDto,
+  ApproveAccessRequestRequest,
+  MemberDirectoryDetail,
+  MemberDirectoryEntry,
+  PaginationQuery,
+  ProvisionUserRequest,
+  RejectAccessRequestRequest,
+  SystemRole,
+  UpdateAdminUserRequest,
+  UserStatus,
 } from '@aether/contracts';
 import type { AccessRequest, Database, User } from '@aether/db';
+import { toGlobalActor } from '../../lib/actor.js';
 import { writeAuditEvent } from '../../lib/audit.js';
-import { AppError, isUniqueViolation } from '../../lib/errors.js';
+import { apiError, isUniqueViolation } from '../../lib/errors.js';
+import {
+  createProvisionedUser,
+  findAccessRequestById,
+  findUserByEmail,
+  findUserById,
+  listAccessRequests,
+  lockAccessRequest,
+  revokeAllSessionsForUser,
+  updateAccessRequest,
+  updateUserFields,
+  type AuthUser,
+} from '../identity/index.js';
 import {
   findAssignmentConflicts,
   findUserSummariesByIds,
   listVisibleProjectsForMember,
   loadAccessibleProjects,
 } from '../projects/index.js';
-import { createProvisionedUser } from './provisioning.js';
-import * as repository from './repository.js';
-import type { AuthUser } from './service.js';
-
-function apiError(code: ApiErrorCode, status: number): AppError {
-  return new AppError(code, apiErrorMessages[code], status);
-}
+import * as queries from './queries.js';
 
 export interface AdminUserListQuery extends PaginationQuery {
   status?: UserStatus | undefined;
@@ -51,7 +56,7 @@ export class UserAdminService {
     query: AdminUserListQuery,
   ): Promise<{ items: AdminUserDto[]; total: number; page: number; pageSize: number }> {
     this.requireGlobal(actorUser, 'user:manage');
-    const { items, total } = await repository.listUsers(this.db, {
+    const { items, total } = await queries.listUsers(this.db, {
       search: query.search,
       status: query.status,
       systemRole: query.systemRole,
@@ -117,8 +122,8 @@ export class UserAdminService {
     const now = this.now();
     let result: User | undefined;
     await this.db.transaction(async (tx) => {
-      const activeAdmins = await repository.lockActiveAdmins(tx);
-      const target = await repository.lockUserRow(tx, targetUserId);
+      const activeAdmins = await queries.lockActiveAdmins(tx);
+      const target = await queries.lockUserRow(tx, targetUserId);
       if (!target) throw apiError('NOT_FOUND', 404);
 
       const roleChanged = input.systemRole !== undefined && input.systemRole !== target.systemRole;
@@ -139,7 +144,7 @@ export class UserAdminService {
         return;
       }
 
-      await repository.updateUserFields(
+      await updateUserFields(
         tx,
         targetUserId,
         {
@@ -162,7 +167,7 @@ export class UserAdminService {
         },
         now,
       );
-      result = (await repository.findUserById(tx, targetUserId)) ?? undefined;
+      result = (await findUserById(tx, targetUserId)) ?? undefined;
     });
 
     if (!result) throw apiError('NOT_FOUND', 404);
@@ -179,8 +184,8 @@ export class UserAdminService {
     const now = this.now();
     let result: User | undefined;
     await this.db.transaction(async (tx) => {
-      const activeAdmins = await repository.lockActiveAdmins(tx);
-      const target = await repository.lockUserRow(tx, targetUserId);
+      const activeAdmins = await queries.lockActiveAdmins(tx);
+      const target = await queries.lockUserRow(tx, targetUserId);
       if (!target) throw apiError('NOT_FOUND', 404);
       if (target.status === 'locked') {
         result = target;
@@ -196,8 +201,8 @@ export class UserAdminService {
         throw apiError('PROJECT_ASSIGNMENT_LOCKED', 409);
       }
 
-      await repository.setUserStatus(tx, targetUserId, 'locked', now);
-      await repository.revokeAllSessionsForUser(tx, targetUserId, now);
+      await queries.setUserStatus(tx, targetUserId, 'locked', now);
+      await revokeAllSessionsForUser(tx, targetUserId, now);
       await writeAuditEvent(
         tx,
         {
@@ -209,7 +214,7 @@ export class UserAdminService {
         },
         now,
       );
-      result = (await repository.findUserById(tx, targetUserId)) ?? undefined;
+      result = (await findUserById(tx, targetUserId)) ?? undefined;
     });
 
     if (!result) throw apiError('NOT_FOUND', 404);
@@ -226,14 +231,14 @@ export class UserAdminService {
     const now = this.now();
     let result: User | undefined;
     await this.db.transaction(async (tx) => {
-      const target = await repository.lockUserRow(tx, targetUserId);
+      const target = await queries.lockUserRow(tx, targetUserId);
       if (!target) throw apiError('NOT_FOUND', 404);
       if (target.status === 'active') {
         result = target;
         return;
       }
 
-      await repository.setUserStatus(tx, targetUserId, 'active', now);
+      await queries.setUserStatus(tx, targetUserId, 'active', now);
       await writeAuditEvent(
         tx,
         {
@@ -245,7 +250,7 @@ export class UserAdminService {
         },
         now,
       );
-      result = (await repository.findUserById(tx, targetUserId)) ?? undefined;
+      result = (await findUserById(tx, targetUserId)) ?? undefined;
     });
 
     if (!result) throw apiError('NOT_FOUND', 404);
@@ -257,7 +262,7 @@ export class UserAdminService {
     query: PaginationQuery & { systemRole?: SystemRole | undefined },
   ): Promise<{ items: MemberDirectoryEntry[]; total: number; page: number; pageSize: number }> {
     this.requireGlobal(actorUser, 'member:read');
-    const { items, total } = await repository.listUsers(this.db, {
+    const { items, total } = await queries.listUsers(this.db, {
       search: query.search,
       status: 'active',
       systemRole: query.systemRole,
@@ -280,18 +285,13 @@ export class UserAdminService {
   async getMemberDetail(actorUser: AuthUser, targetUserId: string): Promise<MemberDirectoryDetail> {
     this.requireGlobal(actorUser, 'member:read');
 
-    const target = await repository.findUserById(this.db, targetUserId);
+    const target = await findUserById(this.db, targetUserId);
     if (!target) throw apiError('NOT_FOUND', 404);
     if (target.status !== 'active' && actorUser.systemRole !== 'admin') {
       throw apiError('NOT_FOUND', 404);
     }
 
-    const actor: AccessActor = {
-      userId: actorUser.id,
-      systemRole: actorUser.systemRole,
-      memberships: [],
-    };
-    const globalReader = can(actor, 'project:read', { scope: 'global' });
+    const globalReader = can(toGlobalActor(actorUser), 'project:read', { scope: 'global' });
     const viewerProjectIds = globalReader
       ? null
       : (await loadAccessibleProjects(this.db, actorUser.id)).map((project) => project.id);
@@ -313,7 +313,7 @@ export class UserAdminService {
     query: AccessRequestListQuery,
   ): Promise<{ items: AccessRequestDto[]; total: number; page: number; pageSize: number }> {
     this.requireGlobal(actorUser, 'user:manage');
-    const { items, total } = await repository.listAccessRequests(this.db, {
+    const { items, total } = await listAccessRequests(this.db, {
       status: query.status as AccessRequestStatus | undefined,
       page: query.page,
       pageSize: query.pageSize,
@@ -349,12 +349,12 @@ export class UserAdminService {
     const now = this.now();
     let decidedRow: AccessRequest | undefined;
     await this.db.transaction(async (tx) => {
-      const locked = await repository.lockAccessRequest(tx, requestId);
+      const locked = await lockAccessRequest(tx, requestId);
       if (!locked) throw apiError('NOT_FOUND', 404);
       if (locked.status !== 'pending') throw apiError('ACCESS_REQUEST_NOT_PENDING', 409);
 
       const systemRole = input.systemRole ?? 'member';
-      const existingUser = await repository.findUserByEmail(tx, locked.email);
+      const existingUser = await findUserByEmail(tx, locked.email);
       let effectiveRole: SystemRole;
       if (!existingUser) {
         const created = await createProvisionedUser(tx, {
@@ -369,7 +369,7 @@ export class UserAdminService {
         effectiveRole = existingUser.systemRole;
       }
 
-      await repository.updateAccessRequest(tx, requestId, {
+      await updateAccessRequest(tx, requestId, {
         status: 'approved',
         decidedBy: actorUser.id,
         decidedAt: now,
@@ -387,7 +387,7 @@ export class UserAdminService {
         },
         now,
       );
-      decidedRow = (await repository.findAccessRequestById(tx, requestId)) ?? undefined;
+      decidedRow = (await findAccessRequestById(tx, requestId)) ?? undefined;
     });
 
     if (!decidedRow) throw apiError('NOT_FOUND', 404);
@@ -410,11 +410,11 @@ export class UserAdminService {
     const reason = input.reason?.trim() ? input.reason.trim() : null;
     let decidedRow: AccessRequest | undefined;
     await this.db.transaction(async (tx) => {
-      const locked = await repository.lockAccessRequest(tx, requestId);
+      const locked = await lockAccessRequest(tx, requestId);
       if (!locked) throw apiError('NOT_FOUND', 404);
       if (locked.status !== 'pending') throw apiError('ACCESS_REQUEST_NOT_PENDING', 409);
 
-      await repository.updateAccessRequest(tx, requestId, {
+      await updateAccessRequest(tx, requestId, {
         status: 'rejected',
         decidedBy: actorUser.id,
         decidedAt: now,
@@ -432,7 +432,7 @@ export class UserAdminService {
         },
         now,
       );
-      decidedRow = (await repository.findAccessRequestById(tx, requestId)) ?? undefined;
+      decidedRow = (await findAccessRequestById(tx, requestId)) ?? undefined;
     });
 
     if (!decidedRow) throw apiError('NOT_FOUND', 404);
@@ -461,12 +461,7 @@ export class UserAdminService {
   }
 
   private requireGlobal(actorUser: AuthUser, capability: Capability): void {
-    const actor: AccessActor = {
-      userId: actorUser.id,
-      systemRole: actorUser.systemRole,
-      memberships: [],
-    };
-    if (!can(actor, capability, { scope: 'global' })) {
+    if (!can(toGlobalActor(actorUser), capability, { scope: 'global' })) {
       throw apiError('FORBIDDEN', 403);
     }
   }

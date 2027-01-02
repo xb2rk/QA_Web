@@ -1,7 +1,7 @@
 # SAD — Kiến trúc giải pháp QA Web V2 (MVP)
 
-- **Phiên bản:** 1.0
-- **Trạng thái:** Chốt cho triển khai MVP
+- **Phiên bản:** 1.1
+- **Trạng thái:** Chốt cho triển khai MVP; bản 1.1 (2027-01-02) đồng bộ Phase 2 đã triển khai
 - **Ngày:** 2026-12-31
 - **Tài liệu liên quan:** [Bản đồ sản phẩm](../product/domain-map.md), [Ma trận quyền](../product/access-matrix.md), [Yêu cầu & lịch QA](../specs/requests-and-qa-schedule.md), [Hàng đợi Server](../specs/server-queue.md), [Xác thực & phiên](../specs/auth-and-sessions.md), [Nền tảng giao diện](../specs/ui-foundation.md), [Kế hoạch kỹ thuật Phase 1](../specs/phase-1-technical-plan.md), [Roadmap](../roadmap.md)
 
@@ -35,6 +35,7 @@ Tiêu chí thành công của MVP:
 - Dự án, link dự án, thành viên dự án.
 - Thành viên, vai trò hệ thống, khóa/mở tài khoản.
 - Quản trị, audit, cấu hình cơ bản.
+- Yêu cầu cấp tài khoản tự phục vụ cho email `@garena.vn` chưa được provision (đưa vào Phase 2, Increment 2I).
 - Debug ngoài production.
 - Tải bằng chứng thủ công.
 
@@ -42,7 +43,7 @@ Tiêu chí thành công của MVP:
 
 - Release, performance, test case/incident, tri thức, config, localization, social, cuộc họp, báo cáo nâng cao.
 - Điều khiển GTOP/GMTool hoặc tự động chụp ảnh.
-- Worker nền, thông báo email/SeaTalk, đa tenant, yêu cầu truy cập tự phục vụ.
+- Worker nền, thông báo email/SeaTalk, đa tenant.
 - Cấu hình động cho chính sách hàng đợi và ma trận quyền.
 
 ### Ràng buộc
@@ -107,7 +108,7 @@ qa-web/
 
 Quy tắc phụ thuộc:
 
-- `apps/web` chỉ được import `contracts` (và client sinh từ OpenAPI trong chính app).
+- `apps/web` chỉ được import `contracts` và `domain` thuần (và client sinh từ OpenAPI trong chính app).
 - `apps/api` import tất cả package.
 - `domain`: không phụ thuộc DB, HTTP, React, Fastify, thời gian hệ thống. Hàm nhận `now` từ ngoài.
 - `access`: thuần, không truy vấn DB; nhận actor và target đã chuẩn hóa.
@@ -116,7 +117,7 @@ Quy tắc phụ thuộc:
 - `config`: không phụ thuộc `db`, `domain`, `access`.
 - Không có package `shared`, `utils`, `common`.
 
-Kiểm tra bằng ESLint boundary/import rule và CI. Cấm import file nội bộ của module/feature khác; chỉ import qua `index.ts` công khai.
+Kiểm tra bằng `scripts/check-boundaries.mjs` trong `pnpm boundaries` và CI. Cấm import file nội bộ của module/feature khác; chỉ import qua `index.ts` công khai.
 
 ## 6. Kiến trúc backend
 

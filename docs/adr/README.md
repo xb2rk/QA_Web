@@ -99,7 +99,7 @@ Các quyết định dưới đây đã được chốt cho MVP. Thay đổi m�
 
 - Mọi thứ dùng chung phải có lý do và vị trí rõ ràng.
 - UI dùng chung nằm trong `apps/web/src/components`.
-- Kiểm tra phụ thuộc bằng lint/CI.
+- Kiểm tra phụ thuộc bằng `scripts/check-boundaries.mjs` trong CI.
 
 ## ADR-009 — `.env` chỉ cho triển khai và secret
 

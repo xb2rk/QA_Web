@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 export interface PageHeaderProps {
   title: string;
   description?: string;
+  eyebrow?: React.ReactNode;
   breadcrumb?: React.ReactNode;
   actions?: React.ReactNode;
   className?: string;
@@ -12,6 +13,7 @@ export interface PageHeaderProps {
 export function PageHeader({
   title,
   description,
+  eyebrow,
   breadcrumb,
   actions,
   className,
@@ -25,8 +27,9 @@ export function PageHeader({
       )}
     >
       <div className="min-w-0 space-y-1">
-        {breadcrumb ? <div className="text-[13px]">{breadcrumb}</div> : null}
-        <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+        {eyebrow}
+        {breadcrumb ? <div className="text-meta">{breadcrumb}</div> : null}
+        <h1 className="text-2xl leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
           {title}
         </h1>
         {description ? (

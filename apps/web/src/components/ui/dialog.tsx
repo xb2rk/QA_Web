@@ -22,7 +22,7 @@ export function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 rounded-panel border border-line bg-surface p-4 text-body shadow-panel animate-fade-in focus:outline-none',
+          'fixed top-[12vh] left-1/2 z-50 max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-y-auto rounded-panel border border-line bg-surface p-4 text-body shadow-panel animate-fade-in focus:outline-none',
           className,
         )}
         {...props}

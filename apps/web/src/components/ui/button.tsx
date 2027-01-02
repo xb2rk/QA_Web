@@ -19,7 +19,7 @@ export const buttonVariants = cva(
         link: 'text-brand underline-offset-4 hover:underline active:text-brand-pressed',
       },
       size: {
-        sm: 'h-8 px-3 text-xs',
+        sm: 'h-8 px-3 text-xs max-sm:h-11',
         default: 'h-9 px-4 max-sm:h-11',
         lg: 'h-10 px-5 max-sm:h-11',
         icon: 'size-9 max-sm:size-11',

@@ -61,15 +61,16 @@ export function UserFormDialog({
     defaultValues: { email: '', displayName: '', systemRole: 'member' },
   });
 
+  const { reset } = form;
+
   React.useEffect(() => {
     if (!open) return;
-    form.reset({
+    reset({
       email: initial?.email ?? '',
       displayName: initial?.displayName ?? '',
       systemRole: initial?.systemRole ?? 'member',
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, initial, mode]);
+  }, [open, initial, mode, reset]);
 
   const { errors } = form.formState;
   const systemRoleValue = useWatch({ control: form.control, name: 'systemRole' });

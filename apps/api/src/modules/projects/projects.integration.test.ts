@@ -487,7 +487,8 @@ describe.skipIf(!hasTestDb)('projects API integration', () => {
     const admin = await devLogin(app, 'admin@garena.vn');
     const project = await createProject(app, admin, { name: 'Dự án Phân công', code: 'ASSG1' });
     const managerMember = await addMember(app, admin, project.id, 'member@garena.vn', 'manager');
-    const qaMember = await addMember(app, admin, project.id, 'qa@garena.vn', 'viewer');
+    // Từ Increment 2G, viewer không đủ điều kiện làm PIC/QA nên QA chính dùng vai trò member.
+    const qaMember = await addMember(app, admin, project.id, 'qa@garena.vn', 'member');
     const manager = await devLogin(app, 'member@garena.vn');
     const viewer = await devLogin(app, 'qa@garena.vn');
 

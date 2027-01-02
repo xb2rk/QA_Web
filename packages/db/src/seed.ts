@@ -24,7 +24,15 @@ export const DEV_SEED_ACCOUNTS: SeedAccount[] = [
 
 export const DEV_SEED_PROJECT_CODE = 'DEMO';
 
-export async function seedDevDatabase(databaseUrl: string): Promise<void> {
+export interface SeedDevOptions {
+  /** Tạo dự án mẫu DEMO kèm phân công; test tắt để phạm vi dự án bắt đầu trống. */
+  demoProject?: boolean;
+}
+
+export async function seedDevDatabase(
+  databaseUrl: string,
+  options: SeedDevOptions = {},
+): Promise<void> {
   const connection = createDatabase(databaseUrl);
   try {
     const emails = DEV_SEED_ACCOUNTS.map((account) => account.email);
@@ -61,6 +69,7 @@ export async function seedDevDatabase(databaseUrl: string): Promise<void> {
     const memberId = idByEmail.get('member@garena.vn');
     const viewerId = idByEmail.get('viewer@garena.vn');
     if (!adminId || !qaId || !memberId || !viewerId) return;
+    if (options.demoProject === false) return;
 
     const [existingProject] = await connection.db
       .select({ id: projects.id })

@@ -79,7 +79,7 @@ export function HomePage() {
                     className="flex h-full flex-col gap-2 rounded-panel border border-line bg-soft px-4 py-3.5 transition-colors hover:border-brand/40 hover:bg-surface focus-visible:outline-2 focus-visible:outline-brand"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="text-[11px] font-semibold tracking-[0.08em] text-muted">
+                      <span className="text-xs font-semibold tracking-[0.08em] text-muted">
                         {project.code}
                       </span>
                       <ArrowUpRight

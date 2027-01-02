@@ -1,7 +1,7 @@
 # Roadmap & Story — MVP QA Web V2
 
-- **Phiên bản:** 1.1
-- **Trạng thái:** Chốt phạm vi MVP; Phase 0 đạt ngày 2026-12-31
+- **Phiên bản:** 1.2
+- **Trạng thái:** Chốt phạm vi MVP; Phase 0 đạt 2026-12-31, Phase 1 đạt 2026-12-31, Phase 2 đạt thực tế qua Increment 2A–2K (2027-01-02); đang chuẩn bị Phase 3
 - **Liên quan:** [SAD](architecture/sad.md), [Bản đồ sản phẩm](product/domain-map.md), [Ma trận quyền](product/access-matrix.md), [Hàng đợi Server](specs/server-queue.md), [Xác thực & phiên](specs/auth-and-sessions.md), [Nền tảng giao diện](specs/ui-foundation.md), [Kế hoạch kỹ thuật Phase 1](specs/phase-1-technical-plan.md)
 
 ## 1. Cách đọc roadmap
@@ -66,6 +66,7 @@ Batch triển khai: **1A** repo/tooling/CI + tài liệu nền → **1B** DB/aut
 - `pnpm check`, `pnpm build` và CI xanh.
 - Checklist giao diện thủ công Phase 1 đạt ở 360/768/1440 px.
 - Không còn TODO dạng “làm sau cho chắc” trong mã nền tảng.
+- **Đạt (2026-12-31)** — `pnpm check`/`pnpm build`/CI xanh; chi tiết ở CHANGELOG các mục Phase 1A–1E.
 
 ---
 
@@ -87,6 +88,7 @@ Batch triển khai: **1A** repo/tooling/CI + tài liệu nền → **1B** DB/aut
 - Toàn bộ S-01..S-03, S-06..S-10, S-15..S-17 (phần áp dụng cho dự án/người dùng) đạt ở API.
 - Có test API tích hợp: Admin tạo tài khoản → tạo dự án → thêm quản lý dự án → quản lý dự án thêm thành viên và cấp quyền xem lịch → người được thêm thấy dự án; checklist UI thủ công cho luồng chính.
 - Loại bỏ thành viên/quyền có hiệu lực ngay ở request kế tiếp.
+- **Đạt thực tế (2027-01-02)** qua Increment 2A–2K với integration test MySQL thật và chụp kiểm chứng UI từng đợt (CHANGELOG); xác nhận nghiệm thu Phase 2 của người chịu trách nhiệm nghiệp vụ ghi ở mục 13.
 
 ---
 

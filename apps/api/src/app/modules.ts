@@ -3,13 +3,16 @@ import type { Database } from '@aether/db';
 import type { FastifyInstance } from 'fastify';
 import { FixedWindowRateLimiter } from '../lib/rate-limit.js';
 import { AccessService, registerAccessRoutes } from '../modules/access/index.js';
-import { AuditService, registerAuditRoutes } from '../modules/admin/index.js';
+import {
+  AuditService,
+  registerAuditRoutes,
+  registerUserAdminRoutes,
+  UserAdminService,
+} from '../modules/admin/index.js';
 import { registerDebugRoutes } from '../modules/debug/index.js';
 import {
   IdentityService,
   registerIdentityRoutes,
-  registerUserAdminRoutes,
-  UserAdminService,
   type IdentityProvider,
 } from '../modules/identity/index.js';
 import {

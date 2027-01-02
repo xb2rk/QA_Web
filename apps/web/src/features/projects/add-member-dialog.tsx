@@ -46,10 +46,11 @@ export function AddMemberDialog({
     defaultValues: { email: '', role: 'member', title: '' },
   });
 
+  const { reset } = form;
+
   React.useEffect(() => {
-    if (open) form.reset({ email: '', role: 'member', title: '' });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+    if (open) reset({ email: '', role: 'member', title: '' });
+  }, [open, reset]);
 
   const { errors } = form.formState;
   const roleValue = useWatch({ control: form.control, name: 'role' });

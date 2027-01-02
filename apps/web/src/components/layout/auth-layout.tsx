@@ -25,7 +25,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         </div>
 
         <main className="flex flex-1 items-center justify-center px-6 py-8 sm:px-8 lg:px-10 lg:py-12">
-          <div className="w-full max-w-[360px]">{children}</div>
+          <div className="w-full min-w-0 max-w-[360px]">{children}</div>
         </main>
       </section>
     </div>

@@ -1,8 +1,15 @@
 import { sql } from 'drizzle-orm';
 import { createDatabase } from './client.js';
 
+// Phải liệt kê đủ mọi bảng do migration tạo (kiểm tra khi thêm migration mới).
 const TABLES = [
   'audit_events',
+  'project_member_grants',
+  'project_qa_positions',
+  'project_members',
+  'project_links',
+  'projects',
+  'access_requests',
   'auth_transactions',
   'sessions',
   'user_identities',

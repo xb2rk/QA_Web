@@ -102,7 +102,8 @@ export async function createTestApp(options: TestAppOptions = {}): Promise<TestA
     await resetDatabase(testDatabaseUrl);
     await migrateDatabase(testDatabaseUrl);
     if (options.seed !== false) {
-      await seedDevDatabase(testDatabaseUrl);
+      // Chỉ seed tài khoản: dự án DEMO sẽ làm nhiễu các kỳ vọng về phạm vi.
+      await seedDevDatabase(testDatabaseUrl, { demoProject: false });
     }
   }
 

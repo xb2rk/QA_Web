@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, Outlet, useLocation } from '@tanstack/react-router';
 import { Activity, MailPlus, ScrollText, Users, type LucideIcon } from 'lucide-react';
+import { PageHeader } from '@/components/patterns/page-header';
 import { cn } from '@/lib/utils';
 import { hasPermission } from '@/lib/auth/permissions';
 import { useSession } from '@/lib/auth/session';
@@ -41,7 +42,7 @@ function AdminNavLink({
       {item.label}
       {badgeCount !== undefined && badgeCount > 0 ? (
         <span
-          className="rounded-full bg-brand px-1.5 py-0.5 text-[11px] leading-none font-semibold text-surface"
+          className="rounded-full bg-brand px-1.5 py-0.5 text-xs leading-none font-semibold text-surface"
           aria-label={`${badgeCount} yêu cầu đang chờ`}
         >
           {badgeCount}
@@ -106,29 +107,27 @@ export function AdminLayout() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+      <PageHeader
+        eyebrow={
           <p className="text-xs font-semibold tracking-[0.14em] text-brand uppercase">Hệ thống</p>
-          <h1 className="mt-1 text-[28px] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
-            Quản trị
-          </h1>
-          <p className="mt-1 max-w-xl text-sm text-muted">
-            Tài khoản, quyền hệ thống và nhật ký thao tác toàn workspace.
-          </p>
-        </div>
-        <nav aria-label="Khu quản trị" className="flex flex-wrap gap-1">
-          {ITEMS.map((item) => (
-            <AdminNavLink
-              key={item.to}
-              item={item}
-              active={pathname.startsWith(item.to)}
-              badgeCount={
-                item.to === '/admin/access-requests' ? pendingQuery.data?.total : undefined
-              }
-            />
-          ))}
-        </nav>
-      </div>
+        }
+        title="Quản trị"
+        description="Tài khoản, quyền hệ thống và nhật ký thao tác toàn workspace."
+        actions={
+          <nav aria-label="Khu quản trị" className="flex flex-wrap gap-1">
+            {ITEMS.map((item) => (
+              <AdminNavLink
+                key={item.to}
+                item={item}
+                active={pathname.startsWith(item.to)}
+                badgeCount={
+                  item.to === '/admin/access-requests' ? pendingQuery.data?.total : undefined
+                }
+              />
+            ))}
+          </nav>
+        }
+      />
 
       <Outlet />
     </div>
