@@ -112,6 +112,17 @@ export function QaSessionList({ request }: QaSessionListProps) {
   };
 
   const sessions = query.data?.items ?? [];
+  const totalMinutes = sessions
+    .filter((session) => session.status !== 'cancelled')
+    .reduce(
+      (sum, session) =>
+        sum + (new Date(session.endsAt).getTime() - new Date(session.startsAt).getTime()) / 60_000,
+      0,
+    );
+  const totalLabel =
+    totalMinutes >= 60
+      ? `${Math.floor(totalMinutes / 60)} giờ ${Math.round(totalMinutes % 60)} phút`
+      : `${Math.round(totalMinutes)} phút`;
 
   return (
     <Card>
@@ -131,6 +142,14 @@ export function QaSessionList({ request }: QaSessionListProps) {
         ) : null}
       </CardHeader>
       <CardContent>
+        {sessions.length > 0 ? (
+          <p className="mb-3 text-sm text-muted">
+            Tổng thời lượng các phiên: <span className="font-medium text-body">{totalLabel}</span>
+            {request.estimatedMinutes != null
+              ? ` · Ước lượng yêu cầu: ${request.estimatedMinutes} phút`
+              : ' · Yêu cầu chưa có ước lượng thời gian'}
+          </p>
+        ) : null}
         {query.isPending ? (
           <div className="space-y-2" aria-label="Đang tải phiên QA">
             <Skeleton className="h-10 w-full" />

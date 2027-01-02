@@ -168,7 +168,7 @@ Thứ tự trong DOM:
 | Nhóm | Thành phần | Dùng ở |
 |---|---|---|
 | Primitive | `Button`, `Input`, `Textarea`, `Label`, `Card`, `Badge`, `Avatar`, `Separator`, `Skeleton`, `Tooltip`, `DropdownMenu`, `Dialog`, `Sheet`, `Tabs`, `Select`, `Checkbox`, `Switch`, `Popover`, `AlertDialog`, `Table`, `Sonner/Toaster` | Mọi màn hình nghiệp vụ Phase 1–3; trạng thái tương tác theo §3.3. Phase 3 chọn loại yêu cầu bằng cặp thẻ `Button` có `aria-pressed` thay vì thêm primitive `RadioGroup` mới |
-| Pattern | `PageHeader`, `FormField`, `EmptyState`, `ErrorState`, `DataTable`, `FilterBar`, `SearchInput`, `Pagination`, `StatusBadge`, `ConfirmDialog`, `ProjectHeader` | Danh sách dự án/thành viên/tài khoản/nhật ký, chi tiết dự án, dialog hồ sơ; Phase 3: danh sách/form/chi tiết yêu cầu với `RequestKindBadge`/`RequestStatusBadge`/`RequestPriorityBadge` |
+| Pattern | `PageHeader`, `FormField`, `EmptyState`, `ErrorState`, `DataTable`, `FilterBar`, `SearchInput`, `Pagination`, `StatusBadge`, `ConfirmDialog`, `ProjectHeader` | Danh sách dự án/thành viên/tài khoản/nhật ký, chi tiết dự án, dialog hồ sơ; Phase 3: danh sách/form/chi tiết yêu cầu với `RequestKindBadge`/`RequestStatusBadge`/`RequestPriorityBadge`; Phase 4: mục Phiên QA và lưới lịch tháng (tuần bắt đầu thứ Hai, chip phiên theo ngày giờ Việt Nam, panel ngày) với `QaSessionStatusBadge` |
 | Layout | `AppShell`, `AppSidebar`, `AppHeader`, `AppFooter`, `AuthLayout`, `BrandLockup`, `CommandPalette` | Toàn app |
 
 UI Kit (`/debug/ui-kit`) chỉ trưng các thành phần trong bảng này ở trạng thái minh họa; không thêm primitive chỉ để trưng gallery (các primitive từng gỡ ở 2E như `Slider`/`Progress`/`Toggle`/`RadioGroup` chỉ thêm lại khi có màn hình dùng thật).

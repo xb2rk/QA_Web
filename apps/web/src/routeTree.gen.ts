@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAdminRouteImport } from './routes/_app/admin'
+import { Route as AppCalendarRouteImport } from './routes/_app/calendar'
 import { Route as AppDebugRouteImport } from './routes/_app/debug'
 import { Route as AppForbiddenRouteImport } from './routes/_app/forbidden'
 import { Route as AppMembersRouteImport } from './routes/_app/members'
@@ -55,6 +56,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
 const AppAdminRoute = AppAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCalendarRoute = AppCalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDebugRoute = AppDebugRouteImport.update({
@@ -190,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/login': typeof LoginRoute
   '/admin': typeof AppAdminRouteWithChildren
+  '/calendar': typeof AppCalendarRoute
   '/debug': typeof AppDebugRouteWithChildren
   '/forbidden': typeof AppForbiddenRoute
   '/members': typeof AppMembersRoute
@@ -217,6 +224,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
+  '/calendar': typeof AppCalendarRoute
   '/forbidden': typeof AppForbiddenRoute
   '/members': typeof AppMembersRoute
   '/profile': typeof AppProfileRoute
@@ -244,6 +252,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
   '/_app/admin': typeof AppAdminRouteWithChildren
+  '/_app/calendar': typeof AppCalendarRoute
   '/_app/debug': typeof AppDebugRouteWithChildren
   '/_app/forbidden': typeof AppForbiddenRoute
   '/_app/members': typeof AppMembersRoute
@@ -276,6 +285,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/admin'
+    | '/calendar'
     | '/debug'
     | '/forbidden'
     | '/members'
@@ -303,6 +313,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
+    | '/calendar'
     | '/forbidden'
     | '/members'
     | '/profile'
@@ -329,6 +340,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/login'
     | '/_app/admin'
+    | '/_app/calendar'
     | '/_app/debug'
     | '/_app/forbidden'
     | '/_app/members'
@@ -389,6 +401,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AppAdminRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/calendar': {
+      id: '/_app/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof AppCalendarRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/debug': {
@@ -646,6 +665,7 @@ const AppRequestsRequestIdRouteWithChildren =
 
 interface AppRouteChildren {
   AppAdminRoute: typeof AppAdminRouteWithChildren
+  AppCalendarRoute: typeof AppCalendarRoute
   AppDebugRoute: typeof AppDebugRouteWithChildren
   AppForbiddenRoute: typeof AppForbiddenRoute
   AppMembersRoute: typeof AppMembersRoute
@@ -660,6 +680,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppAdminRoute: AppAdminRouteWithChildren,
+  AppCalendarRoute: AppCalendarRoute,
   AppDebugRoute: AppDebugRouteWithChildren,
   AppForbiddenRoute: AppForbiddenRoute,
   AppMembersRoute: AppMembersRoute,

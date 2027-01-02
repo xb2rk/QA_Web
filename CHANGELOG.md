@@ -4,6 +4,13 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 ## [Unreleased]
 
+### Added — Phase 4: Lịch QA (phiên QA, chống trùng lịch, lịch tháng/tuần/ngày) (2027-01-02)
+
+- **Nền (4A)**: domain thuần validate khung giờ phiên (tương lai, 15 phút–8 giờ theo bước 15 phút, không vượt nửa đêm `Asia/Ho_Chi_Minh` kể cả biên kết thúc đúng nửa đêm, chồng lịch nửa khoảng mở); migration `0007` thêm `qa_session_events`, cột `idempotency_key`/`payload_hash` và unique theo người tạo; contracts cho phiên/lịch (khoảng tối đa 93 ngày), bảy mã lỗi `QA_SESSION_*`/`REQUEST_NOT_ACCEPTED`/`IDEMPOTENCY_KEY_REUSED` và audit `qa_session.*`.
+- **API (4B)**: module `sessions` — tạo phiên (chỉ yêu cầu `qa` đã tiếp nhận, khóa dòng người phụ trách + người tạo theo thứ tự id để chống trùng lịch đồng thời, replay idempotency cùng payload trả phiên cũ, khác payload trả 409), đổi lịch/đổi người/ghi chú theo revision, hoàn tất/hủy có lý do, danh sách người phụ trách QA/Admin đang hoạt động; `GET /schedule` phạm vi theo `schedule:read` (dự án ngoài phạm vi trả 404, archived ẩn với người thường). Hủy yêu cầu `qa` đã tiếp nhận hủy mọi phiên `scheduled` trong cùng transaction kèm sự kiện và audit từng phiên.
+- **Web (4C–4D)**: mục Phiên QA trên chi tiết yêu cầu (tổng thời lượng cạnh ước lượng, dialog xếp/đổi phiên với lỗi theo đặc tả, hoàn tất/hủy có lý do) và trang `/calendar` tháng/tuần/ngày (lưới tháng tuần bắt đầu thứ Hai, chip phiên theo ngày Việt Nam, panel ngày, chuyển view giữ nguyên dự án + ngày neo trên URL, menu theo `schedule:read`). Ngày lễ chưa vào MVP theo annex đặc tả.
+- **Kiểm chứng**: integration test trên MySQL thật cho đủ luồng gồm hai request đồng thời tạo phiên trùng giờ (đúng một thành công, một 409), idempotency replay/xung đột, cascade hủy và phạm vi lịch; UI mới chưa chụp nghiệm thu 360/768/1440 trong đợt này (ghi rõ ở cuối mục Phase 3).
+
 ### Changed — Hardening nền sau Phase 3: gom predicate quyền toàn cục, chuẩn hoá queries provisioning (2027-01-02)
 
 - **`packages/access`**: thêm `hasGlobalScope` (Admin/QA toàn workspace), `isSystemAdmin` và `canReadArchivedProject` kèm unit test; service requests và member-service chuyển sang dùng predicate thay vì tự so `systemRole` rải rác (kèm gỡ tham số thừa trong helper nội bộ).
