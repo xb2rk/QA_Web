@@ -8,6 +8,7 @@ Mọi thay đổi đáng chú ý được ghi ở đây. Định dạng theo [Ke
 
 - Thêm `docs/specs/phase-5-technical-plan.md`: freeze interface cho hàng đợi Server (scheduler thuần trong domain, migration `0008`, module `server-queue` nối requests bằng hook trong cùng transaction, redaction ở lịch, bằng chứng qua `FileStorage`) và kế hoạch incremental 5A–5G — không big-bang rewrite, merge khi đạt exit gate.
 - Roadmap: mở rộng P5-10 thành chuông thông báo trong ứng dụng (polling 30s, không websocket/email) và liên kết tới kế hoạch Phase 5.
+- Bổ sung D5-12: công cụ chạy thật của QA (GTOP/GMTool/extension) là black-box ngoài MVP — QA vận hành thủ công và xác nhận trên web, adapter extension để sau MVP.
 
 ### Changed — Polish mật độ trang Yêu cầu/Lịch QA: ẩn nội dung phụ sau nút bật, panel ngày dạng sheet trên mobile (2027-01-02)
 
